@@ -572,6 +572,33 @@ html.hasbg[data-lay=barra] header{background:var(--or)}
 :is(html[data-clk=flip] .clock:not(.pv),.clock.pv.ck-flip) .ctime i{color:var(--ink);font-weight:800}
 @media(min-width:701px){:is(html[data-clk=flip] .clock:not(.pv)) .ctime{font-size:40px}}
 .clkOpt .clock.pv.ck-flip .ctime{font-size:22px}
+
+/* ---------- mais modos de relógio ---------- */
+.clock .cwords,.clock .cbars{display:none}
+/* Palavras: hora escrita */
+:is(html[data-clk=palavras] .clock:not(.pv),.clock.pv.ck-palavras) .face{display:none}
+:is(html[data-clk=palavras] .clock:not(.pv),.clock.pv.ck-palavras) .ctime{display:none}
+:is(html[data-clk=palavras] .clock:not(.pv),.clock.pv.ck-palavras) .cwords{display:block;font-size:19px;font-weight:800;line-height:1.2;text-align:center;letter-spacing:-.3px}
+:is(html[data-clk=palavras] .clock:not(.pv),.clock.pv.ck-palavras) .cwords em{font-style:normal;color:var(--or)}
+@media(min-width:701px){html[data-clk=palavras] .clock:not(.pv) .cwords{font-size:26px}html[data-clk=bolha] .clock:not(.pv) .ctime{width:130px;font-size:30px}}
+/* Barras: três barras que enchem */
+:is(html[data-clk=barras] .clock:not(.pv),.clock.pv.ck-barras) .face{display:none}
+:is(html[data-clk=barras] .clock:not(.pv),.clock.pv.ck-barras) .cbars{display:flex;flex-direction:column;gap:7px;width:100%;max-width:200px}
+.cbars div{display:flex;align-items:center;gap:8px}.cbars span{font-size:11px;font-weight:800;color:var(--mute);width:12px}
+.cbars i{flex:1;height:12px;border-radius:99px;background:var(--soft);overflow:hidden;display:block}
+.cbars b{display:block;height:100%;border-radius:99px;background:var(--or);transition:width .4s}
+.cbars .bm{background:var(--ink)}.cbars .bs{background:color-mix(in srgb,var(--or) 50%,var(--bg))}
+:is(html[data-clk=barras] .clock:not(.pv),.clock.pv.ck-barras) .ctime{margin-top:6px}
+/* Céu: cor do céu muda com a hora, sol ou lua */
+:is(html[data-clk=ceu] .clock:not(.pv),.clock.pv.ck-ceu){background:var(--sky,linear-gradient(#7cc4ff,#d7efff));color:#fff;border:0;position:relative;overflow:hidden}
+:is(html[data-clk=ceu] .clock:not(.pv),.clock.pv.ck-ceu) .face :is(#ticks,#dots,#nums,#roman,.arcs,.strack,.sarc,.hand,.pin){display:none}
+:is(html[data-clk=ceu] .clock:not(.pv),.clock.pv.ck-ceu) .face .rim{fill:var(--orb,#ffd23d);stroke:none;filter:drop-shadow(0 0 10px var(--orb,#ffd23d));transform:scale(.42) translateY(var(--orby,0px));transform-origin:50% 50%;transform-box:view-box}
+:is(html[data-clk=ceu] .clock:not(.pv),.clock.pv.ck-ceu) .ctime,:is(html[data-clk=ceu] .clock:not(.pv),.clock.pv.ck-ceu) .cdate{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+/* Bolha: hora dentro de uma bolha colorida */
+:is(html[data-clk=bolha] .clock:not(.pv),.clock.pv.ck-bolha) .face{display:none}
+:is(html[data-clk=bolha] .clock:not(.pv),.clock.pv.ck-bolha) .ctime{width:min(96px,90%);height:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--or) 55%,#fff),var(--or) 60%,var(--orInk));color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 14px 26px -12px var(--or),inset 0 -8px 16px rgba(0,0,0,.15);margin:0 auto 6px}
+.clkOpt .clock.pv.ck-bolha .ctime{width:84px;height:84px;font-size:20px}
+.clkOpt .clock.pv.ck-palavras .cwords{font-size:15px}
 .clkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .clkOpt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:18px;background:var(--soft);border:2px solid transparent;min-height:0;font-weight:800}
 .clkOpt[aria-pressed=true]{border-color:var(--or)}
@@ -713,6 +740,13 @@ html[data-lay=quadrado] .svtbl{border:2.5px solid var(--ink);border-radius:0;box
 html[data-lay=bolhas] .svtbl{border:0;border-radius:26px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
 html[data-lay=vidro] .svtbl{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
 html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+/* correções de layout */
+.brand{flex:1 0 auto;white-space:nowrap;min-width:0}
+@media(min-width:701px){header{flex-wrap:nowrap}header .brand{flex:none}header nav{margin-right:auto}nav{min-width:0;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}nav::-webkit-scrollbar{display:none}nav .tab{padding:0 14px;white-space:nowrap;flex:none}}
+@media(min-width:1100px){nav .tab{padding:0 18px}}
+@media(min-width:701px) and (max-width:1200px){nav .tab{padding:0 10px;font-size:13.5px!important}header{gap:10px}}
+.card .t{min-width:0}
+@media(min-width:701px){.card:has(.chip){flex-wrap:wrap}.card:has(.chip) .t{min-width:min(260px,100%)}.card:has(.chip) .acts{margin-left:auto}}
 /* ---------- mascotes ---------- */
 .masc{width:84px;height:84px;flex:none;margin:-8px -4px -8px 0}
 .masc.sm{width:56px;height:56px;margin:0}
@@ -785,6 +819,8 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
         <line id="ss" x1="50" y1="56" x2="50" y2="12" class="hand s"></line>
         <circle cx="50" cy="50" r="3.2" class="pin"></circle>
       </svg>
+      <div class="cwords" aria-hidden="true"></div>
+      <div class="cbars" aria-hidden="true"><div><span>H</span><i><b class="bh"></b></i></div><div><span>M</span><i><b class="bm"></b></i></div><div><span>S</span><i><b class="bs"></b></i></div></div>
       <div class="ctime"><span id="ctime">--:--</span><span class="csec" id="csec"></span></div>
       <div class="cdate" id="cdate"></div>
       <button type="button" class="cwx" id="cwx" hidden></button>
@@ -1241,12 +1277,11 @@ async function del(id,msg){const o=items.get(id);if(!o)return;items.delete(id);r
   toast(msg||(({c:'Cliente',a:'Cliente avulso',k:'Contabilidade',p:'Processo'}[o.kind]||'Item')+' apagado.'),()=>put(o))}
 /* apaga sozinho: cliente avulso entregue e quitado; processo sem contabilidade finalizado e pago */
 function autoClean(o){if(!o)return false;
-  if(o.kind==='a'&&o.delivered&&(o.parcels||[]).every(p=>p.paid)){del(o.id,'Entrega feita e tudo pago: '+o.name+' saiu dos avulsos.');return true}
   if(o.kind==='p'&&!o.accId&&o.step===6&&o.paid){del(o.id,'Processo avulso finalizado e pago: registro apagado.');return true}
   return false}
 async function putClean(o,msg){await put(o);if(!autoClean(o)&&msg)toast(msg)}
 function setDelivered(aid,v){const a=items.get(aid);if(!a||a.kind!=='a')return;const n={...a,delivered:v};
-  putClean(n,v?'Entregue. '+a.name+' será apagado quando todas as parcelas estiverem pagas.':'Entrega desmarcada.')}
+  putClean(n,v?'Entregue. Na lista de '+a.name+' ficam só os valores pendentes.':'Entrega desmarcada. '+a.name+' voltou para a lista.')}
 async function initDb(){
   try{
     if(!window.claude||!window.claude.use)throw 0;
@@ -1625,25 +1660,28 @@ $('wipeBtn').onclick=async()=>{if($('wipeTxt').value.trim().toUpperCase()!=='APA
 {const tg=$('ticks');let t='';for(let i=0;i<60;i++){const big=i%5===0,a=i*6*Math.PI/180,r1=big?37:40,r2=43;t+='<line class="tk'+(big?' big':'')+'" x1="'+(50+r1*Math.sin(a)).toFixed(2)+'" y1="'+(50-r1*Math.cos(a)).toFixed(2)+'" x2="'+(50+r2*Math.sin(a)).toFixed(2)+'" y2="'+(50-r2*Math.cos(a)).toFixed(2)+'"></line>'}tg.innerHTML=t;
  {let d='',n='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180,big=i%3===0;d+='<circle class="dt'+(big?' big':'')+'" cx="'+(50+38*Math.sin(a)).toFixed(2)+'" cy="'+(50-38*Math.cos(a)).toFixed(2)+'" r="'+(big?3.2:1.8)+'"></circle>';if(big)n+='<text class="nm" x="'+(50+33*Math.sin(a)).toFixed(2)+'" y="'+(50-33*Math.cos(a)+3.6).toFixed(2)+'">'+(i===0?12:i)+'</text>'}$('dots').innerHTML=d;$('nums').innerHTML=n;let ro='';['XII','III','VI','IX'].forEach((t,i)=>{const a=i*90*Math.PI/180;ro+='<text class="rm" x="'+(50+34*Math.sin(a)).toFixed(2)+'" y="'+(50-34*Math.cos(a)+3.4).toFixed(2)+'">'+t+'</text>'});$('roman').innerHTML=ro}
  const rot=(id,deg)=>$(id).setAttribute('transform','rotate('+deg.toFixed(2)+' 50 50)');let lastDay='';
- const tick=()=>{const d=new Date(),h=d.getHours(),m=d.getMinutes(),sec=d.getSeconds();rot('hh',(h%12)*30+m*.5);rot('mm',m*6+sec*.1);rot('ss',sec*6);$('sarc').style.strokeDasharray=(sec||60)+' 60';$('harc').style.strokeDasharray=((h%12)+m/60||12).toFixed(2)+' 12';$('marc').style.strokeDasharray=(m+sec/60||60).toFixed(2)+' 60';$('xarc').style.strokeDasharray=(sec||60)+' 60';$('csec').textContent=':'+pad(sec);
+ const tick=()=>{const d=new Date(),h=d.getHours(),m=d.getMinutes(),sec=d.getSeconds();try{clkExtra(document.querySelector('.calrow .clock'),h,m,sec)}catch(e){}rot('hh',(h%12)*30+m*.5);rot('mm',m*6+sec*.1);rot('ss',sec*6);$('sarc').style.strokeDasharray=(sec||60)+' 60';$('harc').style.strokeDasharray=((h%12)+m/60||12).toFixed(2)+' 12';$('marc').style.strokeDasharray=(m+sec/60||60).toFixed(2)+' 60';$('xarc').style.strokeDasharray=(sec||60)+' 60';$('csec').textContent=':'+pad(sec);
    $('ctime').innerHTML=(pad(h)+':'+pad(m)).split('').map(ch=>ch===':'?'<i>:</i>':'<b>'+ch+'</b>').join('');const ds=d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');$('cdate').textContent=ds[0].toUpperCase()+ds.slice(1);
    const today=iso(d);if(lastDay&&today!==lastDay)render();lastDay=today};
  tick();setInterval(tick,1000)}
-function renderAvulsos(){const t=todayIso(),av=avulsos(),ps=allParcels();
+let avShowDone=false;
+function renderAvulsos(){const t=todayIso(),avAll=avulsos(),ps=allParcels(),avDone=avAll.filter(a=>a.delivered),pendOf=a=>(a.parcels||[]).some(p=>!p.paid),avHid=avDone.filter(a=>!pendOf(a)),av=avShowDone?avAll:avAll.filter(a=>!a.delivered||pendOf(a));
   const rec=ps.filter(x=>x.p.paid).reduce((s,x)=>s+x.p.value,0),pend=ps.filter(x=>!x.p.paid),aRec=pend.reduce((s,x)=>s+x.p.value,0),late=pend.filter(x=>x.p.date<t).reduce((s,x)=>s+x.p.value,0);
-  $('avKpis').innerHTML='<div class="kpi or"><span>Total a receber</span><b class="nw">'+brl(aRec)+'</b></div><div class="kpi"><span>Já recebido</span><b class="nw">'+brl(rec)+'</b></div>'+(late?'<div class="kpi" style="background:light-dark(#fde4e1,#3d1714)"><span style="color:var(--red)">Atrasado</span><b class="nw" style="color:var(--red)">'+brl(late)+'</b></div>':'')+'<div class="kpi"><span>Clientes avulsos</span><b>'+av.length+'</b></div>';
+  $('avKpis').innerHTML='<div class="kpi or"><span>Total a receber</span><b class="nw">'+brl(aRec)+'</b></div><div class="kpi"><span>Já recebido</span><b class="nw">'+brl(rec)+'</b></div>'+(late?'<div class="kpi" style="background:light-dark(#fde4e1,#3d1714)"><span style="color:var(--red)">Atrasado</span><b class="nw" style="color:var(--red)">'+brl(late)+'</b></div>':'')+'<div class="kpi"><span>Em andamento</span><b>'+(avAll.length-avDone.length)+'</b></div>'+(avDone.length?'<div class="kpi"><span>Entregues</span><b>'+avDone.length+'</b></div>':'');
   const months=[];const f0=firstOfMonth(t);for(let k=0;k<4;k++){const m=ym(addMonths(f0,k));months.push([m,pend.filter(x=>ym(x.p.date)===m&&x.p.date>=t).reduce((s,x)=>s+x.p.value,0)])}
   const mx=Math.max(1,...months.map(x=>x[1]));const MN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  $('avMonths').innerHTML=av.length?'<div class="mbars"><h3>A receber nos próximos meses</h3>'+months.map(([m,v])=>{const nm=MN[+m.slice(5)-1];return '<div class="mb"><span class="b">'+nm[0].toUpperCase()+nm.slice(1,3)+'/'+m.slice(2,4)+'</span><span class="tr"><i style="width:'+(v/mx*100).toFixed(1)+'%"></i></span><b>'+brl(v)+'</b></div>'}).join('')+'</div>':'';
+  $('avMonths').innerHTML=avAll.length?'<div class="mbars"><h3>A receber nos próximos meses</h3>'+months.map(([m,v])=>{const nm=MN[+m.slice(5)-1];return '<div class="mb"><span class="b">'+nm[0].toUpperCase()+nm.slice(1,3)+'/'+m.slice(2,4)+'</span><span class="tr"><i style="width:'+(v/mx*100).toFixed(1)+'%"></i></span><b>'+brl(v)+'</b></div>'}).join('')+'</div>':'';
   const COLS=['#ff6a00','#7a62ff','#128c4a','#d6336c','#0a6fc2','#8a5a00'],col=nm=>{let h=0;for(const ch of nm)h=(h*31+ch.charCodeAt(0))>>>0;return COLS[h%COLS.length]};
   const nextDue=a=>{const p=(a.parcels||[]).find(p=>!p.paid);return p?p.date:'9999'};
   const dl=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+String(x.getFullYear()).slice(2)};
-  $('avList').innerHTML=av.length?'<div class="ccards">'+av.slice().sort((x,y)=>nextDue(x).localeCompare(nextDue(y))).map(a=>{const P=a.parcels||[],paidN=P.filter(p=>p.paid).length,falta=P.filter(p=>!p.paid).reduce((s,p)=>s+p.value,0);
-    return '<article class="cc"><div class="cc-top"><div class="av" style="background:'+col(a.name)+'">'+esc((a.name.trim()[0]||'?').toUpperCase())+'</div><div class="cc-n"><div class="b" style="font-size:17px;line-height:1.25">'+esc(a.name)+'</div><div class="mute" style="font-size:13px">'+esc(a.service||'')+'</div></div><div class="cc-v nw">'+brl(a.total)+'<div class="mute" style="font-size:12px;font-weight:600;text-align:right">total</div></div></div>'
-    +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+(a.delivered?'<span class="st st-ok">Entregue</span>':'')+'<span class="st '+(paidN===P.length?'st-ok':'st-wait')+'">'+(paidN===P.length?'Quitado':paidN+' de '+P.length+' pagas · falta '+brl(falta))+'</span>'+(a.method?'<span class="mchip">'+methodName(a.method)+'</span>':'')+'</div>'
-    +'<div>'+P.map((p,i)=>'<div class="prow'+(p.paid?' paid':p.date<t?' late':'')+'"><span class="pn">'+(i+1)+'ª</span><span class="pd">'+dl(p.date)+(p.paid?' · paga':p.date<t?' · atrasada':'')+'</span><span class="pv">'+brl(p.value)+'</span><button type="button" class="paybtn'+(p.paid?' ok':'')+'" data-pp="'+esc(a.id)+'|'+i+'">'+(p.paid?'✓':'Marcar paga')+'</button></div>').join('')+'</div>'
+  $('avList').innerHTML=av.length?'<div class="ccards">'+av.slice().sort((x,y)=>nextDue(x).localeCompare(nextDue(y))).map(a=>{const P=a.parcels||[],paidN=P.filter(p=>p.paid).length,falta=P.filter(p=>!p.paid).reduce((s,p)=>s+p.value,0),cmp=a.delivered&&!avShowDone;
+    return '<article class="cc"><div class="cc-top"><div class="av" style="background:'+col(a.name)+'">'+esc((a.name.trim()[0]||'?').toUpperCase())+'</div><div class="cc-n"><div class="b" style="font-size:17px;line-height:1.25">'+esc(a.name)+'</div><div class="mute" style="font-size:13px">'+esc(a.service||'')+'</div></div><div class="cc-v nw">'+brl(cmp?falta:a.total)+'<div class="mute" style="font-size:12px;font-weight:600;text-align:right">'+(cmp?'pendente':'total')+'</div></div></div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+(a.delivered?'<span class="st st-ok">Entregue</span>':'')+(cmp?'':'<span class="st '+(paidN===P.length?'st-ok':'st-wait')+'">'+(paidN===P.length?'Quitado':paidN+' de '+P.length+' pagas · falta '+brl(falta))+'</span>')+(a.method?'<span class="mchip">'+methodName(a.method)+'</span>':'')+'</div>'
+    +'<div>'+P.map((p,i)=>cmp&&p.paid?'':'<div class="prow'+(p.paid?' paid':p.date<t?' late':'')+'"><span class="pn">'+(i+1)+'ª</span><span class="pd">'+dl(p.date)+(p.paid?' · paga':p.date<t?' · atrasada':'')+'</span><span class="pv">'+brl(p.value)+'</span><button type="button" class="paybtn'+(p.paid?' ok':'')+'" data-pp="'+esc(a.id)+'|'+i+'">'+(p.paid?'✓':'Marcar paga')+'</button></div>').join('')+'</div>'
     +'<div class="cc-acts"><button class="ghost" data-adeliv="'+esc(a.id)+'">'+(a.delivered?'Desfazer entrega':'Marcar entregue')+'</button><button class="ghost" data-aedit="'+esc(a.id)+'">Editar</button><button class="del" data-del="'+esc(a.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
-    '<div class="empty">Nenhum cliente avulso ainda. Cadastre pelo botão + da Agenda, em “Cliente avulso”.</div>'}
+    '<div class="empty">'+(avDone.length?'Nenhum valor pendente. As demandas entregues e pagas saíram da lista.':'Nenhum cliente avulso ainda. Cadastre pelo botão + da Agenda, em “Cliente avulso”.')+'</div>';
+  if(avHid.length||avShowDone&&avDone.length)$('avList').insertAdjacentHTML('beforeend','<div style="text-align:center;margin-top:14px"><button type="button" class="ghost" id="avDoneBtn">'+(avShowDone?'Esconder entregues':'Ver entregues e pagas ('+avHid.length+')')+'</button></div>');
+  const b=$('avDoneBtn');if(b)b.onclick=()=>{avShowDone=!avShowDone;renderAvulsos()}}
 /* ---------- societário ---------- */
 const STEPS=['Minuta / Contrato','Conferência','Assinatura','Protocolo','Prefeitura','Estado','Finalizado'];
 const STEPS_S=['Minuta','Confer.','Assin.','Protoc.','Prefeit.','Estado','Final.'];
@@ -1788,9 +1826,9 @@ $('sColorFree').addEventListener('input',e=>applyAccent(e.target.value));
 $('sColorFree').addEventListener('change',e=>saveCfg({accent:e.target.value}));
 let meT;$('sMe').addEventListener('input',()=>{clearTimeout(meT);meT=setTimeout(()=>saveCfg({me:$('sMe').value.trim()}),700)});
 $('sGreet').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({greet:b.dataset.v==='true'})});
-var CLKS=[['moderno','Moderno'],['classico','Clássico'],['numeros','Números'],['neon','Neon'],['digital','Digital'],['minimal','Minimalista'],['romano','Romano'],['arcos','Arcos'],['flip','Plaquinhas']];
+var CLKS=[['moderno','Moderno'],['classico','Clássico'],['numeros','Números'],['neon','Neon'],['digital','Digital'],['minimal','Minimalista'],['romano','Romano'],['arcos','Arcos'],['flip','Plaquinhas'],['palavras','Por extenso'],['barras','Barras'],['ceu','Céu do dia'],['bolha','Bolha']];
 function buildClkGrid(){const src=document.querySelector('.calrow .clock');$('clkGrid').innerHTML=CLKS.map(([k,n])=>'<button type="button" class="clkOpt" data-v="'+k+'"><div class="clock pv ck-'+k+'" aria-hidden="true">'+src.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<a [\s\S]*?<\/a>/g,'').replace(/ id="(hh|mm|ss|ctime|csec|cdate|sarc)"/g,'')+'</div>'+n+'</button>').join('');
-  $('clkGrid').querySelectorAll('.clock.pv').forEach(c=>{c.querySelectorAll('.hand').forEach(h=>{});const hs=c.querySelectorAll('.hand');const T=[['h',305],['m',60],['s',180]];hs.forEach((h,i)=>h.setAttribute('transform','rotate('+(T[i]?T[i][1]:0)+' 50 50)'));const a=c.querySelector('.sarc');if(a)a.style.strokeDasharray='30 60';const t=c.querySelector('.ctime span');if(t)t.innerHTML='<b>1</b><b>0</b><i>:</i><b>1</b><b>0</b>';const ha=c.querySelector('.harc'),ma=c.querySelector('.marc'),xa=c.querySelector('.xarc');if(ha)ha.style.strokeDasharray='10.2 12';if(ma)ma.style.strokeDasharray='10 60';if(xa)xa.style.strokeDasharray='30 60';const sc=c.querySelector('.csec');if(sc)sc.textContent=':30'});markClk()}
+  $('clkGrid').querySelectorAll('.clock.pv').forEach(c=>{c.querySelectorAll('.hand').forEach(h=>{});const hs=c.querySelectorAll('.hand');const T=[['h',305],['m',60],['s',180]];hs.forEach((h,i)=>h.setAttribute('transform','rotate('+(T[i]?T[i][1]:0)+' 50 50)'));const a=c.querySelector('.sarc');if(a)a.style.strokeDasharray='30 60';const t=c.querySelector('.ctime span');if(t)t.innerHTML='<b>1</b><b>0</b><i>:</i><b>1</b><b>0</b>';const ha=c.querySelector('.harc'),ma=c.querySelector('.marc'),xa=c.querySelector('.xarc');if(ha)ha.style.strokeDasharray='10.2 12';if(ma)ma.style.strokeDasharray='10 60';if(xa)xa.style.strokeDasharray='30 60';const sc=c.querySelector('.csec');if(sc)sc.textContent=':30';clkExtra(c,10,10,30)});markClk()}
 function markClk(){const k=cfg().clock||'moderno';$('clkGrid').querySelectorAll('.clkOpt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)));$('clkName').textContent=(CLKS.find(x=>x[0]===k)||CLKS[0])[1]}
 function openClk(fromSet){buildClkGrid();$('clkOv').dataset.back=fromSet?'1':'';if(fromSet)$('setOv').hidden=true;$('clkOv').hidden=false}
 $('clkBtn').onclick=()=>openClk(true);
@@ -2022,6 +2060,17 @@ function evParcUI(){const on=segVal('evAv')==='1'&&segVal('evParc')==='1';$('evP
   $('evPPrev').innerHTML=evPDates.length?evPDates.map((d,i)=>{const paid=i===0?segVal('evPd')==='1':!!(prev&&prev.parcels&&prev.parcels[i]&&prev.parcels[i].paid);const v=i===n-1?Math.round((val-pv*(n-1))*100)/100:pv;return '<div class="prv'+(paid?' ok':'')+'"><b>'+(i+1)+'ª</b><span>'+fmtDM(d)+'</span><span>'+(val>0?brl(v):'—')+'</span>'+(paid?'<span class="chip ok">paga</span>':'')+'</div>'}).join(''):'<div class="hint">Escolha a data da 1ª parcela.</div>'}
 const fmtDM=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+x.getFullYear()};
 $('evPFirst').addEventListener('change',evParcUI);$('evValue').addEventListener('input',evParcUI);
+
+/* textos e cores dos modos novos */
+const NUMS=['zero','uma','duas','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove','vinte'];
+function numPt(n,f){if(n<=20)return f&&n===1?'um':f&&n===2?'dois':NUMS[n];const D=['','','vinte','trinta','quarenta','cinquenta'];const d=Math.floor(n/10),u=n%10;return D[d]+(u?' e '+(u===1?'um':u===2?'dois':NUMS[u]):'')}
+function timeWords(h,m){const per=h<5?'da madrugada':h<12?'da manhã':h<18?'da tarde':'da noite';let hh=h%12||12;
+  if(m===0)return (h===12?'<em>Meio-dia</em>':h===0?'<em>Meia-noite</em>':'São <em>'+numPt(hh)+'</em> '+(hh===1?'hora':'horas')+' '+per).replace('São <em>uma</em> hora','É <em>uma</em> hora');
+  const hs=h===12?'meio-dia':h===0?'meia-noite':numPt(hh);return (hh===1&&h!==12&&h!==0?'É ':'São ')+'<em>'+hs+'</em> e '+numPt(m,true)+(h===12||h===0?'':' '+per)}
+function skyFor(h,m){const t=h+m/60;const S=[[0,'#0b1026','#1b2550'],[5,'#2b2a5a','#e58b6b'],[7,'#7cc4ff','#ffe2b8'],[12,'#3d9be9','#a9dcff'],[17,'#ff9a5a','#ffcf8a'],[19,'#3a2d6b','#e2725b'],[21,'#0b1026','#1b2550']];let a=S[0];for(const x of S)if(t>=x[0])a=x;return 'linear-gradient(170deg,'+a[1]+','+a[2]+')'}
+function clkExtra(root,h,m,sec){const w=root.querySelector('.cwords');if(w)w.innerHTML=timeWords(h,m);
+  const bh=root.querySelector('.bh'),bm=root.querySelector('.bm'),bs=root.querySelector('.bs');if(bh)bh.style.width=((h+m/60)/24*100).toFixed(1)+'%';if(bm)bm.style.width=((m+sec/60)/60*100).toFixed(1)+'%';if(bs)bs.style.width=(sec/60*100).toFixed(1)+'%';
+  const day=h>=6&&h<18;root.style.setProperty('--sky',skyFor(h,m));root.style.setProperty('--orb',day?'#ffd23d':'#e8ecff');root.style.setProperty('--orby',(day?-1:1)*Math.abs(12-((h+m/60)%12))*1.5+'px')}
 /* topo das configurações */
 function renderSetTop(){const c=cfg();setLogo($('spAv'),c);$('spName').textContent=c.name||'Sprime Hub';const who=c.me||viewerName;$('spHi').textContent='Olá'+(who?', '+who:'')+'! Deixe o app do seu jeito.';setMasc($('spM'),'');
   const T=(typeof THEMES!=='undefined'?THEMES:[]).find(x=>x[0]===c.theme);$('qTema').textContent=T?T[1]:'Automático';$('qLay').textContent=((typeof LAYS!=='undefined'?LAYS:[]).find(x=>x[0]===(c.layout||'padrao'))||['','Padrão'])[1];$('qClk').textContent=((typeof CLKS!=='undefined'?CLKS:[]).find(x=>x[0]===(c.clock||'moderno'))||['','Moderno'])[1]}
