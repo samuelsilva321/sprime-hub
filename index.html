@@ -579,7 +579,6 @@ html.hasbg[data-lay=barra] header{background:var(--or)}
 .clkOpt .clock.pv .face{width:84px;height:84px}.clkOpt .clock.pv .ctime{font-size:20px}
 .clkOpt .clock.pv.ck-digital .ctime{font-size:30px}
 .clkOpt .clock.pv .cwx,.clkOpt .clock.pv .cdate{display:none}
-.clock{cursor:pointer}
 
 /* ---------- configurações organizadas ---------- */
 .sgrp{border:1px solid var(--line);border-radius:18px;margin-top:12px;background:var(--bg);overflow:hidden}
@@ -687,6 +686,33 @@ nav .cloudtab .cdot.off{background:#f59e0b}
 .gbtn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:18px;background:var(--or);color:#fff;font-weight:800;font-size:17px;text-decoration:none;margin-bottom:14px}
 .gbtn2{width:100%;min-height:48px}.gbox .gsm{font-size:14px;margin:14px 0 10px}
 #gate textarea{margin-top:8px;width:100%}
+
+/* ---------- serviços ---------- */
+.svcat{margin-bottom:22px}
+.svcat h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 10px}
+.svcat h3 .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}
+.svcat h3 .n{margin-left:auto;font-size:13px;color:var(--mute);font-weight:700}
+.svtbl{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.svhd,.svrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 14px}
+.svhd{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;background:var(--soft)}
+.svrow{border:0;border-top:1px solid var(--line);border-radius:0!important;box-shadow:none;cursor:pointer;width:100%;text-align:left;background:none;font:inherit;color:inherit;min-height:56px}
+.svrow:hover{background:var(--soft)}
+.svrow b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.01em}.svrow small{display:block;color:var(--mute);font-size:12.5px;font-weight:600;margin-top:2px}
+.svrow .v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.svrow .ed{font-size:12px;font-weight:800;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.svpdf{display:flex;padding:0;border:0!important;background:none;cursor:pointer;margin:0}
+.svpdf:active{transform:scale(.99)}
+.svpdf #svPdfPick{background:var(--or);color:#fff;pointer-events:none;flex:1;justify-content:center;min-height:52px;font-size:16px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;text-align:center;line-height:52px;padding:0 16px}
+#svPdfActs[hidden]{display:none!important}
+.svpdf .pi{width:42px;height:48px;border-radius:8px;background:#e5322d;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;flex:none}
+.svpdf b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.svpdf small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}
+.svrow .pdfb{font-size:11px;font-weight:900;color:#fff;background:#e5322d;border-radius:6px;padding:3px 6px;margin-left:6px;vertical-align:middle;cursor:pointer}
+.svempty{padding:14px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.svadd{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-top:1px solid var(--line);border-radius:0!important;box-shadow:none;color:var(--mute);font-weight:700;background:none;min-height:48px}
+html[data-lay=quadrado] .svtbl{border:2.5px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 var(--ink)}
+html[data-lay=bolhas] .svtbl{border:0;border-radius:26px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+html[data-lay=vidro] .svtbl{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 /* ---------- mascotes ---------- */
 .masc{width:84px;height:84px;flex:none;margin:-8px -4px -8px 0}
 .masc.sm{width:56px;height:56px;margin:0}
@@ -717,6 +743,7 @@ nav .cloudtab .cdot.off{background:#f59e0b}
     <button type="button" class="tab" data-view="clientes" id="t-clientes">Clientes Mensais</button>
     <button type="button" class="tab" data-view="avulsos" id="t-avulsos">Clientes Avulsos</button>
     <button type="button" class="tab" data-view="processos" id="t-societario">Societário</button>
+    <button type="button" class="tab" data-view="servicos" id="t-servicos">Serviços</button>
     <button type="button" class="tab cloudtab" id="t-nuvem"><span class="cdot" id="cloudDot" aria-hidden="true"></span>☁ Nuvem</button>
   </nav>
   <div class="hdr-r"><button class="pri" id="newBtn" type="button">+ Novo</button></div>
@@ -805,6 +832,15 @@ nav .cloudtab .cdot.off{background:#f59e0b}
     <div class="filters" id="scFilters"><button data-f="all" aria-pressed="true">Todos</button><button data-f="k" aria-pressed="false">Contabilidades</button><button data-f="c" aria-pressed="false">Mensais</button><button data-f="a" aria-pressed="false">Avulsos</button></div>
     <div id="scList"></div>
   </section>
+  <section id="v-servicos" hidden>
+    <div class="kick">Tabela de preços</div><h1>Serviços</h1>
+    <div class="kpis" id="svKpis"></div>
+    <div class="addbox" style="margin-bottom:16px"><div class="mute" style="font-size:15px;flex:1;text-align:left">Cadastrar um serviço com valor</div><button type="button" id="svNew" class="bigplus" aria-label="Novo serviço">+</button></div>
+    <div class="filters scrollx" id="svFilters"></div>
+    <input id="svQ" type="search" placeholder="Buscar serviço…" autocomplete="off" style="margin:4px 0 14px">
+    <div id="svList"></div>
+  </section>
+
   <section id="v-avulsos" hidden>
     <div class="kick">Serviços avulsos e parcelas</div><h1>Clientes Avulsos</h1>
     <div class="kpis" id="avKpis"></div>
@@ -838,7 +874,15 @@ nav .cloudtab .cdot.off{background:#f59e0b}
       <div class="segs yn" id="evAv"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
       <div id="avFields" hidden>
         <label for="evValue">Valor que será pago (R$)</label><input id="evValue" inputmode="decimal" placeholder="0,00">
-        <div class="flabel">O cliente já pagou?</div>
+        <div class="flabel">Será parcelado?</div>
+        <div class="segs yn" id="evParc"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
+        <div id="evParcW" hidden>
+          <div class="flabel">Em quantas vezes?</div>
+          <div class="segs" id="evN"><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button><button type="button" data-v="6">6x</button><button type="button" data-v="7">7x</button><button type="button" data-v="8">8x</button></div>
+          <label for="evPFirst">Data da 1ª parcela</label><input id="evPFirst" type="date">
+          <div id="evPPrev" class="caprev" style="margin-top:10px"></div>
+        </div>
+        <div class="flabel" id="evPdL">O cliente já pagou?</div>
         <div class="segs yn" id="evPd"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
       </div>
     </div>
@@ -900,7 +944,7 @@ nav .cloudtab .cdot.off{background:#f59e0b}
     <label for="caServ">Tipo de serviço contratado</label><input id="caServ" placeholder="Ex.:">
     <label for="caTotal">Valor total (R$)</label><input id="caTotal" inputmode="decimal" placeholder="0,00">
     <div class="flabel" id="caNL">Em quantas parcelas?</div>
-    <div class="segs" id="caN" aria-labelledby="caNL"><button type="button" data-v="1">1x</button><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button></div>
+    <div class="segs" id="caN" aria-labelledby="caNL"><button type="button" data-v="1">1x</button><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button><button type="button" data-v="6">6x</button><button type="button" data-v="7">7x</button><button type="button" data-v="8">8x</button></div>
     <label for="caParc">Valor de cada parcela (R$)</label><input id="caParc" inputmode="decimal" placeholder="0,00">
     <div class="hint" id="caParcHint"></div>
     <div class="flabel" id="caMethodL">Forma de pagamento</div>
@@ -938,7 +982,7 @@ nav .cloudtab .cdot.off{background:#f59e0b}
 <div class="overlay" id="clkOv" hidden>
   <div class="sheet" role="dialog" aria-labelledby="clkHead">
     <div style="display:flex;align-items:center;gap:8px"><h2 id="clkHead" style="flex:1;margin:0">Escolha o relógio</h2><button type="button" class="ghost" id="clkClose">Pronto</button></div>
-    <p class="mute" style="font-size:14px;margin:0 0 12px">Toque para ver na hora. Dica: tocar no relógio da Agenda também abre aqui.</p>
+    <p class="mute" style="font-size:14px;margin:0 0 12px">Toque para ver na hora.</p>
     <div class="clkGrid" id="clkGrid"></div>
   </div>
 </div>
@@ -989,6 +1033,29 @@ nav .cloudtab .cdot.off{background:#f59e0b}
       <button type="button" class="pri" id="fbCfgSave" style="margin-top:8px;width:100%">Ativar login</button>
       <button type="button" class="ghost" id="fbCfgClear" hidden style="margin-top:6px;width:100%;color:var(--red)">Desligar login do Firebase</button>
     </div>
+  </div>
+</div>
+<div class="overlay" id="svOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="svHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="svHead" style="flex:1;margin:0">Novo serviço</h2><button type="button" class="ghost" id="svClose">Fechar</button></div>
+    <form id="svForm" novalidate>
+      <div class="flabel">Categoria</div>
+      <div class="segs" id="svCat"><button type="button" data-v="iv">Identidade Visual</button><button type="button" data-v="soc">Societário</button><button type="button" data-v="mkt">Marketing</button><button type="button" data-v="pac">Pacotes</button></div>
+      <div class="ferr" id="svCatErr" hidden>Escolha a categoria.</div>
+      <label for="svName">Tipo de serviço</label><input id="svName" placeholder="Ex.: Logotipo" maxlength="80" autocomplete="off">
+      <div class="ferr" id="svNameErr" hidden>Escreva o nome do serviço.</div>
+      <label for="svValue">Valor</label><input id="svValue" inputmode="decimal" placeholder="0,00" autocomplete="off">
+      <div class="ferr" id="svValueErr" hidden>Coloque o valor.</div>
+      <label for="svDesc">O que inclui <span class="opt">opcional</span></label><textarea id="svDesc" placeholder="Ex.: 3 propostas, 2 ajustes, arquivos em PNG e PDF"></textarea>
+      <div class="flabel">PDF <span class="opt">opcional · até 5 MB</span></div>
+      <label class="svpdf" id="svPdfBox" for="svPdfIn" role="button" tabindex="0" aria-label="Escolher PDF">
+        <span class="btnlike" id="svPdfPick">Escolher PDF</span>
+        <span hidden><b id="svPdfName"></b><small id="svPdfInfo"></small></span>
+      </label>
+      <input type="file" id="svPdfIn" accept="application/pdf,.pdf" hidden>
+      <div style="display:flex;gap:8px;margin-top:8px" id="svPdfActs" hidden><button type="button" class="ghost" id="svPdfOpen" style="flex:1">Abrir PDF</button><button type="button" class="ghost" id="svPdfRm" style="color:var(--red)">Tirar PDF</button></div>
+      <div style="display:flex;gap:10px;margin-top:16px"><button type="submit" class="pri" style="flex:1">Salvar serviço</button><button type="button" class="ghost" id="svDel" hidden style="color:var(--red)">Apagar</button></div>
+    </form>
   </div>
 </div>
 <div class="overlay" id="layOv" hidden>
@@ -1044,7 +1111,7 @@ nav .cloudtab .cdot.off{background:#f59e0b}
     </div></details>
     <details class="sgrp"><summary><span class="sic" aria-hidden="true">📅</span><span class="stt"><b>Agenda e avisos</b><small>Abas, semana, pagamentos e clima</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <div class="flabel">Abas que aparecem</div>
-    <div class="segs" id="sTabs"><button type="button" data-v="compromissos">Compromissos</button><button type="button" data-v="clientes">Clientes Mensais</button><button type="button" data-v="avulsos">Clientes Avulsos</button><button type="button" data-v="societario">Societário</button></div>
+    <div class="segs" id="sTabs"><button type="button" data-v="compromissos">Compromissos</button><button type="button" data-v="clientes">Clientes Mensais</button><button type="button" data-v="avulsos">Clientes Avulsos</button><button type="button" data-v="societario">Societário</button><button type="button" data-v="servicos">Serviços</button></div>
     <div class="mute" style="font-size:13px;margin-top:4px">Toque para esconder ou mostrar. A Agenda sempre aparece.</div>
     <div class="flabel">A semana começa no</div>
     <div class="segs" id="sWeek"><button type="button" data-v="1">Segunda</button><button type="button" data-v="0">Domingo</button></div>
@@ -1203,8 +1270,9 @@ const clients=()=>[...items.values()].filter(o=>o.kind==='c').sort((a,b)=>a.name
 const events=()=>[...items.values()].filter(o=>o.kind==='e').sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
 const cname=id=>{const c=items.get(id);return c?c.name:''};
 const dim=(y,m)=>new Date(y,m+1,0).getDate();
-const isPayDay=(c,s)=>{if(!c.payDay)return false;const d=toD(s);return Math.min(c.payDay,dim(d.getFullYear(),d.getMonth()))===d.getDate()};
-function nextPay(c){if(!c.payDay)return null;let s=todayIso();for(let i=0;i<62;i++){if(isPayDay(c,s))return s;s=addDays(s,1)}return null}
+const payStarted=(c,m)=>!c.payDate||String(c.payDate).slice(0,7)<=m;
+const isPayDay=(c,s)=>{if(!c.payDay)return false;if(!payStarted(c,s.slice(0,7)))return false;const d=toD(s);return Math.min(c.payDay,dim(d.getFullYear(),d.getMonth()))===d.getDate()};
+function nextPay(c){if(!c.payDay)return null;let s=todayIso();if(c.payDate&&c.payDate>s)return c.payDate;for(let i=0;i<62;i++){if(isPayDay(c,s))return s;s=addDays(s,1)}return null}
 const payDateOf=c=>c.payDate||(c.payDay?nextPay(c)||'':'');
 const maskCpf=v=>{v=v.replace(/\D/g,'').slice(0,11);return v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/(\d{3})(\d{1,2})$/,'$1-$2')};
 const maskTel=v=>{v=v.replace(/\D/g,'').slice(0,11);if(v.length<=2)return v.length?'('+v:'';const d=v.slice(0,2),r=v.slice(2);return '('+d+') '+(r.length>8?r.slice(0,5)+'-'+r.slice(5):r.length>4?r.slice(0,4)+'-'+r.slice(4):r)};
@@ -1215,7 +1283,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.getAttribute&&t.getA
 const daysUntil=s=>Math.round((toD(s)-toD(todayIso()))/864e5);
 
 /* ---------- abas ---------- */
-const views=['agenda','compromissos','clientes','avulsos','processos','socclientes'];const SOC_VIEWS=['processos','socclientes'];
+const views=['agenda','compromissos','clientes','avulsos','processos','socclientes','servicos'];const SOC_VIEWS=['processos','socclientes'];
 function show(v){if(!views.includes(v))v='agenda';markMod(['processos','socclientes'].includes(v)?'soc':'brand');
   views.forEach(n=>{$('v-'+n).hidden=n!==v});const tv=SOC_VIEWS.includes(v)?'societario':v;document.querySelectorAll('nav .tab').forEach(t=>{if(t.id==='t-'+tv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   document.body.classList.toggle('on-agenda',v==='agenda');document.body.classList.toggle('on-compromissos',v==='compromissos');try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo(0,0)}
@@ -1239,7 +1307,7 @@ const segVal=id=>$(id).dataset.val||'';
 function setSeg(id,v){const el=$(id);el.dataset.val=v==null?'':String(v);el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===el.dataset.val)))}
 $('evForm').querySelectorAll('.segs').forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setSeg(el.id,b.dataset.v);
   const n=el.nextElementSibling;if(n&&n.classList.contains('ferr'))n.remove();el.removeAttribute('aria-invalid');segChanged(el.id)}));
-function segChanged(id){if(id==='prType'||id==='prIsAcc')prUI();if(id==='evAv'||id==='evPd')evUI();if(id==='caN'||id==='caFp'){if(id==='caN')caAutoParc();caBuildDates();caPreview()}}
+function segChanged(id){if(id==='prType'||id==='prIsAcc')prUI();if(id==='evAv'||id==='evPd'||id==='evParc'||id==='evN')evUI();if(id==='caN'||id==='caFp'){if(id==='caN')caAutoParc();caBuildDates();caPreview()}}
 /* modos do formulário */
 const HEAD={ev:['Agendar','Editar agendamento'],cm:['Cliente Mensal','Editar cliente mensal'],ca:['Cliente Avulso','Editar cliente avulso'],pr:['Novo processo','Editar processo'],ct:['Contabilidade','Editar contabilidade']};
 const SAVE={ev:'Salvar',cm:'Salvar cliente',ca:'Salvar cliente avulso',pr:'Salvar processo',ct:'Salvar contabilidade'};
@@ -1249,7 +1317,7 @@ function setMode(m){fMode=m;$('fEv').hidden=m!=='ev';$('fCm').hidden=m!=='cm';$(
   $('modeSeg').dataset.g=['pr','ct'].includes(m)?'soc':'brand';$('modeSeg').hidden=!!(editEv||editCl||editAv||editPr||editCt);if(m==='pr'){prFormStep();prUI()}if(m==='ev')evFormStep();clearErrs($('evForm'));if(m==='ca'){caBuildDates();caPreview()}}
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.m!=='ev')pendingEv=false;if(b.dataset.m!=='pr')pendingPr=false;setMode(b.dataset.m)}});
 function resetForm(){evStepVal=-1;clearErrs($('evForm'));editEv=editCl=editAv=editPr=editCt=null;pendingEv=false;pendingPr=false;prStepVal=0;caParcTouched=false;caDates=[];$('evForm').reset();
-  setSeg('evAv','0');setSeg('evPd','0');setSeg('cmMethod','');setSeg('caMethod','');setSeg('caN','1');setSeg('caFp','0');
+  setSeg('evAv','0');setSeg('evPd','0');setSeg('evParc','0');setSeg('evN','2');$('evPFirst').value='';setSeg('cmMethod','');setSeg('caMethod','');setSeg('caN','1');setSeg('caFp','0');
   setSeg('prType','');setSeg('prPd','0');setSeg('prIsAcc','');$('prAccW').hidden=true;$('prCliW').hidden=true;$('prCli').value='';$('prStart').value=todayIso();$('prOtherW').hidden=true;
   $('evDate').value=sel;$('caFirst').value=todayIso();evUI();caPreview()}
 /* agendar: cliente, sugestões e avulso */
@@ -1258,7 +1326,7 @@ function evUI(){const nm=$('evClient').value.trim(),c=findCl(nm),a=c?null:findIn
   $('clInfo').textContent=info;$('clInfo').hidden=!info;
   const q=nm.toLowerCase(),m=q&&!c&&!a?[...clients().map(x=>[x,'mensal']),...avulsos().map(x=>[x,'avulso'])].filter(([x])=>x.name.toLowerCase().includes(q)).slice(0,5):[];
   $('clSugg').innerHTML=m.map(([x,t])=>'<button type="button" data-sg="'+esc(x.id)+'">'+esc(x.name)+'<small>'+t+'</small></button>').join('');$('clSugg').hidden=!m.length;
-  $('avWrap').hidden=false;$('avFields').hidden=segVal('evAv')!=='1'}
+  $('avWrap').hidden=false;$('avFields').hidden=segVal('evAv')!=='1';if(typeof evParcUI==='function')evParcUI()}
 $('evClient').addEventListener('input',()=>{const a=findIn(avulsos(),$('evClient').value);if(a&&!editEv)setSeg('evAv','1');evUI()});
 $('evType').addEventListener('change',evUI);
 $('clSugg').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;const x=items.get(b.dataset.sg);if(!x)return;$('evClient').value=x.name;if(x.kind==='a')setSeg('evAv','1');evUI()});
@@ -1286,7 +1354,7 @@ $('caPrev').addEventListener('change',e=>{const i=e.target.dataset.ci;if(i!=null
 /* abrir/fechar */
 function openForm(m,id,date){resetForm();const o=id&&items.get(id);
   if(m==='ev'){evStepVal=o&&typeof o.step==='number'?o.step:-1;if(o){editEv=id;$('evDate').value=o.date;$('evTitle').value=o.title;$('evType').value=o.type;$('evTime').value=o.time||'';$('evClient').value=cname(o.clientId);$('evNotes').value=o.notes||'';
-      setSeg('evAv',o.avulso?'1':'0');setSeg('evPd',o.paid?'1':'0');$('evValue').value=money(o.value)}else $('evDate').value=date||sel;evUI()}
+      setSeg('evAv',o.avulso?'1':'0');const hp=Array.isArray(o.parcels)&&o.parcels.length>1;setSeg('evParc',hp?'1':'0');setSeg('evN',hp?String(o.parcels.length):'2');$('evPFirst').value=hp?o.parcels[0].date:'';setSeg('evPd',(hp?o.parcels[0].paid:o.paid)?'1':'0');$('evValue').value=money(o.value)}else $('evDate').value=date||sel;evUI()}
   if(m==='cm'&&o){editCl=id;$('cmName').value=o.name;$('cmCpf').value=o.cpf||'';$('cmContact').value=o.contact||'';$('cmEmail').value=o.email||'';$('cmPhone').value=o.phone||'';$('cmValue').value=money(o.value);
     setSeg('cmMethod',o.payMethod||'');$('cmDay').value=payDateOf(o);$('cmServ').value=servList(o.services).map((x,i)=>(i+1)+'. '+x).join('\n');$('cmNotes').value=o.notes||''}
   if(m==='ca'&&o){editAv=id;$('caName').value=o.name;$('caServ').value=o.service||'';$('caTotal').value=money(o.total);setSeg('caN',String((o.parcels||[]).length||1));$('caParc').value=money(o.parcels&&o.parcels[0]&&o.parcels[0].value);caParcTouched=true;
@@ -1316,9 +1384,10 @@ async function saveEv(){const prev=editEv&&items.get(editEv);const title=$('evTi
   if(errs.length){showErrs($('evForm'),errs);return}
   let clientId='';if(nm){const ex=findAny(nm);if(!ex){pendingEv=true;setMode(av?'ca':'cm');$('cmName').value=nm;$('caName').value=nm;toast('Cliente novo: cadastre ele primeiro (mensal ou avulso).');return}clientId=ex.id}
   const o={id:editEv||'e-'+uid(),kind:'e',title,type,time:$('evTime').value,date:$('evDate').value,clientId,avulso:av,paid:av&&segVal('evPd')==='1',value:av?val:0,notes:$('evNotes').value.trim(),done:prev?!!prev.done:false};
+  if(av&&segVal('evParc')==='1'&&evPDates.length>1){const n=evPDates.length,pv=Math.round(val/n*100)/100;o.parcels=evPDates.map((d,i)=>({date:d,value:i===n-1?Math.round((val-pv*(n-1))*100)/100:pv,paid:i===0?segVal('evPd')==='1':!!(prev&&prev.parcels&&prev.parcels[i]&&prev.parcels[i].paid)}));o.paid=o.parcels.every(p=>p.paid)}else delete o.parcels;
   if(prev&&prev.series)o.series=prev.series;
   const rp=prev?'':$('evRepeat').value;let extra=0;sel=o.date;wk=monday(o.date);$('evOv').hidden=true;resetForm();await put(o);
-  if(rp){const n=rp==='w'?12:6,sid=o.id;for(let i=1;i<=n;i++){const d=rp==='m'?addMonths(o.date,i):addDays(o.date,(rp==='w'?7:14)*i);await put({...o,id:'e-'+uid(),date:d,done:false,paid:false,series:sid});extra++}}
+  if(rp){const n=rp==='w'?12:6,sid=o.id;for(let i=1;i<=n;i++){const d=rp==='m'?addMonths(o.date,i):addDays(o.date,(rp==='w'?7:14)*i);{const c={...o,id:'e-'+uid(),date:d,done:false,paid:false,series:sid};delete c.parcels;await put(c)}extra++}}
   toast(prev?'Alteração salva.':extra?'Anotado e repetido mais '+extra+' vezes.':'Anotado: '+fmtLong(o.date)+'.')}
 function backToEv(name,isAv){pendingEv=false;setMode('ev');$('evClient').value=name;if(isAv){$('evType').value='ent';setSeg('evAv','1')}evUI();toast('Cliente cadastrado. Agora é só salvar o agendamento.');setTimeout(()=>$('evTitle').focus(),50)}
 async function saveCm(){const prev=editCl&&items.get(editCl);const e=[],nm=$('cmName').value.trim();
@@ -1361,7 +1430,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.copy)copyEv(t.dataset.copy);
   if(t.dataset.edit)openEv(t.dataset.edit);if(t.dataset.del)del(t.dataset.del);if(t.dataset.cedit)openCl(t.dataset.cedit);
   if(t.dataset.paid){const c=items.get(t.dataset.paid),m=t.dataset.m;if(c){const p=Array.isArray(c.paid)?c.paid.slice():[];const i=p.indexOf(m);if(i>=0)p.splice(i,1);else p.push(m);const old=c;put({...c,paid:p});toast(i>=0?'Pagamento desmarcado.':'Pagamento de '+c.name+' recebido.',i>=0?null:()=>put(old))}}
-  if(t.dataset.pp){const [aid,ix]=t.dataset.pp.split('|'),a=items.get(aid);if(a&&a.parcels&&a.parcels[+ix]){const ps=a.parcels.map(p=>({...p}));ps[+ix].paid=!ps[+ix].paid;putClean({...a,parcels:ps},ps[+ix].paid?'Parcela '+(+ix+1)+' de '+a.name+' recebida.':'Parcela desmarcada.')}}
+  if(t.dataset.pp){const [aid,ix]=t.dataset.pp.split('|'),a=items.get(aid);if(a&&a.parcels&&a.parcels[+ix]){const ps=a.parcels.map(p=>({...p}));ps[+ix].paid=!ps[+ix].paid;const na={...a,parcels:ps};if(a.kind==='e')na.paid=ps.every(p=>p.paid);putClean(na,ps[+ix].paid?'Parcela '+(+ix+1)+' de '+(a.name||a.title)+' recebida.':'Parcela desmarcada.')}}
   if(t.dataset.adeliv){const a=items.get(t.dataset.adeliv);if(a)setDelivered(a.id,!a.delivered)}
   if(t.dataset.evpaid){const o=items.get(t.dataset.evpaid);if(o){put({...o,paid:!o.paid});toast(!o.paid?'Marcado como pago.':'Marcado como a receber.')}}
   if(t.dataset.aedit)openForm('ca',t.dataset.aedit);
@@ -1373,10 +1442,10 @@ document.addEventListener('change',e=>{const id=e.target.dataset.done;if(id){con
 const waMsg=o=>{const c=items.get(o.clientId);const w=c&&waLink(c.phone);if(!w)return'';const nm=(c.contact||c.name).split(' ')[0];
   const txt=o.type==='ent'?'Olá, '+nm+'! Sua entrega "'+o.title+'" está pronta.':'Olá, '+nm+'! Confirmando nosso compromisso "'+o.title+'" em '+fmtLong(o.date).toLowerCase()+(o.time?' às '+o.time:'')+'.';
   return '<a class="wa" style="align-self:center;padding:0 8px" href="'+w+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Avisar</a>'};
-const evCard=(o,extra)=>'<div class="card '+(o.type==='ent'?'ent':'')+(o.done?' done':'')+'"><input type="checkbox" data-done="'+esc(o.id)+'" '+(o.done?'checked':'')+' aria-label="Marcar como concluído"><div class="t"><div class="k">'+(o.type==='ent'?'Entrega de demanda':'Compromisso')+(extra?' · '+esc(extra):'')+'</div><div class="ti">'+esc(o.title)+(o.value?' <span class="nw" style="font-size:14px;color:var(--orInk)">'+brl(o.value)+'</span>':'')+'</div>'+(o.avulso?'<div style="margin-top:4px"><button type="button" class="chip '+(o.paid?'ok':'wait')+'" style="min-height:30px;border:0" data-evpaid="'+esc(o.id)+'" title="Tocar para trocar">Avulso · '+(o.paid?'✓ Pago':'A receber')+'</button></div>':'')+((o.clientId&&cname(o.clientId))||o.notes?'<div class="sub">'+esc([cname(o.clientId),o.notes].filter(Boolean).join(' · '))+'</div>':'')+''+'</div><div class="acts">'+waMsg(o)+'<button class="ghost" data-copy="'+esc(o.id)+'">Duplicar</button><button class="ghost" data-edit="'+esc(o.id)+'">Editar</button><button class="del" data-del="'+esc(o.id)+'" aria-label="Apagar">Apagar</button></div></div>';
+const evCard=(o,extra)=>'<div class="card '+(o.type==='ent'?'ent':'')+(o.done?' done':'')+'"><input type="checkbox" data-done="'+esc(o.id)+'" '+(o.done?'checked':'')+' aria-label="Marcar como concluído"><div class="t"><div class="k">'+(o.type==='ent'?'Entrega de demanda':'Compromisso')+(extra?' · '+esc(extra):'')+'</div><div class="ti">'+esc(o.title)+(o.value?' <span class="nw" style="font-size:14px;color:var(--orInk)">'+brl(o.value)+'</span>':'')+'</div>'+(o.avulso&&Array.isArray(o.parcels)&&o.parcels.length>1?'<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px">'+o.parcels.map((p,i)=>'<button type="button" class="chip '+(p.paid?'ok':'wait')+'" style="min-height:30px;border:0" data-pp="'+esc(o.id)+'|'+i+'" title="Tocar para marcar">'+(i+1)+'/'+o.parcels.length+' · '+fmtDM(p.date).slice(0,5)+' · '+(p.paid?'✓':brl(p.value))+'</button>').join('')+'</div>':o.avulso?'<div style="margin-top:4px"><button type="button" class="chip '+(o.paid?'ok':'wait')+'" style="min-height:30px;border:0" data-evpaid="'+esc(o.id)+'" title="Tocar para trocar">Avulso · '+(o.paid?'✓ Pago':'A receber')+'</button></div>':'')+((o.clientId&&cname(o.clientId))||o.notes?'<div class="sub">'+esc([cname(o.clientId),o.notes].filter(Boolean).join(' · '))+'</div>':'')+''+'</div><div class="acts">'+waMsg(o)+'<button class="ghost" data-copy="'+esc(o.id)+'">Duplicar</button><button class="ghost" data-edit="'+esc(o.id)+'">Editar</button><button class="del" data-del="'+esc(o.id)+'" aria-label="Apagar">Apagar</button></div></div>';
 const payCard=(c,ds)=>{const m=ym(ds),ok=isPaid(c,m),wa=waLink(c.phone);return '<div class="card pay"><div class="t"><div class="k">'+(ok?'Pagamento recebido':'Pagamento previsto')+'</div><div class="ti">'+esc(c.name)+' <span class="nw" style="font-size:14px">'+brl(c.value)+'</span></div><div class="sub">'+(c.contact?'falar com '+esc(c.contact):'')+(wa?(c.contact?' · ':'')+'<a class="wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div></div><div class="acts"><button class="paybtn'+(ok?' ok':'')+'" data-paid="'+esc(c.id)+'" data-m="'+m+'">'+(ok?'✓ Recebido':'Marcar recebido')+'</button></div></div>'};
 const parcelsOn=ds=>{const r=[];avulsos().forEach(a=>(a.parcels||[]).forEach((p,i)=>{if(p.date===ds)r.push([a,i])}));return r};
-const allParcels=()=>{const r=[];avulsos().forEach(a=>(a.parcels||[]).forEach((p,i)=>r.push({a,i,p})));return r};
+const allParcels=()=>{const r=[];avulsos().forEach(a=>(a.parcels||[]).forEach((p,i)=>r.push({a,i,p})));events().filter(e=>Array.isArray(e.parcels)&&e.parcels.length>1).forEach(e=>{const a={...e,name:e.title+(e.clientId&&cname(e.clientId)?' · '+cname(e.clientId):'')};e.parcels.forEach((p,i)=>r.push({a,i,p}))});return r};
 const parcCard=(a,i)=>{const p=a.parcels[i],n=a.parcels.length;return '<div class="card pay"><div class="t"><div class="k">Parcela '+(i+1)+' de '+n+' · cliente avulso</div><div class="ti">'+esc(a.name)+' <span class="nw" style="font-size:14px">'+brl(p.value)+'</span></div><div class="sub">'+esc([a.service,methodName(a.method)].filter(Boolean).join(' · '))+'</div></div><div class="acts"><button class="paybtn'+(p.paid?' ok':'')+'" data-pp="'+esc(a.id)+'|'+i+'">'+(p.paid?'✓ Recebido':'Marcar recebido')+'</button></div></div>'};
 const dot={com:'var(--ink)',ent:'var(--or)',pay:'var(--li)'};
 const tlRow=(time,kind,html)=>'<div class="tl"><div class="tm">'+esc(time)+'</div><div class="rail"><b style="background:'+dot[kind]+';box-shadow:0 0 0 2px '+dot[kind]+'"></b><span></span></div>'+html+'</div>';
@@ -1449,10 +1518,10 @@ function renderClients(){const q='',cs=clients();
   const total=cs.reduce((s,c)=>s+(Number(c.value)||0),0);
   const up=cs.map(c=>({c,d:nextPay(c)})).filter(x=>x.d&&!isPaid(x.c,ym(x.d))).sort((a,b)=>a.d.localeCompare(b.d))[0];
   const m=ym(todayIso()),got=cs.filter(c=>isPaid(c,m)).reduce((s,c)=>s+(Number(c.value)||0),0),mn=MES[toD(todayIso()).getMonth()];
-  $('kpis').innerHTML='<div class="kpi or"><span>Receita mensal</span><b class="nw">'+brl(total)+'</b></div><div class="kpi"><span>Recebido em '+mn+'</span><b class="nw">'+brl(got)+'</b></div><div class="kpi"><span>Falta receber</span><b class="nw">'+brl(Math.max(total-got,0))+'</b></div><div class="kpi"><span>Clientes</span><b>'+cs.length+'</b></div><div class="kpi"><span>Próximo pagamento</span><b style="font-size:18px">'+(up?esc(up.c.name)+' · '+toD(up.d).getDate()+'/'+pad(toD(up.d).getMonth()+1):'—')+'</b></div>';
+  $('kpis').innerHTML='<div class="kpi or"><span>Receita mensal</span><b class="nw">'+brl(total)+'</b></div><div class="kpi"><span>Recebido em '+mn+'</span><b class="nw">'+brl(got)+'</b></div><div class="kpi"><span>Falta receber</span><b class="nw">'+brl(Math.max(cs.filter(c=>payStarted(c,m)).reduce((s,c)=>s+(Number(c.value)||0),0)-got,0))+'</b></div><div class="kpi"><span>Clientes</span><b>'+cs.length+'</b></div><div class="kpi"><span>Próximo pagamento</span><b style="font-size:18px">'+(up?esc(up.c.name)+' · '+toD(up.d).getDate()+'/'+pad(toD(up.d).getMonth()+1):'—')+'</b></div>';
   const list=cs.filter(c=>!q||[c.name,c.contact,c.email,c.phone,c.cpf].join(' ').toLowerCase().includes(q));
   const td=toD(todayIso()),tday=td.getDate(),lastD=dim(td.getFullYear(),td.getMonth());
-  const status=c=>{if(!c.payDay)return['st-none','Sem data de pagamento',3];const due=Math.min(c.payDay,lastD);
+  const status=c=>{if(!c.payDay)return['st-none','Sem data de pagamento',3];if(!payStarted(c,m)){const pd=toD(c.payDate);return['st-wait','1º pagamento em '+pad(pd.getDate())+'/'+pad(pd.getMonth()+1)+'/'+pd.getFullYear(),2]}const due=Math.min(c.payDay,lastD);
     if(isPaid(c,m))return['st-ok','Pago em '+mn,4];
     if(tday>due){const n=tday-due;return['st-late','Atrasado · '+plural(n,'dia','dias'),0]}
     const n=due-tday;if(n===0)return['st-soon','Vence hoje',1];if(n<=cfg().soonDays)return['st-soon','Vence em '+plural(n,'dia','dias'),1];return['st-wait','Vence dia '+due,2]};
@@ -1532,7 +1601,7 @@ let cityT;$('sCity').addEventListener('input',()=>{clearTimeout(cityT);cityT=set
 setInterval(()=>loadWx(false),10*60e3);
 let lastWs=null;
 function applyCfg(){const c=cfg();if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo'].includes(c.theme)?'dark':'light')}
-  $('brandName').textContent=c.name?c.name:'Sprime Hub';setLogo($('brandI'),c);setLogo($('logoPrev'),c);$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
+  $('brandName').textContent=c.name?c.name:'Sprime Hub';setLogo($('brandI'),c);setLogo($('logoPrev'),c);$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
   applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();mark('sMasc',MASCS.some(x=>x[0]===c.mascot)?c.mascot:'raposa');if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
@@ -1674,7 +1743,7 @@ function notifs(){const t=todayIso(),soon=cfg().soonDays,lim=addDays(t,soon),L=[
     else if(e.date===t)H.push({...it,sub:k+' hoje'+(e.time?' às '+e.time:'')+(c?' · '+c:'')});
     else if(e.date<=lim)S.push({...it,sub:k+' '+rel(e.date)+(c?' · '+c:''),d:e.date})});
   const td=toD(t),tday=td.getDate(),m=ym(t),lastD=dim(td.getFullYear(),td.getMonth());
-  clients().forEach(c=>{if(!c.payDay||isPaid(c,m))return;const due=Math.min(c.payDay,lastD),it={ic:'$',col:'#7a62ff',title:c.name+' · '+brl(c.value),go:'clientes'};
+  clients().forEach(c=>{if(!c.payDay||isPaid(c,m)||!payStarted(c,m))return;const due=Math.min(c.payDay,lastD),it={ic:'$',col:'#7a62ff',title:c.name+' · '+brl(c.value),go:'clientes'};
     if(tday>due)L.push({...it,sub:'Mensalidade atrasada · venceu dia '+due});
     else if(due===tday)H.push({...it,sub:'Mensalidade vence hoje'});
     else if(due-tday<=soon)S.push({...it,sub:'Mensalidade vence dia '+due,d:t.slice(0,8)+pad(due)})});
@@ -1698,7 +1767,7 @@ let viewerName='';let dataReady=false,alertShown=false;const ALERT_MS=(window.__
 function maybeAlert(){if(alertShown||!dataReady||!$('lockScr').hidden)return;alertShown=true;showAlert();alertTimer()}
 /* repete a cada 2 minutos enquanto o app estiver aberto; espera se houver formulário aberto */
 let alT;function alertTimer(){clearTimeout(alT);alT=setTimeout(alertTick,ALERT_MS)}
-function alertTick(){const busy=['evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
+function alertTick(){const busy=['evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
 function showAlert(){const t=todayIso(),soon=cfg().soonDays,lim=addDays(t,soon);
   const ents=events().filter(e=>e.type==='ent'&&!e.done&&e.date<=lim);if(!ents.length)return;
   const dd=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)};
@@ -1727,13 +1796,13 @@ function openClk(fromSet){buildClkGrid();$('clkOv').dataset.back=fromSet?'1':'';
 $('clkBtn').onclick=()=>openClk(true);
 $('clkClose').onclick=()=>{$('clkOv').hidden=true;if($('clkOv').dataset.back){$('setOv').hidden=false;renderSetTop()}};
 $('clkOv').addEventListener('click',e=>{if(e.target.id==='clkOv'){$('clkOv').hidden=true;return}const b=e.target.closest('.clkOpt');if(b){document.documentElement.setAttribute('data-clk',b.dataset.v);saveCfg({clock:b.dataset.v});setTimeout(markClk,50);toast('Relógio: '+b.textContent.trim()+'.')}});
-document.querySelector('.calrow .clock').addEventListener('click',e=>{if(e.target.closest('.cwx'))return;openClk(false)});
+
 $('sFsize').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({fsize:b.dataset.v})});
 $('sTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ht=(cfg().hideTabs||[]).slice(),i=ht.indexOf(b.dataset.v);if(i>=0)ht.splice(i,1);else ht.push(b.dataset.v);saveCfg({hideTabs:ht})});
 function renderGreet(){const c=cfg();if(c.greet===false){$('greet').hidden=true;return}const h=new Date().getHours(),t=todayIso();
   const sd=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';const who=c.me||viewerName;$('greetH').textContent=sd+(who?', '+who:'')+'!';
   const evs=events().filter(e=>e.date===t&&!e.done),ne=evs.filter(e=>e.type==='ent').length,nc=evs.length-ne;
-  const m=ym(t),td=toD(t),lastD=dim(td.getFullYear(),td.getMonth());const np=clients().filter(x=>x.payDay&&!isPaid(x,m)&&Math.min(x.payDay,lastD)===td.getDate()).length+allParcels().filter(x=>!x.p.paid&&x.p.date===t).length;
+  const m=ym(t),td=toD(t),lastD=dim(td.getFullYear(),td.getMonth());const np=clients().filter(x=>x.payDay&&!isPaid(x,m)&&payStarted(x,m)&&Math.min(x.payDay,lastD)===td.getDate()).length+allParcels().filter(x=>!x.p.paid&&x.p.date===t).length;
   const parts=[nc?plural(nc,'compromisso','compromissos'):'',ne?plural(ne,'entrega','entregas'):'',np?plural(np,'pagamento','pagamentos')+' para receber':''].filter(Boolean);
   const lateN=events().filter(e=>e.date<t&&!e.done).length+allParcels().filter(x=>!x.p.paid&&x.p.date<t).length;setMasc($('greetM'),lateN?'sad':'');if(lateN)parts.push(plural(lateN,'item atrasado','itens atrasados'));
   $('greetS').textContent=parts.length?'Hoje você tem '+parts.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'Nada pendente para hoje. Bom trabalho!';$('greet').hidden=false}
@@ -1892,12 +1961,73 @@ $('cloudCopy').onclick=async()=>{const t=packData();let ok=false;try{await navig
 /* fora da nuvem: não salva no navegador, mostra o caminho para a nuvem */
 function showGate(){const n=[...items.values()].filter(o=>o.id!=='s-config').length;$('gateOld').hidden=!n;$('gateN').textContent=plural(n,'cadastro','cadastros');$('gate').hidden=false;alertShown=true}
 $('gateCopy').onclick=async()=>{const t=packData();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}if(!ok){$('gateOut').hidden=false;$('gateOut').value=t;$('gateOut').select();try{ok=document.execCommand('copy')}catch(e){}}toast(ok?'✓ Copiado. Agora abra a nuvem e cole em ☁ Nuvem.':'Selecione o texto e copie.')};
+
+/* ---------- serviços (tabela de preços por categoria) ---------- */
+var SVCATS=[['iv','Identidade Visual','🎨','#ff6a00'],['soc','Societário','🏛️','#128c4a'],['mkt','Marketing','📣','#7a62ff'],['pac','Pacotes','📦','#0a6fc2']];
+const servicos=()=>[...items.values()].filter(o=>o.kind==='v').sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+let svFilter='all',editSv=null;
+function renderServicos(){const all=servicos(),q=($('svQ').value||'').trim().toLowerCase();
+  $('svKpis').innerHTML='<div class="kpi or"><span>Serviços</span><b class="nw">'+all.length+'</b></div>'+SVCATS.map(([k,n])=>{const l=all.filter(x=>x.cat===k);return '<div class="kpi"><span>'+n+'</span><b class="nw">'+l.length+'</b></div>'}).join('');
+  $('svFilters').innerHTML=[['all','Todos']].concat(SVCATS.map(x=>[x[0],x[1]])).map(([k,n])=>'<button type="button" data-svf="'+k+'" aria-pressed="'+(svFilter===k)+'">'+n+'</button>').join('');
+  $('svList').innerHTML=SVCATS.filter(c=>svFilter==='all'||svFilter===c[0]).map(([k,n,ic,col])=>{const l=all.filter(x=>x.cat===k&&(!q||(x.name+' '+(x.desc||'')).toLowerCase().includes(q)));if(q&&!l.length)return '';
+    return '<div class="svcat"><h3><span class="ic" style="background:color-mix(in srgb,'+col+' 16%,var(--bg))">'+ic+'</span>'+n+'<span class="n">'+plural(l.length,'serviço','serviços')+'</span></h3><div class="svtbl"><div class="svhd"><span>Tipo de serviço</span><span>Valor</span><span></span></div>'
+      +(l.length?l.map(x=>'<button type="button" class="svrow" data-sv="'+esc(x.id)+'"><span style="min-width:0"><b>'+esc(x.name)+(x.pdf?'<span class="pdfb" data-svpdf="'+esc(x.id)+'" title="Abrir PDF">PDF</span>':'')+'</b>'+(x.desc?'<small>'+esc(x.desc)+'</small>':'')+'</span><span class="v">'+brl(x.value)+'</span><span class="ed">ABRIR</span></button>').join(''):'<div class="svempty">Nenhum serviço nesta categoria ainda.</div>')
+      +'<button type="button" class="svadd" data-svadd="'+k+'">+ Novo serviço em '+n+'</button></div></div>'}).join('')||'<div class="empty">Nenhum serviço encontrado.</div>'}
+function openSv(id,cat){editSv=id||null;const o=id?items.get(id):null;['svCatErr','svNameErr','svValueErr'].forEach(x=>$(x).hidden=true);
+  $('svHead').textContent=o?'Editar serviço':'Novo serviço';$('svName').value=o?o.name:'';$('svValue').value=o?String(Number(o.value||0).toFixed(2)).replace('.',','):'';$('svDesc').value=o?(o.desc||''):'';
+  setSeg('svCat',o?o.cat:(cat||(svFilter!=='all'?svFilter:'')));$('svDel').hidden=!o;svPdfNew=null;svPdfRemove=false;svPdfUI();$('svOv').hidden=false;setTimeout(()=>$('svName').focus(),60)}
+$('svNew').onclick=()=>openSv();
+$('svClose').onclick=()=>{$('svOv').hidden=true};
+$('svOv').addEventListener('click',e=>{if(e.target.id==='svOv')$('svOv').hidden=true});
+$('svList').addEventListener('click',e=>{const pf=e.target.closest('[data-svpdf]');if(pf){e.stopPropagation();openPdf(items.get(pf.dataset.svpdf));return}const a=e.target.closest('[data-svadd]');if(a){openSv(null,a.dataset.svadd);return}const r=e.target.closest('[data-sv]');if(r)openSv(r.dataset.sv)});
+$('svFilters').addEventListener('click',e=>{const b=e.target.closest('[data-svf]');if(b){svFilter=b.dataset.svf;renderServicos()}});
+$('svQ').addEventListener('input',renderServicos);
+$('svCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setSeg('svCat',b.dataset.v);$('svCatErr').hidden=true}});
+$('svForm').addEventListener('submit',async e=>{e.preventDefault();const cat=segVal('svCat'),nm=$('svName').value.trim(),vt=$('svValue').value.trim(),v=parseMoney(vt);
+  $('svCatErr').hidden=!!cat;$('svNameErr').hidden=!!nm;$('svValueErr').hidden=!!vt&&isFinite(v);
+  if(!cat||!nm||!vt||!isFinite(v)){toast('Ainda não salvou: preencha categoria, nome e valor.');return}
+  const prev=editSv?items.get(editSv):null;const o={...(prev||{}),id:editSv||'v-'+uid(),kind:'v',cat,name:nm,value:v,desc:$('svDesc').value.trim()};
+  $('svOv').hidden=true;
+  if(svPdfNew){toast('Salvando o PDF…');try{const sp=await savePdf(svPdfNew.b64);if(prev&&prev.pdf)delPdf(prev.pdf);o.pdf={name:svPdfNew.name,size:svPdfNew.size,fid:sp.fid,n:sp.n}}catch(err){toast('Não deu para salvar o PDF. O serviço foi salvo sem ele.')}}
+  else if(svPdfRemove&&prev&&prev.pdf){delPdf(prev.pdf);delete o.pdf}
+  svPdfNew=null;svPdfRemove=false;await put(o);toast(prev?'Serviço atualizado.':'Serviço cadastrado em '+(SVCATS.find(x=>x[0]===cat)||['',''])[1]+'.')});
+$('svDel').onclick=()=>{if(!editSv)return;const b=$('svDel');if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Confirmar?';setTimeout(()=>{b.classList.remove('sure');b.textContent='Apagar'},3500);return}$('svOv').hidden=true;b.classList.remove('sure');b.textContent='Apagar';const sv=items.get(editSv);if(sv&&sv.pdf)delPdf(sv.pdf);del(editSv,'Serviço apagado.')};
+
+/* ---------- PDF dos serviços (guardado em partes no banco) ---------- */
+const PDF_MAX=5*1024*1024,PDF_CH=450000;let svPdfNew=null,svPdfRemove=false;
+function fmtSize(n){return n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function svPdfUI(){const o=editSv?items.get(editSv):null,cur=svPdfNew?{name:svPdfNew.name,size:svPdfNew.size}:(!svPdfRemove&&o&&o.pdf?o.pdf:null);
+  $('svPdfName').textContent=cur?cur.name:'Toque para escolher o PDF';$('svPdfInfo').textContent=cur?(fmtSize(cur.size)+(svPdfNew?' · será salvo ao tocar em Salvar':'')):'Proposta, portfólio, tabela…';
+  $('svPdfPick').textContent=cur?'✓ '+cur.name+' · trocar':'Escolher PDF';$('svPdfActs').hidden=!cur}
+$('svPdfIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){toast('Escolha um arquivo PDF.');return}
+  if(f.size>PDF_MAX){toast('Esse PDF tem '+fmtSize(f.size)+'. O limite é 5 MB.');return}
+  const rd=new FileReader();rd.onload=()=>{const b64=String(rd.result).split(',')[1]||'';svPdfNew={name:f.name,size:f.size,b64};svPdfRemove=false;svPdfUI()};rd.onerror=()=>toast('Não deu para ler esse PDF.');rd.readAsDataURL(f)});
+$('svPdfBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('svPdfIn').click()}});
+$('svPdfRm').onclick=()=>{svPdfNew=null;svPdfRemove=true;svPdfUI()};
+function pdfChunks(fid){return [...items.values()].filter(o=>o.kind==='pf'&&o.fid===fid).sort((a,b)=>a.i-b.i)}
+async function savePdf(b64){const fid='f'+uid(),n=Math.ceil(b64.length/PDF_CH)||1;for(let i=0;i<n;i++)await put({id:'pf-'+fid+'-'+i,kind:'pf',fid,i,n,d:b64.slice(i*PDF_CH,(i+1)*PDF_CH)});return {fid,n}}
+function delPdf(pdf){if(!pdf||!pdf.fid)return;for(let i=0;i<(pdf.n||0);i++){const id='pf-'+pdf.fid+'-'+i;items.delete(id);if(mode==='db'){try{col.doc(id).delete()}catch(e){}}}if(mode!=='db')saveLocal()}
+function openPdf(sv){const pdf=sv&&sv.pdf;if(!pdf)return;
+  let b64;if(svPdfNew&&editSv===sv.id)b64=svPdfNew.b64;else{const ch=pdfChunks(pdf.fid);if(ch.length<pdf.n){toast('O PDF ainda está carregando. Tente de novo em alguns segundos.');return}b64=ch.map(c=>c.d).join('')}
+  try{const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+    const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.download=pdf.name||'servico.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){toast('Não deu para abrir o PDF.')}}
+$('svPdfOpen').onclick=()=>{const o=editSv?items.get(editSv):null;if(svPdfNew){openPdf({id:editSv,pdf:{name:svPdfNew.name}});return}if(o)openPdf(o)};
+
+/* parcelas no agendamento avulso */
+let evPDates=[];
+function evParcUI(){const on=segVal('evAv')==='1'&&segVal('evParc')==='1';$('evParcW').hidden=!on;$('evPdL').textContent=on?'A 1ª parcela já foi paga?':'O cliente já pagou?';if(!on)return;
+  const n=+segVal('evN')||2,f=$('evPFirst').value||$('evDate').value,val=parseMoney($('evValue').value);if(!$('evPFirst').value&&f)$('evPFirst').value=f;
+  evPDates=f?Array.from({length:n},(_,i)=>addMonths(f,i)):[];const pv=val>0?Math.round(val/n*100)/100:0;const prev=editEv&&items.get(editEv);
+  $('evPPrev').innerHTML=evPDates.length?evPDates.map((d,i)=>{const paid=i===0?segVal('evPd')==='1':!!(prev&&prev.parcels&&prev.parcels[i]&&prev.parcels[i].paid);const v=i===n-1?Math.round((val-pv*(n-1))*100)/100:pv;return '<div class="prv'+(paid?' ok':'')+'"><b>'+(i+1)+'ª</b><span>'+fmtDM(d)+'</span><span>'+(val>0?brl(v):'—')+'</span>'+(paid?'<span class="chip ok">paga</span>':'')+'</div>'}).join(''):'<div class="hint">Escolha a data da 1ª parcela.</div>'}
+const fmtDM=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+x.getFullYear()};
+$('evPFirst').addEventListener('change',evParcUI);$('evValue').addEventListener('input',evParcUI);
 /* topo das configurações */
 function renderSetTop(){const c=cfg();setLogo($('spAv'),c);$('spName').textContent=c.name||'Sprime Hub';const who=c.me||viewerName;$('spHi').textContent='Olá'+(who?', '+who:'')+'! Deixe o app do seu jeito.';setMasc($('spM'),'');
   const T=(typeof THEMES!=='undefined'?THEMES:[]).find(x=>x[0]===c.theme);$('qTema').textContent=T?T[1]:'Automático';$('qLay').textContent=((typeof LAYS!=='undefined'?LAYS:[]).find(x=>x[0]===(c.layout||'padrao'))||['','Padrão'])[1];$('qClk').textContent=((typeof CLKS!=='undefined'?CLKS:[]).find(x=>x[0]===(c.clock||'moderno'))||['','Moderno'])[1]}
 document.querySelector('.squick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=b.dataset.q;if(q==='tema')$('temaBtn').click();else if(q==='lay')$('layBtn').click();else if(q==='cal')openCal();else openClk(true)});
 $('resetLook').onclick=()=>{saveCfg({theme:'auto',accent:'laranja',layout:'padrao',clock:'moderno',cal:'padrao',fsize:'n',bg:''});toast('Aparência voltou ao original.')};
-function render(){applyCfg();renderAgenda();renderUp();renderClients();renderAvulsos();renderProcs();renderSocClients();renderNotif();renderGreet();if(typeof cloudUI==='function')cloudUI();maybeAlert()}
+function render(){applyCfg();renderAgenda();renderUp();renderClients();renderAvulsos();renderProcs();renderSocClients();renderNotif();renderGreet();if(typeof renderServicos==='function')renderServicos();if(typeof cloudUI==='function')cloudUI();maybeAlert()}
 $('bkCopy').onclick=async()=>{const txt=JSON.stringify([...items.values()]);$('bkText').value=txt;try{await navigator.clipboard.writeText(txt);toast('Dados copiados. Cole numa nota para guardar.')}catch(e){$('bkText').select();toast('Selecionei o texto: copie e guarde numa nota.')}};
 $('bkRestore').onclick=async()=>{let arr;try{arr=JSON.parse($('bkText').value)}catch(e){toast('Esse texto não é uma cópia válida.');return}
   if(!Array.isArray(arr)){toast('Esse texto não é uma cópia válida.');return}let n=0;
