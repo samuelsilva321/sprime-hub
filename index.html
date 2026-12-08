@@ -120,6 +120,7 @@ label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
 .sheet{background:var(--bg);border-radius:22px;padding:22px;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto}
 .sheet .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 @media(max-width:600px){.overlay{align-items:flex-end;padding:0}.sheet{border-radius:22px 22px 0 0;max-height:92vh}}
+@media(min-width:601px){#setOv,#layOv,#temaOv,#clkOv,#calOv,#cadOv{justify-content:flex-end;align-items:flex-start;padding:72px 24px 16px}#setOv>.sheet,#layOv>.sheet,#temaOv>.sheet,#clkOv>.sheet,#calOv>.sheet,#cadOv>.sheet{max-height:calc(100vh - 96px)}}
 .ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .cc{border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .cc-top{display:flex;gap:12px;align-items:flex-start}
@@ -1833,7 +1834,7 @@ function markClk(){const k=cfg().clock||'moderno';$('clkGrid').querySelectorAll(
 function openClk(fromSet){buildClkGrid();$('clkOv').dataset.back=fromSet?'1':'';if(fromSet)$('setOv').hidden=true;$('clkOv').hidden=false}
 $('clkBtn').onclick=()=>openClk(true);
 $('clkClose').onclick=()=>{$('clkOv').hidden=true;if($('clkOv').dataset.back){$('setOv').hidden=false;renderSetTop()}};
-$('clkOv').addEventListener('click',e=>{if(e.target.id==='clkOv'){$('clkOv').hidden=true;return}const b=e.target.closest('.clkOpt');if(b){document.documentElement.setAttribute('data-clk',b.dataset.v);saveCfg({clock:b.dataset.v});setTimeout(markClk,50);toast('Relógio: '+b.textContent.trim()+'.')}});
+$('clkOv').addEventListener('click',e=>{if(e.target.id==='clkOv'){$('clkOv').hidden=true;return}const b=e.target.closest('.clkOpt');if(b){document.documentElement.setAttribute('data-clk',b.dataset.v);saveCfg({clock:b.dataset.v});setTimeout(markClk,50)}});
 
 $('sFsize').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({fsize:b.dataset.v})});
 $('sTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ht=(cfg().hideTabs||[]).slice(),i=ht.indexOf(b.dataset.v);if(i>=0)ht.splice(i,1);else ht.push(b.dataset.v);saveCfg({hideTabs:ht})});
@@ -1853,7 +1854,7 @@ function applyLayout(k){document.documentElement.setAttribute('data-lay',k||'pad
   $('layGrid').querySelectorAll('.layOpt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===L[0])))}
 $('layBtn').onclick=()=>{$('setOv').hidden=true;$('layOv').hidden=false};
 $('layClose').onclick=()=>{$('layOv').hidden=true;$('setOv').hidden=false;renderSetTop()};
-$('layOv').addEventListener('click',e=>{if(e.target.id==='layOv'){$('layOv').hidden=true;return}const b=e.target.closest('.layOpt');if(b){applyLayout(b.dataset.v);saveCfg({layout:b.dataset.v});toast('Layout: '+(LAYS.find(x=>x[0]===b.dataset.v)||LAYS[0])[1]+'.')}});
+$('layOv').addEventListener('click',e=>{if(e.target.id==='layOv'){$('layOv').hidden=true;return}const b=e.target.closest('.layOpt');if(b){applyLayout(b.dataset.v);saveCfg({layout:b.dataset.v})}});
 
 /* ---------- mascotes (desenhos originais) ---------- */
 var MASCS=[['raposa','Spri','raposa'],['coruja','Nina','coruja'],['gato','Tito','gato'],['robo','Bit','robô'],['polvo','Polvi','polvo'],['abelha','Mel','abelha'],['cachorro','Totó','cachorro'],['panda','Bambu','panda'],['sapo','Pulo','sapo'],['pinguim','Gelo','pinguim'],['coelho','Pipoca','coelho'],['urso','Fofo','urso'],['nenhum','Nenhum','']];
@@ -1879,7 +1880,7 @@ function mascSvg(k,mood){const A='var(--or)',K='#1a1714',W='#fff',sad=mood==='sa
   return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="95" rx="24" ry="3.5" fill="#000" opacity=".1"/><g class="bob">'+b+'</g></svg>'}
 function setMasc(el,mood){let k=cfg().mascot||'raposa';if(!MASCS.some(x=>x[0]===k))k='raposa';el.innerHTML=k==='nenhum'?'':mascSvg(k,mood);el.classList.toggle('sad',mood==='sad')}
 $('sMasc').innerHTML=MASCS.map(([k,n])=>'<button type="button" data-v="'+k+'">'+(k==='nenhum'?'<span class="none">∅</span>':'<span class="masc">'+mascSvg(k,'')+'</span>')+n+'</button>').join('');
-$('sMasc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){saveCfg({mascot:b.dataset.v});const m=MASCS.find(x=>x[0]===b.dataset.v);toast(b.dataset.v==='nenhum'?'Mascote escondido.':'Oi! Eu sou '+m[1]+'!')}});
+$('sMasc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){saveCfg({mascot:b.dataset.v})}});
 
 /* ---------- tema em janela + foto de fundo ---------- */
 $('temaBtn').onclick=()=>{$('setOv').hidden=true;$('temaOv').hidden=false};
@@ -1915,7 +1916,7 @@ function markCal(){const k=cfg().cal||'padrao';$('calGrid').querySelectorAll('.c
 function openCal(){buildCalGrid();$('setOv').hidden=true;$('calOv').hidden=false}
 $('calBtn').onclick=openCal;
 $('calClose').onclick=()=>{$('calOv').hidden=true;$('setOv').hidden=false;renderSetTop()};
-$('calOv').addEventListener('click',e=>{if(e.target.id==='calOv'){$('calOv').hidden=true;return}const b=e.target.closest('.calOpt');if(b){document.documentElement.setAttribute('data-cal',b.dataset.v);saveCfg({cal:b.dataset.v});setTimeout(markCal,50);toast('Calendário: '+(CALS.find(x=>x[0]===b.dataset.v)||CALS[0])[1]+'.')}});
+$('calOv').addEventListener('click',e=>{if(e.target.id==='calOv'){$('calOv').hidden=true;return}const b=e.target.closest('.calOpt');if(b){document.documentElement.setAttribute('data-cal',b.dataset.v);saveCfg({cal:b.dataset.v});setTimeout(markCal,50)}});
 
 /* ---------- meus cadastros ---------- */
 function cadGroups(){const ps=procs(),pt=(p)=>ptypeName(p);
