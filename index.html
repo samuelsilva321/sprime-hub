@@ -914,7 +914,7 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
         <div class="segs yn" id="evParc"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
         <div id="evParcW" hidden>
           <div class="flabel">Em quantas vezes?</div>
-          <div class="segs" id="evN"><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button><button type="button" data-v="6">6x</button><button type="button" data-v="7">7x</button><button type="button" data-v="8">8x</button></div>
+          <div class="segs" id="evN"><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button><button type="button" data-v="6">6x</button><button type="button" data-v="7">7x</button><button type="button" data-v="8">8x</button><button type="button" data-v="9">9x</button><button type="button" data-v="10">10x</button><button type="button" data-v="11">11x</button><button type="button" data-v="12">12x</button><button type="button" data-v="18">18x</button><button type="button" data-v="24">24x</button></div>
           <label for="evPFirst">Data da 1ª parcela</label><input id="evPFirst" type="date">
           <div id="evPPrev" class="caprev" style="margin-top:10px"></div>
         </div>
@@ -980,7 +980,7 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
     <label for="caServ">Tipo de serviço contratado</label><input id="caServ" placeholder="Ex.:">
     <label for="caTotal">Valor total (R$)</label><input id="caTotal" inputmode="decimal" placeholder="0,00">
     <div class="flabel" id="caNL">Em quantas parcelas?</div>
-    <div class="segs" id="caN" aria-labelledby="caNL"><button type="button" data-v="1">1x</button><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button><button type="button" data-v="6">6x</button><button type="button" data-v="7">7x</button><button type="button" data-v="8">8x</button></div>
+    <div class="segs" id="caN" aria-labelledby="caNL"><button type="button" data-v="1">1x</button><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button><button type="button" data-v="6">6x</button><button type="button" data-v="7">7x</button><button type="button" data-v="8">8x</button><button type="button" data-v="9">9x</button><button type="button" data-v="10">10x</button><button type="button" data-v="11">11x</button><button type="button" data-v="12">12x</button><button type="button" data-v="18">18x</button><button type="button" data-v="24">24x</button></div>
     <label for="caParc">Valor de cada parcela (R$)</label><input id="caParc" inputmode="decimal" placeholder="0,00">
     <div class="hint" id="caParcHint"></div>
     <div class="flabel" id="caMethodL">Forma de pagamento</div>
@@ -1801,9 +1801,9 @@ $('ntfClose').onclick=()=>{$('ntfOv').hidden=true};
 $('ntfOv').addEventListener('click',e=>{if(e.target.id==='ntfOv'){$('ntfOv').hidden=true;return}const b=e.target.closest('[data-ngo]');if(b){$('ntfOv').hidden=true;show(b.dataset.ngo);window.scrollTo(0,0)}});
 
 /* aviso ao abrir: entregas atrasadas, de hoje e próximas */
-let viewerName='';let dataReady=false,alertShown=false;const ALERT_MS=(window.__ALERT_MS||120000);
+let viewerName='';let dataReady=false,alertShown=false;const ALERT_MS=(window.__ALERT_MS||600000);
 function maybeAlert(){if(alertShown||!dataReady||!$('lockScr').hidden)return;alertShown=true;showAlert();alertTimer()}
-/* repete a cada 2 minutos enquanto o app estiver aberto; espera se houver formulário aberto */
+/* repete a cada 10 minutos enquanto o app estiver aberto; espera se houver formulário aberto */
 let alT;function alertTimer(){clearTimeout(alT);alT=setTimeout(alertTick,ALERT_MS)}
 function alertTick(){const busy=['evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
 function showAlert(){const t=todayIso(),soon=cfg().soonDays,lim=addDays(t,soon);
