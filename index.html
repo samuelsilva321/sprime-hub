@@ -747,6 +747,8 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 @media(min-width:1100px){nav .tab{padding:0 18px}}
 @media(min-width:701px) and (max-width:1200px){nav .tab{padding:0 10px;font-size:13.5px!important}header{gap:10px}}
 .card .t{min-width:0}
+html .kpi.or{background:var(--orS)}html[data-lay] .kpi.or,html[data-lay] .kpi.or b{color:var(--ink)!important}html[data-lay] .kpi.or span{color:var(--mute)!important;opacity:1}
+html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{color:#fff!important}
 #brandName{overflow:hidden;text-overflow:ellipsis;min-width:0;display:block}
 @media(min-width:701px){header .brand{width:214px;flex:none}}
 @media(max-width:700px){header .brand{flex:1 1 0;min-width:0}}
@@ -1865,7 +1867,7 @@ $('layOv').addEventListener('click',e=>{if(e.target.id==='layOv'){$('layOv').hid
 
 /* ---------- mascotes (desenhos originais) ---------- */
 var MASCS=[['raposa','Spri','raposa'],['coruja','Nina','coruja'],['gato','Tito','gato'],['robo','Bit','robô'],['polvo','Polvi','polvo'],['abelha','Mel','abelha'],['cachorro','Totó','cachorro'],['panda','Bambu','panda'],['sapo','Pulo','sapo'],['pinguim','Gelo','pinguim'],['coelho','Pipoca','coelho'],['urso','Fofo','urso'],['nenhum','Nenhum','']];
-function mascSvg(k,mood){const A='var(--or)',K='#1a1714',W='#fff',sad=mood==='sad';
+function mascSvg(k,mood){const A=k==='raposa'?'#f07a1a':'#f5a524',K='#1a1714',W='#fff',sad=mood==='sad';
   const eyes=(y,dx,r)=>'<g class="eye"><circle cx="'+(50-dx)+'" cy="'+y+'" r="'+r+'" fill="'+K+'"/><circle cx="'+(50-dx+r*.35)+'" cy="'+(y-r*.35)+'" r="'+(r*.35)+'" fill="'+W+'"/></g><g class="eye"><circle cx="'+(50+dx)+'" cy="'+y+'" r="'+r+'" fill="'+K+'"/><circle cx="'+(50+dx+r*.35)+'" cy="'+(y-r*.35)+'" r="'+(r*.35)+'" fill="'+W+'"/></g>';
   const mouth=(y,w)=>sad?'<path d="M'+(50-w)+' '+(y+3)+' Q50 '+(y-3)+' '+(50+w)+' '+(y+3)+'" fill="none" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round"/>':'<path d="M'+(50-w)+' '+y+' Q50 '+(y+7)+' '+(50+w)+' '+y+'" fill="none" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round"/>';
   const cheeks=y=>'<circle cx="31" cy="'+y+'" r="4" fill="#ff8fa3" opacity=".55"/><circle cx="69" cy="'+y+'" r="4" fill="#ff8fa3" opacity=".55"/>';
