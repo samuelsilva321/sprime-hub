@@ -231,9 +231,9 @@ body[data-mod=soc] #addbox-brand{display:none}
 .prc .pfoot{justify-content:flex-end}
 .kchip{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--pill)}
 .kchip.k{background:light-dark(#e0ecff,#172554);color:light-dark(#1d4ed8,#93c5fd)}.kchip.c{background:var(--liS);color:var(--liInk)}.kchip.a{background:var(--orS);color:var(--orInk)}
-.swatches{display:flex;flex-wrap:wrap;gap:10px}
-.swatches button{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
-.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px 6px}
+.swatches button{background:none!important;border:0!important;box-shadow:none!important;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px}.swatches button i{width:44px;height:44px;border-radius:14px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line),0 6px 12px -8px rgba(0,0,0,.4);transition:transform .15s}.swatches button small{font-size:11px;font-weight:700;color:var(--mute)}.swatches button:hover i{transform:scale(1.06)}
+.swatches button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink)}.swatches button[aria-pressed=true] small{color:var(--ink)}
 #lockScr{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #lockScr[hidden]{display:none}
 .lockbox{text-align:center;width:min(360px,100%)}
@@ -359,6 +359,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .mini.m-minimal{background:#fff}.mini.m-minimal i{background:#111;width:70%;height:3px;border-radius:0}.mini.m-minimal b{background:transparent;border:0;border-bottom:1px solid #111;border-radius:0!important}
 .mini.m-quadrado{background:#fffbe6;border:2px solid #111;border-radius:0!important}.mini.m-quadrado i{border-radius:0;background:#111}.mini.m-quadrado b{border-radius:0!important;background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111}
 .mini.m-barra{padding:0 6px 16px;gap:4px}.mini.m-barra i{width:auto;height:16px;border-radius:0;margin:0 -6px 2px;background:var(--or)}.mini.m-barra b{border-radius:10px;box-shadow:0 2px 5px -2px rgba(0,0,0,.25);background:#fff}.mini.m-barra:after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:#fff;border-top:1px solid #ddd;background-image:radial-gradient(circle,var(--or) 2.5px,transparent 3px),radial-gradient(circle,#bbb 2.5px,transparent 3px),radial-gradient(circle,#bbb 2.5px,transparent 3px);background-size:33.3% 100%;background-repeat:no-repeat;background-position:10% 50%,50% 50%,90% 50%}
+.mini.m-oceano{background:radial-gradient(circle at 20% 20%,#9bdcf7,transparent 60%),radial-gradient(circle at 85% 70%,#99eedf,transparent 60%),#e6f3fa;border:1px solid #fff}.mini.m-sunset{background:radial-gradient(circle at 20% 20%,#ffc08a,transparent 60%),radial-gradient(circle at 85% 40%,#f9a8d4,transparent 60%),radial-gradient(circle at 50% 100%,#d8b4fe,transparent 60%),#fff1e8;border:1px solid #fff}.mini.m-floresta{background:radial-gradient(circle at 20% 20%,#a7f0bf,transparent 60%),radial-gradient(circle at 85% 70%,#d9f99d,transparent 60%),#eaf6ee;border:1px solid #fff}:is(.mini.m-oceano,.mini.m-sunset,.mini.m-floresta) i{background:var(--or)}:is(.mini.m-oceano,.mini.m-sunset,.mini.m-floresta) b{background:rgba(255,255,255,.6);border:1px solid #fff}.mini.m-obsidiana{background:radial-gradient(circle at 20% 20%,color-mix(in srgb,var(--or) 60%,transparent),transparent 60%),radial-gradient(circle at 85% 70%,#6366f1,transparent 60%),#0b0c10;border:0}.mini.m-obsidiana i{background:#fff}.mini.m-obsidiana b{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.mini.m-aurora{background:linear-gradient(110deg,#ffc9b8,#e0d4ff,#c7f5e2,#cfe3ff,#ffc9b8);background-size:300% 100%;animation:auroraMini 6s linear infinite;border:1px solid #fff}.mini.m-aurora i{background:#ff8a73}.mini.m-aurora b{background:rgba(255,255,255,.6);border:1px solid #fff}@keyframes auroraMini{to{background-position:300% 0}}
+.mini.m-cristal{background:radial-gradient(circle at 20% 20%,#ffd1c2,transparent 55%),radial-gradient(circle at 85% 30%,#d9ccff,transparent 55%),radial-gradient(circle at 60% 90%,#c7f5e2,transparent 55%),#eceef2;border:1px solid #fff}.mini.m-cristal i{background:#ff8a73}.mini.m-cristal b{background:rgba(255,255,255,.6);border:1px solid #fff}
 .mini.m-vidro{background:linear-gradient(135deg,#1b1640,#3a1d5e 55%,#0e3a5c);border:0}.mini.m-vidro i{background:#fff}.mini.m-vidro b{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
 .mini.m-elegante{background:#f7f1e6;border-color:#d9ccb3}.mini.m-elegante i{background:transparent;height:12px;width:80%;border-radius:0;border-bottom:1px solid #2a2118}.mini.m-elegante i:before{content:"Agenda";font:italic 700 10px/10px Georgia,serif;color:#2a2118}.mini.m-elegante b{background:transparent;border:0;border-bottom:1px solid #cdbf a6;border-bottom:1px solid #cdbfa6;border-radius:0!important}
 
@@ -459,6 +462,43 @@ html[data-lay=vidro] .round,html[data-lay=vidro] .wkcard .round{background:rgba(
 html[data-lay=vidro] nav .tab[aria-current=page]{background:#fff;color:#13122b}
 html[data-lay=vidro] :is(input,textarea,select){background:rgba(255,255,255,.06)}
 
+
+/* ===== 9. VIDRO CLARO (liquid glass) ===== */
+html:root:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]){color-scheme:light;--bg:#f4f5f8;--ink:#1d1f27;--mute:#6b6f7c;--soft:rgba(255,255,255,.42);--line:rgba(255,255,255,.75);--pill:rgba(255,255,255,.5);--orS:color-mix(in srgb,var(--or) 16%,rgba(255,255,255,.5));--liS:rgba(167,139,250,.22)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) body{background:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--or) 30%,transparent),transparent 38%),radial-gradient(circle at 85% 12%,rgba(167,139,250,.38),transparent 42%),radial-gradient(circle at 70% 85%,rgba(110,231,183,.34),transparent 45%),radial-gradient(circle at 20% 90%,rgba(147,197,253,.3),transparent 40%),linear-gradient(135deg,#e9ebf0,#f7f7f9 45%,#dfe2e8) fixed}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) header{background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox,.svtbl){background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.85)!important;border-radius:24px;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 18px 40px -22px rgba(30,35,60,.35)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) nav{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.85);box-shadow:0 1px 0 #fff inset,0 8px 24px -16px rgba(30,35,60,.4)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) nav .tab[aria-current=page]{background:var(--or);color:#fff;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--or) 80%,transparent),0 1px 0 rgba(255,255,255,.5) inset}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .wd{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 14px -10px rgba(30,35,60,.4)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .wd.sel{background:var(--or);color:#fff;border-color:transparent}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) :is(.round,.wkcard .round,header #gearBtn,header #bellBtn){background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 #fff inset,0 6px 14px -10px rgba(30,35,60,.45)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .kpi:nth-child(4n+2){background:rgba(196,181,253,.35)!important}html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .kpi:nth-child(4n+3){background:rgba(167,243,208,.38)!important}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .sheet{background:rgba(248,248,251,.78);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -20px rgba(30,35,60,.45)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) :is(input,textarea,select){background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.95)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .sgrp,html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .layBtn,html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .squick button{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.95)}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .fab{box-shadow:0 14px 28px -10px color-mix(in srgb,var(--or) 75%,transparent),0 1px 0 rgba(255,255,255,.5) inset}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=obsidiana]) .overlay{background:rgba(40,44,60,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* ===== 10. AURORA: vidro claro com cores que andam ===== */
+html[data-lay=aurora] body{background:linear-gradient(135deg,#e9ebf0,#f7f7f9 45%,#dfe2e8) fixed}
+html[data-lay=aurora]:not(.hasbg) body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--or) 55%,transparent),transparent 28%),radial-gradient(circle at 75% 25%,rgba(167,139,250,.6),transparent 30%),radial-gradient(circle at 60% 75%,rgba(110,231,183,.55),transparent 30%),radial-gradient(circle at 25% 80%,rgba(147,197,253,.55),transparent 28%);filter:blur(30px);animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate(-12%,-4%) rotate(0deg)}33%{transform:translate(10%,6%) rotate(8deg)}66%{transform:translate(-6%,10%) rotate(-6deg)}100%{transform:translate(12%,-6%) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){html[data-lay=aurora] body:before{animation:none}}
+
+/* ===== 11-14. mais vidros ===== */
+html[data-lay=oceano] body{background:radial-gradient(circle at 10% 15%,rgba(56,189,248,.45),transparent 40%),radial-gradient(circle at 90% 20%,rgba(45,212,191,.4),transparent 42%),radial-gradient(circle at 60% 90%,rgba(99,102,241,.32),transparent 45%),linear-gradient(160deg,#e6f3fa,#f4fafd 50%,#dcebf3) fixed}
+html[data-lay=sunset] body{background:radial-gradient(circle at 10% 10%,rgba(251,146,60,.5),transparent 40%),radial-gradient(circle at 85% 25%,rgba(244,114,182,.45),transparent 42%),radial-gradient(circle at 40% 95%,rgba(168,85,247,.38),transparent 45%),linear-gradient(160deg,#fff1e8,#fdf3f6 50%,#f1e6f7) fixed}
+html[data-lay=floresta] body{background:radial-gradient(circle at 15% 15%,rgba(74,222,128,.42),transparent 40%),radial-gradient(circle at 85% 20%,rgba(190,242,100,.38),transparent 40%),radial-gradient(circle at 50% 95%,rgba(20,184,166,.35),transparent 45%),linear-gradient(160deg,#eaf6ee,#f5faf4 50%,#e2efe6) fixed}
+html:root[data-lay=obsidiana]{color-scheme:dark;--bg:#14151a;--ink:#f3f4f7;--mute:#a3a7b3;--soft:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--pill:rgba(255,255,255,.08);--orS:color-mix(in srgb,var(--or) 22%,rgba(255,255,255,.04));--orInk:color-mix(in srgb,var(--or) 55%,#fff)}
+html[data-lay=obsidiana] body{background:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--or) 38%,transparent),transparent 38%),radial-gradient(circle at 90% 30%,rgba(99,102,241,.35),transparent 42%),radial-gradient(circle at 40% 95%,rgba(20,184,166,.25),transparent 45%),#0b0c10 fixed}
+html[data-lay=obsidiana] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox,.svtbl){background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 20px 44px -22px rgba(0,0,0,.8)}
+html[data-lay=obsidiana] :is(header,nav){background:rgba(20,21,26,.45);border-color:rgba(255,255,255,.12);box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+html[data-lay=obsidiana] .wd{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:var(--ink)}
+html[data-lay=obsidiana] :is(.round,.wkcard .round,header #gearBtn,header #bellBtn,.sgrp,.layBtn,.squick button,input,textarea,select){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none}
+html[data-lay=obsidiana] .sheet{background:rgba(22,23,29,.82);border-color:rgba(255,255,255,.12)}
+html[data-lay=obsidiana] .kpi:nth-child(4n+2){background:rgba(129,140,248,.16)!important}html[data-lay=obsidiana] .kpi:nth-child(4n+3){background:rgba(45,212,191,.14)!important}
+html[data-lay=obsidiana] header .cloudtab{color:#fff!important}
 /* ===== 8. ELEGANTE: papel creme, serifa, estilo revista ===== */
 html:root[data-lay=elegante]{color-scheme:light;--bg:#f7f1e6;--ink:#2a2118;--mute:#7a6a55;--soft:#efe6d6;--line:#d9ccb3;--pill:#ece2cf}
 html[data-lay=elegante] body{font-family:Georgia,'Times New Roman',serif}
@@ -751,6 +791,8 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 @media(min-width:1100px){nav .tab{padding:0 18px}}
 @media(min-width:701px) and (max-width:1200px){nav .tab{padding:0 10px;font-size:13.5px!important}header{gap:10px}}
 .card .t{min-width:0}
+.onpill{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:800;color:var(--ink);order:3}.onpill[hidden]{display:none}.onpill i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22);animation:onpulse 2s ease-in-out infinite}@keyframes onpulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}@media(max-width:700px){.onpill .onl{display:none}}
+.onrow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line)}.onrow:first-child{border-top:0}.onav{width:40px;height:40px;border-radius:50%;background:var(--orS);color:var(--orInk);display:grid;place-items:center;font-weight:800;position:relative;flex:none}.onav i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg);background:#a1a1aa}.onrow.on .onav i{background:#22c55e}.onrow b{display:block}.onrow small{color:var(--mute);font-size:12.5px}.onst{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--mute);text-align:right;white-space:nowrap}.onrow.on .onst{color:#16a34a}
 html .kpi.or{background:var(--orS)}html[data-lay] .kpi.or,html[data-lay] .kpi.or b{color:var(--ink)!important}html[data-lay] .kpi.or span{color:var(--mute)!important;opacity:1}
 html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{color:#fff!important}
 #brandName{overflow:hidden;text-overflow:ellipsis;min-width:0;display:block}
@@ -775,11 +817,72 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
 .mascGrid .masc{width:56px;height:56px;margin:0}
 .mascGrid .none{width:56px;height:56px;display:grid;place-items:center;font-size:22px;color:var(--mute)}
 #alM:not(:empty)+.alic{display:none}
+
+/* ===== refino visual dos layouts (v2.2) ===== */
+/* Padrão: cartões brancos sobre fundo quente, sombra suave */
+html[data-lay=padrao] body{background:radial-gradient(circle at 0 0,color-mix(in srgb,var(--or) 7%,transparent),transparent 40%),light-dark(#f6f4f0,#111) fixed}
+html[data-lay=padrao] header{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+html[data-lay=padrao] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox,.svtbl){background:var(--bg);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px -20px rgba(0,0,0,.25)}
+html[data-lay=padrao] .greet{background:linear-gradient(120deg,var(--orS),var(--bg) 70%)}
+html[data-lay=padrao] .wd{box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 16px -12px rgba(0,0,0,.3)}
+html[data-lay=padrao] nav{background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px -14px rgba(0,0,0,.3);border:1px solid var(--line)}
+html[data-lay=padrao] .fab,html[data-lay=padrao] .addbox .bigplus{box-shadow:0 12px 24px -10px color-mix(in srgb,var(--or) 70%,transparent)}
+/* Compacto: listas limpas, faixa de cor e cabeçalho fino */
+html[data-lay=compacto] body{background:light-dark(#f7f7f8,#121212)}
+html[data-lay=compacto] header{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+html[data-lay=compacto] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox,.svtbl){background:var(--bg);border:1px solid var(--line);box-shadow:none}
+html[data-lay=compacto] :is(.card,.cc,.prc){border-left:4px solid var(--or)!important;border-radius:8px}
+html[data-lay=compacto] nav{background:transparent;padding:0;gap:2px}
+html[data-lay=compacto] nav .tab{border-radius:8px!important}
+html[data-lay=compacto] nav .tab[aria-current=page]{background:var(--orS);color:var(--orInk);box-shadow:inset 0 -2px 0 var(--or)}
+html[data-lay=compacto] .wd{border:1px solid var(--line);box-shadow:none;border-radius:8px!important}
+/* Bolhas: pastel em degradê, sombras coloridas */
+html[data-lay=bolhas] body{background:radial-gradient(circle at 10% 0,color-mix(in srgb,var(--or) 22%,transparent),transparent 45%),radial-gradient(circle at 100% 30%,rgba(167,139,250,.22),transparent 45%),radial-gradient(circle at 30% 100%,rgba(110,231,183,.2),transparent 45%),light-dark(#fff8f4,#1a1418) fixed}
+html[data-lay=bolhas] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox,.svtbl){box-shadow:0 18px 36px -22px color-mix(in srgb,var(--or) 45%,rgba(0,0,0,.3))}
+html[data-lay=bolhas] .wd{box-shadow:0 8px 16px -10px color-mix(in srgb,var(--or) 50%,transparent)}
+html[data-lay=bolhas] .wd.sel{box-shadow:0 12px 22px -10px var(--or)}
+html[data-lay=bolhas] .greet{background:linear-gradient(120deg,var(--bg),color-mix(in srgb,var(--or) 12%,var(--bg)))}
+/* Minimalista: muito espaço, linhas finas e destaque só no texto */
+html[data-lay=minimal] body{background:var(--bg);letter-spacing:.005em}
+html[data-lay=minimal] main{max-width:1040px}
+html[data-lay=minimal] .wkrange,html[data-lay=minimal] .ctime,html[data-lay=minimal] .wxt{font-weight:300}
+html[data-lay=minimal] .wd{border-bottom:1px solid transparent}html[data-lay=minimal] .wd:hover{border-bottom-color:var(--ink)}
+html[data-lay=minimal] .fab,html[data-lay=minimal] .addbox .bigplus{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none;border-radius:0!important}
+/* Quadrado: neo-brutalista colorido */
+html[data-lay=quadrado] body{background:light-dark(#fff7e0,#16130a);background-image:radial-gradient(light-dark(rgba(0,0,0,.08),rgba(255,255,255,.07)) 1px,transparent 1.2px);background-size:18px 18px}
+html[data-lay=quadrado] .greet{background:light-dark(#ffe66d,#4a3f00)!important}
+html[data-lay=quadrado] .wkcard{background:light-dark(#c3f0ff,#0d3442)!important}
+html[data-lay=quadrado] .clock{background:light-dark(#ffc6e0,#45132b)!important}
+html[data-lay=quadrado] .wxcard{background:light-dark(#c9f7c5,#12391a)!important}
+html[data-lay=quadrado] .addbox{background:var(--bg)!important;border-style:solid!important}
+html[data-lay=quadrado] .kpi:nth-child(4n+1){background:light-dark(#ffe66d,#4a3f00)}html[data-lay=quadrado] .kpi:nth-child(4n+2){background:light-dark(#c3f0ff,#0d3442)}html[data-lay=quadrado] .kpi:nth-child(4n+3){background:light-dark(#ffc6e0,#45132b)}
+html[data-lay=quadrado] .wd.sel{background:var(--or);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+html[data-lay=quadrado] :is(.fab,.addbox .bigplus){border:2.5px solid var(--ink)!important;box-shadow:4px 4px 0 var(--ink)!important;border-radius:0!important}
+/* Aplicativo: topo em degradê e cartões flutuando */
+html[data-lay=barra] header{background:linear-gradient(120deg,var(--or),color-mix(in srgb,var(--or) 70%,#000))!important;box-shadow:0 18px 40px -24px var(--or)}
+html[data-lay=barra] body{background:light-dark(#f3f4f7,#111)}
+html[data-lay=barra] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox,.svtbl){box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -18px rgba(0,0,0,.3)}
+html[data-lay=barra] .wd.sel{box-shadow:0 10px 20px -10px var(--or)}
+/* Vidro (noite): brilho e borda de luz */
+html[data-lay=vidro] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox,.svtbl){box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -20px rgba(0,0,0,.7)}
+html[data-lay=vidro] header{background:rgba(13,12,34,.45);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html[data-lay=vidro] .wd.sel{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 26px -8px var(--or)}
+html[data-lay=vidro] nav .tab[aria-current=page]{box-shadow:0 6px 18px -6px rgba(255,255,255,.5)}
+/* Elegante: creme, detalhes dourados e serifa */
+html[data-lay=elegante] body{background:light-dark(#f6f0e4,#1b1712)}
+html[data-lay=elegante] header{border-bottom:3px double #b08d57}
+html[data-lay=elegante] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.greet){border-top:1px solid #b08d57}
+html[data-lay=elegante] :is(.cc,.prc,.card,.ntf){background:light-dark(#fffaf1,#221d16);border-color:light-dark(#e6dac3,#3a3226)}
+html[data-lay=elegante] .wd.sel{background:light-dark(#2b2118,#f0e3c8)!important;color:light-dark(#f6f0e4,#1b1712)!important;border-color:#b08d57}
+html[data-lay=elegante] nav .tab[aria-current=page]{color:#8a6a3a;box-shadow:inset 0 -1px 0 #b08d57}
+html[data-lay=elegante] .greet .gh,html[data-lay=elegante] h1{color:light-dark(#2b2118,#f0e3c8)}
+html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118,#f0e3c8)!important;color:light-dark(#f6f0e4,#1b1712)!important;border-radius:2px!important;box-shadow:none}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><i id="brandI">S</i><span id="brandName">Sprime Hub</span></div>
+  <button type="button" id="onBtn" class="onpill" hidden title="Quem está on-line"><i></i><span id="onN">0</span><span class="onl"> on-line</span></button>
   <button type="button" id="bellBtn" class="round" aria-label="Notificações" title="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span id="bellBadge" hidden></span></button>
   <button type="button" id="gearBtn" class="round" aria-label="Configurações" title="Configurações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
   <nav aria-label="Seções">
@@ -1051,6 +1154,13 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
     <div id="cadList"></div>
   </div>
 </div>
+<div class="overlay" id="onOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="onHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="onHead" style="flex:1;margin:0">Quem está on-line</h2><button type="button" class="ghost" id="onClose">Fechar</button></div>
+    <p class="mute" style="font-size:14px;margin:6px 0 12px">Pessoas que entraram no Sprime Hub com login. Atualiza sozinho.</p>
+    <div id="onList"></div>
+  </div>
+</div>
 <div class="overlay" id="cloudOv" hidden>
   <div class="sheet" role="dialog" aria-labelledby="cloudHead">
     <div style="display:flex;align-items:center;gap:8px"><h2 id="cloudHead" style="flex:1;margin:0">☁ Salvar na nuvem</h2><button type="button" class="ghost" id="cloudClose">Fechar</button></div>
@@ -1131,7 +1241,7 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
       <button type="button" data-q="cal"><span class="qi" aria-hidden="true">📅</span><b>Calendário</b><small id="qCal">Flutuante</small></button>
     </div>
     <button type="button" class="layBtn" id="cadBtn" style="margin-top:8px"><span style="font-size:26px" aria-hidden="true">📇</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Meus cadastros</span><span class="mute" style="font-size:13px;font-weight:600" id="cadSub">Todos os nomes, separados por tipo</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
-    <details class="sgrp"><summary><span class="sic" aria-hidden="true">👤</span><span class="stt"><b>Perfil</b><small>Nome, logo, saudação e mascote</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
+    <details class="sgrp"><summary><span class="sic" aria-hidden="true">👤</span><span class="stt"><b>Perfil</b><small>Nome da empresa, logo e como te chamar</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <label for="sName">Seu nome ou da sua empresa</label><input id="sName" placeholder="Ex.: Maria Design" maxlength="40">
     <div class="mute" style="font-size:13px;margin-top:4px">Aparece no topo do app.</div>
     <div class="flabel">Sua logo</div>
@@ -1139,30 +1249,33 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
     <div class="mute" style="font-size:13px;margin-top:4px">Aparece no topo do app e na tela da senha.</div>
     <label for="sMe">Como quer ser chamado <span class="opt">opcional</span></label><input id="sMe" placeholder="Ex.: Victor" maxlength="30">
     <div class="mute" style="font-size:13px;margin-top:4px">Deixe vazio para usar o nome da conta de quem abriu o app.</div>
-    <div class="flabel">Saudação na Agenda</div>
+    </div></details>
+<details class="sgrp"><summary><span class="sic" aria-hidden="true">👋</span><span class="stt"><b>Saudação e mascote</b><small>Boas-vindas, desenho e mascote</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
+    <div class="flabel" style="margin-top:0">Saudação na Agenda</div>
     <div class="segs yn" id="sGreet"><button type="button" data-v="true">Mostrar</button><button type="button" data-v="false">Esconder</button></div>
     <div class="flabel">Desenho ao lado da saudação</div>
     <div class="segs" id="sDood"></div>
     <div class="flabel">Mascote</div>
     <div class="mascGrid" id="sMasc"></div>
     </div></details>
-    <details class="sgrp"><summary><span class="sic" aria-hidden="true">🎨</span><span class="stt"><b>Aparência</b><small>Tema, layout, relógio, cores e letra</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
-    <div class="flabel">Tema</div>
-    <button type="button" class="layBtn" id="temaBtn"><span class="pv tpv" id="temaPv"><i></i><i></i><i class="acc"></i></span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="temaName">Automático</span><span class="mute" style="font-size:13px;font-weight:600">Toque para escolher o tema</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
-    <div class="flabel">Layout</div>
-    <button type="button" class="layBtn" id="layBtn"><span class="mini" id="layMini"><i></i><b></b><b></b><b></b></span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="layName">Padrão</span><span class="mute" style="font-size:13px;font-weight:600">Toque para trocar o layout</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
-    <div class="flabel">Estilo do calendário</div>
-    <button type="button" class="layBtn" id="calBtn" style="margin-bottom:10px"><span style="font-size:26px" aria-hidden="true">📅</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="calName">Flutuante</span><span class="mute" style="font-size:13px;font-weight:600">Toque para escolher o calendário</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
-    <div class="flabel">Estilo do relógio</div>
-    <button type="button" class="layBtn" id="clkBtn"><span style="font-size:26px" aria-hidden="true">🕒</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="clkName">Moderno</span><span class="mute" style="font-size:13px;font-weight:600">Toque para escolher o relógio</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
+    <details class="sgrp"><summary><span class="sic" aria-hidden="true">🎨</span><span class="stt"><b>Aparência</b><small>Cor, tamanho da letra e estilos</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <div class="flabel">Cor principal</div>
     <div class="swatches" id="sColor"></div>
     <label class="cpick"><input type="color" id="sColorFree" value="#ff6a00"><span>Escolher outra cor</span></label>
     <div class="flabel">Tamanho da letra</div>
     <div class="segs" id="sFsize"><button type="button" data-v="p">Menor</button><button type="button" data-v="n">Normal</button><button type="button" data-v="g">Maior</button></div>
+    <div class="flabel" style="margin-top:20px">Estilos</div>
+    <div class="flabel" style="font-size:13px">Tema</div>
+    <button type="button" class="layBtn" id="temaBtn"><span class="pv tpv" id="temaPv"><i></i><i></i><i class="acc"></i></span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="temaName">Automático</span><span class="mute" style="font-size:13px;font-weight:600">Toque para escolher o tema</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
+    <div class="flabel" style="font-size:13px">Layout</div>
+    <button type="button" class="layBtn" id="layBtn"><span class="mini" id="layMini"><i></i><b></b><b></b><b></b></span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="layName">Padrão</span><span class="mute" style="font-size:13px;font-weight:600">Toque para trocar o layout</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
+    <div class="flabel" style="font-size:13px">Estilo do calendário</div>
+    <button type="button" class="layBtn" id="calBtn" style="margin-bottom:10px"><span style="font-size:26px" aria-hidden="true">📅</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="calName">Flutuante</span><span class="mute" style="font-size:13px;font-weight:600">Toque para escolher o calendário</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
+    <div class="flabel" style="font-size:13px">Estilo do relógio</div>
+    <button type="button" class="layBtn" id="clkBtn"><span style="font-size:26px" aria-hidden="true">🕒</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="clkName">Moderno</span><span class="mute" style="font-size:13px;font-weight:600">Toque para escolher o relógio</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
     <button type="button" class="ghost" id="resetLook" style="margin-top:16px;width:100%;border:1px dashed var(--line)">↺ Voltar a aparência original</button>
     </div></details>
-    <details class="sgrp"><summary><span class="sic" aria-hidden="true">📅</span><span class="stt"><b>Agenda e avisos</b><small>Abas, semana, pagamentos e clima</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
+    <details class="sgrp"><summary><span class="sic" aria-hidden="true">🔔</span><span class="stt"><b>Agenda e avisos</b><small>Abas, início da semana e avisos</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <div class="flabel">Abas que aparecem</div>
     <div class="segs" id="sTabs"><button type="button" data-v="compromissos">Compromissos</button><button type="button" data-v="clientes">Clientes Mensais</button><button type="button" data-v="avulsos">Clientes Avulsos</button><button type="button" data-v="societario">Societário</button><button type="button" data-v="servicos">Serviços</button></div>
     <div class="mute" style="font-size:13px;margin-top:4px">Toque para esconder ou mostrar. A Agenda sempre aparece.</div>
@@ -1170,9 +1283,17 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
     <div class="segs" id="sWeek"><button type="button" data-v="1">Segunda</button><button type="button" data-v="0">Domingo</button></div>
     <div class="flabel">Avisar que o pagamento está perto</div>
     <div class="segs" id="sSoon"><button type="button" data-v="3">3 dias antes</button><button type="button" data-v="5">5 dias antes</button><button type="button" data-v="7">7 dias antes</button></div>
-    <label for="sCity">Clima</label><button type="button" class="layBtn" id="sGeo" style="min-height:56px"><span style="font-size:22px" aria-hidden="true">📍</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="sGeoT">Usar minha localização</span><span class="mute" style="font-size:13px;font-weight:600" id="sGeoS">O clima segue onde você estiver</span></span></button>
+    </div></details>
+<details class="sgrp"><summary><span class="sic" aria-hidden="true">🌤️</span><span class="stt"><b>Clima</b><small>Sua localização ou uma cidade</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
+    <div class="flabel" style="margin-top:0">De onde mostrar o clima</div><button type="button" class="layBtn" id="sGeo" style="min-height:56px"><span style="font-size:22px" aria-hidden="true">📍</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="sGeoT">Usar minha localização</span><span class="mute" style="font-size:13px;font-weight:600" id="sGeoS">O clima segue onde você estiver</span></span></button>
     <div class="mute" style="font-size:13px;margin:8px 0 2px">Ou escreva uma cidade fixa:</div><input id="sCity" placeholder="Ex.: Fortaleza" maxlength="60" autocomplete="off">
-    <div class="mute" style="font-size:13px;margin-top:4px">O clima aparece embaixo do relógio. Precisa de internet.</div>
+    <div class="mute" style="font-size:13px;margin-top:4px">O clima aparece na bolha ao lado do relógio, na Agenda. Toque nela para atualizar.</div>
+    </div></details>
+<details class="sgrp"><summary><span class="sic" aria-hidden="true">☁️</span><span class="stt"><b>Conta e nuvem</b><small>Login, onde seus dados ficam salvos</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
+    <button type="button" class="layBtn" id="sOnBtn" hidden style="margin-bottom:10px"><span style="font-size:24px" aria-hidden="true">🟢</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Quem está on-line</span><span class="mute" style="font-size:13px;font-weight:600" id="sOnSub">Veja quem está usando o app agora</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>
+    <div class="mute" style="font-size:14px" id="sAcct">Seus dados ficam salvos na nuvem, na sua conta.</div>
+    <button type="button" class="layBtn" id="sCloudBtn" style="margin-top:10px"><span style="font-size:24px" aria-hidden="true">☁️</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Abrir Nuvem</span><span class="mute" style="font-size:13px;font-weight:600">Ver o que está salvo, trocar de conta ou sair</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>
+    <div class="mute" style="font-size:12.5px;margin-top:8px" id="sPresNote">O responsável pelo Sprime Hub consegue ver quando você está on-line. Seus cadastros continuam só seus.</div>
     </div></details>
     <details class="sgrp" hidden style="display:none"><summary><span class="sic" aria-hidden="true">🔒</span><span class="stt"><b>Segurança</b><small>Senha para abrir o app</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <div class="flabel">Acesso com senha</div>
@@ -1197,7 +1318,7 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
     <div class="tools"><input id="wipeTxt" placeholder="Digite APAGAR" autocomplete="off"><button type="button" class="del" id="wipeBtn" disabled style="border:1px solid var(--red)">Apagar tudo</button></div>
 
     </div></details>
-    <div class="sfoot">Sprime Hub · versão 2.0<br>Tudo salvo automaticamente.</div>
+    <div class="sfoot">Sprime Hub · versão 2.1 · <a href="https://sprimehub.com.br" target="_blank" rel="noopener" style="color:inherit">sprimehub.com.br</a><br>Tudo salvo automaticamente.</div>
   </div>
 </div>
 <div id="lockScr" hidden>
@@ -1595,8 +1716,9 @@ function renderClients(){const q='',cs=clients();
 
 
 
-const ACC={laranja:['#ff6a00','light-dark(#c24e00,#ff9a4d)','light-dark(#fff0e5,#3a2412)'],azul:['#2563eb','light-dark(#1d4ed8,#8fb0ff)','light-dark(#e6eeff,#172554)'],verde:['#16a34a','light-dark(#15803d,#6fdc98)','light-dark(#e6f6ec,#12301d)'],rosa:['#e11d74','light-dark(#be185d,#ff8cc0)','light-dark(#fde7f1,#3b1028)'],roxo:['#7c3aed','light-dark(#6d28d9,#b9a0ff)','light-dark(#efe8ff,#261a47)'],grafite:['#334155','light-dark(#1e293b,#cbd5e1)','light-dark(#e8edf3,#1e293b)']};
-$('sColor').innerHTML=Object.keys(ACC).map(k=>'<button type="button" data-v="'+k+'" aria-label="'+k+'" title="'+k[0].toUpperCase()+k.slice(1)+'" style="background:'+ACC[k][0]+'"></button>').join('');
+const ACC={laranja:['#f26b1d','light-dark(color-mix(in srgb,#f26b1d 78%,#000),color-mix(in srgb,#f26b1d 55%,#fff))','light-dark(color-mix(in srgb,#f26b1d 12%,#fff),color-mix(in srgb,#f26b1d 22%,#000))'],coral:['#f0705a','light-dark(color-mix(in srgb,#f0705a 78%,#000),color-mix(in srgb,#f0705a 55%,#fff))','light-dark(color-mix(in srgb,#f0705a 12%,#fff),color-mix(in srgb,#f0705a 22%,#000))'],vermelho:['#e23b3b','light-dark(color-mix(in srgb,#e23b3b 78%,#000),color-mix(in srgb,#e23b3b 55%,#fff))','light-dark(color-mix(in srgb,#e23b3b 12%,#fff),color-mix(in srgb,#e23b3b 22%,#000))'],vinho:['#9f1d3f','light-dark(color-mix(in srgb,#9f1d3f 78%,#000),color-mix(in srgb,#9f1d3f 55%,#fff))','light-dark(color-mix(in srgb,#9f1d3f 12%,#fff),color-mix(in srgb,#9f1d3f 22%,#000))'],rosa:['#e0457b','light-dark(color-mix(in srgb,#e0457b 78%,#000),color-mix(in srgb,#e0457b 55%,#fff))','light-dark(color-mix(in srgb,#e0457b 12%,#fff),color-mix(in srgb,#e0457b 22%,#000))'],magenta:['#c026d3','light-dark(color-mix(in srgb,#c026d3 78%,#000),color-mix(in srgb,#c026d3 55%,#fff))','light-dark(color-mix(in srgb,#c026d3 12%,#fff),color-mix(in srgb,#c026d3 22%,#000))'],roxo:['#7c4dff','light-dark(color-mix(in srgb,#7c4dff 78%,#000),color-mix(in srgb,#7c4dff 55%,#fff))','light-dark(color-mix(in srgb,#7c4dff 12%,#fff),color-mix(in srgb,#7c4dff 22%,#000))'],lilas:['#a78bfa','light-dark(color-mix(in srgb,#a78bfa 78%,#000),color-mix(in srgb,#a78bfa 55%,#fff))','light-dark(color-mix(in srgb,#a78bfa 12%,#fff),color-mix(in srgb,#a78bfa 22%,#000))'],indigo:['#4f46e5','light-dark(color-mix(in srgb,#4f46e5 78%,#000),color-mix(in srgb,#4f46e5 55%,#fff))','light-dark(color-mix(in srgb,#4f46e5 12%,#fff),color-mix(in srgb,#4f46e5 22%,#000))'],azul:['#2f6fed','light-dark(color-mix(in srgb,#2f6fed 78%,#000),color-mix(in srgb,#2f6fed 55%,#fff))','light-dark(color-mix(in srgb,#2f6fed 12%,#fff),color-mix(in srgb,#2f6fed 22%,#000))'],ceu:['#0ea5e9','light-dark(color-mix(in srgb,#0ea5e9 78%,#000),color-mix(in srgb,#0ea5e9 55%,#fff))','light-dark(color-mix(in srgb,#0ea5e9 12%,#fff),color-mix(in srgb,#0ea5e9 22%,#000))'],turquesa:['#0fb5ae','light-dark(color-mix(in srgb,#0fb5ae 78%,#000),color-mix(in srgb,#0fb5ae 55%,#fff))','light-dark(color-mix(in srgb,#0fb5ae 12%,#fff),color-mix(in srgb,#0fb5ae 22%,#000))'],menta:['#2fbf8f','light-dark(color-mix(in srgb,#2fbf8f 78%,#000),color-mix(in srgb,#2fbf8f 55%,#fff))','light-dark(color-mix(in srgb,#2fbf8f 12%,#fff),color-mix(in srgb,#2fbf8f 22%,#000))'],verde:['#1fa463','light-dark(color-mix(in srgb,#1fa463 78%,#000),color-mix(in srgb,#1fa463 55%,#fff))','light-dark(color-mix(in srgb,#1fa463 12%,#fff),color-mix(in srgb,#1fa463 22%,#000))'],lima:['#65a30d','light-dark(color-mix(in srgb,#65a30d 78%,#000),color-mix(in srgb,#65a30d 55%,#fff))','light-dark(color-mix(in srgb,#65a30d 12%,#fff),color-mix(in srgb,#65a30d 22%,#000))'],ambar:['#f59e0b','light-dark(color-mix(in srgb,#f59e0b 78%,#000),color-mix(in srgb,#f59e0b 55%,#fff))','light-dark(color-mix(in srgb,#f59e0b 12%,#fff),color-mix(in srgb,#f59e0b 22%,#000))'],dourado:['#b8892f','light-dark(color-mix(in srgb,#b8892f 78%,#000),color-mix(in srgb,#b8892f 55%,#fff))','light-dark(color-mix(in srgb,#b8892f 12%,#fff),color-mix(in srgb,#b8892f 22%,#000))'],cafe:['#8b5e3c','light-dark(color-mix(in srgb,#8b5e3c 78%,#000),color-mix(in srgb,#8b5e3c 55%,#fff))','light-dark(color-mix(in srgb,#8b5e3c 12%,#fff),color-mix(in srgb,#8b5e3c 22%,#000))'],grafite:['#3b4658','light-dark(color-mix(in srgb,#3b4658 78%,#000),color-mix(in srgb,#3b4658 55%,#fff))','light-dark(color-mix(in srgb,#3b4658 12%,#fff),color-mix(in srgb,#3b4658 22%,#000))'],preto:['#18181b','light-dark(color-mix(in srgb,#18181b 78%,#000),color-mix(in srgb,#18181b 55%,#fff))','light-dark(color-mix(in srgb,#18181b 12%,#fff),color-mix(in srgb,#18181b 22%,#000))']};
+const ACCN={laranja:'Laranja',coral:'Coral',vermelho:'Vermelho',vinho:'Vinho',rosa:'Rosa',magenta:'Magenta',roxo:'Roxo',lilas:'Lilás',indigo:'Índigo',azul:'Azul',ceu:'Céu',turquesa:'Turquesa',menta:'Menta',verde:'Verde',lima:'Lima',ambar:'Âmbar',dourado:'Dourado',cafe:'Café',grafite:'Grafite',preto:'Preto'};
+$('sColor').innerHTML=Object.keys(ACC).map(k=>'<button type="button" data-v="'+k+'" aria-label="'+ACCN[k]+'" title="'+ACCN[k]+'"><i style="background:'+ACC[k][0]+'"></i><small>'+ACCN[k]+'</small></button>').join('');
 $('sColor').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({accent:b.dataset.v})});
 function applyAccent(k){const a=/^#[0-9a-f]{6}$/i.test(k||'')?[k,'light-dark(color-mix(in srgb,'+k+' 78%,#000),color-mix(in srgb,'+k+' 60%,#fff))','light-dark(color-mix(in srgb,'+k+' 12%,#fff),color-mix(in srgb,'+k+' 22%,#000))']:(ACC[k]||ACC.laranja),r=document.documentElement.style;r.setProperty('--or',a[0]);r.setProperty('--orInk',a[1]);r.setProperty('--orS',a[2])}
 async function hashPin(p){const t='agenda:'+p;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const ch of t)h=((h*33)^ch.charCodeAt(0))>>>0;return 'x'+h.toString(16)}}
@@ -1663,7 +1785,7 @@ function applyCfg(){const c=cfg();if(lastWs!==null&&lastWs!==c.weekStart&&typeof
   applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();mark('sMasc',MASCS.some(x=>x[0]===c.mascot)?c.mascot:'raposa');if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
 function saveCfg(p){const c=Object.assign(cfg(),p);put(Object.assign({id:'s-config',kind:'s'},c))}
-$('gearBtn').onclick=()=>{applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
+$('gearBtn').onclick=()=>{try{const st=($('status')&&$('status').textContent)||'';$('sAcct').textContent=/nuvem/i.test(st)?st.replace(/^☁\s*/,''):'Seus dados ficam salvos na nuvem, na sua conta.'}catch(e){}applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
 document.querySelectorAll('.sgrp').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.sgrp').forEach(o=>{if(o!==d)o.open=false})}));
 $('setClose').onclick=()=>{$('setOv').hidden=true};
 $('setOv').addEventListener('click',e=>{if(e.target.id==='setOv')$('setOv').hidden=true});
@@ -1827,7 +1949,7 @@ let viewerName='';let dataReady=false,alertShown=false;const ALERT_MS=(window.__
 function maybeAlert(){if(alertShown||!dataReady||!$('lockScr').hidden)return;alertShown=true;showAlert();alertTimer()}
 /* repete a cada 10 minutos enquanto o app estiver aberto; espera se houver formulário aberto */
 let alT;function alertTimer(){clearTimeout(alT);alT=setTimeout(alertTick,ALERT_MS)}
-function alertTick(){const busy=['evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
+function alertTick(){const busy=['onOv','evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
 function showAlert(){const t=todayIso(),soon=cfg().soonDays,lim=addDays(t,soon);
   const ents=events().filter(e=>e.type==='ent'&&!e.done&&e.date<=lim);if(!ents.length)return;
   const dd=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)};
@@ -1883,7 +2005,7 @@ function renderGreet(){const c=cfg();if(c.greet===false){$('greet').hidden=true;
   $('greetS').textContent=parts.length?'Hoje você tem '+parts.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'Nada pendente para hoje. Bom trabalho!';$('greet').hidden=false}
 
 /* ---------- layout ---------- */
-var LAYS=[['padrao','Padrão','O visual de sempre'],['compacto','Compacto','Lista enxuta com faixa de cor'],['bolhas','Bolhas','Fofo, redondo e fundo pastel'],['minimal','Minimalista','Preto e branco, só linhas'],['quadrado','Quadrado','Bordas grossas e sombra dura'],['barra','Aplicativo','Topo colorido e abas embaixo'],['vidro','Vidro','Noite colorida, cartões de vidro'],['elegante','Elegante','Papel creme e letra de revista']];
+var LAYS=[['padrao','Padrão','O visual de sempre'],['compacto','Compacto','Lista enxuta com faixa de cor'],['bolhas','Bolhas','Fofo, redondo e fundo pastel'],['minimal','Minimalista','Preto e branco, só linhas'],['quadrado','Quadrado','Bordas grossas e sombra dura'],['barra','Aplicativo','Topo colorido e abas embaixo'],['vidro','Vidro','Noite colorida, cartões de vidro'],['elegante','Elegante','Papel creme e letra de revista'],['cristal','Vidro claro','Transparente, fosco e brilhante'],['aurora','Aurora','Vidro claro com cores que andam'],['oceano','Vidro oceano','Azul e turquesa, fresco'],['sunset','Vidro pôr do sol','Laranja, rosa e roxo'],['floresta','Vidro floresta','Verdes suaves e calmos'],['obsidiana','Vidro escuro','Preto fosco com luzes coloridas']];
 const miniHtml=k=>'<span class="mini m-'+k+'"><i></i><b></b><b></b><b></b></span>';
 $('layGrid').innerHTML=LAYS.map(([k,n,d])=>'<button type="button" class="layOpt" data-v="'+k+'">'+miniHtml(k)+'<span>'+n+'<small>'+d+'</small></span></button>').join('');
 function applyLayout(k){document.documentElement.setAttribute('data-lay',k||'padrao');setTimeout(()=>{try{centerNav()}catch(e){}},50);const L=LAYS.find(x=>x[0]===k)||LAYS[0];$('layName').textContent=L[1];$('layMini').className='mini m-'+L[0];
@@ -1988,8 +2110,8 @@ async function initFirebase(cfg){
   /* guarda o que já existia neste aparelho para oferecer envio à conta */
   try{const arr=JSON.parse(localStorage.getItem(LS)||'[]');localStash=arr.filter(o=>o&&o.id&&o.kind)}catch(e){localStash=[]}
   U.onAuthStateChanged(auth,u=>{fbUser=u;if(fbUnsub){fbUnsub();fbUnsub=null}
-    if(!u){mode='fb-out';items.clear();render();$('login').hidden=false;status('Entre na sua conta para ver seus dados.');return}
-    $('login').hidden=true;mode='db';
+    if(!u){presStop();mode='fb-out';items.clear();render();$('login').hidden=false;status('Entre na sua conta para ver seus dados.');return}
+    $('login').hidden=true;mode='db';setTimeout(presStart,0);
     const nm=(u.displayName||u.email||'').trim().split(/[\s@]+/)[0]||'';viewerName=nm?nm[0].toUpperCase()+nm.slice(1):'';
     const cref=F.collection(fdb,'users',u.uid,'items');
     col={doc:id=>({set:b=>F.setDoc(F.doc(cref,id),JSON.parse(JSON.stringify(b))),delete:()=>F.deleteDoc(F.doc(cref,id))})};
@@ -1997,6 +2119,24 @@ async function initFirebase(cfg){
     fbUnsub=F.onSnapshot(cref,{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache||snap.docs.length)dataReady=true;items.clear();snap.docs.forEach(d=>items.set(d.id,{id:d.id,...d.data()}));
       if(!snap.metadata.fromCache){clearTimeout(timer);status('☁ Salvo na nuvem · '+(u.email||'sua conta'))}render()},
       err=>{clearTimeout(timer);status(err&&err.code==='permission-denied'?'⚠ O Firebase bloqueou o acesso. Confira as Regras do Firestore.':'A conexão caiu. Recarregue a página.')})})}
+/* ---------- quem está on-line (Firebase). Quem pode ver a lista é definido nas Regras do Firestore. ---------- */
+let presT=null,presUnsub=null,presList=[],presAdmin=false;
+function presBeat(on){if(!fb||!fbUser)return;const u=fbUser;try{fb.F.setDoc(fb.F.doc(fb.fdb,'presence',u.uid),{name:(u.displayName||'').trim(),email:u.email||'',last:fb.F.serverTimestamp(),on:on!==false,dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computador'},{merge:true}).catch(()=>{})}catch(e){}}
+function presStart(){presStop();presBeat(true);presT=setInterval(()=>{if(document.visibilityState==='visible')presBeat(true)},60000);presWatch()}
+function presStop(){clearInterval(presT);presT=null;if(presUnsub){presUnsub();presUnsub=null}presAdmin=false;$('onBtn').hidden=true;$('sOnBtn').hidden=true;$('sPresNote').hidden=false}
+document.addEventListener('visibilitychange',()=>{if(fbUser)presBeat(document.visibilityState==='visible')});
+addEventListener('pagehide',()=>{if(fbUser)presBeat(false)});
+const presMs=p=>p.last&&p.last.toMillis?p.last.toMillis():0;
+const presOn=p=>p.on!==false&&Date.now()-presMs(p)<150000;
+function agoTxt(ms){if(!ms)return 'nunca';const m=Math.round((Date.now()-ms)/60000);if(m<1)return 'agora há pouco';if(m<60)return 'há '+m+' min';const h=Math.round(m/60);if(h<24)return 'há '+h+' h';const d=Math.round(h/24);return d===1?'ontem':'há '+d+' dias'}
+function presWatch(){try{presUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'presence'),snap=>{presAdmin=true;$('onBtn').hidden=false;$('sOnBtn').hidden=false;$('sPresNote').hidden=true;presList=snap.docs.map(d=>({id:d.id,...d.data()}));presRender()},()=>{presAdmin=false;$('onBtn').hidden=true;$('sOnBtn').hidden=true})}catch(e){}}
+function presRender(){const me=fbUser&&fbUser.uid,L=presList.slice().sort((a,b)=>(presOn(b)-presOn(a))||(presMs(b)-presMs(a)));const nOn=L.filter(p=>presOn(p)&&p.id!==me).length;
+  $('onN').textContent=nOn;$('sOnSub').textContent=nOn?plural(nOn,'pessoa on-line agora','pessoas on-line agora'):'Ninguém mais on-line agora';
+  $('onList').innerHTML=L.length?L.map(p=>{const on=presOn(p),nm=p.name||(p.email||'').split('@')[0]||'Sem nome';return '<div class="onrow'+(on?' on':'')+'"><div class="onav">'+esc((nm[0]||'?').toUpperCase())+'<i></i></div><div style="min-width:0"><b>'+esc(nm)+(p.id===me?' <span class="mute" style="font-weight:600">(você)</span>':'')+'</b><small>'+esc(p.email||'')+(p.dev?' · '+esc(p.dev):'')+'</small></div><div class="onst">'+(on?'● On-line':'Visto '+agoTxt(presMs(p)))+'</div></div>'}).join(''):'<div class="empty">Ninguém entrou ainda.</div>'}
+setInterval(()=>{if(presAdmin)presRender()},30000);
+$('onBtn').onclick=()=>{presRender();$('onOv').hidden=false};
+$('sOnBtn').onclick=()=>{$('setOv').hidden=true;presRender();$('onOv').hidden=false};
+$('onClose').onclick=()=>{$('onOv').hidden=true};
 let lgMode='in';
 function lgUI(){$('lgTitle').textContent=lgMode==='in'?'Entrar no Sprime Hub':'Criar sua conta';$('lgSubmit').textContent=lgMode==='in'?'Entrar':'Criar conta';$('lgToggle').textContent=lgMode==='in'?'Não tem conta? Criar conta':'Já tem conta? Entrar';$('lgPass').autocomplete=lgMode==='in'?'current-password':'new-password';$('lgErr').hidden=true}
 function lgErr(m){$('lgErr').textContent=m;$('lgErr').hidden=false}
@@ -2005,7 +2145,7 @@ $('lgForm').addEventListener('submit',async e=>{e.preventDefault();if(!fb)return
   $('lgSubmit').disabled=true;try{if(lgMode==='in')await fb.U.signInWithEmailAndPassword(fb.auth,em,pw);else await fb.U.createUserWithEmailAndPassword(fb.auth,em,pw)}catch(err){lgErr(fbMsg(err))}finally{$('lgSubmit').disabled=false}});
 $('lgGoogle').onclick=async()=>{if(!fb)return;try{await fb.U.signInWithPopup(fb.auth,new fb.U.GoogleAuthProvider())}catch(err){if(err&&err.code==='auth/popup-blocked'){try{await fb.U.signInWithRedirect(fb.auth,new fb.U.GoogleAuthProvider())}catch(e2){lgErr(fbMsg(e2))}}else lgErr(fbMsg(err))}};
 $('lgForgot').onclick=async()=>{if(!fb)return;const em=$('lgEmail').value.trim();if(!em)return lgErr('Digite seu e-mail acima e toque de novo em "Esqueci a senha".');try{await fb.U.sendPasswordResetEmail(fb.auth,em);toast('Enviamos um link para '+em+' criar uma nova senha.')}catch(err){lgErr(fbMsg(err))}};
-$('fbOut').onclick=async()=>{if(fb){await fb.U.signOut(fb.auth);$('cloudOv').hidden=true;toast('Você saiu da conta.')}};
+$('fbOut').onclick=async()=>{if(fb){presBeat(false);await fb.U.signOut(fb.auth);$('cloudOv').hidden=true;toast('Você saiu da conta.')}};
 $('fbMigBtn').onclick=async()=>{const arr=(localStash||[]).filter(o=>!items.has(o.id));let n=0;for(const o of arr){if(o.id==='s-config')continue;await put(o);n++}try{localStorage.removeItem(LS)}catch(e){}localStash=[];cloudUI();toast('✓ '+plural(n,'cadastro enviado','cadastros enviados')+' para a sua conta.')};
 $('fbCfgSave').onclick=()=>{const c=parseFbCfg($('fbCfgIn').value);if(!c){toast('Não reconheci o firebaseConfig. Cole o bloco inteiro, com apiKey, projectId e appId.');return}try{localStorage.setItem('sprime-fbcfg',JSON.stringify(c))}catch(e){}toast('Login ativado. Abrindo…');setTimeout(()=>location.reload(),700)};
 $('lgCfgSave').onclick=()=>{const c=parseFbCfg($('lgCfgIn').value);if(!c){lgErr('Não reconheci o firebaseConfig. Cole o bloco inteiro.');return}try{localStorage.setItem('sprime-fbcfg',JSON.stringify(c))}catch(e){}location.reload()};
@@ -2020,6 +2160,7 @@ function cloudUI(){const db=mode==='db',isFb=!!fbUser;$('cloudDot').classList.to
 function packData(){return 'SPRIMEHUB1:'+btoa(unescape(encodeURIComponent(JSON.stringify([...items.values()].map(o=>{if(o.id!=='s-config')return o;const {bg,logo,...rest}=o;return rest})))))}
 function unpackData(t){t=(t||'').trim();if(t.startsWith('SPRIMEHUB1:'))t=t.slice(11);let arr;try{arr=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(e){try{arr=JSON.parse(t)}catch(e2){return null}}return Array.isArray(arr)?arr.filter(o=>o&&o.id&&o.kind):null}
 $('t-nuvem').onclick=()=>{cloudUI();$('cloudOv').hidden=false};
+$('sCloudBtn').onclick=()=>{$('setOv').hidden=true;cloudUI();$('cloudOv').hidden=false};
 $('cloudClose').onclick=()=>{$('cloudOv').hidden=true};
 $('cloudOv').addEventListener('click',e=>{if(e.target.id==='cloudOv')$('cloudOv').hidden=true});
 $('cloudSave').onclick=async()=>{if(mode!=='db')return;const b=$('cloudSave'),all=[...items.values()];b.disabled=true;let ok=0,fail=0;
