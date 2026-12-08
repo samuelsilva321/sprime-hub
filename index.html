@@ -258,6 +258,7 @@ body[data-mod=soc] #addbox-brand{display:none}
 .greet[hidden],nav .tab[hidden]{display:none!important}
 .greet{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:16px 18px;border-radius:22px;background:linear-gradient(120deg,var(--orS),transparent 85%);border:1px solid var(--line)}
 .greet .gh{font-size:22px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.ghrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gdood{display:inline-flex;color:var(--ink);opacity:.85;flex:none}.gdood svg{height:40px;width:auto;display:block;overflow:visible}.gdood .tw{animation:dtw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.gdood .tw2{animation-delay:1.1s}.gdood .fl{animation:dfl 5s ease-in-out infinite}@keyframes dtw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}@keyframes dfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.gdood .tw,.gdood .fl{animation:none}}
 .greet .gs{font-size:14px;color:var(--mute);margin-top:4px;line-height:1.35}
 html[data-fs=p] body{zoom:.92}html[data-fs=g] body{zoom:1.12}
 .segs#sTabs button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
@@ -793,7 +794,7 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
 <main>
 
   <section id="v-agenda">
-    <div class="greet" id="greet" hidden><div style="flex:1"><div class="gh" id="greetH"></div><div class="gs" id="greetS"></div></div><div class="masc" id="greetM" aria-hidden="true"></div></div>
+    <div class="greet" id="greet" hidden><div style="flex:1;min-width:0"><div class="ghrow"><div class="gh" id="greetH"></div><span class="gdood" id="greetD" aria-hidden="true"></span></div><div class="gs" id="greetS"></div></div><div class="masc" id="greetM" aria-hidden="true"></div></div>
     <div class="calrow">
     <div class="wkcard">
       <div class="wkbar">
@@ -1134,6 +1135,8 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
     <div class="mute" style="font-size:13px;margin-top:4px">Deixe vazio para usar o nome da conta de quem abriu o app.</div>
     <div class="flabel">Saudação na Agenda</div>
     <div class="segs yn" id="sGreet"><button type="button" data-v="true">Mostrar</button><button type="button" data-v="false">Esconder</button></div>
+    <div class="flabel">Desenho ao lado da saudação</div>
+    <div class="segs" id="sDood"></div>
     <div class="flabel">Mascote</div>
     <div class="mascGrid" id="sMasc"></div>
     </div></details>
@@ -1264,7 +1267,7 @@ const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
 function centerNav(){const nav=document.querySelector('header nav'),bell=document.getElementById('bellBtn'),br=document.querySelector('header .brand'),g=document.getElementById('gearBtn');if(!nav||!bell||!br)return;bell.style.marginLeft='';if(innerWidth<701)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=bell.getBoundingClientRect().width+g.getBoundingClientRect().width+gap,slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)bell.style.marginLeft=Math.min(want,slack)+'px'}
 addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
-const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
+const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
 /* armazenamento local: dados e imagens em chaves separadas, para uma foto grande nunca impedir o cadastro de salvar */
 let lsOk=true;
@@ -1649,7 +1652,7 @@ let lastWs=null;
 function applyCfg(){const c=cfg();if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo'].includes(c.theme)?'dark':'light')}
   $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
-  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();mark('sMasc',MASCS.some(x=>x[0]===c.mascot)?c.mascot:'raposa');if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
+  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();mark('sMasc',MASCS.some(x=>x[0]===c.mascot)?c.mascot:'raposa');if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
 function saveCfg(p){const c=Object.assign(cfg(),p);put(Object.assign({id:'s-config',kind:'s'},c))}
 $('gearBtn').onclick=()=>{applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
@@ -1836,6 +1839,21 @@ $('logoRm').onclick=()=>{saveCfg({logo:''});toast('Logo removida.')};
 $('sColorFree').addEventListener('input',e=>applyAccent(e.target.value));
 $('sColorFree').addEventListener('change',e=>saveCfg({accent:e.target.value}));
 let meT;$('sMe').addEventListener('input',()=>{clearTimeout(meT);meT=setTimeout(()=>saveCfg({me:$('sMe').value.trim()}),700)});
+const DOODS=[['auto','Automático'],['lua','Lua'],['planeta','Planeta'],['estrelas','Estrelas'],['sol','Sol'],['cometa','Cometa'],['constelacao','Constelação'],['nenhum','Nenhum']];
+function dSpark(x,y,r,c){return '<path class="'+(c||'tw')+'" d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="currentColor" stroke="none"/>'}
+function dDot(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||1)+'" fill="currentColor" stroke="none"/>'}
+function doodSvg(k){let b='';
+ if(k==='lua')b='<g class="fl"><path d="M26 6a15 15 0 1 0 12 24A12 12 0 0 1 26 6Z"/><path d="M20 16c1 1 2 1 3 0M17 24c1 .8 2 .8 3 0" opacity=".6"/></g>'+dSpark(46,10,4)+dSpark(54,24,2.6,'tw tw2')+dDot(42,30,1.1)+dDot(8,8,1)+dSpark(10,34,2,'tw tw2');
+ else if(k==='planeta')b='<defs><mask id="dRing"><rect x="-10" y="-10" width="90" height="60" fill="#fff"/><circle cx="30" cy="20" r="12.2" fill="#000"/><path d="M4 26L56 13L60 40H0Z" fill="#fff"/></mask></defs><g class="fl"><circle cx="30" cy="20" r="11"/><path d="M21.5 15.5c5 1.6 12 1.6 17 0M20.5 23c6 1.6 13 1.6 19 0" opacity=".55"/><ellipse cx="30" cy="20" rx="23" ry="6.5" transform="rotate(-14 30 20)" mask="url(#dRing)"/></g>'+dSpark(56,8,3.4)+dSpark(6,32,2.4,'tw tw2')+dDot(54,32,1.2)+dDot(8,8,1);
+ else if(k==='estrelas')b=dSpark(14,20,8)+dSpark(34,9,4.5,'tw tw2')+dSpark(40,29,6)+dSpark(56,16,3,'tw tw2')+dDot(26,32,1.2)+dDot(52,34,1)+dDot(24,6,1);
+ else if(k==='sol')b='<g class="fl"><circle cx="30" cy="20" r="8"/>'+[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180,l=a%90?3:6;return '<path d="M'+(30+12*Math.cos(t)).toFixed(1)+' '+(20+12*Math.sin(t)).toFixed(1)+'L'+(30+(12+l)*Math.cos(t)).toFixed(1)+' '+(20+(12+l)*Math.sin(t)).toFixed(1)+'"/>'}).join('')+'</g>'+dSpark(54,8,3)+dDot(6,10,1)+dDot(52,32,1.1);
+ else if(k==='cometa')b='<g class="fl"><path d="M14 28l2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.6Z" transform="translate(0 -8)"/><path d="M22 22L50 6M24 27L56 14M20 17L38 5" stroke-dasharray="3 3"/></g>'+dSpark(58,28,3)+dDot(44,30,1.1);
+ else if(k==='constelacao'){const P=[[6,30],[18,22],[30,26],[38,12],[52,8],[56,24]];b='<path d="M'+P.map(p=>p.join(' ')).join('L')+'M30 26L38 12" stroke-dasharray="2 2.5" opacity=".7"/>'+P.map((p,i)=>i%2?dDot(p[0],p[1],2):dSpark(p[0],p[1],3.4,i%4?'tw tw2':'tw')).join('')}
+ return '<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>'}
+function doodFor(k,h){if(k==='nenhum')return '';if(!k||k==='auto')k=h>=5&&h<12?'sol':h>=12&&h<18?'planeta':'lua';return doodSvg(k)}
+function renderDood(){const c=cfg(),el=$('greetD');if(!el)return;const h=new Date().getHours(),k=c.doodle||'auto',key=k+(k==='auto'?h:'');if(el.dataset.k===key)return;el.dataset.k=key;el.innerHTML=doodFor(k,h)}
+$('sDood').innerHTML=DOODS.map(([v,l])=>'<button type="button" data-v="'+v+'">'+l+'</button>').join('');
+$('sDood').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({doodle:b.dataset.v})});
 $('sGreet').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({greet:b.dataset.v==='true'})});
 var CLKS=[['moderno','Moderno'],['classico','Clássico'],['numeros','Números'],['neon','Neon'],['digital','Digital'],['minimal','Minimalista'],['romano','Romano'],['arcos','Arcos'],['flip','Plaquinhas'],['palavras','Por extenso'],['barras','Barras'],['ceu','Céu do dia'],['bolha','Bolha']];
 function buildClkGrid(){const src=document.querySelector('.calrow .clock');$('clkGrid').innerHTML=CLKS.map(([k,n])=>'<button type="button" class="clkOpt" data-v="'+k+'"><div class="clock pv ck-'+k+'" aria-hidden="true">'+src.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<a [\s\S]*?<\/a>/g,'').replace(/ id="(hh|mm|ss|ctime|csec|cdate|sarc)"/g,'')+'</div>'+n+'</button>').join('');
@@ -1849,7 +1867,7 @@ $('clkOv').addEventListener('click',e=>{if(e.target.id==='clkOv'){$('clkOv').hid
 $('sFsize').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({fsize:b.dataset.v})});
 $('sTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ht=(cfg().hideTabs||[]).slice(),i=ht.indexOf(b.dataset.v);if(i>=0)ht.splice(i,1);else ht.push(b.dataset.v);saveCfg({hideTabs:ht})});
 function renderGreet(){const c=cfg();if(c.greet===false){$('greet').hidden=true;return}const h=new Date().getHours(),t=todayIso();
-  const sd=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';const who=c.me||viewerName;$('greetH').textContent=sd+(who?', '+who:'')+'!';
+  const sd=h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';const who=c.me||viewerName;$('greetH').textContent=sd+(who?', '+who:'')+'!';try{renderDood()}catch(e){}
   const evs=events().filter(e=>e.date===t&&!e.done),ne=evs.filter(e=>e.type==='ent').length,nc=evs.length-ne;
   const m=ym(t),td=toD(t),lastD=dim(td.getFullYear(),td.getMonth());const np=clients().filter(x=>x.payDay&&!isPaid(x,m)&&payStarted(x,m)&&Math.min(x.payDay,lastD)===td.getDate()).length+allParcels().filter(x=>!x.p.paid&&x.p.date===t).length;
   const parts=[nc?plural(nc,'compromisso','compromissos'):'',ne?plural(ne,'entrega','entregas'):'',np?plural(np,'pagamento','pagamentos')+' para receber':''].filter(Boolean);
