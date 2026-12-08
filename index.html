@@ -322,6 +322,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @media(prefers-reduced-motion:no-preference){.clock .s{transition:none}}
 @media(min-width:701px){.calrow{margin-bottom:18px}.calrow .wkcard{padding:8px 10px}.calrow .wkbar{margin-bottom:4px}.calrow .round{width:30px;min-height:30px;height:30px;font-size:14px}.calrow .wkrange{font-size:14px}.calrow .wksum{font-size:11px}.calrow .vseg{margin-bottom:6px}.calrow .vseg button{min-height:26px;font-size:12px}.calrow .wd{padding:5px 0}.calrow .wd .dn{font-size:17px}.calrow .wd .dw{font-size:9.5px}.calrow .legend{margin-top:4px;font-size:10.5px}.calrow .md{min-height:38px}.clock{flex-basis:170px;padding:8px}.clock .face{width:96px;height:96px}.ctime{font-size:24px}.cdate{font-size:12px}}
 .wkcard{background:var(--soft);border-radius:22px;padding:14px;margin-bottom:28px}
+.wxcard{flex:0 0 150px;background:var(--soft);border-radius:22px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;cursor:pointer;order:3}.calrow .clock{order:2}.calrow .wkcard{order:1}.wxic svg{width:46px;height:46px;display:block}.wxt{font-size:26px;font-weight:800;line-height:1.05}.wxd{font-size:12.5px;font-weight:700;color:var(--mute)}.wxp{font-size:11.5px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wxhl{font-size:11.5px;font-weight:700;color:var(--ink)}.wxcard .cwx{margin-top:2px}.wxcard.empty .wxt{font-size:20px;color:var(--mute)}@media(max-width:700px){.calrow{flex-wrap:wrap}.wxcard{flex:1 1 100%;flex-direction:row;justify-content:center;gap:12px;padding:10px 14px;border-radius:18px}.wxcard .wxinfo{text-align:left}.wxic svg{width:34px;height:34px}.wxt{font-size:20px}}.calrow .clock{overflow:hidden}.calrow .clock .ctime{justify-content:center;width:100%}@media(min-width:701px){html[data-clk=flip] .calrow .clock .ctime{font-size:30px}html[data-clk=flip] .calrow .clock{flex-basis:190px}}
 .wkbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .wkmid{flex:1;text-align:center}
 .wkrange{font-size:18px;font-weight:800;line-height:1.2}
@@ -368,7 +369,7 @@ html[data-lay=compacto] .brand{font-size:16px}html[data-lay=compacto] .brand i{w
 html[data-lay=compacto] nav{display:flex!important;overflow-x:auto;border-radius:12px!important;padding:3px;scrollbar-width:none;width:100%}
 html[data-lay=compacto] nav .tab{flex:0 0 auto;min-height:34px;border-radius:9px!important;padding:0 12px!important;font-size:13px!important;white-space:nowrap}
 html[data-lay=compacto] main{padding-top:14px}
-html[data-lay=compacto] :is(.wkcard,.clock,.kpi,.box,.mbars,.greet){padding:10px 12px;border-radius:10px}
+html[data-lay=compacto] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.greet){padding:10px 12px;border-radius:10px}
 html[data-lay=compacto] .wkcard{margin-bottom:14px}
 html[data-lay=compacto] :is(.card,.cc,.prc,.ntf){border-radius:6px;background:var(--bg);border:0;border-left:4px solid var(--or);border-bottom:1px solid var(--line);box-shadow:none}
 html[data-lay=compacto] .card{padding:6px 10px;margin-bottom:6px}
@@ -385,7 +386,7 @@ html[data-lay=bolhas] .brand i{border-radius:50%!important}
 html[data-lay=bolhas] nav{background:var(--bg);border-radius:32px!important;box-shadow:0 10px 26px -14px rgba(0,0,0,.35)}
 html[data-lay=bolhas] nav .tab{border-radius:30px!important}
 html[data-lay=bolhas] nav .tab[aria-current=page]{background:var(--or);color:#fff}
-html[data-lay=bolhas] :is(.wkcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.addbox,.ntf){background:var(--bg);border:0;border-radius:32px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+html[data-lay=bolhas] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.addbox,.ntf){background:var(--bg);border:0;border-radius:32px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
 html[data-lay=bolhas] .card{border-radius:26px}
 html[data-lay=bolhas] .wd{background:var(--orS);border-radius:50px!important}
 html[data-lay=bolhas] .wd.sel{background:var(--or)}
@@ -401,7 +402,7 @@ html[data-lay=minimal] header{border-bottom:1px solid var(--ink)}
 html[data-lay=minimal] .brand i{border-radius:0!important;background:var(--ink)!important;color:var(--bg);box-shadow:none}
 html[data-lay=minimal] h1{font-weight:300;letter-spacing:-1px}
 html[data-lay=minimal] .greet .gh{font-weight:300;font-size:26px}
-html[data-lay=minimal] :is(.wkcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox){background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+html[data-lay=minimal] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,.addbox){background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
 html[data-lay=minimal] .kpi.or{color:var(--ink)}html[data-lay=minimal] .kpi.or *{color:inherit}
 html[data-lay=minimal] .wd{background:transparent;border-radius:0}
 html[data-lay=minimal] .wd.sel{background:var(--ink);color:var(--bg)}
@@ -416,7 +417,7 @@ html:root[data-lay=quadrado]{--hard:var(--ink)}
 html[data-lay=quadrado] body{background:light-dark(#fffbe6,#16140c)}
 html[data-lay=quadrado] header{border-bottom:3px solid var(--ink)}
 html[data-lay=quadrado] :is(h1,.greet .gh,.brand span,h2){font-family:ui-monospace,'SF Mono',Menlo,monospace;text-transform:uppercase;letter-spacing:-.5px}
-html[data-lay=quadrado] :is(.wkcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.addbox,.ntf){border:2.5px solid var(--ink)!important;border-radius:0!important;box-shadow:5px 5px 0 var(--ink);background:var(--bg)}
+html[data-lay=quadrado] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.addbox,.ntf){border:2.5px solid var(--ink)!important;border-radius:0!important;box-shadow:5px 5px 0 var(--ink);background:var(--bg)}
 html[data-lay=quadrado] .kpi.or{background:var(--or)}
 html[data-lay=quadrado] :is(.wd,.sheet,input,textarea,select,.layBtn,.layOpt){border-radius:0!important}
 html[data-lay=quadrado] .wd{border:2px solid var(--ink);background:var(--bg)}
@@ -433,7 +434,7 @@ html[data-lay=barra] header .brand i{background:#fff!important;color:var(--or);b
 html[data-lay=barra] header :is(#gearBtn,#bellBtn){background:rgba(255,255,255,.2);border-color:transparent;color:#fff}
 html[data-lay=vidro] header :is(#gearBtn,#bellBtn){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
 html[data-lay=barra] header #bellBadge{border-color:var(--or)}
-html[data-lay=barra] :is(.wkcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf){background:var(--bg);border:0;box-shadow:0 6px 18px -10px rgba(0,0,0,.28);border-radius:20px}
+html[data-lay=barra] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf){background:var(--bg);border:0;box-shadow:0 6px 18px -10px rgba(0,0,0,.28);border-radius:20px}
 html[data-lay=barra] body{background:var(--soft)}
 html[data-lay=barra] .greet{margin-top:-4px}
 @media(min-width:701px){html[data-lay=barra] nav{background:rgba(255,255,255,.16)}html[data-lay=barra] nav .tab{color:#fff}html[data-lay=barra] nav .tab[aria-current=page]{background:#fff;color:var(--or)}}
@@ -450,7 +451,7 @@ html[data-lay=barra] #toastWrap{bottom:86px}
 html:root[data-lay=vidro]{color-scheme:dark;--bg:#13122b;--ink:#f4f2ff;--mute:#b9b4d9;--soft:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--pill:rgba(255,255,255,.1);--orS:rgba(255,255,255,.08);--orInk:#ffd0a8;--liS:rgba(122,98,255,.22)}
 html[data-lay=vidro] body{background:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--or) 45%,transparent),transparent 40%),radial-gradient(circle at 90% 30%,rgba(122,98,255,.55),transparent 45%),radial-gradient(circle at 30% 90%,rgba(0,170,255,.35),transparent 45%),#0d0c22 fixed}
 html[data-lay=vidro] header{border-bottom-color:rgba(255,255,255,.1)}
-html[data-lay=vidro] :is(.wkcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,nav,.addbox){background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
+html[data-lay=vidro] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.card,.cc,.prc,.greet,.ntf,nav,.addbox){background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
 html[data-lay=vidro] .wd{background:rgba(255,255,255,.1);color:var(--ink)}
 html[data-lay=vidro] .wd.sel{background:var(--or);color:#fff}
 html[data-lay=vidro] .sheet{background:rgba(25,23,52,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -467,7 +468,7 @@ html[data-lay=elegante] .greet .gh{font-style:italic;font-weight:400;font-size:2
 html[data-lay=elegante] .brand span{font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:16px}
 html[data-lay=elegante] .brand i{border-radius:50%!important;background:var(--ink)!important;box-shadow:none;font-style:italic}
 html[data-lay=elegante] header{border-bottom:3px double var(--ink)}
-html[data-lay=elegante] :is(.wkcard,.clock,.kpi,.box,.mbars,.greet){background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0!important;padding-left:2px;padding-right:2px}
+html[data-lay=elegante] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.greet){background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0!important;padding-left:2px;padding-right:2px}
 html[data-lay=elegante] :is(.cc,.prc,.card,.ntf){border-radius:2px;background:#fffaf1;border:1px solid var(--line);box-shadow:none}
 html[data-lay=elegante] .kpi.or{background:transparent;color:var(--ink)}html[data-lay=elegante] .kpi.or b{color:var(--or)}
 html[data-lay=elegante] .wd{border-radius:2px;background:transparent;border:1px solid var(--line)}
@@ -489,7 +490,7 @@ html.hasbg body{background:transparent!important}
 html.hasbg body:before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgimg) center/cover no-repeat;filter:saturate(1.2) contrast(1.06)}
 html.hasbg body:after{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg);opacity:var(--bgdim,.55)}
 html.hasbg header{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-html.hasbg :is(.wkcard,.clock,.kpi:not(.or),.box,.mbars,.card,.cc,.prc,.greet,.addbox){background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.hasbg :is(.wkcard,.wxcard,.clock,.kpi:not(.or),.box,.mbars,.card,.cc,.prc,.greet,.addbox){background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html.hasbg[data-lay=barra] header{background:var(--or)}
 .evstp{margin-top:8px}.evstp .stp button{font-size:9.5px}.evstp .stp button i{width:22px;height:22px}.evstp .stp::before{top:10px}
 .stp.stp1::before{display:none}.stp.stp1{max-width:160px}
@@ -833,6 +834,10 @@ html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{colo
       <div class="cbars" aria-hidden="true"><div><span>H</span><i><b class="bh"></b></i></div><div><span>M</span><i><b class="bm"></b></i></div><div><span>S</span><i><b class="bs"></b></i></div></div>
       <div class="ctime"><span id="ctime">--:--</span><span class="csec" id="csec"></span></div>
       <div class="cdate" id="cdate"></div>
+    </div>
+    <div class="wxcard" id="wxCard" aria-label="Clima">
+      <div class="wxic" id="wxIc" aria-hidden="true"></div>
+      <div class="wxinfo"><div class="wxt" id="wxT">--°</div><div class="wxd" id="wxD">Clima</div><div class="wxp" id="wxP"></div></div>
       <button type="button" class="cwx" id="cwx" hidden></button>
       <a class="cwx" id="cwxa" hidden target="_blank" rel="noopener" style="text-decoration:none"></a>
     </div>
@@ -1618,35 +1623,37 @@ const WXI={sun:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
  storm:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14z"></path><path d="M12 15l-2 4h4l-2 4"></path></svg>'};
 const wxDesc=c=>c===0?['sun','Céu limpo']:c<=2?['sun','Poucas nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud','Neblina']:(c<=67||(c>=80&&c<=82))?['rain','Chuva']:c<=77?['cloud','Neve']:['storm','Tempestade'];
 let wxBusy=false;
-function showWx(w){const el=$('cwx');if(!w){el.hidden=true;return}const [ic,txt]=wxDesc(w.code);el.innerHTML=WXI[ic]+'<span>'+Math.round(w.temp)+'°</span><span class="wd2">'+esc(txt)+'</span>';el.title=txt+' em '+w.name;el.setAttribute('aria-label','Clima: '+Math.round(w.temp)+' graus, '+txt+', '+w.name);el.hidden=false}
+function wxEmpty(d){$('wxCard').classList.add('empty');$('wxIc').innerHTML=WXI.cloud.replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent='--°';$('wxD').textContent=d||'Clima';$('wxP').textContent=''}
+function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(w.name||'');$('wxCard').title=txt+' em '+w.name+' · toque para atualizar';el.hidden=true}
 async function loadWx(force){if(cfg().wxGeo)return loadWxGeo(force);const city=cfg().city.trim();const el=$('cwx');$('cwxa').hidden=true;
-  if(!city){el.innerHTML='<span class="wd2" style="display:inline">+ Clima</span>';el.title='Escolher cidade para o clima';el.setAttribute('aria-label','Escolher cidade para o clima');el.hidden=false;return}
+  if(!city){wxEmpty('Toque para ver');el.innerHTML='<span class="wd2" style="display:inline">+ Ativar</span>';el.title='Escolher cidade para o clima';el.setAttribute('aria-label','Escolher cidade para o clima');el.hidden=false;return}
   let c=null;try{c=JSON.parse(localStorage.getItem('agenda-wx')||'null')}catch(e){}
   if(c&&c.city===city){showWx(c);if(!force&&Date.now()-c.t<30*60e3)return}
   if(wxBusy)return;wxBusy=true;
   try{const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name='+encodeURIComponent(city))).json();
     const p=g&&g.results&&g.results[0];if(!p)throw 0;
-    const f=await (await fetch('https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&timezone=auto&latitude='+p.latitude+'&longitude='+p.longitude)).json();
-    const w={city,name:p.name,temp:Number(f.current.temperature_2m),code:Number(f.current.weather_code),t:Date.now()};
+    const f=await (await fetch('https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto&latitude='+p.latitude+'&longitude='+p.longitude)).json();
+    const w={city,name:p.name,temp:Number(f.current.temperature_2m),code:Number(f.current.weather_code),hi:f.daily&&f.daily.temperature_2m_max?Number(f.daily.temperature_2m_max[0]):null,lo:f.daily&&f.daily.temperature_2m_min?Number(f.daily.temperature_2m_min[0]):null,t:Date.now()};
     if(!isFinite(w.temp))throw 0;try{localStorage.setItem('agenda-wx',JSON.stringify(w))}catch(e){}showWx(w)}
-  catch(e){if(!(c&&c.city===city)){$('cwx').hidden=true;const a=$('cwxa');a.href='https://www.google.com/search?q='+encodeURIComponent('clima '+city);a.innerHTML=WXI.cloud+'<span>Ver clima</span>';a.setAttribute('aria-label','Ver o clima de '+city+' no navegador');a.hidden=false}}finally{wxBusy=false}}
+  catch(e){if(!(c&&c.city===city)){wxEmpty('Sem conexão');$('cwx').hidden=true;const a=$('cwxa');a.href='https://www.google.com/search?q='+encodeURIComponent('clima '+city);a.innerHTML=WXI.cloud+'<span>Ver clima</span>';a.setAttribute('aria-label','Ver o clima de '+city+' no navegador');a.hidden=false}}finally{wxBusy=false}}
 
 /* clima pela localização do aparelho */
 function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no('nogeo');navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude}),e=>no(e&&e.code===1?'denied':'fail'),{enableHighAccuracy:false,timeout:12000,maximumAge:30*60e3})})}
-function wxFallback(msg){$('cwx').hidden=true;const a=$('cwxa');a.href='https://www.google.com/search?q='+encodeURIComponent('clima agora');a.innerHTML=WXI.cloud+'<span>Ver clima</span>';a.setAttribute('aria-label',msg||'Ver o clima no navegador');a.hidden=false}
+function wxFallback(msg){wxEmpty('Sem conexão');$('cwx').hidden=true;const a=$('cwxa');a.href='https://www.google.com/search?q='+encodeURIComponent('clima agora');a.innerHTML=WXI.cloud+'<span>Ver clima</span>';a.setAttribute('aria-label',msg||'Ver o clima no navegador');a.hidden=false}
 async function loadWxGeo(force){$('cwxa').hidden=true;let c=null;try{c=JSON.parse(localStorage.getItem('agenda-wxgeo')||'null')}catch(e){}
   if(c){showWx(c);if(!force&&Date.now()-c.t<30*60e3)return}
   if(wxBusy)return;wxBusy=true;
   try{const pos=await getPos();
-    const f=await (await fetch('https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&timezone=auto&latitude='+pos.lat.toFixed(3)+'&longitude='+pos.lon.toFixed(3))).json();
+    const f=await (await fetch('https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto&latitude='+pos.lat.toFixed(3)+'&longitude='+pos.lon.toFixed(3))).json();
     let name='Aqui';try{const g=await (await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt&latitude='+pos.lat+'&longitude='+pos.lon)).json();name=g.city||g.locality||g.principalSubdivision||name}catch(e){}
-    const w={city:'@gps',name,temp:Number(f.current.temperature_2m),code:Number(f.current.weather_code),t:Date.now()};if(!isFinite(w.temp))throw 'fail';
+    const w={city:'@gps',name,temp:Number(f.current.temperature_2m),code:Number(f.current.weather_code),hi:f.daily&&f.daily.temperature_2m_max?Number(f.daily.temperature_2m_max[0]):null,lo:f.daily&&f.daily.temperature_2m_min?Number(f.daily.temperature_2m_min[0]):null,t:Date.now()};if(!isFinite(w.temp))throw 'fail';
     try{localStorage.setItem('agenda-wxgeo',JSON.stringify(w))}catch(e){}showWx(w);$('sGeoS').textContent='Agora em '+name}
   catch(e){if(!c)wxFallback();if(e==='denied'){$('sGeoS').textContent='Permissão negada. Libere a localização no navegador.';if(force)toast('O navegador bloqueou a localização. Libere nas configurações do Safari.')}else if(e==='nogeo'||e==='fail'){if(force)toast('Não deu para pegar a localização ou o clima agora.')}else if(force)toast('O clima não carrega aqui dentro do Claude. Funciona no site publicado (GitHub).')}
   finally{wxBusy=false}}
 $('sGeo').onclick=()=>{const on=!cfg().wxGeo;saveCfg({wxGeo:on});if(on){$('sCity').value='';toast('Buscando sua localização…');setTimeout(()=>loadWx(true),200)}else setTimeout(()=>loadWx(true),200)};
 function geoUI(){const on=!!cfg().wxGeo;$('sGeo').setAttribute('aria-pressed',String(on));$('sGeoT').textContent=on?'✓ Usando minha localização':'Usar minha localização';if(!on)$('sGeoS').textContent='O clima segue onde você estiver';$('sCity').disabled=on;$('sCity').style.opacity=on?.5:1}
-$('cwx').onclick=()=>{if(cfg().wxGeo||cfg().city)loadWx(true);else{saveCfg({wxGeo:true});toast('Buscando sua localização…');setTimeout(()=>loadWx(true),200)}};
+$('wxCard').onclick=e=>{if(e.target.closest('a'))return;$('cwx').onclick(e)};
+$('cwx').onclick=e=>{if(e)e.stopPropagation();if(cfg().wxGeo||cfg().city)loadWx(true);else{saveCfg({wxGeo:true});toast('Buscando sua localização…');setTimeout(()=>loadWx(true),200)}};
 let cityT;$('sCity').addEventListener('input',()=>{clearTimeout(cityT);cityT=setTimeout(()=>{saveCfg({city:$('sCity').value.trim(),wxGeo:false});setTimeout(()=>loadWx(true),300)},900)});
 setInterval(()=>loadWx(false),10*60e3);
 let lastWs=null;
