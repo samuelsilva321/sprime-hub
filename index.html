@@ -671,7 +671,7 @@ html.hasbg[data-lay=barra] header{background:var(--or)}
 .cpv{pointer-events:none}.cpv .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .cpv .wd{min-height:0;padding:6px 0;align-items:center;border-radius:12px;gap:1px}.cpv .wd .dn{font-size:17px}.cpv .wd .dw{font-size:11px}
 .cpv .wd .bars{justify-content:center;padding-top:3px}.cpv .wd .bars i{flex:none;width:6px}
-#newBtn{display:none!important}
+#newBtn{display:none!important}header .hdr-r{display:none!important}
 
 /* ---------- meus cadastros ---------- */
 .cadg{margin-top:14px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
@@ -750,6 +750,7 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 #brandName{overflow:hidden;text-overflow:ellipsis;min-width:0;display:block}
 @media(min-width:701px){header .brand{width:214px;flex:none}}
 @media(max-width:700px){header .brand{flex:1 1 0;min-width:0}}
+@media(min-width:701px){header nav{margin-left:auto!important;margin-right:auto!important}}
 @media(min-width:701px){.card:has(.chip){flex-wrap:wrap}.card:has(.chip) .t{min-width:min(260px,100%)}.card:has(.chip) .acts{margin-left:auto}}
 /* ---------- mascotes ---------- */
 .masc{width:84px;height:84px;flex:none;margin:-8px -4px -8px 0}
@@ -1258,7 +1259,8 @@ const plural=(n,a,b)=>n+' '+(n===1?a:b);
 /* ---------- armazenamento ---------- */
 const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
-addEventListener('resize',()=>fitBrand());
+function centerNav(){const nav=document.querySelector('header nav'),bell=document.getElementById('bellBtn'),br=document.querySelector('header .brand'),g=document.getElementById('gearBtn');if(!nav||!bell||!br)return;bell.style.marginLeft='';if(innerWidth<701)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=bell.getBoundingClientRect().width+g.getBoundingClientRect().width+gap,slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)bell.style.marginLeft=Math.min(want,slack)+'px'}
+addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
 const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
 /* armazenamento local: dados e imagens em chaves separadas, para uma foto grande nunca impedir o cadastro de salvar */
@@ -1642,7 +1644,7 @@ let cityT;$('sCity').addEventListener('input',()=>{clearTimeout(cityT);cityT=set
 setInterval(()=>loadWx(false),10*60e3);
 let lastWs=null;
 function applyCfg(){const c=cfg();if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo'].includes(c.theme)?'dark':'light')}
-  $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setLogo($('brandI'),c);setLogo($('logoPrev'),c);$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
+  $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
   applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();mark('sMasc',MASCS.some(x=>x[0]===c.mascot)?c.mascot:'raposa');if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
@@ -1855,7 +1857,7 @@ function renderGreet(){const c=cfg();if(c.greet===false){$('greet').hidden=true;
 var LAYS=[['padrao','Padrão','O visual de sempre'],['compacto','Compacto','Lista enxuta com faixa de cor'],['bolhas','Bolhas','Fofo, redondo e fundo pastel'],['minimal','Minimalista','Preto e branco, só linhas'],['quadrado','Quadrado','Bordas grossas e sombra dura'],['barra','Aplicativo','Topo colorido e abas embaixo'],['vidro','Vidro','Noite colorida, cartões de vidro'],['elegante','Elegante','Papel creme e letra de revista']];
 const miniHtml=k=>'<span class="mini m-'+k+'"><i></i><b></b><b></b><b></b></span>';
 $('layGrid').innerHTML=LAYS.map(([k,n,d])=>'<button type="button" class="layOpt" data-v="'+k+'">'+miniHtml(k)+'<span>'+n+'<small>'+d+'</small></span></button>').join('');
-function applyLayout(k){document.documentElement.setAttribute('data-lay',k||'padrao');const L=LAYS.find(x=>x[0]===k)||LAYS[0];$('layName').textContent=L[1];$('layMini').className='mini m-'+L[0];
+function applyLayout(k){document.documentElement.setAttribute('data-lay',k||'padrao');setTimeout(()=>{try{centerNav()}catch(e){}},50);const L=LAYS.find(x=>x[0]===k)||LAYS[0];$('layName').textContent=L[1];$('layMini').className='mini m-'+L[0];
   $('layGrid').querySelectorAll('.layOpt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===L[0])))}
 $('layBtn').onclick=()=>{$('setOv').hidden=true;$('layOv').hidden=false};
 $('layClose').onclick=()=>{$('layOv').hidden=true;$('setOv').hidden=false;renderSetTop()};
