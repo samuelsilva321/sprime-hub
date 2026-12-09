@@ -1310,6 +1310,41 @@ html[data-theme=dark] #chatMsgs,html:not([data-theme=light]) #chatMsgs{}
 #chatForm .cicon{width:44px!important;min-width:44px;height:44px;border-radius:50%!important;border:0!important;background:transparent!important;font-size:22px;padding:0}
 #chatSendBtn{width:46px!important;min-width:46px!important;height:46px;border-radius:50%!important;padding:0!important;display:grid;place-items:center;background:#00a884!important;color:#fff!important;border:0!important;box-shadow:0 2px 6px -2px rgba(0,0,0,.3)}
 #chatSendBtn:active{transform:scale(.94)}
+
+#splash{position:fixed;inset:0;z-index:10000;background:#fbfbf8;display:grid;place-items:center;transition:opacity .45s ease,visibility .45s}
+#splash[hidden]{display:none}
+#splash.out{opacity:0;visibility:hidden}
+#splash .spbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+#splash .splogo{overflow:visible}
+#splash .spL{transform-box:fill-box;transform-origin:center;animation:spInL .9s cubic-bezier(.3,1.3,.5,1) .15s both}
+#splash .spR{transform-box:fill-box;transform-origin:center;animation:spInR .9s cubic-bezier(.3,1.3,.5,1) .15s both}
+#splash .splogo{animation:spPop .35s ease 1.0s both}
+#splash .sprip{position:absolute;left:50%;top:57px;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:3px solid #7fdbe4;opacity:0;animation:spRip .9s ease-out 1.0s both}
+#splash .spname{position:relative;overflow:hidden;font:400 34px/1 'Montserrat','Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.5px;color:#111;animation:spUp .5s ease 1.15s both;padding:0 2px}
+#splash .spname b{font-weight:800}#splash .spname span{font-weight:400}
+#splash .spshine{position:absolute;top:-10%;bottom:-10%;left:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-60px) skewX(-20deg);animation:spShine .8s ease 1.6s both}
+#splash .spsub{font:600 10.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#111;letter-spacing:0;opacity:0;animation:spSub .7s ease 1.45s both}
+@keyframes spInL{from{transform:translateX(-140px) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spInR{from{transform:translateX(140px) rotate(25deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spPop{50%{transform:scale(1.08)}}
+@keyframes spRip{0%{opacity:0;transform:scale(.5)}12%{opacity:.8}100%{opacity:0;transform:scale(2.6)}}
+@media(min-width:900px){#splash .splogo{width:240px;height:144px}#splash .sprip{top:72px;width:100px;height:100px;margin:-50px 0 0 -50px}#splash .spname{font-size:42px}#splash .spsub{font-size:12px}}
+@keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes spShine{to{transform:translateX(260px) skewX(-20deg)}}
+@keyframes spSub{to{opacity:1;letter-spacing:5px}}
+@media(max-width:500px){#splash .splogo{width:150px;height:90px}#splash .sprip{top:45px}#splash .spname{font-size:28px}#splash .spsub{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+#splash .spfill{display:none}
+#splash.zoom .spfill{display:block;position:absolute;inset:0;background:#7fdbe4;clip-path:circle(0% at 50% 45%);animation:spFill .8s cubic-bezier(.6,0,.4,1) 1.25s both}
+#splash.zoom .spbox{animation:spZoom 1.1s cubic-bezier(.16,.9,.3,1) .1s both}
+#splash.zoom :is(.spL,.spR,.splogo,.sprip,.spname,.spshine){animation:none}
+#splash.zoom .sprip{display:none}
+#splash.zoom .spname{opacity:1}
+#splash.zoom .spsub{animation:spSub .6s ease .7s both}
+#splash.zoom .spshine{animation:spShine .8s ease 1.4s both}
+@keyframes spZoom{from{transform:scale(3.2);opacity:0;filter:blur(6px)}60%{filter:blur(0)}to{transform:scale(1);opacity:1;filter:none}}
+@keyframes spFill{to{clip-path:circle(150% at 50% 45%)}}
 </style>
 </head>
 <body>
@@ -1790,6 +1825,10 @@ html[data-theme=dark] #chatMsgs,html:not([data-theme=light]) #chatMsgs{}
     <label class="cpick"><input type="color" id="sColorFree" value="#ff6a00"><span>Escolher outra cor</span></label>
     <div class="flabel">Tamanho da letra</div>
     <div class="segs" id="sFsize"><button type="button" data-v="p">Menor</button><button type="button" data-v="n">Normal</button><button type="button" data-v="g">Maior</button></div>
+    <div class="flabel">Animação de entrada</div>
+    <div class="segs yn" id="sSplash"><button type="button" data-v="true">Ligada</button><button type="button" data-v="false">Desligada</button></div>
+    <div class="segs" id="sSplashSty" style="margin-top:6px"><button type="button" data-v="encaixe">🧩 Peças se encaixando</button><button type="button" data-v="zoom">🔍 Zoom e cor</button></div>
+    <button type="button" class="ghost" id="sSplashTest" style="margin-top:6px;border:1px dashed var(--line);border-radius:12px">Ver a animação</button>
     <div class="flabel" style="margin-top:20px">Estilos</div>
     <div class="flabel" style="font-size:13px">Tema</div>
     <button type="button" class="layBtn" id="temaBtn"><span class="pv tpv" id="temaPv"><i></i><i></i><i class="acc"></i></span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="temaName">Automático</span><span class="mute" style="font-size:13px;font-weight:600">Toque para escolher o tema</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
@@ -1858,6 +1897,18 @@ html[data-theme=dark] #chatMsgs,html:not([data-theme=light]) #chatMsgs{}
 
     </div></details>
     <div class="sfoot">Sprime Hub · versão 2.1 · <a href="https://sprimehub.com.br" target="_blank" rel="noopener" style="color:inherit">sprimehub.com.br</a><br>Tudo salvo automaticamente.</div>
+  </div>
+</div>
+<div id="splash" hidden aria-hidden="true">
+  <div class="spfill"></div>
+  <div class="spbox">
+    <div class="sprip"></div>
+    <svg class="splogo" viewBox="-12 -12 124 74" width="190" height="114">
+      <g class="spL"><path d="M0 0H18A7 7 0 1 1 32 0H50V18A7 7 0 1 1 50 32V50H32A7 7 0 1 1 18 50H0V32A7 7 0 1 1 0 18Z" fill="#f4f1e6" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g>
+      <g class="spR"><path d="M50 0H68A7 7 0 1 0 82 0H100V18A7 7 0 1 0 100 32V50H82A7 7 0 1 0 68 50H50V32A7 7 0 1 0 50 18Z" fill="#7fdbe4" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g>
+    </svg>
+    <div class="spname"><b>SPRIME</b><span>HUB</span><i class="spshine"></i></div>
+    <div class="spsub">POR SOLIS PRIME</div>
   </div>
 </div>
 <div id="lockScr" hidden>
@@ -2326,7 +2377,7 @@ let lastWs=null;
 function applyCfg(){const c=cfg();{const wk2=(c.wxGeo?'geo':'')+'|'+(c.city||'').trim();if(c.wxGeo)wxRemember(true);if(window.__wxKey!==undefined&&window.__wxKey!==wk2)setTimeout(()=>loadWx(false),50);window.__wxKey=wk2}if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo','lgnoite','lgaurora'].includes(c.theme)?'dark':'light')}
   $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);try{applyIconCfg(c)}catch(e){}$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
-  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sSty',c.setSty||'classico');r.dataset.sty=c.setSty||'classico';mark('sLunch',c.lunchOn!==false);$('sLunchMore').hidden=c.lunchOn===false;mark('sLunchB',c.lunchB??10);mark('sLunchD',c.lunchD||'uteis');if(document.activeElement!==$('sLunchT'))$('sLunchT').value=c.lunchT||'12:00';mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
+  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);{try{if(c.splash===false)localStorage.setItem('sprime-splash-off','1');else if(c.splash===true)localStorage.removeItem('sprime-splash-off')}catch(e){}const so=!splashOff();mark('sSplash',so);try{if(c.splashSty)localStorage.setItem('sprime-splash-sty',c.splashSty)}catch(e){}mark('sSplashSty',(()=>{try{return localStorage.getItem('sprime-splash-sty')||'encaixe'}catch(e){return 'encaixe'}})());try{if(c.splash===false)localStorage.setItem('sprime-splash-off','1');else if(c.splash===true)localStorage.removeItem('sprime-splash-off')}catch(e){}}mark('sSty',c.setSty||'classico');r.dataset.sty=c.setSty||'classico';mark('sLunch',c.lunchOn!==false);$('sLunchMore').hidden=c.lunchOn===false;mark('sLunchB',c.lunchB??10);mark('sLunchD',c.lunchD||'uteis');if(document.activeElement!==$('sLunchT'))$('sLunchT').value=c.lunchT||'12:00';mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
 function saveCfg(p){const c=Object.assign(cfg(),p);put(Object.assign({id:'s-config',kind:'s'},c))}
 $('gearBtn').onclick=()=>{try{const st=($('status')&&$('status').textContent)||'';$('sAcct').textContent=/nuvem/i.test(st)?st.replace(/^☁\s*/,''):'Seus dados ficam salvos na nuvem, na sua conta.'}catch(e){}applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
@@ -2737,6 +2788,18 @@ $('mcSave').onclick=()=>{const m=Object.assign({},mcCur,{n:($('mcName').value||'
 $('mcDel').onclick=()=>{const id=mcCur.id;if(!confirm('Apagar este mascote?'))return;const my=(cfg().myMasc||[]).filter(x=>x.id!==id);const p={myMasc:my};if(cfg().mascot===id)p.mascot='raposa';saveCfg(p);renderMascList();mcOpen()};
 $('mcQuick').onclick=()=>mcOpen();
 
+/* ---------- animação de entrada ---------- */
+function splashOff(){try{return localStorage.getItem('sprime-splash-off')==='1'}catch(e){return false}}
+let splashT=null;
+function splashPlay(force){if(!force&&splashOff())return;const el=$('splash');if(!el)return;clearTimeout(splashT);
+  el.classList.remove('out');el.hidden=false;let sty='encaixe';try{sty=localStorage.getItem('sprime-splash-sty')||'encaixe'}catch(e){}el.classList.toggle('zoom',sty==='zoom');const c=el.cloneNode(true);el.replaceWith(c);c.onclick=splashEnd;
+  splashT=setTimeout(splashEnd,2700)}
+function splashEnd(){const el=$('splash');if(!el||el.hidden)return;clearTimeout(splashT);el.classList.add('out');setTimeout(()=>{el.hidden=true;el.classList.remove('out')},460)}
+function splashOnLogin(){try{if(window.__justLogin||!sessionStorage.getItem('sprime-splash')){sessionStorage.setItem('sprime-splash','1');window.__justLogin=false;splashPlay()}}catch(e){splashPlay()}}
+$('sSplash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.dataset.v==='true';try{on?localStorage.removeItem('sprime-splash-off'):localStorage.setItem('sprime-splash-off','1')}catch(x){}saveCfg({splash:on})});
+$('sSplashSty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('sprime-splash-sty',b.dataset.v)}catch(x){}saveCfg({splashSty:b.dataset.v});$('setOv').hidden=true;splashPlay(true)});
+$('sSplashTest').onclick=()=>{$('setOv').hidden=true;splashPlay(true)};
+
 /* ---------- lembrete de almoço ---------- */
 let lunchSnooze=0;
 function lunchDayOk(c,d){const w=d.getDay(),k=c.lunchD||'uteis';return k==='todos'||(k==='sab'?w!==0:w>=1&&w<=5)}
@@ -2830,7 +2893,7 @@ async function initFirebase(cfg){
   try{const arr=JSON.parse(localStorage.getItem(LS)||'[]');localStash=arr.filter(o=>o&&o.id&&o.kind)}catch(e){localStash=[]}
   U.onAuthStateChanged(auth,u=>{fbUser=u;if(fbUnsub){fbUnsub();fbUnsub=null}
     if(!u){presStop();mode='fb-out';items.clear();render();$('login').hidden=false;status('Entre na sua conta para ver seus dados.');return}
-    $('login').hidden=true;mode='db';setTimeout(presStart,0);
+    $('login').hidden=true;mode='db';setTimeout(presStart,0);try{splashOnLogin()}catch(e){}
     const nm=(u.displayName||u.email||'').trim().split(/[\s@]+/)[0]||'';viewerName=nm?nm[0].toUpperCase()+nm.slice(1):'';
     const cref=F.collection(fdb,'users',u.uid,'items');
     col={doc:id=>({set:b=>F.setDoc(F.doc(cref,id),JSON.parse(JSON.stringify(b))),delete:()=>F.deleteDoc(F.doc(cref,id))})};
@@ -2969,7 +3032,7 @@ function lgErr(m){$('lgErr').textContent=m;$('lgErr').hidden=false}
 $('lgToggle').onclick=()=>{lgMode=lgMode==='in'?'up':'in';lgUI()};
 $('lgForm').addEventListener('submit',async e=>{e.preventDefault();if(!fb)return;const em=$('lgEmail').value.trim(),pw=$('lgPass').value;if(!em)return lgErr('Digite seu e-mail.');if(pw.length<6)return lgErr('A senha precisa ter pelo menos 6 caracteres.');
   $('lgSubmit').disabled=true;try{if(lgMode==='in')await fb.U.signInWithEmailAndPassword(fb.auth,em,pw);else await fb.U.createUserWithEmailAndPassword(fb.auth,em,pw)}catch(err){lgErr(fbMsg(err))}finally{$('lgSubmit').disabled=false}});
-$('lgGoogle').onclick=async()=>{if(!fb)return;try{await fb.U.signInWithPopup(fb.auth,new fb.U.GoogleAuthProvider())}catch(err){if(err&&err.code==='auth/popup-blocked'){try{await fb.U.signInWithRedirect(fb.auth,new fb.U.GoogleAuthProvider())}catch(e2){lgErr(fbMsg(e2))}}else lgErr(fbMsg(err))}};
+$('lgGoogle').onclick=async()=>{window.__justLogin=true;if(!fb)return;try{await fb.U.signInWithPopup(fb.auth,new fb.U.GoogleAuthProvider())}catch(err){if(err&&err.code==='auth/popup-blocked'){try{await fb.U.signInWithRedirect(fb.auth,new fb.U.GoogleAuthProvider())}catch(e2){lgErr(fbMsg(e2))}}else lgErr(fbMsg(err))}};
 $('lgForgot').onclick=async()=>{if(!fb)return;const em=$('lgEmail').value.trim();if(!em)return lgErr('Digite seu e-mail acima e toque de novo em "Esqueci a senha".');try{await fb.U.sendPasswordResetEmail(fb.auth,em);toast('Enviamos um link para '+em+' criar uma nova senha.')}catch(err){lgErr(fbMsg(err))}};
 $('fbOut').onclick=async()=>{if(fb){presBeat(false);await fb.U.signOut(fb.auth);$('cloudOv').hidden=true;toast('Você saiu da conta.')}};
 $('fbMigBtn').onclick=async()=>{const arr=(localStash||[]).filter(o=>!items.has(o.id));let n=0;for(const o of arr){if(o.id==='s-config')continue;await put(o);n++}try{localStorage.removeItem(LS)}catch(e){}localStash=[];cloudUI();toast('✓ '+plural(n,'cadastro enviado','cadastros enviados')+' para a sua conta.')};
