@@ -1116,6 +1116,22 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 .gdood .wnd{stroke-dasharray:60;animation:dwnd 2.8s ease-in-out infinite}.gdood .wnd.d2{animation-delay:.6s}
 @keyframes dwnd{0%{stroke-dashoffset:60;opacity:0}30%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-60;opacity:0}}
 @media(prefers-reduced-motion:reduce){.gdood :is(.dft,.drp,.bolt,.fogl,.wnd){animation:none;opacity:1}}
+
+.dgwrap{display:flex;flex-direction:column;gap:6px}
+.dgt{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;opacity:.55;margin:6px 2px 0}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dgrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:9px 4px 8px;min-height:74px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);font-size:12px;font-weight:700;line-height:1.15;text-align:center;transition:border-color .15s,transform .15s}
+.dgrid button:hover{transform:translateY(-1px)}
+.dgrid button[aria-pressed=true]{border-color:var(--or);background:var(--orS);color:var(--orInk)}
+.dgrid .dpv{height:28px;display:flex;align-items:center;justify-content:center;opacity:1}
+.dgrid .dpv svg{height:28px;width:auto}
+.dgrid .dnone{font-size:20px;opacity:.5;line-height:28px}
+.dgrid .dlb{display:flex;flex-direction:column;gap:1px}.dgrid .dlb small{font-size:9.5px;font-weight:600;opacity:.6}
+#setOv>.sheet{border-radius:30px!important}
+#setOv .sgrp{border-radius:22px}
+#setOv .segs button{border-radius:99px}
+@media(max-width:600px){#setOv>.sheet{border-radius:30px 30px 0 0!important}}
+.dgrid .dpv *{animation:none!important;opacity:1}
 </style>
 </head>
 <body>
@@ -1567,7 +1583,7 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
     <div class="flabel" style="margin-top:0">Saudação na Agenda</div>
     <div class="segs yn" id="sGreet"><button type="button" data-v="true">Mostrar</button><button type="button" data-v="false">Esconder</button></div>
     <div class="flabel">Desenho ao lado da saudação</div>
-    <div class="segs" id="sDood"></div>
+    <div id="sDood" class="dgwrap"></div>
     <div class="flabel">Mascote</div>
     <div class="mascGrid" id="sMasc"></div>
     <div class="flabel">Botão 🎨 Mascote na Agenda</div>
@@ -2077,7 +2093,7 @@ const WXI={sun:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 const wxDesc=c=>c===0?['sun','Céu limpo']:c<=2?['sun','Poucas nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud','Neblina']:(c<=67||(c>=80&&c<=82))?['rain','Chuva']:c<=77?['cloud','Neve']:['storm','Tempestade'];
 let wxBusy=false;
 function wxEmpty(d){$('wxCard').classList.add('empty');$('wxIc').innerHTML=WXI.cloud.replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent='--°';$('wxD').textContent=d||'Clima';$('wxP').textContent=''}
-function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);window.__wxCode=Number(w.code);try{renderDood()}catch(e){}$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(String(w.name||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,''));$('wxCard').title=txt+' em '+w.name+' · toque para atualizar';el.hidden=true}
+function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);const wcChg=window.__wxCode!==Number(w.code);window.__wxCode=Number(w.code);try{renderDood();if(wcChg)renderDoodGrid()}catch(e){}$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(String(w.name||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,''));$('wxCard').title=txt+' em '+w.name+' · toque para atualizar';el.hidden=true}
 const wxGeoOn=()=>{const c=cfg();if(c.wxGeo)return true;if(c.city&&c.city.trim())return false;try{return localStorage.getItem('sprime-wxgeo-on')==='1'}catch(e){return false}};
 function wxRemember(on){try{on?localStorage.setItem('sprime-wxgeo-on','1'):localStorage.removeItem('sprime-wxgeo-on')}catch(e){}}
 async function loadWx(force){if(wxGeoOn())return loadWxGeo(force);const city=cfg().city.trim();const el=$('cwx');$('cwxa').hidden=true;
@@ -2340,7 +2356,9 @@ function doodWx(h){const c=window.__wxCode;if(c==null||!isFinite(c))return null;
 window.__dood=k=>doodSvg(k);window.__doods=()=>DOODS.map(x=>x[0]);
 function doodFor(k,h){if(k==='nenhum')return '';if(!k||k==='auto')k=doodWx(h)||'hora';if(k==='hora')k=h>=5&&h<12?'sol':h>=12&&h<18?'planeta':'lua';return doodSvg(k)}
 function renderDood(){const c=cfg(),el=$('greetD');if(!el)return;const h=new Date().getHours(),k=c.doodle||'auto',key=k+(k==='auto'||k==='hora'?h+'|'+(k==='auto'?window.__wxCode:''):'');if(el.dataset.k===key)return;el.dataset.k=key;el.innerHTML=doodFor(k,h)}
-$('sDood').innerHTML=DOODS.map(([v,l])=>'<button type="button" data-v="'+v+'">'+l+'</button>').join('');
+const DOOD_GRP=[['Automático',['auto','hora','nenhum']],['Clima',['sol','solnuvem','nuvem','chuva','garoa','tempestade','neblina','vento','arcoiris']],['Céu e noite',['lua','luanuvem','estrelas','planeta','cometa','constelacao']]];
+function renderDoodGrid(){const L=Object.fromEntries(DOODS),h=new Date().getHours();$('sDood').innerHTML=DOOD_GRP.map(([t,ks])=>'<div class="dgt">'+t+'</div><div class="dgrid">'+ks.map(v=>'<button type="button" data-v="'+v+'"><span class="dpv gdood" aria-hidden="true">'+(v==='nenhum'?'<span class="dnone">∅</span>':doodFor(v,h))+'</span><span class="dlb">'+String(L[v]).replace(/^🌦️ /,'').replace(' (clima)','')+(v==='auto'?'<small>muda com o clima</small>':v==='hora'?'<small>sol, planeta ou lua</small>':'')+'</span></button>').join('')+'</div>').join('');try{const k=cfg().doodle||'auto';$('sDood').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)))}catch(e){}}
+renderDoodGrid();
 $('sDood').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({doodle:b.dataset.v})});
 $('sMcBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({mcBtn:b.dataset.v==='true'})});
 $('sGreet').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({greet:b.dataset.v==='true'})});
