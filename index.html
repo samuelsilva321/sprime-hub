@@ -990,6 +990,18 @@ html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset]
 html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta]) .sheet :is(input,textarea)::placeholder{color:#8a8e99!important}
 html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta]) .sheet :is(label,.flabel,h2){color:#1d1f27!important}
 #ctrActs[hidden],#ctrAtt[hidden]{display:none!important}
+
+@media(min-width:701px){
+html #evForm :is(#fCm,#fCa,#ctrAtt) :is(label,.flabel){font-size:12px!important;margin:6px 0 2px!important}
+html #evForm :is(#fCm,#fCa) :is(input:not([type=checkbox]),select){min-height:32px!important;height:32px!important;padding:4px 10px!important;font-size:13.5px!important}
+html #evForm :is(#fCm,#fCa) textarea{min-height:46px!important;height:52px!important;font-size:13.5px!important;padding:6px 10px!important}
+html #evForm :is(#fCm,#fCa) .segs button{min-height:28px!important;padding:0 10px!important;font-size:12.5px!important}
+html #evForm :is(#fCm,#fCa) .hint{font-size:11px;margin-top:1px}
+html #evForm #ctrAtt .svpdf .btnlike{min-height:32px!important;font-size:13px!important}
+html #evForm #caPrev .prow,html #evForm #caPrev input{min-height:30px!important;height:30px!important}
+html #evForm:has(#fCm:not([hidden])),html #evForm:has(#fCa:not([hidden])){width:min(540px,100%)!important;padding:14px 18px!important}
+html #evForm:has(#fCm:not([hidden])) .mseg button,html #evForm:has(#fCa:not([hidden])) .mseg button{min-height:32px!important}
+html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hidden])) .acts button{min-height:38px!important}}
 </style>
 </head>
 <body>
