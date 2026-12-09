@@ -980,6 +980,16 @@ html .overlay .sheet .ghost{min-height:36px}
 html .overlay .sheet .hint{font-size:12px}
 html #evForm #prStep{transform:none;margin-bottom:0}
 html .overlay .sheet .svpdf .btnlike{min-height:38px!important;font-size:14px!important}}
+
+.frow2{display:block}
+@media(min-width:701px){html #evForm.sheet{width:min(600px,100%)!important}
+html #evForm .frow2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+html #evForm .frow2 .fcell{min-width:0}html #evForm .frow2 textarea{height:76px}}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta]) .sheet{background:#fbfbfd!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta]) .sheet :is(input:not([type=checkbox]),select,textarea){background:#fff!important;border:1px solid #d5d7de!important;color:#1d1f27!important}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta]) .sheet :is(input,textarea)::placeholder{color:#8a8e99!important}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta]) .sheet :is(label,.flabel,h2){color:#1d1f27!important}
+#ctrActs[hidden],#ctrAtt[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2300,6 +2310,13 @@ function blkWatchAdm(){if(blkUnsubAdm)return;try{blkUnsubAdm=fb.F.onSnapshot(fb.
 async function blkSet1(uid,on,p){const nm=p.name||p.email||'a pessoa';try{const ref=fb.F.doc(fb.fdb,'blocked',uid);if(on)await fb.F.setDoc(ref,{name:p.name||'',email:p.email||'',when:fb.F.serverTimestamp()});else await fb.F.deleteDoc(ref);toast(on?'Acesso de '+nm+' bloqueado.':'Acesso de '+nm+' liberado.')}catch(e){toast(e&&e.code==='permission-denied'?'O Firebase não deixou. Falta atualizar as Regras do Firestore.':'Não deu para salvar. Tente de novo.')}}
 $('onList').addEventListener('click',e=>{const b=e.target.closest('[data-blk]');if(!b)return;const uid=b.dataset.blk,p=presList.find(x=>x.id===uid)||{};if(blkSet.has(uid)){blkSet1(uid,false,p);return}if(blkSure!==uid){blkSure=uid;presRender();setTimeout(()=>{if(blkSure===uid){blkSure=null;presRender()}},4000);return}blkSure=null;blkSet1(uid,true,p)});
 $('blkOut').onclick=async()=>{try{await fb.U.signOut(fb.auth)}catch(e){}$('blkOv').hidden=true};
+/* formulários em duas colunas no computador (ficam mais baixos, sem precisar rolar) */
+(function(){const cell=(id,extra)=>{const el=document.getElementById(id);if(!el)return null;const lb=document.querySelector('label[for="'+id+'"]')||(el.getAttribute('aria-labelledby')&&document.getElementById(el.getAttribute('aria-labelledby')));const d=document.createElement('div');d.className='fcell';el.parentNode.insertBefore(d,lb||el);if(lb)d.appendChild(lb);d.appendChild(el);let n=d.nextElementSibling;if(extra&&n&&n.classList.contains('hint')){d.appendChild(n)}return d};
+  const row=(a,b,ea,eb)=>{const A=cell(a,ea),B=cell(b,eb);if(!A||!B)return;const r=document.createElement('div');r.className='frow2';A.parentNode.insertBefore(r,A);r.appendChild(A);r.appendChild(B)};
+  row('cmCpf','cmContact');row('cmEmail','cmPhone');row('cmValue','cmMethod');row('cmServ','cmNotes',true,false);
+  row('caServ','caTotal');row('caParc','caMethod',true,false);
+  row('prCompany','prValue');row('prPd','prStart');
+})();
 /* ---------- gerentes (quem pode bloquear) e conversas ---------- */
 const OWNER_UID='LXKrbgIMYiTot3Q6lLEJWyysM343';
 let admSet=new Set(),admUnsub=null,thrUnsub=null,threads=[],chatWith=null,chatUnsub=null,chatMsgsL=[],thrSeen={};
