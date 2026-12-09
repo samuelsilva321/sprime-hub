@@ -938,6 +938,48 @@ html #evForm .mseg{margin:8px 0 2px;padding:3px;border-radius:13px}html #evForm 
 html #evForm .segs button{min-height:32px!important;padding:0 11px!important;font-size:13px!important}
 html #evForm .acts{margin-top:12px}html #evForm .acts button{min-height:40px}
 html #evForm .svpdf .btnlike{min-height:34px;font-size:13px}}
+
+#cloudDot{position:absolute;display:block;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#16a34a;border:2px solid var(--bg);box-sizing:border-box}#cloudDot.off{background:#f59e0b}
+@media(min-width:701px){html #evForm.sheet{width:min(380px,100%);padding:14px 16px}
+html #evForm label,html #evForm .flabel{font-size:12px!important;margin:6px 0 2px!important}
+html #evForm :is(input:not([type=checkbox]),select){min-height:32px!important;height:32px;padding:4px 10px!important;font-size:13.5px!important}
+html #evForm textarea{min-height:48px!important;height:52px;font-size:13.5px!important}
+html #evForm .mseg button{min-height:30px;font-size:12.5px}html #evForm .segs button{min-height:28px!important;font-size:12.5px!important}
+html #evForm h2{font-size:16px!important}html #evForm .acts button{min-height:36px}html #evForm .pprev,html #evForm .caprev{font-size:12.5px}
+html #evForm #prStep{transform:scale(.88);transform-origin:left top;margin-bottom:-8px}}
+/* campos bem visíveis nos layouts transparentes */
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta],[data-lay=vidro]) .sheet :is(input:not([type=checkbox]),select,textarea){background:#fff!important;border:1px solid rgba(20,20,40,.18)!important;color:#1d1f27!important}
+html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset],[data-lay=floresta]) .sheet{background:rgba(250,250,252,.94)!important}
+html[data-lay=obsidiana] .sheet :is(input:not([type=checkbox]),select,textarea){background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important}
+
+/* mesmo tamanho compacto em todas as janelas (computador) */
+@media(min-width:701px){
+html .overlay:not(#evOv):not(#chatOv):not(#setOv):not(#layOv):not(#temaOv):not(#clkOv):not(#calOv) .sheet{width:min(380px,100%);padding:14px 16px}
+html .overlay .sheet h2{font-size:16px!important}
+html .overlay .sheet :is(label,.flabel){font-size:12px!important;margin:6px 0 2px!important}
+html .overlay .sheet :is(input:not([type=checkbox]):not([type=file]),select){min-height:32px!important;height:32px;padding:4px 10px!important;font-size:13.5px!important;border-radius:10px!important}
+html .overlay .sheet textarea{min-height:48px!important;font-size:13.5px!important;padding:6px 10px!important;border-radius:10px!important}
+html .overlay .sheet .segs button{min-height:28px!important;padding:0 11px!important;font-size:12.5px!important}
+html .overlay .sheet .acts button,html .overlay .sheet button.pri{min-height:36px}
+html .overlay .sheet .ghost{min-height:32px}
+html .overlay .sheet .hint{font-size:11.5px}html .overlay .sheet .svpdf .btnlike{min-height:34px!important;font-size:13px!important;padding:0 14px!important}
+html #setOv .sheet,html #layOv .sheet,html #temaOv .sheet,html #clkOv .sheet,html #calOv .sheet{width:min(400px,100%);padding:16px}}
+
+/* tamanho médio (ajuste final) */
+@media(min-width:701px){
+html .overlay:not(#chatOv):not(#setOv):not(#layOv):not(#temaOv):not(#clkOv):not(#calOv) .sheet{width:min(430px,100%)!important;padding:18px 20px!important}
+html #setOv .sheet,html #layOv .sheet,html #temaOv .sheet,html #clkOv .sheet,html #calOv .sheet{width:min(440px,100%)!important;padding:18px!important}
+html .overlay .sheet h2{font-size:18px!important}
+html .overlay .sheet :is(label,.flabel){font-size:13px!important;margin:9px 0 4px!important}
+html .overlay .sheet :is(input:not([type=checkbox]):not([type=file]),select){min-height:38px!important;height:38px!important;padding:6px 12px!important;font-size:14.5px!important}
+html .overlay .sheet textarea{min-height:60px!important;height:64px;font-size:14.5px!important;padding:8px 12px!important}
+html .overlay .sheet .segs button{min-height:34px!important;padding:0 13px!important;font-size:13.5px!important}
+html .overlay .sheet .mseg button{min-height:36px!important;font-size:13.5px!important}
+html .overlay .sheet .acts button,html .overlay .sheet button.pri{min-height:42px!important;font-size:15px}
+html .overlay .sheet .ghost{min-height:36px}
+html .overlay .sheet .hint{font-size:12px}
+html #evForm #prStep{transform:none;margin-bottom:0}
+html .overlay .sheet .svpdf .btnlike{min-height:38px!important;font-size:14px!important}}
 </style>
 </head>
 <body>
@@ -2116,7 +2158,7 @@ $('layClose').onclick=()=>{$('layOv').hidden=true;$('setOv').hidden=false;render
 $('layOv').addEventListener('click',e=>{if(e.target.id==='layOv'){$('layOv').hidden=true;return}const b=e.target.closest('.layOpt');if(b){applyLayout(b.dataset.v);saveCfg({layout:b.dataset.v})}});
 
 /* ---------- mascotes (desenhos originais) ---------- */
-var MASCS=[['raposa','Spri','raposa'],['coruja','Nina','coruja'],['gato','Tito','gato'],['robo','Bit','robô'],['polvo','Polvi','polvo'],['abelha','Mel','abelha'],['cachorro','Totó','cachorro'],['panda','Bambu','panda'],['sapo','Pulo','sapo'],['pinguim','Gelo','pinguim'],['coelho','Pipoca','coelho'],['urso','Fofo','urso'],['nenhum','Nenhum','']];
+var MASCS=[['raposa','Spri','raposa'],['coruja','Nina','coruja'],['gato','Tito','gato'],['robo','Bit','robô'],['polvo','Polvi','polvo'],['abelha','Mel','abelha'],['cachorro','Totó','cachorro'],['panda','Bambu','panda'],['sapo','Pulo','sapo'],['pinguim','Gelo','pinguim'],['coelho','Pipoca','coelho'],['urso','Fofo','urso'],['leao','Leo','leão'],['dino','Rex','dinossauro'],['unicornio','Lumi','unicórnio'],['baleia','Azul','baleia'],['tartaruga','Tuga','tartaruga'],['preguica','Zen','preguiça'],['joaninha','Pinta','joaninha'],['hamster','Bolinha','hamster'],['nenhum','Nenhum','']];
 function mascSvg(k,mood){const A=k==='raposa'?'#f07a1a':'#f5a524',K='#1a1714',W='#fff',sad=mood==='sad';
   const eyes=(y,dx,r)=>'<g class="eye"><circle cx="'+(50-dx)+'" cy="'+y+'" r="'+r+'" fill="'+K+'"/><circle cx="'+(50-dx+r*.35)+'" cy="'+(y-r*.35)+'" r="'+(r*.35)+'" fill="'+W+'"/></g><g class="eye"><circle cx="'+(50+dx)+'" cy="'+y+'" r="'+r+'" fill="'+K+'"/><circle cx="'+(50+dx+r*.35)+'" cy="'+(y-r*.35)+'" r="'+(r*.35)+'" fill="'+W+'"/></g>';
   const mouth=(y,w)=>sad?'<path d="M'+(50-w)+' '+(y+3)+' Q50 '+(y-3)+' '+(50+w)+' '+(y+3)+'" fill="none" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round"/>':'<path d="M'+(50-w)+' '+y+' Q50 '+(y+7)+' '+(50+w)+' '+y+'" fill="none" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round"/>';
@@ -2135,6 +2177,14 @@ function mascSvg(k,mood){const A=k==='raposa'?'#f07a1a':'#f5a524',K='#1a1714',W=
   else if(k==='pinguim')b='<ellipse cx="50" cy="56" rx="28" ry="34" fill="#263238"/><ellipse cx="50" cy="62" rx="19" ry="25" fill="'+W+'"/><ellipse cx="24" cy="62" rx="6" ry="14" fill="#263238" transform="rotate(20 24 62)"/><ellipse cx="76" cy="62" rx="6" ry="14" fill="#263238" transform="rotate(-20 76 62)"/>'+eyes(46,9,4.2)+'<path d="M44 54 L56 54 L50 61Z" fill="#ffa726"/>'+cheeks(56)+'<ellipse cx="40" cy="90" rx="7" ry="3" fill="#ffa726"/><ellipse cx="60" cy="90" rx="7" ry="3" fill="#ffa726"/>'+(sad?'<path d="M37 38 l8 3M63 38 l-8 3" stroke="'+W+'" stroke-width="2" stroke-linecap="round"/>':'');
   else if(k==='coelho')b='<ellipse cx="38" cy="22" rx="7" ry="20" fill="#f1f1f1" stroke="#ddd" stroke-width="1.5"/><ellipse cx="62" cy="22" rx="7" ry="20" fill="#f1f1f1" stroke="#ddd" stroke-width="1.5"/><ellipse cx="38" cy="22" rx="3.5" ry="14" fill="#ffb3c1"/><ellipse cx="62" cy="22" rx="3.5" ry="14" fill="#ffb3c1"/><ellipse cx="50" cy="60" rx="28" ry="26" fill="#f7f7f7" stroke="#e0e0e0" stroke-width="1.5"/>'+eyes(56,11,4.6)+cheeks(66)+'<path d="M47 64 L53 64 L50 67Z" fill="#ff8fa3"/>'+mouth(71,4)+'<rect x="47" y="71" width="6" height="5" rx="1" fill="'+W+'" stroke="#ddd" stroke-width="1"/>'+brow(47);
   else if(k==='urso')b='<circle cx="27" cy="32" r="11" fill="#9c6b45"/><circle cx="73" cy="32" r="11" fill="#9c6b45"/><circle cx="27" cy="32" r="5.5" fill="#d9a77a"/><circle cx="73" cy="32" r="5.5" fill="#d9a77a"/><ellipse cx="50" cy="57" rx="30" ry="28" fill="#9c6b45"/><ellipse cx="50" cy="68" rx="14" ry="11" fill="#d9a77a"/>'+eyes(52,12,4.6)+'<ellipse cx="50" cy="63" rx="5" ry="3.6" fill="'+K+'"/>'+mouth(70,5)+cheeks(62)+brow(43);
+  else if(k==='leao')b='<circle cx="50" cy="56" r="38" fill="#c9782e"/>'+[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const t=a*Math.PI/180;return '<circle cx="'+(50+33*Math.cos(t)).toFixed(1)+'" cy="'+(56+33*Math.sin(t)).toFixed(1)+'" r="10" fill="#b8641f"/>'}).join('')+'<circle cx="30" cy="34" r="7" fill="#f2c27b"/><circle cx="70" cy="34" r="7" fill="#f2c27b"/><circle cx="50" cy="57" r="26" fill="#f2c27b"/><ellipse cx="50" cy="68" rx="12" ry="9" fill="#fde6bf"/>'+eyes(52,10,4.4)+'<path d="M45 62 h10 l-5 5z" fill="#7a3e16"/>'+mouth(70,5)+cheeks(62)+brow(44);
+  else if(k==='dino')b='<path d="M36 24 l5 -9 l5 9z M48 20 l5 -9 l5 9z M60 24 l5 -9 l5 9z" fill="#2e9d6a"/><ellipse cx="50" cy="56" rx="31" ry="30" fill="#4cc38a"/><ellipse cx="50" cy="69" rx="20" ry="13" fill="#bdf0d4"/>'+eyes(49,12,4.8)+'<circle cx="44" cy="63" r="1.6" fill="'+K+'"/><circle cx="56" cy="63" r="1.6" fill="'+K+'"/>'+mouth(71,7)+'<path d="M44 74 l2 4 l2 -4 M52 74 l2 4 l2 -4" fill="'+W+'"/>'+cheeks(60)+brow(41);
+  else if(k==='unicornio')b='<path d="M50 4 L56 30 L44 30Z" fill="#ffd54f"/><path d="M47 12 L54 14 M46 19 L55 21 M45 25 L56 27" stroke="#f0a500" stroke-width="1.4"/><path d="M26 34 L30 18 L40 30Z M74 34 L70 18 L60 30Z" fill="#f4f4f8"/><path d="M24 38 C14 50 18 68 26 74 C22 60 26 48 34 40Z" fill="#ff9ecd"/><path d="M30 34 C22 44 22 56 28 64 C28 52 32 44 38 38Z" fill="#9ad7ff"/><ellipse cx="52" cy="58" rx="28" ry="28" fill="#f7f7fb" stroke="#e3e3ee" stroke-width="1.5"/><ellipse cx="54" cy="71" rx="15" ry="10" fill="#ffd9ec"/>'+eyes(52,11,4.4)+'<circle cx="49" cy="71" r="1.5" fill="#c0569a"/><circle cx="59" cy="71" r="1.5" fill="#c0569a"/>'+mouth(76,4)+cheeks(62)+brow(44);
+  else if(k==='baleia')b='<path d="M78 36 q10 -12 16 -4 q-6 2 -8 8 q8 -2 8 6 q-10 2 -16 -4z" fill="#3b82f6"/><path d="M48 18 q-4 -8 0 -12 M48 18 q4 -8 10 -10" stroke="#93c5fd" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="48" cy="58" rx="36" ry="28" fill="#3b82f6"/><path d="M14 64 Q48 92 84 62 Q70 80 48 82 Q26 82 14 64Z" fill="#dbeafe"/>'+eyes(52,13,4.4)+mouth(66,7)+cheeks(62)+brow(44);
+  else if(k==='tartaruga')b='<ellipse cx="22" cy="74" rx="8" ry="6" fill="#7cc48a"/><ellipse cx="78" cy="74" rx="8" ry="6" fill="#7cc48a"/><path d="M14 70 Q14 36 50 34 Q86 36 86 70Z" fill="#5d8a3a"/><path d="M34 44 l16 -6 l16 6 l-4 16 h-24z" fill="#7aa84d" stroke="#4a7028" stroke-width="1.5"/><path d="M18 66 l12 -6 M82 66 l-12 -6" stroke="#4a7028" stroke-width="1.5"/><rect x="12" y="66" width="76" height="8" rx="4" fill="#8fb85a"/><circle cx="50" cy="40" r="0" />'+'<g transform="translate(0,6)"><ellipse cx="50" cy="20" rx="0" ry="0"/></g>'+'<ellipse cx="50" cy="26" rx="16" ry="14" fill="#9fd6a8" transform="translate(0,-2)"/>'+eyes(22,6,3.2)+mouth(29,4)+'<circle cx="40" cy="28" r="2.5" fill="#ff8fa3" opacity=".55"/><circle cx="60" cy="28" r="2.5" fill="#ff8fa3" opacity=".55"/>';
+  else if(k==='preguica')b='<ellipse cx="50" cy="58" rx="32" ry="30" fill="#a58b6f"/><ellipse cx="50" cy="60" rx="24" ry="20" fill="#e9dcc8"/><path d="M28 52 Q36 44 46 52 Q38 60 28 52Z M72 52 Q64 44 54 52 Q62 60 72 52Z" fill="#6b5641"/>'+(sad?eyes(52,13,3.2):'<path d="M32 52 q5 3 10 0 M58 52 q5 3 10 0" stroke="'+K+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>')+'<ellipse cx="50" cy="62" rx="5" ry="3.5" fill="#3b2d20"/>'+mouth(69,6)+cheeks(64);
+  else if(k==='joaninha')b='<path d="M40 20 q-6 -10 -12 -8 M60 20 q6 -10 12 -8" stroke="'+K+'" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="28" cy="12" r="3" fill="'+K+'"/><circle cx="72" cy="12" r="3" fill="'+K+'"/><circle cx="50" cy="60" r="32" fill="#e53935"/><path d="M50 28 V92" stroke="'+K+'" stroke-width="2.5"/><circle cx="34" cy="62" r="6" fill="'+K+'"/><circle cx="66" cy="62" r="6" fill="'+K+'"/><circle cx="38" cy="80" r="4.5" fill="'+K+'"/><circle cx="62" cy="80" r="4.5" fill="'+K+'"/><ellipse cx="50" cy="34" rx="20" ry="14" fill="#2b2b2b"/><circle cx="43" cy="32" r="4" fill="'+W+'"/><circle cx="57" cy="32" r="4" fill="'+W+'"/><circle cx="44" cy="32" r="2" fill="'+K+'"/><circle cx="58" cy="32" r="2" fill="'+K+'"/>'+(sad?'<path d="M45 42 q5 -3 10 0" stroke="'+W+'" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M45 39 q5 4 10 0" stroke="'+W+'" stroke-width="2" fill="none" stroke-linecap="round"/>');
+  else if(k==='hamster')b='<circle cx="30" cy="32" r="9" fill="#e7a35c"/><circle cx="70" cy="32" r="9" fill="#e7a35c"/><circle cx="30" cy="32" r="4.5" fill="#ffb7c5"/><circle cx="70" cy="32" r="4.5" fill="#ffb7c5"/><ellipse cx="50" cy="60" rx="33" ry="29" fill="#f0b46e"/><ellipse cx="50" cy="66" rx="26" ry="20" fill="#fff4e4"/><ellipse cx="30" cy="66" rx="9" ry="8" fill="#ffe6cf"/><ellipse cx="70" cy="66" rx="9" ry="8" fill="#ffe6cf"/>'+eyes(53,11,4.2)+'<ellipse cx="50" cy="61" rx="3.2" ry="2.4" fill="#ff8fa3"/>'+mouth(66,4)+'<rect x="47.5" y="69" width="5" height="4" rx="1" fill="'+W+'" stroke="#ddd" stroke-width=".8"/>'+cheeks(64)+brow(45);
   else return '';
   return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="95" rx="24" ry="3.5" fill="#000" opacity=".1"/><g class="bob">'+b+'</g></svg>'}
 function setMasc(el,mood){let k=cfg().mascot||'raposa';if(!MASCS.some(x=>x[0]===k))k='raposa';el.innerHTML=k==='nenhum'?'':mascSvg(k,mood);el.classList.toggle('sad',mood==='sad')}
