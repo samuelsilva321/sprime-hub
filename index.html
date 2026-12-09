@@ -1037,6 +1037,39 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 .ctyp.aud .ctypd i{background:#e11d48}
 @keyframes ctypB{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
 @keyframes ctypIn{from{opacity:0;transform:translateY(4px)}}
+
+.mseg .mmc{background:linear-gradient(90deg,#ffe8d6,#efe3ff);font-weight:800}
+.mcsheet{max-width:520px}
+.mctop{display:flex;gap:14px;align-items:center;margin:12px 0 6px}
+.mcprev{width:118px;height:118px;flex:none;border-radius:24px;background:var(--soft);display:grid;place-items:center;padding:6px}
+.mcprev svg{width:100%;height:100%}
+.mcrand{margin-top:8px;min-height:34px;font-size:13px}
+.mcg{margin-top:10px}.mcg>b{display:block;font-size:13px;margin-bottom:6px}
+.mcopt{display:flex;flex-wrap:wrap;gap:6px}
+.mcopt button{min-height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:600}
+.mcopt button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.mccols{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.mccols .sw{width:28px;height:28px;min-height:28px;border-radius:50%;border:2px solid rgba(0,0,0,.08);padding:0;position:relative}
+.mccols .sw[aria-pressed=true]{outline:3px solid var(--ink,#1a1714);outline-offset:2px}
+.mccols .swc{display:grid;place-items:center;font-size:14px;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);overflow:hidden;cursor:pointer}
+.mccols .swc input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mcchk{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.mcchk label{display:flex;align-items:center;gap:6px;margin:0}
+.mcmine{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.mcmine button{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;padding:6px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcmine button[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 2px var(--orS)}
+.mcmine .masc{width:48px;height:48px}.mcmine .masc svg{width:100%;height:100%}
+.mcbar{display:flex;gap:8px;justify-content:flex-end;margin:14px -4px 0;position:sticky;bottom:-22px;background:inherit;padding:10px 4px 18px;box-shadow:0 -8px 12px -8px rgba(0,0,0,.12);z-index:2}
+.mcbar .pri{min-width:150px}
+#sMasc .mkbtn{border-style:dashed}
+
+.mcbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mcbtns .mcrand{margin:0;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px}
+.mcphnote{font-size:12.5px;margin:4px 0 0}
+#mcOv.isph .mcg:not(:has(#mcMine)){opacity:.4;pointer-events:none}
+
+.mcquick[hidden]{display:none!important}
+.mcquick{flex:none;width:64px;height:64px;padding:0;border-radius:20px;border:1.5px solid var(--line);background:linear-gradient(135deg,#fff1e6,#f1e8ff);color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:24px;line-height:1}
+.mcquick small{font-size:10.5px;font-weight:800;opacity:.75}
+@media(max-width:700px){.mcquick{width:56px;height:56px;border-radius:18px;font-size:21px}.mcquick small{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -1115,7 +1148,7 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
         <div id="timeline"></div>
       </section>
       <section>
-<div class="addbox"><div class="mute" style="font-size:15px;flex:1;text-align:left">Anotar compromisso, entrega ou cadastrar cliente</div><button type="button" id="openForm" class="bigplus" aria-label="Anotar ou cadastrar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div class="addbox"><div class="mute" style="font-size:15px;flex:1;text-align:left">Anotar compromisso, entrega ou cadastrar cliente</div><button type="button" id="mcQuick" class="mcquick" aria-label="Criar mascote" title="Criar mascote"><span aria-hidden="true">🎨</span><small>Mascote</small></button><button type="button" id="openForm" class="bigplus" aria-label="Anotar ou cadastrar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
       </section>
     </div>
   </div><aside class="dashside" id="dashR" aria-label="Painel"></aside></div>
@@ -1174,6 +1207,21 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 
 
 
+
+<div class="overlay" id="mcOv" hidden>
+<div class="sheet mcsheet" role="dialog" aria-labelledby="mcHead">
+  <div style="display:flex;align-items:center;gap:8px"><h2 id="mcHead" style="flex:1;margin:0">🎨 Criar mascote</h2><button type="button" class="ghost" id="mcClose">Fechar</button></div>
+  <div class="mctop"><div class="mcprev masc" id="mcPrev"></div><div style="flex:1;min-width:0"><label for="mcName">Nome do mascote</label><input id="mcName" maxlength="20" placeholder="Ex.: Bolota"><div class="mcbtns"><button type="button" class="ghost mcrand" id="mcRand">🎲 Sortear</button><button type="button" class="ghost mcrand" id="mcPhCol">✨ Criar pela foto</button><button type="button" class="ghost mcrand" id="mcPhUse">📷 Foto como mascote</button><button type="button" class="ghost mcrand" id="mcPhRm" hidden>✕ Tirar foto</button></div><input type="file" id="mcFile" accept="image/*" hidden></div></div><div class="mute mcphnote" id="mcPhNote" hidden>Usando a foto como mascote. Para voltar ao desenho, toque em “Tirar foto”.</div>
+  <div class="mcg"><b>Cor</b><div class="mccols" id="mcCols"></div></div>
+  <div class="mcg"><b>Corpo</b><div class="mcopt" id="mc_body"></div></div>
+  <div class="mcg"><b>Cabeça</b><div class="mcopt" id="mc_top"></div></div>
+  <div class="mcg"><b>Olhos</b><div class="mcopt" id="mc_eye"></div></div>
+  <div class="mcg"><b>Boca</b><div class="mcopt" id="mc_mouth"></div></div>
+  <div class="mcg"><b>Acessório</b><div class="mcopt" id="mc_acc"></div></div>
+  <div class="mcg mcchk"><label><input type="checkbox" id="mcCheek"> Bochechas rosadas</label><label><input type="checkbox" id="mcBelly"> Barriguinha</label></div>
+  <div class="mcg"><div style="display:flex;align-items:center"><b style="flex:1">Meus mascotes</b><button type="button" class="ghost" id="mcNewBtn">＋ Novo</button></div><div class="mcmine" id="mcMine"></div></div>
+  <div class="mcbar"><button type="button" class="ghost" id="mcDel" hidden>Apagar</button><button type="button" class="pri" id="mcSave">Salvar e usar</button></div>
+</div></div>
 <div class="overlay" id="evOv" hidden>
 <form class="sheet" id="evForm" autocomplete="off" novalidate>
   <div style="display:flex;align-items:center;gap:8px"><h2 id="evHead" style="flex:1;margin:0">Novo</h2><button type="button" class="ghost" id="evClose">Fechar</button></div>
@@ -1467,6 +1515,8 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
     <div class="segs" id="sDood"></div>
     <div class="flabel">Mascote</div>
     <div class="mascGrid" id="sMasc"></div>
+    <div class="flabel">Botão 🎨 Mascote na Agenda</div>
+    <div class="segs yn" id="sMcBtn"><button type="button" data-v="true">Mostrar</button><button type="button" data-v="false">Esconder</button></div>
     </div></details>
     <details class="sgrp"><summary><span class="sic" aria-hidden="true">🎨</span><span class="stt"><b>Aparência</b><small>Cor, tamanho da letra e estilos</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <div class="flabel">Cor principal</div>
@@ -1607,7 +1657,7 @@ const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
 function centerNav(){const nav=document.querySelector('header nav'),br=document.querySelector('header .brand');if(!nav||!br)return;const R=['onBtn','instTop','chatBtn','t-nuvem','bellBtn','gearBtn'].map(id=>document.getElementById(id)).filter(x=>x&&!x.hidden);R.forEach(x=>x.style.marginLeft='');if(innerWidth<701||!R.length)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=R.reduce((a,x)=>a+x.getBoundingClientRect().width,0)+gap*(R.length-1),slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)R[0].style.marginLeft=Math.min(want,slack)+'px'}
 addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
-const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
+const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,mcBtn:false,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
 /* armazenamento local: dados e imagens em chaves separadas, para uma foto grande nunca impedir o cadastro de salvar */
 let lsOk=true;
@@ -1997,7 +2047,7 @@ let lastWs=null;
 function applyCfg(){const c=cfg();if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo'].includes(c.theme)?'dark':'light')}
   $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);try{applyIconCfg(c)}catch(e){}$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
-  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();mark('sMasc',MASCS.some(x=>x[0]===c.mascot)?c.mascot:'raposa');if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
+  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
 function saveCfg(p){const c=Object.assign(cfg(),p);put(Object.assign({id:'s-config',kind:'s'},c))}
 $('gearBtn').onclick=()=>{try{const st=($('status')&&$('status').textContent)||'';$('sAcct').textContent=/nuvem/i.test(st)?st.replace(/^☁\s*/,''):'Seus dados ficam salvos na nuvem, na sua conta.'}catch(e){}applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
@@ -2209,6 +2259,7 @@ function doodFor(k,h){if(k==='nenhum')return '';if(!k||k==='auto')k=h>=5&&h<12?'
 function renderDood(){const c=cfg(),el=$('greetD');if(!el)return;const h=new Date().getHours(),k=c.doodle||'auto',key=k+(k==='auto'?h:'');if(el.dataset.k===key)return;el.dataset.k=key;el.innerHTML=doodFor(k,h)}
 $('sDood').innerHTML=DOODS.map(([v,l])=>'<button type="button" data-v="'+v+'">'+l+'</button>').join('');
 $('sDood').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({doodle:b.dataset.v})});
+$('sMcBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({mcBtn:b.dataset.v==='true'})});
 $('sGreet').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({greet:b.dataset.v==='true'})});
 var CLKS=[['moderno','Moderno'],['classico','Clássico'],['numeros','Números'],['neon','Neon'],['digital','Digital'],['minimal','Minimalista'],['romano','Romano'],['arcos','Arcos'],['flip','Plaquinhas'],['palavras','Por extenso'],['barras','Barras'],['ceu','Céu do dia'],['bolha','Bolha']];
 function buildClkGrid(){const src=document.querySelector('.calrow .clock');$('clkGrid').innerHTML=CLKS.map(([k,n])=>'<button type="button" class="clkOpt" data-v="'+k+'"><div class="clock pv ck-'+k+'" aria-hidden="true">'+src.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<a [\s\S]*?<\/a>/g,'').replace(/ id="(hh|mm|ss|ctime|csec|cdate|sarc)"/g,'')+'</div>'+n+'</button>').join('');
@@ -2247,7 +2298,8 @@ function mascSvg(k,mood){const A=k==='raposa'?'#f07a1a':'#f5a524',K='#1a1714',W=
   const cheeks=y=>'<circle cx="31" cy="'+y+'" r="4" fill="#ff8fa3" opacity=".55"/><circle cx="69" cy="'+y+'" r="4" fill="#ff8fa3" opacity=".55"/>';
   const brow=y=>sad?'<path d="M35 '+(y+3)+' l9 -4M65 '+(y+3)+' l-9 -4" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round"/>':'';
   let b='';
-  if(k==='raposa')b='<path d="M22 22 L38 40 L28 52Z M78 22 L62 40 L72 52Z" fill="'+A+'"/><path d="M27 29 L35 40 L30 46Z M73 29 L65 40 L70 46Z" fill="'+K+'" opacity=".25"/><path d="M50 30 C74 30 84 50 80 64 C76 80 62 88 50 88 C38 88 24 80 20 64 C16 50 26 30 50 30Z" fill="'+A+'"/><path d="M50 58 C60 58 72 64 74 70 C68 82 58 86 50 86 C42 86 32 82 26 70 C28 64 40 58 50 58Z" fill="'+W+'"/>'+eyes(55,13,4.6)+'<ellipse cx="50" cy="66" rx="4" ry="3" fill="'+K+'"/>'+mouth(71,6)+brow(46);
+  if(String(k).startsWith('c-')){b=cmBody(cmGet(k),{eyes,mouth,cheeks,brow,K,W,sad});if(!b)return ''}
+  else if(k==='raposa')b='<path d="M22 22 L38 40 L28 52Z M78 22 L62 40 L72 52Z" fill="'+A+'"/><path d="M27 29 L35 40 L30 46Z M73 29 L65 40 L70 46Z" fill="'+K+'" opacity=".25"/><path d="M50 30 C74 30 84 50 80 64 C76 80 62 88 50 88 C38 88 24 80 20 64 C16 50 26 30 50 30Z" fill="'+A+'"/><path d="M50 58 C60 58 72 64 74 70 C68 82 58 86 50 86 C42 86 32 82 26 70 C28 64 40 58 50 58Z" fill="'+W+'"/>'+eyes(55,13,4.6)+'<ellipse cx="50" cy="66" rx="4" ry="3" fill="'+K+'"/>'+mouth(71,6)+brow(46);
   else if(k==='coruja')b='<path d="M26 30 L32 16 L42 28Z M74 30 L68 16 L58 28Z" fill="#7a5a3a"/><ellipse cx="50" cy="58" rx="30" ry="32" fill="#8b6a45"/><ellipse cx="50" cy="68" rx="18" ry="20" fill="#e9d6b8"/><circle cx="38" cy="46" r="12" fill="'+W+'"/><circle cx="62" cy="46" r="12" fill="'+W+'"/>'+eyes(46,12,5.5)+'<path d="M46 56 L50 63 L54 56Z" fill="'+A+'"/>'+(sad?'<path d="M28 36 l10 -4M72 36 l-10 -4" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/>':'')+'<path d="M40 88 v4 M46 89 v4 M54 89 v4 M60 88 v4" stroke="'+A+'" stroke-width="3" stroke-linecap="round"/>';
   else if(k==='gato')b='<path d="M22 46 L24 18 L44 34Z M78 46 L76 18 L56 34Z" fill="#5b5f6b"/><path d="M27 38 L28 25 L38 33Z M73 38 L72 25 L62 33Z" fill="#ff8fa3"/><ellipse cx="50" cy="58" rx="32" ry="28" fill="#5b5f6b"/>'+eyes(54,13,5)+cheeks(64)+'<path d="M47 62 L53 62 L50 66Z" fill="#ff8fa3"/>'+mouth(69,5)+brow(45)+'<path d="M18 60 h12 M18 66 l12 -2 M82 60 h-12 M82 66 l-12 -2" stroke="'+W+'" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>';
   else if(k==='robo')b='<line x1="50" y1="14" x2="50" y2="26" stroke="'+K+'" stroke-width="3"/><circle cx="50" cy="12" r="5" fill="'+A+'"/><rect x="20" y="26" width="60" height="52" rx="16" fill="#cfd6e2"/><rect x="28" y="36" width="44" height="30" rx="10" fill="#1f2a3a"/><g class="eye"><rect x="35" y="'+(sad?47:44)+'" width="10" height="'+(sad?4:9)+'" rx="3" fill="#5ee3ff"/></g><g class="eye"><rect x="55" y="'+(sad?47:44)+'" width="10" height="'+(sad?4:9)+'" rx="3" fill="#5ee3ff"/></g>'+(sad?'<path d="M42 61 Q50 56 58 61" fill="none" stroke="#5ee3ff" stroke-width="2.4" stroke-linecap="round"/>':'<path d="M42 57 Q50 63 58 57" fill="none" stroke="#5ee3ff" stroke-width="2.4" stroke-linecap="round"/>')+'<rect x="14" y="44" width="6" height="16" rx="3" fill="'+A+'"/><rect x="80" y="44" width="6" height="16" rx="3" fill="'+A+'"/><rect x="36" y="80" width="28" height="8" rx="4" fill="#cfd6e2"/>';
@@ -2279,9 +2331,101 @@ function mascSvg(k,mood){const A=k==='raposa'?'#f07a1a':'#f5a524',K='#1a1714',W=
   else if(k==='craque')b='<path d="M34 76 l-5 13 h13 l2 -9z M66 76 l5 13 h-13 l-2 -9z" fill="#2563eb"/><path d="M29 89 h13 M58 89 h13" stroke="#fff" stroke-width="1.6"/><circle cx="50" cy="48" r="31" fill="#fff" stroke="#222" stroke-width="2"/><path d="M50 28 l10 7 -3.5 12 h-13 l-3.5 -12z" fill="#222"/><path d="M22 42 l10 -4 M78 42 l-10 -4 M33 72 l6 -8 M67 72 l-6 -8" stroke="#222" stroke-width="2"/>'+eyes(55,9,3.2)+mouth(63,5)+cheeks(61);
   else return '';
   return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="95" rx="24" ry="3.5" fill="#000" opacity=".1"/><g class="bob">'+b+'</g></svg>'}
-function setMasc(el,mood){let k=cfg().mascot||'raposa';if(!MASCS.some(x=>x[0]===k))k='raposa';el.innerHTML=k==='nenhum'?'':mascSvg(k,mood);el.classList.toggle('sad',mood==='sad')}
-$('sMasc').innerHTML=MASCS.map(([k,n])=>'<button type="button" data-v="'+k+'">'+(k==='nenhum'?'<span class="none">∅</span>':'<span class="masc">'+mascSvg(k,'')+'</span>')+n+'</button>').join('');
-$('sMasc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){saveCfg({mascot:b.dataset.v})}});
+/* ---------- criador de mascotes ---------- */
+const cmGet=k=>(cfg().myMasc||[]).find(m=>m.id===k)||(typeof mcCur!=='undefined'&&mcCur&&mcCur.id===k?mcCur:null);
+const mascOk=k=>k==='nenhum'||MASCS.some(x=>x[0]===k)||(String(k).startsWith('c-')&&!!(cfg().myMasc||[]).find(m=>m.id===k));
+function cmShade(h,f){const n=parseInt(String(h).replace('#',''),16);if(isNaN(n))return h;let r=n>>16&255,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);const c=v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0');return '#'+c(r)+c(g)+c(b)}
+function cmBody(m,h){if(!m)return '';if(m.img&&/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(m.img))return '<circle cx="50" cy="57" r="35" fill="#fff"/><image href="'+m.img+'" x="17" y="24" width="66" height="66"/><circle cx="50" cy="57" r="34" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="1.5"/>';const {eyes,mouth,cheeks,K,W,sad}=h;const C=/^#[0-9a-f]{6}$/i.test(m.col||'')?m.col:'#7c5cff',D=cmShade(C,.78),L=cmShade(C,1.25);let back='',front='',body='';
+  const t=m.top||'nenhum';
+  if(t==='gato')back='<path d="M24 46 L28 16 L46 32Z M76 46 L72 16 L54 32Z" fill="'+C+'"/><path d="M29 38 L30 24 L40 32Z M71 38 L70 24 L60 32Z" fill="#ff9fb5"/>';
+  if(t==='urso')back='<circle cx="29" cy="35" r="11" fill="'+C+'"/><circle cx="71" cy="35" r="11" fill="'+C+'"/><circle cx="29" cy="35" r="5.5" fill="'+D+'"/><circle cx="71" cy="35" r="5.5" fill="'+D+'"/>';
+  if(t==='coelho')back='<ellipse cx="38" cy="20" rx="7" ry="17" fill="'+C+'"/><ellipse cx="62" cy="20" rx="7" ry="17" fill="'+C+'"/><ellipse cx="38" cy="21" rx="3.2" ry="11" fill="#ff9fb5"/><ellipse cx="62" cy="21" rx="3.2" ry="11" fill="#ff9fb5"/>';
+  if(t==='antenas')back='<path d="M42 34 Q38 22 32 14 M58 34 Q62 22 68 14" stroke="'+D+'" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="32" cy="13" r="4.5" fill="#ffd23f"/><circle cx="68" cy="13" r="4.5" fill="#ffd23f"/>';
+  if(t==='chifres')back='<path d="M30 38 Q24 22 32 14 Q34 28 40 34Z M70 38 Q76 22 68 14 Q66 28 60 34Z" fill="#fff4d6" stroke="'+D+'" stroke-width="1.5"/>';
+  if(t==='folha')front='<path d="M50 32 Q50 22 56 16" stroke="#3a7d2c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 17 Q66 8 74 14 Q66 24 55 17Z" fill="#4caf50"/>';
+  if(t==='topete')front='<path d="M42 33 Q44 18 54 20 Q48 24 52 32 Q58 22 64 26 Q58 28 58 34Z" fill="'+D+'"/>';
+  const bd=m.body||'redondo';
+  if(bd==='redondo')body='<circle cx="50" cy="60" r="30" fill="'+C+'"/>';
+  else if(bd==='gota')body='<path d="M50 24 C64 40 80 50 80 66 C80 82 66 90 50 90 C34 90 20 82 20 66 C20 50 36 40 50 24Z" fill="'+C+'"/>';
+  else if(bd==='quadrado')body='<rect x="21" y="32" width="58" height="56" rx="17" fill="'+C+'"/>';
+  else if(bd==='oval')body='<ellipse cx="50" cy="61" rx="25" ry="29" fill="'+C+'"/>';
+  else if(bd==='fantasma')body='<path d="M21 60 C21 40 34 30 50 30 C66 30 79 40 79 60 V89 L71 83 L63 89 L55 83 L47 89 L39 83 L31 89 L21 83Z" fill="'+C+'"/>';
+  else if(bd==='estrela')body='<path d="M50 26 L59 46 L81 48 L64 62 L70 84 L50 72 L30 84 L36 62 L19 48 L41 46Z" fill="'+C+'" stroke="'+C+'" stroke-width="8" stroke-linejoin="round"/>';
+  let out=back+body;
+  if(m.belly)out+='<ellipse cx="50" cy="77" rx="14" ry="9" fill="'+L+'" opacity=".75"/>';
+  const lum=(()=>{const n=parseInt(C.slice(1),16);return ((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255})();if(lum<.33)out+='<circle cx="39" cy="56" r="8.5" fill="#fff"/><circle cx="61" cy="56" r="8.5" fill="#fff"/>'+(lum<.33&&(m.mouth||'sorriso')!=='aberta'?'<ellipse cx="50" cy="69" rx="9" ry="5.5" fill="#fff" opacity=".85"/>':'');
+  const ey=m.eye||'bola';
+  if(ey==='grande')out+=eyes(56,11,6.5);
+  else if(ey==='feliz'&&!sad)out+='<path d="M34 58 Q39 51 44 58 M56 58 Q61 51 66 58" stroke="'+K+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+  else if(ey==='sono')out+='<path d="M34 56 Q39 60 44 56 M56 56 Q61 60 66 56" stroke="'+K+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  else if(ey==='brilho')out+='<g class="eye"><circle cx="39" cy="56" r="6" fill="'+K+'"/><circle cx="41" cy="53.5" r="2.4" fill="'+W+'"/><circle cx="37" cy="58" r="1.2" fill="'+W+'"/></g><g class="eye"><circle cx="61" cy="56" r="6" fill="'+K+'"/><circle cx="63" cy="53.5" r="2.4" fill="'+W+'"/><circle cx="59" cy="58" r="1.2" fill="'+W+'"/></g>';
+  else out+=eyes(56,11,4.4);
+  if(m.cheek!==false)out+=cheeks(64);
+  const mo=m.mouth||'sorriso';
+  if(sad||mo==='sorriso')out+=mouth(68,6);
+  else if(mo==='aberta')out+='<path d="M43 67 Q50 67 57 67 Q56 76 50 76 Q44 76 43 67Z" fill="'+K+'"/><path d="M46 73 Q50 70 54 73 Q52 76 50 76 Q48 76 46 73Z" fill="#ff7a8a"/>';
+  else if(mo==='lingua')out+=mouth(67,6)+'<path d="M48 70 h6 v3 a3 3 0 0 1 -6 0Z" fill="#ff7a8a"/>';
+  else if(mo==='o')out+='<ellipse cx="50" cy="70" rx="3.4" ry="4" fill="'+K+'"/>';
+  else if(mo==='dente')out+=mouth(67,7)+'<rect x="47.5" y="68.5" width="5" height="4" rx="1" fill="'+W+'" stroke="'+K+'" stroke-width="1"/>';
+  const ac=m.acc||'nenhum';
+  if(ac==='oculos')out+='<g fill="none" stroke="'+K+'" stroke-width="2.2"><circle cx="39" cy="56" r="8"/><circle cx="61" cy="56" r="8"/><path d="M47 56 h6 M31 55 l-8 -3 M69 55 l8 -3"/></g>';
+  if(ac==='laco')out+='<path d="M66 36 l-10 -6 v12Z M66 36 l10 -6 v12Z" fill="#ff4d8d"/><circle cx="66" cy="36" r="3" fill="#d81b60"/>';
+  if(ac==='gravata')out+='<path d="M50 84 l-9 -5 v10Z M50 84 l9 -5 v10Z" fill="#e53935"/><circle cx="50" cy="84" r="2.6" fill="#b71c1c"/>';
+  if(ac==='chapeu')out+='<rect x="36" y="14" width="28" height="18" rx="3" fill="#222"/><rect x="36" y="26" width="28" height="4" fill="#e53935"/><ellipse cx="50" cy="32" rx="22" ry="4" fill="#222"/>';
+  if(ac==='coroa')out+='<path d="M36 34 L36 20 L43 27 L50 16 L57 27 L64 20 L64 34Z" fill="#ffc83d" stroke="#e0a200" stroke-width="1.5" stroke-linejoin="round"/><circle cx="50" cy="28" r="2.2" fill="#e53935"/>';
+  if(ac==='bone')out+='<path d="M28 40 Q30 24 50 24 Q70 24 72 40Z" fill="#1e88e5"/><path d="M60 40 Q78 38 84 42 Q74 45 60 43Z" fill="#1565c0"/>';
+  if(ac==='fone')out+='<path d="M24 58 Q24 26 50 26 Q76 26 76 58" fill="none" stroke="#333" stroke-width="3.5"/><rect x="18" y="52" width="9" height="14" rx="4" fill="#333"/><rect x="73" y="52" width="9" height="14" rx="4" fill="#333"/>';
+  return out+front}
+const MC_OPTS={body:[['redondo','Redondo'],['gota','Gota'],['oval','Oval'],['quadrado','Quadrado'],['fantasma','Fantasminha'],['estrela','Estrela']],
+  top:[['nenhum','Nada'],['gato','Gatinho'],['urso','Ursinho'],['coelho','Coelho'],['antenas','Antenas'],['chifres','Chifrinhos'],['folha','Folhinha'],['topete','Topete']],
+  eye:[['bola','Bolinha'],['grande','Grandões'],['brilho','Brilhantes'],['feliz','Felizes ^^'],['sono','Sonolentos']],
+  mouth:[['sorriso','Sorriso'],['aberta','Rindo'],['lingua','Linguinha'],['dente','Dentinho'],['o','Surpreso']],
+  acc:[['nenhum','Nada'],['oculos','Óculos'],['laco','Laço'],['gravata','Gravatinha'],['chapeu','Cartola'],['coroa','Coroa'],['bone','Boné'],['fone','Fone']]};
+const MC_COLS=['#f07a1a','#f5a524','#ffd23f','#7ed957','#2bb673','#14b8a6','#38bdf8','#3b82f6','#6366f1','#7c5cff','#c084fc','#ec4899','#f43f5e','#ef4444','#a16207','#64748b','#1f2937','#f5f5f4'];
+let mcCur=null;
+function setMasc(el,mood){let k=cfg().mascot||'raposa';if(!mascOk(k))k='raposa';el.innerHTML=k==='nenhum'?'':mascSvg(k,mood);el.classList.toggle('sad',mood==='sad')}
+function renderMascList(){const my=(cfg().myMasc||[]).map(m=>[m.id,m.n||'Meu mascote']);$('sMasc').innerHTML=my.concat(MASCS).map(([k,n])=>'<button type="button" data-v="'+k+'">'+(k==='nenhum'?'<span class="none">∅</span>':'<span class="masc">'+mascSvg(k,'')+'</span>')+esc(n)+'</button>').join('')+'<button type="button" data-mk="1" class="mkbtn"><span class="none">＋</span>Criar o seu</button>';try{const c=cfg();mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')}catch(e){}}
+renderMascList();
+$('sMasc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mk){$('setOv').hidden=true;mcOpen();return}saveCfg({mascot:b.dataset.v})});
+
+function mcNew(){return {id:'c-'+Date.now().toString(36),n:'',body:'redondo',col:MC_COLS[Math.floor(Math.random()*MC_COLS.length)],top:'nenhum',eye:'bola',mouth:'sorriso',acc:'nenhum',cheek:true,belly:true}}
+function mcOpen(id){const my=cfg().myMasc||[];const ex=id&&my.find(m=>m.id===id);mcCur=ex?Object.assign({},ex):mcNew();$('mcOv').dataset.edit=ex?'1':'';mcRender();$('mcOv').hidden=false}
+function mcRender(){const m=mcCur;$('mcPrev').innerHTML=mascSvg(m.id,'');$('mcName').value=m.n||'';
+  Object.keys(MC_OPTS).forEach(g=>{$('mc_'+g).innerHTML=MC_OPTS[g].map(([v,l])=>'<button type="button" data-g="'+g+'" data-v="'+v+'" aria-pressed="'+(m[g]===v)+'">'+l+'</button>').join('')});
+  $('mcCols').innerHTML=MC_COLS.map(c=>'<button type="button" class="sw" data-col="'+c+'" style="background:'+c+'" aria-label="Cor '+c+'" aria-pressed="'+(m.col===c)+'"></button>').join('')+'<label class="sw swc" title="Outra cor"><input type="color" id="mcColIn" value="'+m.col+'">🎨</label>';
+  $('mcPhRm').hidden=!m.img;$('mcPhNote').hidden=!m.img;$('mcOv').classList.toggle('isph',!!m.img);$('mcCheek').checked=m.cheek!==false;$('mcBelly').checked=!!m.belly;$('mcDel').hidden=!$('mcOv').dataset.edit;
+  const my=cfg().myMasc||[];$('mcMine').innerHTML=my.length?my.map(x=>'<button type="button" data-ed="'+x.id+'" aria-pressed="'+(x.id===m.id)+'"><span class="masc">'+mascSvg(x.id,'')+'</span>'+esc(x.n||'Sem nome')+'</button>').join(''):'<div class="mute" style="font-size:13px">Você ainda não criou nenhum. Monte o primeiro aí em cima! 👆</div>'}
+function mcPrev(){$('mcPrev').innerHTML=mascSvg(mcCur.id,'')}
+$('mcOv').addEventListener('click',e=>{if(e.target.id==='mcOv'){$('mcOv').hidden=true;return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g){mcCur[b.dataset.g]=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));mcPrev()}
+  else if(b.dataset.col){mcCur.col=b.dataset.col;$('mcCols').querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));mcPrev()}
+  else if(b.dataset.ed){mcOpen(b.dataset.ed)}});
+$('mcOv').addEventListener('input',e=>{if(e.target.id==='mcColIn'){mcCur.col=e.target.value;$('mcCols').querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed','false'));mcPrev()}if(e.target.id==='mcName')mcCur.n=e.target.value.slice(0,20)});
+$('mcCheek').onchange=()=>{mcCur.cheek=$('mcCheek').checked;mcPrev()};$('mcBelly').onchange=()=>{mcCur.belly=$('mcBelly').checked;mcPrev()};
+$('mcRand').onclick=()=>{const r=a=>a[Math.floor(Math.random()*a.length)][0];const id=mcCur.id,n=mcCur.n;mcCur={id,n,body:r(MC_OPTS.body),top:r(MC_OPTS.top),eye:r(MC_OPTS.eye),mouth:r(MC_OPTS.mouth),acc:Math.random()<.5?'nenhum':r(MC_OPTS.acc),col:MC_COLS[Math.floor(Math.random()*MC_COLS.length)],cheek:Math.random()<.8,belly:Math.random()<.6};mcRender()};
+
+let mcPhMode='';
+$('mcPhUse').onclick=()=>{mcPhMode='use';$('mcFile').value='';$('mcFile').click()};
+$('mcPhCol').onclick=()=>{mcPhMode='col';$('mcFile').value='';$('mcFile').click()};
+$('mcPhRm').onclick=()=>{delete mcCur.img;mcRender()};
+function mcLoadImg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),1000)};im.onerror=()=>no();im.src=u})}
+function mcDominant(im){const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,40,40);const d=x.getImageData(0,0,40,40).data,B={};
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx>235&&mn>215)continue;if(mx<28)continue;const sat=mx?(mx-mn)/mx:0;
+    const k=(r>>5)+','+(g>>5)+','+(b>>5),w=1+sat*3;const o=B[k]||(B[k]={n:0,r:0,g:0,b:0});o.n+=w;o.r+=r*w;o.g+=g*w;o.b+=b*w}
+  const best=Object.values(B).sort((a,b)=>b.n-a.n)[0];if(!best)return '#7c5cff';const h=v=>Math.round(v/best.n).toString(16).padStart(2,'0');return '#'+h(best.r)+h(best.g)+h(best.b)}
+function mcCircle(im){const S=128,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');const m=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-m)/2,sy=(im.naturalHeight-m)/2*.6;
+  x.beginPath();x.arc(S/2,S/2,S/2,0,Math.PI*2);x.closePath();x.clip();x.drawImage(im,sx,sy,m,m,0,0,S,S);let u=c.toDataURL('image/webp',.82);if(!/^data:image\/webp/.test(u))u=c.toDataURL('image/png');return u}
+$('mcFile').onchange=async()=>{const f=$('mcFile').files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Escolha uma imagem.');return}
+  let im;try{im=await mcLoadImg(f)}catch(e){toast('Não deu para abrir essa imagem.');return}
+  if(mcPhMode==='use'){const u=mcCircle(im);if(u.length>60000){toast('Imagem muito pesada. Tente outra.');return}mcCur.img=u;if(!($('mcName').value||'').trim()){mcCur.n=(f.name||'').replace(/\.[^.]+$/,'').slice(0,20)}mcRender();toast('📷 Foto colocada! Toque em Salvar e usar.')}
+  else{const col=mcDominant(im);const r=a=>a[Math.floor(Math.random()*a.length)][0];delete mcCur.img;Object.assign(mcCur,{col,body:r(MC_OPTS.body),top:r(MC_OPTS.top),eye:r(MC_OPTS.eye),mouth:r(MC_OPTS.mouth),acc:Math.random()<.5?'nenhum':r(MC_OPTS.acc)});mcRender();toast('✨ Mascote criado com as cores da foto! Toque em ✨ de novo para outra versão.')}};
+$('mcClose').onclick=()=>{$('mcOv').hidden=true};
+$('mcNewBtn').onclick=()=>mcOpen();
+$('mcSave').onclick=()=>{const m=Object.assign({},mcCur,{n:($('mcName').value||'').trim().slice(0,20)||'Meu mascote'});const my=(cfg().myMasc||[]).filter(x=>x.id!==m.id);my.unshift(m);if(my.length>24){toast('Limite de 24 mascotes. Apague algum para criar outro.');return}
+  saveCfg({myMasc:my,mascot:m.id});renderMascList();$('mcOv').hidden=true;toast('🎉 '+m.n+' agora é o seu mascote!')};
+$('mcDel').onclick=()=>{const id=mcCur.id;if(!confirm('Apagar este mascote?'))return;const my=(cfg().myMasc||[]).filter(x=>x.id!==id);const p={myMasc:my};if(cfg().mascot===id)p.mascot='raposa';saveCfg(p);renderMascList();mcOpen()};
+$('mcQuick').onclick=()=>mcOpen();
 
 /* ---------- tema em janela + foto de fundo ---------- */
 $('temaBtn').onclick=()=>{$('setOv').hidden=true;$('temaOv').hidden=false};
