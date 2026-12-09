@@ -1070,6 +1070,52 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 .mcquick{flex:none;width:64px;height:64px;padding:0;border-radius:20px;border:1.5px solid var(--line);background:linear-gradient(135deg,#fff1e6,#f1e8ff);color:var(--ink);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:24px;line-height:1}
 .mcquick small{font-size:10.5px;font-weight:800;opacity:.75}
 @media(max-width:700px){.mcquick{width:56px;height:56px;border-radius:18px;font-size:21px}.mcquick small{font-size:9.5px}}
+
+#greetM{position:relative}
+.masc .mtear{position:absolute;top:56%;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5ab4ff;box-shadow:inset -1px -2px 0 rgba(0,0,0,.12);opacity:0;animation:mtear 1.6s ease-in infinite;pointer-events:none}
+.masc .mtear.l{left:34%}.masc .mtear.r{left:60%}.masc .mtear.d2{animation-delay:.8s}
+@keyframes mtear{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1;transform:translateY(2px) scale(1)}100%{opacity:0;transform:translateY(30px) scale(.8)}}
+.masc.cry .bob{animation:mcry 1.1s ease-in-out infinite!important;transform-origin:50% 90%}
+@keyframes mcry{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-1.5px) rotate(-2deg)}40%{transform:translateX(1.5px) rotate(2deg)}60%{transform:translateX(-1px) rotate(-1deg) translateY(1px)}80%{transform:translateX(1px)}}
+.masc .mbub{position:absolute;top:2px;right:92%;white-space:nowrap;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:12px 12px 4px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 14px -8px rgba(0,0,0,.35);pointer-events:none;z-index:2}
+.masc .mbub.cry{color:#2563eb;animation:mbubIn .4s ease both,mbubW 3s ease-in-out .4s infinite}
+.masc .mbub.joy{background:#22c55e;color:#fff;border-color:#16a34a;font-size:13px;animation:mbubPop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes mbubIn{from{opacity:0;transform:translateY(4px)}}
+@keyframes mbubW{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes mbubPop{0%{opacity:0;transform:scale(.3) translateY(8px)}100%{opacity:1;transform:scale(1)}}
+.masc.party .bob{animation:mjump .55s cubic-bezier(.3,0,.4,1) 0s 8 alternate!important;transform-origin:50% 95%}
+@keyframes mjump{0%{transform:translateY(0) scale(1.06,.92)}35%{transform:translateY(-14px) scale(.96,1.05) rotate(-6deg)}100%{transform:translateY(-18px) scale(1,1) rotate(6deg)}}
+.masc.party svg{filter:drop-shadow(0 0 10px rgba(255,200,61,.75))}
+.masc .mconf{position:absolute;left:50%;top:45%;width:7px;height:10px;border-radius:2px;pointer-events:none;opacity:0;animation:mconf 1.6s cubic-bezier(.2,.7,.3,1) var(--dl) 2 both;font-style:normal;font-size:15px;line-height:1;display:grid;place-items:center}
+.masc .mconf.em{width:auto;height:auto}
+@keyframes mconf{0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 30px)) scale(1) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.masc .mtear,.masc .mconf{animation:none;display:none}.masc.cry .bob,.masc.party .bob{animation:none!important}}
+.greet{overflow:visible}
+@media(max-width:700px){.masc .mbub{top:auto;bottom:-16px;right:50%;transform:translateX(50%);font-size:10.5px;padding:3px 7px;border-radius:10px}.masc .mbub.cry{animation:mbubIn .4s ease both}.masc .mbub.joy{animation:none}}
+
+#sLunchMore[hidden]{display:none}
+#lunchOv{z-index:120}
+.lunchsheet{text-align:center;width:min(360px,100%)!important;padding:22px 20px 18px!important;position:relative;overflow:visible}
+.lunchsheet h2{margin:4px 0 6px;font-size:20px!important}
+.lunchsheet p{margin:0 0 14px;font-size:14px;line-height:1.4}
+.lunchmasc{width:96px!important;height:96px!important;margin:-4px auto 0!important;animation:lunchHop 1s ease-in-out infinite}
+.lunchplate{font-size:30px;margin-top:-18px;animation:lunchSpin 2.4s ease-in-out infinite;display:inline-block}
+@keyframes lunchHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes lunchSpin{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.lunchbtns{display:flex;flex-direction:column;gap:8px}.lunchbtns button{width:100%;min-height:44px}
+@media(prefers-reduced-motion:reduce){.lunchmasc,.lunchplate{animation:none}}
+
+.gdood .dft{animation:ddft 6s ease-in-out infinite}.gdood .dft.d2{animation-duration:8s;animation-direction:reverse}
+@keyframes ddft{0%,100%{translate:0 0}50%{translate:3px 0}}
+.gdood .drp{animation:ddrp 1.1s linear infinite;opacity:0}.gdood .drp.sm{stroke-width:1.2;animation-duration:1.6s}
+@keyframes ddrp{0%{opacity:0;translate:0 -3px}20%{opacity:1}100%{opacity:0;translate:-2px 8px}}
+.gdood .bolt{animation:dbolt 2.4s steps(1) infinite;color:#f5b400;stroke:#f5b400}
+@keyframes dbolt{0%,100%{opacity:0}8%,14%{opacity:1}11%{opacity:.2}}
+.gdood .fogl{stroke-dasharray:4 3;animation:dfog 4s ease-in-out infinite alternate}
+@keyframes dfog{from{translate:-3px 0;opacity:.6}to{translate:3px 0;opacity:1}}
+.gdood .wnd{stroke-dasharray:60;animation:dwnd 2.8s ease-in-out infinite}.gdood .wnd.d2{animation-delay:.6s}
+@keyframes dwnd{0%{stroke-dashoffset:60;opacity:0}30%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-60;opacity:0}}
+@media(prefers-reduced-motion:reduce){.gdood :is(.dft,.drp,.bolt,.fogl,.wnd){animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -1208,6 +1254,15 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 
 
 
+
+<div class="overlay" id="lunchOv" hidden>
+<div class="sheet lunchsheet" role="alertdialog" aria-labelledby="lunchH">
+  <div class="lunchmasc masc" id="lunchM" aria-hidden="true"></div>
+  <div class="lunchplate" aria-hidden="true">🍽️</div>
+  <h2 id="lunchH">Quase hora do almoço!</h2>
+  <p class="mute" id="lunchP">Seu almoço é às 12:00.</p>
+  <div class="lunchbtns"><button type="button" class="pri" id="lunchOk">Vou almoçar 😋</button><button type="button" class="ghost" id="lunchSnz">Lembrar em 10 min</button></div>
+</div></div>
 <div class="overlay" id="mcOv" hidden>
 <div class="sheet mcsheet" role="dialog" aria-labelledby="mcHead">
   <div style="display:flex;align-items:center;gap:8px"><h2 id="mcHead" style="flex:1;margin:0">🎨 Criar mascote</h2><button type="button" class="ghost" id="mcClose">Fechar</button></div>
@@ -1543,6 +1598,17 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
     <div class="segs" id="sWeek"><button type="button" data-v="1">Segunda</button><button type="button" data-v="0">Domingo</button></div>
     <div class="flabel">Avisar que o pagamento está perto</div>
     <div class="segs" id="sSoon"><button type="button" data-v="3">3 dias antes</button><button type="button" data-v="5">5 dias antes</button><button type="button" data-v="7">7 dias antes</button></div>
+    <div class="flabel">🍽️ Lembrete de almoço</div>
+    <div class="segs yn" id="sLunch"><button type="button" data-v="true">Ligado</button><button type="button" data-v="false">Desligado</button></div>
+    <div id="sLunchMore">
+    <div class="flabel">Horário do almoço</div>
+    <input type="time" id="sLunchT" value="12:00" style="max-width:160px">
+    <div class="flabel">Avisar</div>
+    <div class="segs" id="sLunchB"><button type="button" data-v="0">Na hora</button><button type="button" data-v="10">10 min antes</button><button type="button" data-v="15">15 min antes</button><button type="button" data-v="30">30 min antes</button></div>
+    <div class="flabel">Em quais dias</div>
+    <div class="segs" id="sLunchD"><button type="button" data-v="uteis">Segunda a sexta</button><button type="button" data-v="sab">Segunda a sábado</button><button type="button" data-v="todos">Todos os dias</button></div>
+    <button type="button" class="ghost" id="sLunchTest" style="margin-top:8px;border:1px dashed var(--line);border-radius:12px">Ver como fica o aviso</button>
+    </div>
     </div></details>
 <details class="sgrp"><summary><span class="sic" aria-hidden="true">🌤️</span><span class="stt"><b>Clima</b><small>Sua localização ou uma cidade</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <div class="flabel" style="margin-top:0">De onde mostrar o clima</div><button type="button" class="layBtn" id="sGeo" style="min-height:56px"><span style="font-size:22px" aria-hidden="true">📍</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800" id="sGeoT">Usar minha localização</span><span class="mute" style="font-size:13px;font-weight:600" id="sGeoS">O clima segue onde você estiver</span></span></button>
@@ -1657,7 +1723,7 @@ const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
 function centerNav(){const nav=document.querySelector('header nav'),br=document.querySelector('header .brand');if(!nav||!br)return;const R=['onBtn','instTop','chatBtn','t-nuvem','bellBtn','gearBtn'].map(id=>document.getElementById(id)).filter(x=>x&&!x.hidden);R.forEach(x=>x.style.marginLeft='');if(innerWidth<701||!R.length)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=R.reduce((a,x)=>a+x.getBoundingClientRect().width,0)+gap*(R.length-1),slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)R[0].style.marginLeft=Math.min(want,slack)+'px'}
 addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
-const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,mcBtn:false,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
+const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,mcBtn:false,lunchOn:true,lunchT:'12:00',lunchB:10,lunchD:'uteis',fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
 /* armazenamento local: dados e imagens em chaves separadas, para uma foto grande nunca impedir o cadastro de salvar */
 let lsOk=true;
@@ -2011,7 +2077,7 @@ const WXI={sun:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 const wxDesc=c=>c===0?['sun','Céu limpo']:c<=2?['sun','Poucas nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud','Neblina']:(c<=67||(c>=80&&c<=82))?['rain','Chuva']:c<=77?['cloud','Neve']:['storm','Tempestade'];
 let wxBusy=false;
 function wxEmpty(d){$('wxCard').classList.add('empty');$('wxIc').innerHTML=WXI.cloud.replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent='--°';$('wxD').textContent=d||'Clima';$('wxP').textContent=''}
-function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(String(w.name||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,''));$('wxCard').title=txt+' em '+w.name+' · toque para atualizar';el.hidden=true}
+function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);window.__wxCode=Number(w.code);try{renderDood()}catch(e){}$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(String(w.name||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,''));$('wxCard').title=txt+' em '+w.name+' · toque para atualizar';el.hidden=true}
 async function loadWx(force){if(cfg().wxGeo)return loadWxGeo(force);const city=cfg().city.trim();const el=$('cwx');$('cwxa').hidden=true;
   if(!city){wxEmpty('Toque para ver');el.innerHTML='<span class="wd2" style="display:inline">+ Ativar</span>';el.title='Escolher cidade para o clima';el.setAttribute('aria-label','Escolher cidade para o clima');el.hidden=false;return}
   let c=null;try{c=JSON.parse(localStorage.getItem('agenda-wx')||'null')}catch(e){}
@@ -2047,7 +2113,7 @@ let lastWs=null;
 function applyCfg(){const c=cfg();if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo'].includes(c.theme)?'dark':'light')}
   $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);try{applyIconCfg(c)}catch(e){}$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
-  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
+  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sLunch',c.lunchOn!==false);$('sLunchMore').hidden=c.lunchOn===false;mark('sLunchB',c.lunchB??10);mark('sLunchD',c.lunchD||'uteis');if(document.activeElement!==$('sLunchT'))$('sLunchT').value=c.lunchT||'12:00';mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
 function saveCfg(p){const c=Object.assign(cfg(),p);put(Object.assign({id:'s-config',kind:'s'},c))}
 $('gearBtn').onclick=()=>{try{const st=($('status')&&$('status').textContent)||'';$('sAcct').textContent=/nuvem/i.test(st)?st.replace(/^☁\s*/,''):'Seus dados ficam salvos na nuvem, na sua conta.'}catch(e){}applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
@@ -2214,7 +2280,7 @@ let viewerName='';let dataReady=false,alertShown=false;const ALERT_MS=(window.__
 function maybeAlert(){if(alertShown||!dataReady||!$('lockScr').hidden)return;alertShown=true;showAlert();alertTimer()}
 /* repete a cada 10 minutos enquanto o app estiver aberto; espera se houver formulário aberto */
 let alT;function alertTimer(){clearTimeout(alT);alT=setTimeout(alertTick,ALERT_MS)}
-function alertTick(){const busy=['instOv','chatOv','thrOv','blkOv','onOv','evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
+function alertTick(){const busy=['lunchOv','mcOv','instOv','chatOv','thrOv','blkOv','onOv','evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
 function showAlert(){const t=todayIso(),soon=cfg().soonDays,lim=addDays(t,soon);
   const ents=events().filter(e=>e.type==='ent'&&!e.done&&e.date<=lim);if(!ents.length)return;
   const dd=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)};
@@ -2244,10 +2310,22 @@ $('logoRm').onclick=()=>{saveCfg({logo:''});toast('Logo removida.')};
 $('sColorFree').addEventListener('input',e=>applyAccent(e.target.value));
 $('sColorFree').addEventListener('change',e=>saveCfg({accent:e.target.value}));
 let meT;$('sMe').addEventListener('input',()=>{clearTimeout(meT);meT=setTimeout(()=>saveCfg({me:$('sMe').value.trim()}),700)});
-const DOODS=[['auto','Automático'],['lua','Lua'],['planeta','Planeta'],['estrelas','Estrelas'],['sol','Sol'],['cometa','Cometa'],['constelacao','Constelação'],['nenhum','Nenhum']];
+const DOODS=[['auto','🌦️ Automático (clima)'],['hora','Pela hora do dia'],['sol','Sol'],['solnuvem','Sol com nuvem'],['nuvem','Nublado'],['chuva','Chuva'],['garoa','Garoa'],['tempestade','Tempestade'],['neblina','Neblina'],['arcoiris','Arco-íris'],['vento','Vento'],['lua','Lua'],['luanuvem','Lua com nuvem'],['planeta','Planeta'],['estrelas','Estrelas'],['cometa','Cometa'],['constelacao','Constelação'],['nenhum','Nenhum']];
 function dSpark(x,y,r,c){return '<path class="'+(c||'tw')+'" d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="currentColor" stroke="none"/>'}
 function dDot(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||1)+'" fill="currentColor" stroke="none"/>'}
+function dCloud(x,y,sc,cls,fill){return '<g class="'+(cls||'dft')+'" transform="translate('+x+' '+y+') scale('+(sc||1)+')"><path d="M-14 8H12A7 7 0 0 0 12 -6A10 10 0 0 0 -7 -8A8 8 0 0 0 -14 8Z"'+(fill?' style="fill:var(--bg,#fff)"':'')+'/></g>'}
+function dDrops(xs,y0,cls){return xs.map((x,i)=>'<path class="'+(cls||'drp')+'" style="animation-delay:'+(i*.27).toFixed(2)+'s" d="M'+x+' '+y0+'l-2 5"/>').join('')}
 function doodSvg(k){let b='';
+ if(k==='nuvem')b=dCloud(24,14,.95,'dft d2')+dCloud(38,20,1.15,'dft',1)+dDot(8,32,1)+dDot(58,8,1);
+ else if(k==='solnuvem')b='<g class="fl"><circle cx="22" cy="14" r="7"/>'+[200,240,280,320,0,40].map(a=>{const t=a*Math.PI/180;return '<path d="M'+(22+10.5*Math.cos(t)).toFixed(1)+' '+(14+10.5*Math.sin(t)).toFixed(1)+'L'+(22+14*Math.cos(t)).toFixed(1)+' '+(14+14*Math.sin(t)).toFixed(1)+'"/>'}).join('')+'</g>'+dCloud(38,22,1.1,'dft',1)+dSpark(56,8,2.6);
+ else if(k==='luanuvem')b='<g class="fl"><path d="M22 4a11 11 0 1 0 9 17A9 9 0 0 1 22 4Z"/></g>'+dCloud(38,22,1.1,'dft',1)+dSpark(52,6,3)+dSpark(8,30,2,'tw tw2');
+ else if(k==='chuva')b=dCloud(32,13,1.25,'dft',1)+dDrops([20,27,34,41,48],26);
+ else if(k==='garoa')b=dCloud(32,13,1.25,'dft',1)+dDrops([22,31,40,49],26,'drp sm');
+ else if(k==='tempestade')b=dCloud(32,12,1.3,'dft',1)+'<path class="bolt" d="M33 22l-5 8h6l-4 8" stroke-width="2"/>'+dDrops([20,44,50],25);
+ else if(k==='neblina')b='<path class="fogl" d="M8 12H44M14 20H56M6 28H40M20 36H52"/>';
+ else if(k==='arcoiris')b='<g class="fl"><path d="M8 34A24 24 0 0 1 56 34"/><path d="M14 34A18 18 0 0 1 50 34" opacity=".75"/><path d="M20 34A12 12 0 0 1 44 34" opacity=".5"/></g>'+dCloud(10,32,.55,'dft',1)+dCloud(54,32,.55,'dft d2',1)+dSpark(32,6,3);
+ else if(k==='vento')b='<path class="wnd" d="M6 14H38A6 6 0 1 0 32 8"/><path class="wnd d2" d="M10 24H50A6 6 0 1 1 44 30"/><path class="wnd" d="M4 33H28"/>';
+ else
  if(k==='lua')b='<g class="fl"><path d="M26 6a15 15 0 1 0 12 24A12 12 0 0 1 26 6Z"/><path d="M20 16c1 1 2 1 3 0M17 24c1 .8 2 .8 3 0" opacity=".6"/></g>'+dSpark(46,10,4)+dSpark(54,24,2.6,'tw tw2')+dDot(42,30,1.1)+dDot(8,8,1)+dSpark(10,34,2,'tw tw2');
  else if(k==='planeta')b='<defs><mask id="dRing"><rect x="-10" y="-10" width="90" height="60" fill="#fff"/><circle cx="30" cy="20" r="12.2" fill="#000"/><path d="M4 26L56 13L60 40H0Z" fill="#fff"/></mask></defs><g class="fl"><circle cx="30" cy="20" r="11"/><path d="M21.5 15.5c5 1.6 12 1.6 17 0M20.5 23c6 1.6 13 1.6 19 0" opacity=".55"/><ellipse cx="30" cy="20" rx="23" ry="6.5" transform="rotate(-14 30 20)" mask="url(#dRing)"/></g>'+dSpark(56,8,3.4)+dSpark(6,32,2.4,'tw tw2')+dDot(54,32,1.2)+dDot(8,8,1);
  else if(k==='estrelas')b=dSpark(14,20,8)+dSpark(34,9,4.5,'tw tw2')+dSpark(40,29,6)+dSpark(56,16,3,'tw tw2')+dDot(26,32,1.2)+dDot(52,34,1)+dDot(24,6,1);
@@ -2255,8 +2333,11 @@ function doodSvg(k){let b='';
  else if(k==='cometa')b='<g class="fl"><path d="M14 28l2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.6Z" transform="translate(0 -8)"/><path d="M22 22L50 6M24 27L56 14M20 17L38 5" stroke-dasharray="3 3"/></g>'+dSpark(58,28,3)+dDot(44,30,1.1);
  else if(k==='constelacao'){const P=[[6,30],[18,22],[30,26],[38,12],[52,8],[56,24]];b='<path d="M'+P.map(p=>p.join(' ')).join('L')+'M30 26L38 12" stroke-dasharray="2 2.5" opacity=".7"/>'+P.map((p,i)=>i%2?dDot(p[0],p[1],2):dSpark(p[0],p[1],3.4,i%4?'tw tw2':'tw')).join('')}
  return '<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>'}
-function doodFor(k,h){if(k==='nenhum')return '';if(!k||k==='auto')k=h>=5&&h<12?'sol':h>=12&&h<18?'planeta':'lua';return doodSvg(k)}
-function renderDood(){const c=cfg(),el=$('greetD');if(!el)return;const h=new Date().getHours(),k=c.doodle||'auto',key=k+(k==='auto'?h:'');if(el.dataset.k===key)return;el.dataset.k=key;el.innerHTML=doodFor(k,h)}
+function doodWx(h){const c=window.__wxCode;if(c==null||!isFinite(c))return null;const day=h>=5&&h<18;
+  if(c===0)return day?'sol':'lua';if(c<=2)return day?'solnuvem':'luanuvem';if(c===3)return 'nuvem';if(c===45||c===48)return 'neblina';if(c>=51&&c<=57)return 'garoa';if(c>=95)return 'tempestade';if((c>=61&&c<=67)||(c>=80&&c<=82))return 'chuva';return 'nuvem'}
+window.__dood=k=>doodSvg(k);window.__doods=()=>DOODS.map(x=>x[0]);
+function doodFor(k,h){if(k==='nenhum')return '';if(!k||k==='auto')k=doodWx(h)||'hora';if(k==='hora')k=h>=5&&h<12?'sol':h>=12&&h<18?'planeta':'lua';return doodSvg(k)}
+function renderDood(){const c=cfg(),el=$('greetD');if(!el)return;const h=new Date().getHours(),k=c.doodle||'auto',key=k+(k==='auto'||k==='hora'?h+'|'+(k==='auto'?window.__wxCode:''):'');if(el.dataset.k===key)return;el.dataset.k=key;el.innerHTML=doodFor(k,h)}
 $('sDood').innerHTML=DOODS.map(([v,l])=>'<button type="button" data-v="'+v+'">'+l+'</button>').join('');
 $('sDood').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({doodle:b.dataset.v})});
 $('sMcBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({mcBtn:b.dataset.v==='true'})});
@@ -2277,7 +2358,10 @@ function renderGreet(){const c=cfg();if(c.greet===false){$('greet').hidden=true;
   const evs=events().filter(e=>e.date===t&&!e.done),ne=evs.filter(e=>e.type==='ent').length,nc=evs.length-ne;
   const m=ym(t),td=toD(t),lastD=dim(td.getFullYear(),td.getMonth());const np=clients().filter(x=>x.payDay&&!isPaid(x,m)&&payStarted(x,m)&&Math.min(x.payDay,lastD)===td.getDate()).length+allParcels().filter(x=>!x.p.paid&&x.p.date===t).length;
   const parts=[nc?plural(nc,'compromisso','compromissos'):'',ne?plural(ne,'entrega','entregas'):'',np?plural(np,'pagamento','pagamentos')+' para receber':''].filter(Boolean);
-  const lateN=events().filter(e=>e.date<t&&!e.done).length+allParcels().filter(x=>!x.p.paid&&x.p.date<t).length;setMasc($('greetM'),lateN?'sad':'');if(lateN)parts.push(plural(lateN,'item atrasado','itens atrasados'));
+  const lateN=events().filter(e=>e.date<t&&!e.done).length+allParcels().filter(x=>!x.p.paid&&x.p.date<t).length;
+  const lateMoney=allParcels().filter(x=>!x.p.paid&&x.p.date<t).length+clients().filter(x=>x.payDay&&payStarted(x,m)&&!isPaid(x,m)&&Math.min(x.payDay,lastD)<td.getDate()).length;
+  {const sc=mascPaidScore();if(mascPaidLast!==null&&sc>mascPaidLast&&Date.now()-mascT0>4000&&Date.now()>mascPartyUntil)setTimeout(mascParty,0);mascPaidLast=sc}
+  setMasc($('greetM'),Date.now()<mascPartyUntil?'party':lateMoney?'cry':lateN?'sad':'');if(lateN)parts.push(plural(lateN,'item atrasado','itens atrasados'));
   $('greetS').textContent=parts.length?'Hoje você tem '+parts.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'Nada pendente para hoje. Bom trabalho!';$('greet').hidden=false}
 
 /* ---------- layout ---------- */
@@ -2383,7 +2467,16 @@ const MC_OPTS={body:[['redondo','Redondo'],['gota','Gota'],['oval','Oval'],['qua
   acc:[['nenhum','Nada'],['oculos','Óculos'],['laco','Laço'],['gravata','Gravatinha'],['chapeu','Cartola'],['coroa','Coroa'],['bone','Boné'],['fone','Fone']]};
 const MC_COLS=['#f07a1a','#f5a524','#ffd23f','#7ed957','#2bb673','#14b8a6','#38bdf8','#3b82f6','#6366f1','#7c5cff','#c084fc','#ec4899','#f43f5e','#ef4444','#a16207','#64748b','#1f2937','#f5f5f4'];
 let mcCur=null;
-function setMasc(el,mood){let k=cfg().mascot||'raposa';if(!mascOk(k))k='raposa';el.innerHTML=k==='nenhum'?'':mascSvg(k,mood);el.classList.toggle('sad',mood==='sad')}
+function setMasc(el,mood){let k=cfg().mascot||'raposa';if(!mascOk(k))k='raposa';const key=k+'|'+mood+'|'+(mood==='party'?mascPartyN:'')+'|'+JSON.stringify(cmGet(k)||'');if(el.dataset.mk===key)return;el.dataset.mk=key;
+  if(k==='nenhum'){el.innerHTML='';return}
+  let h=mascSvg(k,mood==='cry'||mood==='sad'?'sad':'');
+  if(mood==='cry')h+='<span class="mtear l" aria-hidden="true"></span><span class="mtear r" aria-hidden="true"></span><span class="mtear l d2" aria-hidden="true"></span><span class="mtear r d2" aria-hidden="true"></span><span class="mbub cry">Cliente não pagou 😢</span>';
+  if(mood==='party'){h+='<span class="mbub joy">Pagou! 🎉</span>';const C=['#ff4d8d','#ffc83d','#3b82f6','#22c55e','#a855f7','#f97316'],S=['💰','💵','✨','❤️','⭐'];for(let i=0;i<16;i++){const a=(i/16)*Math.PI*2,d=46+Math.random()*30;h+='<i class="mconf'+(i%4===0?' em':'')+'" style="--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d-24)+'px;--r:'+Math.round(Math.random()*540-270)+'deg;--dl:'+(Math.random()*.25).toFixed(2)+'s;background:'+(i%4===0?'none':C[i%C.length])+'">'+(i%4===0?S[i/4%S.length|0]:'')+'</i>'}}
+  el.innerHTML=h;el.classList.toggle('sad',mood==='sad'||mood==='cry');el.classList.toggle('cry',mood==='cry');el.classList.toggle('party',mood==='party')}
+let mascPartyUntil=0,mascPartyN=0,mascPaidLast=null,mascT0=Date.now();
+function mascPaidScore(){let n=0;items.forEach(o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o.paid))n+=o.paid.length;else if(o.paid===true)n++;if(Array.isArray(o.parcels))o.parcels.forEach(p=>{if(p&&p.paid)n++})});return n}
+function mascParty(){mascPartyN++;mascPartyUntil=Date.now()+5200;try{renderGreet()}catch(e){}setTimeout(()=>{try{renderGreet()}catch(e){}},5300)}
+
 function renderMascList(){const my=(cfg().myMasc||[]).map(m=>[m.id,m.n||'Meu mascote']);$('sMasc').innerHTML=my.concat(MASCS).map(([k,n])=>'<button type="button" data-v="'+k+'">'+(k==='nenhum'?'<span class="none">∅</span>':'<span class="masc">'+mascSvg(k,'')+'</span>')+esc(n)+'</button>').join('')+'<button type="button" data-mk="1" class="mkbtn"><span class="none">＋</span>Criar o seu</button>';try{const c=cfg();mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')}catch(e){}}
 renderMascList();
 $('sMasc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mk){$('setOv').hidden=true;mcOpen();return}saveCfg({mascot:b.dataset.v})});
@@ -2426,6 +2519,28 @@ $('mcSave').onclick=()=>{const m=Object.assign({},mcCur,{n:($('mcName').value||'
   saveCfg({myMasc:my,mascot:m.id});renderMascList();$('mcOv').hidden=true;toast('🎉 '+m.n+' agora é o seu mascote!')};
 $('mcDel').onclick=()=>{const id=mcCur.id;if(!confirm('Apagar este mascote?'))return;const my=(cfg().myMasc||[]).filter(x=>x.id!==id);const p={myMasc:my};if(cfg().mascot===id)p.mascot='raposa';saveCfg(p);renderMascList();mcOpen()};
 $('mcQuick').onclick=()=>mcOpen();
+
+/* ---------- lembrete de almoço ---------- */
+let lunchSnooze=0;
+function lunchDayOk(c,d){const w=d.getDay(),k=c.lunchD||'uteis';return k==='todos'||(k==='sab'?w!==0:w>=1&&w<=5)}
+function lunchShow(test){const c=cfg(),t=c.lunchT||'12:00',now=new Date(),[hh,mm]=t.split(':').map(Number),L=new Date(now);L.setHours(hh,mm,0,0);const diff=Math.round((L-now)/60000);
+  $('lunchH').textContent=diff>1?'Quase hora do almoço!':'Hora do almoço! 🍛';
+  $('lunchP').textContent=diff>1?'Seu almoço é às '+t+' (daqui a '+diff+' min). Salve o que está fazendo e prepare-se para a pausa.':'Já deu '+t+'. Faça uma pausa, coma bem e volte com energia!';
+  const el=$('lunchM');el.dataset.mk='';setMasc(el,'');$('lunchOv').hidden=false;
+  try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach((d,i)=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(.0001,A.currentTime+d);g.gain.exponentialRampToValueAtTime(.18,A.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d+.35);o.connect(g).connect(A.destination);o.start(A.currentTime+d);o.stop(A.currentTime+d+.4)})}catch(e){}
+  if(!test&&document.hidden&&'Notification' in window&&Notification.permission==='granted'){try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('🍽️ '+$('lunchH').textContent,{body:$('lunchP').textContent,icon:'/icon-192.png',tag:'sprime-lunch'})).catch(()=>{})}catch(e){}}}
+function lunchCheck(){try{const c=cfg();if(c.lunchOn===false||($('lockScr')&&!$('lockScr').hidden))return;const now=new Date();if(!lunchDayOk(c,now))return;
+  const [hh,mm]=(c.lunchT||'12:00').split(':').map(Number);if(isNaN(hh))return;const L=new Date(now);L.setHours(hh,mm||0,0,0);const from=L.getTime()-(+(c.lunchB??10))*60000,to=L.getTime()+60*60000,n=now.getTime();
+  const key='sprime-lunch-'+todayIso();if(n<from||n>to)return;if(lunchSnooze){if(n<lunchSnooze)return;lunchSnooze=0;lunchShow();return}
+  if(localStorage.getItem(key))return;localStorage.setItem(key,'1');lunchShow()}catch(e){}}
+setInterval(lunchCheck,30000);setTimeout(lunchCheck,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lunchCheck()});
+$('lunchOk').onclick=()=>{$('lunchOv').hidden=true;lunchSnooze=0;toast('Bom almoço! 😋')};
+$('lunchSnz').onclick=()=>{$('lunchOv').hidden=true;lunchSnooze=Date.now()+10*60000;toast('Ok! Lembro de novo em 10 minutos.')};
+$('sLunch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.dataset.v==='true';saveCfg({lunchOn:on});if(on&&'Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission()}catch(x){}}});
+$('sLunchB').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({lunchB:+b.dataset.v})});
+$('sLunchD').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({lunchD:b.dataset.v})});
+$('sLunchT').addEventListener('change',()=>{const v=$('sLunchT').value;if(/^\d{2}:\d{2}$/.test(v)){saveCfg({lunchT:v});localStorage.removeItem('sprime-lunch-'+todayIso())}});
+$('sLunchTest').onclick=()=>{$('setOv').hidden=true;lunchShow(true)};
 
 /* ---------- tema em janela + foto de fundo ---------- */
 $('temaBtn').onclick=()=>{$('setOv').hidden=true;$('temaOv').hidden=false};
