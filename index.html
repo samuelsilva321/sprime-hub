@@ -791,7 +791,6 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 @media(min-width:1100px){nav .tab{padding:0 18px}}
 @media(min-width:701px) and (max-width:1200px){nav .tab{padding:0 10px;font-size:13.5px!important}header{gap:10px}}
 .card .t{min-width:0}
-.ctrbox{margin:12px 0 4px}.ctrpick{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px dashed color-mix(in srgb,var(--or) 55%,var(--line));border-radius:16px;background:var(--orS);cursor:pointer;margin:0}.ctrpick b{display:block;font-size:15px}.ctrpick small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}.ctric{font-size:26px}.ctrpick .btnlike{flex:none}.ctrres{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.5}.ctrres b{font-weight:800}.ctrres .miss{color:#b45309}.ctrfill{box-shadow:0 0 0 2px color-mix(in srgb,var(--or) 55%,transparent)!important}
 header #t-nuvem{flex:none;position:relative;background:var(--bg);color:var(--ink)!important}header #t-nuvem .cdot{top:7px;right:7px;width:9px;height:9px;border:2px solid var(--bg)}
 .onpill{min-height:44px}@media(min-width:701px){.onpill .onl{display:none}.onpill{padding:0 14px}header .onpill,header #t-nuvem{order:3}}
 @media(min-width:1201px) and (max-width:1440px){nav .tab{padding:0 11px!important;font-size:14px!important}header{gap:10px}}
@@ -1017,11 +1016,6 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
 <form class="sheet" id="evForm" autocomplete="off" novalidate>
   <div style="display:flex;align-items:center;gap:8px"><h2 id="evHead" style="flex:1;margin:0">Novo</h2><button type="button" class="ghost" id="evClose">Fechar</button></div>
   <div class="mseg" id="modeSeg" role="group" aria-label="O que você quer fazer"><button type="button" data-m="pr" class="msoc">Processo</button><button type="button" data-m="ct" class="msoc">Contabilidade</button><button type="button" data-m="ev">Agendar</button><button type="button" data-m="cm">Cliente Mensal</button><button type="button" data-m="ca">Cliente Avulso</button></div>
-  <div id="ctrBox" class="ctrbox" hidden>
-    <label class="ctrpick" for="ctrIn"><span class="ctric" aria-hidden="true">📄</span><span style="flex:1;min-width:0"><b>Preencher pelo contrato</b><small id="ctrSub">Escolha o PDF do contrato assinado e o Hub preenche o cadastro</small></span><span class="btnlike">Escolher PDF</span></label>
-    <input type="file" id="ctrIn" accept="application/pdf,.pdf" hidden>
-    <div id="ctrRes" class="ctrres" hidden></div>
-  </div>
   <div id="fEv">
     <label for="evDate">Data</label><input id="evDate" type="date">
     <label for="evTitle">O que é?</label><input id="evTitle" placeholder="Ex.: Entrega do site">
@@ -1119,6 +1113,12 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
     <div class="segs yn" id="caFp"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
     <div class="flabel">Parcelas</div>
     <div id="caPrev" class="pprev"></div>
+  </div>
+  <div id="ctrAtt" hidden>
+    <div class="flabel">Contrato <span class="opt">opcional · PDF até 5 MB</span></div>
+    <label class="svpdf" id="ctrBox" for="ctrIn" role="button" tabindex="0"><span class="btnlike" id="ctrPick">📄 Anexar contrato</span></label>
+    <input type="file" id="ctrIn" accept="application/pdf,.pdf" hidden>
+    <div id="ctrActs" style="display:flex;gap:8px;margin-top:8px" hidden><button type="button" id="ctrOpen">Abrir contrato</button><button type="button" class="del" id="ctrRm">Tirar</button></div>
   </div>
   <div class="acts"><button class="pri" type="submit" id="evSave">Salvar</button><button type="button" id="evCancel">Cancelar</button></div>
 </form>
@@ -1508,65 +1508,12 @@ const SAVE={ev:'Salvar',cm:'Salvar cliente',ca:'Salvar cliente avulso',pr:'Salva
 function setMode(m){fMode=m;$('fEv').hidden=m!=='ev';$('fCm').hidden=m!=='cm';$('fCa').hidden=m!=='ca';$('fPr').hidden=m!=='pr';$('fCt').hidden=m!=='ct';
   $('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
   const ed=m==='ev'?editEv:m==='cm'?editCl:m==='ca'?editAv:m==='pr'?editPr:editCt;$('evHead').textContent=HEAD[m][ed?1:0];$('evSave').textContent=SAVE[m];
-  $('modeSeg').dataset.g=['pr','ct'].includes(m)?'soc':'brand';$('modeSeg').hidden=!!(editEv||editCl||editAv||editPr||editCt);$('ctrBox').hidden=!(['cm','ca'].includes(m)&&!editCl&&!editAv);if(m==='pr'){prFormStep();prUI()}if(m==='ev')evFormStep();clearErrs($('evForm'));if(m==='ca'){caBuildDates();caPreview()}}
+  $('modeSeg').dataset.g=['pr','ct'].includes(m)?'soc':'brand';$('modeSeg').hidden=!!(editEv||editCl||editAv||editPr||editCt);$('ctrAtt').hidden=!['cm','ca'].includes(m);ctrUI();setTimeout(ctrUI,0);if(m==='pr'){prFormStep();prUI()}if(m==='ev')evFormStep();clearErrs($('evForm'));if(m==='ca'){caBuildDates();caPreview()}}
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.m!=='ev')pendingEv=false;if(b.dataset.m!=='pr')pendingPr=false;setMode(b.dataset.m)}});
 function resetForm(){evStepVal=-1;clearErrs($('evForm'));editEv=editCl=editAv=editPr=editCt=null;pendingEv=false;pendingPr=false;prStepVal=0;caParcTouched=false;caDates=[];$('evForm').reset();
   setSeg('evAv','0');setSeg('evPd','0');setSeg('evParc','0');setSeg('evN','2');$('evPFirst').value='';setSeg('cmMethod','');setSeg('caMethod','');setSeg('caN','1');setSeg('caFp','0');
   setSeg('prType','');setSeg('prPd','0');setSeg('prIsAcc','');$('prAccW').hidden=true;$('prCliW').hidden=true;$('prCli').value='';$('prStart').value=todayIso();$('prOtherW').hidden=true;
-  $('evDate').value=sel;$('caFirst').value=todayIso();evUI();caPreview();try{$('ctrRes').hidden=true;$('ctrSub').textContent='Escolha o PDF do contrato assinado e o Hub preenche o cadastro';document.querySelectorAll('.ctrfill').forEach(x=>x.classList.remove('ctrfill'))}catch(e){}}
-/* ---------- ler contrato (PDF) e preencher cadastro ---------- */
-const PDFJS_V='4.4.168';let pdfjsP=null;
-function loadPdfJs(){if(window.__pdfjs)return Promise.resolve(window.__pdfjs);if(!pdfjsP)pdfjsP=(async()=>{const srcs=['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDFJS_V+'/','https://cdn.jsdelivr.net/npm/pdfjs-dist@'+PDFJS_V+'/build/'];let err;for(const b of srcs){try{const L=await import(b+'pdf.min.mjs');L.GlobalWorkerOptions.workerSrc=b+'pdf.worker.min.mjs';return L}catch(e){err=e}}pdfjsP=null;throw err})();return pdfjsP}
-async function pdfText(file){const L=await loadPdfJs();const doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let out='';for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();out+=tc.items.map(it=>(it.str||'')+(it.hasEOL?'\n':' ')).join('')+'\n'}return out}
-const ctrEmpty=v=>!v||/ESPA[ÇC]O\s*TESTE|_{3,}|^n[ãa]o se aplica$|^-+$/i.test(v.trim());
-const ctrClean=v=>ctrEmpty(v)?'':v.replace(/\s+/g,' ').replace(/[\s,.;]+$/,'').trim();
-const ctrMoney=v=>{v=ctrClean(v||'');const m=v.match(/\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?/);return m?m[0]:''};
-const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-function parseContrato(raw){const T=raw.replace(/ /g,' ').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,' ').replace(/ESPA[ÇC]O\s*TESTE#*/gi,'ESPAÇO TESTE');
-  const g=(re,s)=>{const m=(s||T).match(re);return m?m[1]:''};
-  const cte=g(/CONTRATANTE:\s*(.+?)\s*CONTRATADA:/i)||'';
-  const r={};
-  r.name=ctrClean(g(/^(.+?),\s*CPF\/CNPJ/i,cte));
-  r.doc=ctrClean(g(/CPF\/CNPJ\s*n?[ºo°]?\s*([\d.\-\/ ]{11,20})/i,cte));
-  r.addr=ctrClean(g(/domic[íi]lio ou sede\s*em\s*(.+?),\s*e-?mail/i,cte));
-  r.email=ctrClean(g(/e-?mail\s*([^\s,;]+@[^\s,;]+)/i,cte));
-  r.rep=ctrClean(g(/se aplic[áa]vel,?\s*por\s*(.+?),\s*doravante/i,cte));
-  const mods=new Set();(T.match(/\[\s*[xX✓✔]\s*\]\s*M[óo]dulo\s*([ABC])/g)||[]).forEach(x=>mods.add(x.slice(-1).toUpperCase()));
-  const mc=g(/M[óo]dulos contratados:\s*([ABC ,e]+?)\./i);if(mc)(mc.match(/[ABC]/g)||[]).forEach(x=>mods.add(x));
-  r.mods=[...mods].sort();
-  const sec=k=>{const i=T.search(new RegExp('M[ÓO]DULO\\s*'+k+'\\s*[—–-]\\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{6,}\\s*Entreg','i'));if(i<0)return '';const rest=T.slice(i+10),j=rest.search(/M[ÓO]DULO\s*[ABC]\s*[—–-]|CONDI[ÇC][ÕO]ES COMERCIAIS/i);return rest.slice(0,j<0?undefined:j)};
-  r.val={};['A','B','C'].forEach(k=>{r.val[k]=ctrMoney(g(/Investimento:\s*R\$\s*([^.]*?\d[\d.,]*|[^.]*?)(?:\s*por m[êe]s)?\.\s/i,sec(k)))});
-  r.vig=ctrClean(g(/Vig[êe]ncia:\s*(\d+)\s*meses/i,sec('B')));
-  const v51=ctrMoney(g(/o valor de R\$\s*(.+?)\s*e\/ou/i)),m51=ctrMoney(g(/mensalidade de R\$\s*(.+?),\s*conforme/i));
-  r.mensal=r.val.B||m51;r.total=[r.val.A,r.val.C].filter(Boolean).length?money([r.val.A,r.val.C].filter(Boolean).reduce((a,x)=>a+Number(x.replace(/\./g,'').replace(',','.')),0)):v51;
-  const pay=ctrClean(g(/Pagamento e vencimentos:\s*(.+?)\s*[ÍI]ndice de corre/i));r.payTxt=pay;
-  const d1=(pay.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/)||[]);r.first=d1.length?((d1[3].length===2?'20'+d1[3]:d1[3])+'-'+d1[2].padStart(2,'0')+'-'+d1[1].padStart(2,'0')):'';
-  r.day=g(/dia\s*(\d{1,2})/i,pay);r.n=g(/(\d{1,2})\s*(?:x|vezes|parcelas)/i,pay);
-  r.method=/boleto/i.test(pay)?'boleto':/pix/i.test(pay)?'pix':'';
-  const ctt=g(/Pontos focais e contatos:.*?CONTRATANTE:\s*(.+?)\.\s*Observa/i);r.phone=ctrClean((ctt.match(/\(?\d{2}\)?\s*9?\s?\d{4}[\s.-]?\d{4}/)||[''])[0]);
-  if(!r.phone){const ph=cte.match(/\(?\d{2}\)?\s*9\s?\d{4}[\s.-]?\d{4}/);r.phone=ph?ph[0]:''}
-  const sd=T.match(/,\s*(\d{1,2})\s*de\s*([a-zç]+)\s*de\s*(\d{4})\.\s*(?:SOLIS|CONTRATANTE|$)/i);if(sd){const mi=MESES.indexOf(sd[2].toLowerCase());if(mi>=0)r.signed=sd[3]+'-'+String(mi+1).padStart(2,'0')+'-'+sd[1].padStart(2,'0')}
-  r.obs=ctrClean(g(/Observa[çc][õo]es espec[íi]ficas:\s*(.+?)\.\s*A aprova/i));
-  return r}
-const MODN={A:'Identidade Visual e Branding',B:'Assessoria em Marketing',C:'Consultoria e Estruturação Societária'};
-function ctrSet(id,v){const el=$(id);if(!el||!v)return false;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.classList.add('ctrfill');return true}
-function nextDayIso(day,from){const d=new Date((from||todayIso())+'T12:00');let t=new Date(d.getFullYear(),d.getMonth(),Math.min(+day,28)>0?+day:1,12);if(t<d)t=new Date(d.getFullYear(),d.getMonth()+1,+day,12);return t.toISOString().slice(0,10)}
-function fillFromContract(r){document.querySelectorAll('.ctrfill').forEach(x=>x.classList.remove('ctrfill'));
-  const mensal=r.mods.includes('B')||(!!r.mensal&&!r.total);const mode=mensal?'cm':'ca';setMode(mode);
-  const got=[],miss=[];const chk=(ok,lb)=>(ok?got:miss).push(lb);
-  const docOnly=(r.doc||'').replace(/\D/g,'');
-  const serv=r.mods.map((k,i)=>(i+1)+'. '+MODN[k]).join('\n');
-  const first=r.first||(r.day?nextDayIso(r.day,r.signed):'');
-  if(mode==='cm'){chk(ctrSet('cmName',r.name),'nome');chk(ctrSet('cmCpf',docOnly.length===11?docOnly:r.doc),'CPF/CNPJ');ctrSet('cmContact',r.rep);chk(ctrSet('cmEmail',r.email),'e-mail');chk(ctrSet('cmPhone',r.phone),'telefone');chk(ctrSet('cmValue',r.mensal),'mensalidade');
-    if(r.method){setSeg('cmMethod',r.method);got.push('forma de pagamento')}else miss.push('forma de pagamento');chk(ctrSet('cmDay',first),'data do pagamento');chk(ctrSet('cmServ',serv),'serviços');
-    const extra=[r.addr&&('Endereço: '+r.addr),r.vig&&('Vigência: '+r.vig+' meses'),r.total&&('Também contratou projeto pontual de R$ '+r.total+' (cadastre como cliente avulso)'),r.obs&&('Obs. do contrato: '+r.obs),'Importado do contrato'+(r.signed?' assinado em '+fmtDM(r.signed):'')].filter(Boolean).join('\n');ctrSet('cmNotes',extra)}
-  else{chk(ctrSet('caName',r.name),'nome');chk(ctrSet('caServ',r.mods.map(k=>MODN[k]).join(' + ')),'serviço');chk(ctrSet('caTotal',r.total),'valor total');
-    if(r.n&&$('caN').querySelector('[data-v="'+(+r.n)+'"]')){$('caN').querySelector('[data-v="'+(+r.n)+'"]').click();got.push('parcelas')}else miss.push('parcelas');
-    if(r.method){setSeg('caMethod',r.method);got.push('forma de pagamento')}else miss.push('forma de pagamento');chk(ctrSet('caFirst',first),'data da 1ª parcela');try{caBuildDates();caPreview()}catch(e){}}
-  const box=$('ctrRes');box.hidden=false;box.innerHTML='<b>'+(mode==='cm'?'Cliente mensal':'Cliente avulso')+'</b> · módulos '+(r.mods.join(', ')||'?')+'<br>✓ Preenchi: '+(got.join(', ')||'nada')+(miss.length?'<br><span class="miss">⚠ Não achei no contrato: '+miss.join(', ')+'. Complete à mão.</span>':'')+'<br>Confira os campos marcados antes de salvar.';
-  $('ctrSub').textContent='Contrato lido. Pode escolher outro se precisar.'}
-$('ctrIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){toast('Escolha um arquivo PDF.');return}
-  $('ctrSub').textContent='Lendo o contrato…';try{const txt=await pdfText(f);if(txt.replace(/\s/g,'').length<50){$('ctrSub').textContent='Esse PDF parece ser uma foto ou digitalização: não tem texto para ler.';return}fillFromContract(parseContrato(txt))}catch(err){$('ctrSub').textContent='Não consegui ler esse PDF. Verifique a internet e tente de novo.'}});
+  $('evDate').value=sel;$('caFirst').value=todayIso();evUI();caPreview();ctrNew=null;ctrRemove=false;}
 /* agendar: cliente, sugestões e avulso */
 function evUI(){const nm=$('evClient').value.trim(),c=findCl(nm),a=c?null:findIn(avulsos(),nm);
   const info=c?'Cliente mensal · '+[c.contact&&('falar com '+c.contact),c.phone,c.payDay&&('paga dia '+c.payDay)].filter(Boolean).join(' · '):a?'Cliente avulso · '+[a.service,a.total&&brl(a.total)].filter(Boolean).join(' · '):nm?'Cliente ainda não cadastrado: ao salvar, você cadastra ele.':'';
@@ -1651,6 +1598,7 @@ async function saveCm(){const prev=editCl&&items.get(editCl);const e=[],nm=$('cm
   const pd=$('cmDay').value;const o={...(prev||{}),id:editCl||'c-'+uid(),kind:'c',name:nm,cpf:$('cmCpf').value.trim(),contact:$('cmContact').value.trim(),email:$('cmEmail').value.trim(),phone:$('cmPhone').value.trim(),
     value:parseMoney($('cmValue').value),payMethod:segVal('cmMethod'),payDate:pd,payDay:toD(pd).getDate(),services:servList($('cmServ').value).map((x,i)=>(i+1)+'. '+x).join('\n'),notes:$('cmNotes').value.trim()};
   if(!Array.isArray(o.paid))o.paid=[];
+  await ctrApply(o,prev);
   if(pendingEv){await put(o);backToEv(o.name,false);return}
   const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Cliente atualizado.':'Cliente mensal cadastrado.')}
 async function saveCa(){const prev=editAv&&items.get(editAv);const e=[],nm=$('caName').value.trim(),n=+segVal('caN')||0,pv=parseMoney($('caParc').value);
@@ -1665,6 +1613,7 @@ async function saveCa(){const prev=editAv&&items.get(editAv);const e=[],nm=$('ca
   if(caDates.length!==n)caBuildDates();
   const parcels=caDates.map((d,i)=>({date:d,value:pv,paid:i===0?segVal('caFp')==='1':!!(prev&&prev.parcels&&prev.parcels[i]&&prev.parcels[i].paid)}));
   const o={...(prev||{}),id:editAv||'a-'+uid(),kind:'a',name:nm,service:$('caServ').value.trim(),total:parseMoney($('caTotal').value),method:segVal('caMethod'),parcels};
+  await ctrApply(o,prev);
   if(pendingEv){await put(o);backToEv(o.name,true);return}
   const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Cliente avulso atualizado.':'Cliente avulso cadastrado com '+plural(n,'parcela','parcelas')+'.')}
 $('evForm').addEventListener('submit',e=>{e.preventDefault();clearErrs($('evForm'));if(fMode==='ev')saveEv();else if(fMode==='cm')saveCm();else if(fMode==='ca')saveCa();else if(fMode==='pr')savePr();else saveCt()});
@@ -1782,7 +1731,7 @@ function renderClients(){const q='',cs=clients();
     +'<div class="cc-info">'+(c.contact?'<div><span class="mute">Contato</span> '+esc(c.contact)+'</div>':'')+(c.email?'<div style="overflow-wrap:anywhere"><span class="mute">E-mail</span> '+esc(c.email)+'</div>':'')+(c.phone?'<div><span class="mute">Telefone</span> <span class="nw">'+esc(c.phone)+'</span>'+(wa?' · <a class="wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>':'')+(c.notes?'<div class="mute">'+esc(c.notes)+'</div>':'')+'</div>'
     +(()=>{const hs=events().filter(e=>e.clientId===c.id),tot=hs.reduce((a2,e)=>a2+(Number(e.value)||0),0);if(!hs.length)return'';
       return '<details class="hist"><summary>'+plural(hs.length,'serviço','serviços')+(tot?' · '+brl(tot):'')+' · ver histórico</summary>'+hs.slice().reverse().slice(0,10).map(e=>'<div class="hrow'+(e.done?' hdone':'')+'"><span class="nw">'+esc(e.date.slice(8)+'/'+e.date.slice(5,7))+'</span><span style="flex:1">'+esc(e.title)+'</span>'+(e.value?'<span class="nw b">'+brl(e.value)+'</span>':'')+'</div>').join('')+'</details>'})()
-    +'<div class="cc-acts"><button class="ghost" data-cedit="'+esc(c.id)+'">Editar</button><button class="del" data-del="'+esc(c.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
+    +'<div class="cc-acts">'+(c.contract?'<button class="ghost" data-ctr="'+esc(c.id)+'">📄 Contrato</button>':'')+'<button class="ghost" data-cedit="'+esc(c.id)+'">Editar</button><button class="del" data-del="'+esc(c.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
     '<div class="empty">Nenhum cliente mensal ainda. Cadastre pelo botão + da Agenda, em “Cliente mensal”.</div>'}
 
 
@@ -1893,7 +1842,7 @@ function renderAvulsos(){const t=todayIso(),avAll=avulsos(),ps=allParcels(),avDo
     return '<article class="cc"><div class="cc-top"><div class="av" style="background:'+col(a.name)+'">'+esc((a.name.trim()[0]||'?').toUpperCase())+'</div><div class="cc-n"><div class="b" style="font-size:17px;line-height:1.25">'+esc(a.name)+'</div><div class="mute" style="font-size:13px">'+esc(a.service||'')+'</div></div><div class="cc-v nw">'+brl(cmp?falta:a.total)+'<div class="mute" style="font-size:12px;font-weight:600;text-align:right">'+(cmp?'pendente':'total')+'</div></div></div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+(a.delivered?'<span class="st st-ok">Entregue</span>':'')+(cmp?'':'<span class="st '+(paidN===P.length?'st-ok':'st-wait')+'">'+(paidN===P.length?'Quitado':paidN+' de '+P.length+' pagas · falta '+brl(falta))+'</span>')+(a.method?'<span class="mchip">'+methodName(a.method)+'</span>':'')+'</div>'
     +'<div>'+P.map((p,i)=>cmp&&p.paid?'':'<div class="prow'+(p.paid?' paid':p.date<t?' late':'')+'"><span class="pn">'+(i+1)+'ª</span><span class="pd">'+dl(p.date)+(p.paid?' · paga':p.date<t?' · atrasada':'')+'</span><span class="pv">'+brl(p.value)+'</span><button type="button" class="paybtn'+(p.paid?' ok':'')+'" data-pp="'+esc(a.id)+'|'+i+'">'+(p.paid?'✓':'Marcar paga')+'</button></div>').join('')+'</div>'
-    +'<div class="cc-acts"><button class="ghost" data-adeliv="'+esc(a.id)+'">'+(a.delivered?'Desfazer entrega':'Marcar entregue')+'</button><button class="ghost" data-aedit="'+esc(a.id)+'">Editar</button><button class="del" data-del="'+esc(a.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
+    +'<div class="cc-acts"><button class="ghost" data-adeliv="'+esc(a.id)+'">'+(a.delivered?'Desfazer entrega':'Marcar entregue')+'</button>'+(a.contract?'<button class="ghost" data-ctr="'+esc(a.id)+'">📄 Contrato</button>':'')+'<button class="ghost" data-aedit="'+esc(a.id)+'">Editar</button><button class="del" data-del="'+esc(a.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
     '<div class="empty">'+(avDone.length?'Nenhum valor pendente. As demandas entregues e pagas saíram da lista.':'Nenhum cliente avulso ainda. Cadastre pelo botão + da Agenda, em “Cliente avulso”.')+'</div>';
   if(avHid.length||avShowDone&&avDone.length)$('avList').insertAdjacentHTML('beforeend','<div style="text-align:center;margin-top:14px"><button type="button" class="ghost" id="avDoneBtn">'+(avShowDone?'Esconder entregues':'Ver entregues e pagas ('+avHid.length+')')+'</button></div>');
   const b=$('avDoneBtn');if(b)b.onclick=()=>{avShowDone=!avShowDone;renderAvulsos()}}
@@ -2306,6 +2255,23 @@ function openPdf(sv){const pdf=sv&&sv.pdf;if(!pdf)return;
   let b64;if(svPdfNew&&editSv===sv.id)b64=svPdfNew.b64;else{const ch=pdfChunks(pdf.fid);if(ch.length<pdf.n){toast('O PDF ainda está carregando. Tente de novo em alguns segundos.');return}b64=ch.map(c=>c.d).join('')}
   try{const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
     const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.download=pdf.name||'servico.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){toast('Não deu para abrir o PDF.')}}
+/* ---------- contrato anexado ao cliente ---------- */
+let ctrNew=null,ctrRemove=false;
+function ctrCur(){const id=fMode==='cm'?editCl:fMode==='ca'?editAv:null,o=id?items.get(id):null;return ctrNew?{name:ctrNew.name,size:ctrNew.size}:(!ctrRemove&&o&&o.contract?o.contract:null)}
+function ctrUI(){if(!$('ctrPick'))return;const cur=ctrCur();$('ctrPick').textContent=cur?'✓ '+cur.name+' · trocar':'📄 Anexar contrato';$('ctrActs').hidden=!cur}
+$('ctrIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){toast('Escolha um arquivo PDF.');return}
+  if(f.size>PDF_MAX){toast('Esse PDF tem '+fmtSize(f.size)+'. O limite é 5 MB.');return}
+  const rd=new FileReader();rd.onload=()=>{ctrNew={name:f.name,size:f.size,b64:String(rd.result).split(',')[1]||''};ctrRemove=false;ctrUI()};rd.onerror=()=>toast('Não deu para ler esse PDF.');rd.readAsDataURL(f)});
+$('ctrBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('ctrIn').click()}});
+$('ctrRm').onclick=()=>{ctrNew=null;ctrRemove=true;ctrUI()};
+function openB64(b64,name){try{const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.download=name||'contrato.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){toast('Não deu para abrir o PDF.')}}
+function openContract(o){const c=o&&o.contract;if(!c)return;const ch=pdfChunks(c.fid);if(ch.length<c.n){toast('O contrato ainda está carregando. Tente de novo em alguns segundos.');return}openB64(ch.map(x=>x.d).join(''),c.name)}
+$('ctrOpen').onclick=()=>{if(ctrNew){openB64(ctrNew.b64,ctrNew.name);return}const id=fMode==='cm'?editCl:editAv;openContract(items.get(id))};
+async function ctrApply(o,prev){if(ctrRemove&&prev&&prev.contract){delPdf(prev.contract);o.contract=null}
+  if(ctrNew){if(prev&&prev.contract)delPdf(prev.contract);const r=await savePdf(ctrNew.b64);o.contract={name:ctrNew.name,size:ctrNew.size,...r}}ctrNew=null;ctrRemove=false}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ctr]');if(b){e.preventDefault();openContract(items.get(b.dataset.ctr))}});
 $('svPdfOpen').onclick=()=>{const o=editSv?items.get(editSv):null;if(svPdfNew){openPdf({id:editSv,pdf:{name:svPdfNew.name}});return}if(o)openPdf(o)};
 
 /* parcelas no agendamento avulso */
