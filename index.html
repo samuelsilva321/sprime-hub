@@ -791,6 +791,7 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 @media(min-width:1100px){nav .tab{padding:0 18px}}
 @media(min-width:701px) and (max-width:1200px){nav .tab{padding:0 10px;font-size:13.5px!important}header{gap:10px}}
 .card .t{min-width:0}
+.ctrbox{margin:12px 0 4px}.ctrpick{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px dashed color-mix(in srgb,var(--or) 55%,var(--line));border-radius:16px;background:var(--orS);cursor:pointer;margin:0}.ctrpick b{display:block;font-size:15px}.ctrpick small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}.ctric{font-size:26px}.ctrpick .btnlike{flex:none}.ctrres{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.5}.ctrres b{font-weight:800}.ctrres .miss{color:#b45309}.ctrfill{box-shadow:0 0 0 2px color-mix(in srgb,var(--or) 55%,transparent)!important}
 header #t-nuvem{flex:none;position:relative;background:var(--bg);color:var(--ink)!important}header #t-nuvem .cdot{top:7px;right:7px;width:9px;height:9px;border:2px solid var(--bg)}
 .onpill{min-height:44px}@media(min-width:701px){.onpill .onl{display:none}.onpill{padding:0 14px}header .onpill,header #t-nuvem{order:3}}
 @media(min-width:1201px) and (max-width:1440px){nav .tab{padding:0 11px!important;font-size:14px!important}header{gap:10px}}
@@ -1016,6 +1017,11 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
 <form class="sheet" id="evForm" autocomplete="off" novalidate>
   <div style="display:flex;align-items:center;gap:8px"><h2 id="evHead" style="flex:1;margin:0">Novo</h2><button type="button" class="ghost" id="evClose">Fechar</button></div>
   <div class="mseg" id="modeSeg" role="group" aria-label="O que você quer fazer"><button type="button" data-m="pr" class="msoc">Processo</button><button type="button" data-m="ct" class="msoc">Contabilidade</button><button type="button" data-m="ev">Agendar</button><button type="button" data-m="cm">Cliente Mensal</button><button type="button" data-m="ca">Cliente Avulso</button></div>
+  <div id="ctrBox" class="ctrbox" hidden>
+    <label class="ctrpick" for="ctrIn"><span class="ctric" aria-hidden="true">📄</span><span style="flex:1;min-width:0"><b>Preencher pelo contrato</b><small id="ctrSub">Escolha o PDF do contrato assinado e o Hub preenche o cadastro</small></span><span class="btnlike">Escolher PDF</span></label>
+    <input type="file" id="ctrIn" accept="application/pdf,.pdf" hidden>
+    <div id="ctrRes" class="ctrres" hidden></div>
+  </div>
   <div id="fEv">
     <label for="evDate">Data</label><input id="evDate" type="date">
     <label for="evTitle">O que é?</label><input id="evTitle" placeholder="Ex.: Entrega do site">
@@ -1194,9 +1200,9 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
     </div>
     <div id="cloudLocal" hidden>
       <p style="font-size:15px;margin:4px 0 12px">Você está usando o <b>arquivo baixado</b>. Aqui os dados ficam só neste navegador. Para salvar na nuvem e ver em qualquer aparelho:</p>
-      <ol class="cloudsteps"><li>Toque em <b>Copiar meus dados</b>.</li><li>Toque em <b>Abrir versão na nuvem</b> (precisa estar logado no Claude).</li><li>Lá, toque em <b>☁ Nuvem</b>, cole e toque em <b>Juntar com os dados da nuvem</b>.</li></ol>
+      <ol class="cloudsteps"><li>Toque em <b>Copiar meus dados</b>.</li><li>Toque em <b>Abrir versão na nuvem</b> (precisa entrar com seu login).</li><li>Lá, toque em <b>☁ Nuvem</b>, cole e toque em <b>Juntar com os dados da nuvem</b>.</li></ol>
       <button type="button" class="pri" id="cloudCopy" style="width:100%;min-height:50px">1. Copiar meus dados</button>
-      <a class="btnlike" id="cloudOpen" href="https://claude.ai/artifact/CvirmBsW749Zy5Peiktqtp" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);margin-top:8px;width:100%;justify-content:center;min-height:50px">2. Abrir versão na nuvem ↗</a>
+      <a class="btnlike" id="cloudOpen" href="https://sprimehub.com.br/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);margin-top:8px;width:100%;justify-content:center;min-height:50px">2. Abrir versão na nuvem ↗</a>
       <textarea id="cloudOut" readonly hidden style="margin-top:8px"></textarea>
     </div>
     <div id="fbSetup" hidden>
@@ -1372,13 +1378,13 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
     <div class="gic" aria-hidden="true">☁</div>
     <h2>O Sprime Hub salva na nuvem</h2>
     <p>Este arquivo não guarda mais nada no navegador. Para cadastrar e salvar seus dados na sua conta, abra o app pela nuvem.</p>
-    <a class="gbtn" href="https://claude.ai/artifact/CvirmBsW749Zy5Peiktqtp" target="_blank" rel="noopener">Abrir Sprime Hub na nuvem ↗</a>
+    <a class="gbtn" href="https://sprimehub.com.br/" target="_blank" rel="noopener">Abrir Sprime Hub na nuvem ↗</a>
     <div id="gateOld" hidden>
       <p class="gsm">Achamos <b id="gateN"></b> salvos neste navegador. Copie e cole lá em <b>☁ Nuvem → Trazer dados</b> para não perder nada.</p>
       <button type="button" id="gateCopy" class="gbtn2">Copiar meus dados antigos</button>
       <textarea id="gateOut" readonly hidden></textarea>
     </div>
-    <p class="gsm">Precisa estar logado na sua conta Claude.</p>
+    <p class="gsm">Precisa entrar com seu login.</p>
   </div>
 </div>
 <div id="toastWrap"></div>
@@ -1502,12 +1508,65 @@ const SAVE={ev:'Salvar',cm:'Salvar cliente',ca:'Salvar cliente avulso',pr:'Salva
 function setMode(m){fMode=m;$('fEv').hidden=m!=='ev';$('fCm').hidden=m!=='cm';$('fCa').hidden=m!=='ca';$('fPr').hidden=m!=='pr';$('fCt').hidden=m!=='ct';
   $('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
   const ed=m==='ev'?editEv:m==='cm'?editCl:m==='ca'?editAv:m==='pr'?editPr:editCt;$('evHead').textContent=HEAD[m][ed?1:0];$('evSave').textContent=SAVE[m];
-  $('modeSeg').dataset.g=['pr','ct'].includes(m)?'soc':'brand';$('modeSeg').hidden=!!(editEv||editCl||editAv||editPr||editCt);if(m==='pr'){prFormStep();prUI()}if(m==='ev')evFormStep();clearErrs($('evForm'));if(m==='ca'){caBuildDates();caPreview()}}
+  $('modeSeg').dataset.g=['pr','ct'].includes(m)?'soc':'brand';$('modeSeg').hidden=!!(editEv||editCl||editAv||editPr||editCt);$('ctrBox').hidden=!(['cm','ca'].includes(m)&&!editCl&&!editAv);if(m==='pr'){prFormStep();prUI()}if(m==='ev')evFormStep();clearErrs($('evForm'));if(m==='ca'){caBuildDates();caPreview()}}
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.m!=='ev')pendingEv=false;if(b.dataset.m!=='pr')pendingPr=false;setMode(b.dataset.m)}});
 function resetForm(){evStepVal=-1;clearErrs($('evForm'));editEv=editCl=editAv=editPr=editCt=null;pendingEv=false;pendingPr=false;prStepVal=0;caParcTouched=false;caDates=[];$('evForm').reset();
   setSeg('evAv','0');setSeg('evPd','0');setSeg('evParc','0');setSeg('evN','2');$('evPFirst').value='';setSeg('cmMethod','');setSeg('caMethod','');setSeg('caN','1');setSeg('caFp','0');
   setSeg('prType','');setSeg('prPd','0');setSeg('prIsAcc','');$('prAccW').hidden=true;$('prCliW').hidden=true;$('prCli').value='';$('prStart').value=todayIso();$('prOtherW').hidden=true;
-  $('evDate').value=sel;$('caFirst').value=todayIso();evUI();caPreview()}
+  $('evDate').value=sel;$('caFirst').value=todayIso();evUI();caPreview();try{$('ctrRes').hidden=true;$('ctrSub').textContent='Escolha o PDF do contrato assinado e o Hub preenche o cadastro';document.querySelectorAll('.ctrfill').forEach(x=>x.classList.remove('ctrfill'))}catch(e){}}
+/* ---------- ler contrato (PDF) e preencher cadastro ---------- */
+const PDFJS_V='4.4.168';let pdfjsP=null;
+function loadPdfJs(){if(window.__pdfjs)return Promise.resolve(window.__pdfjs);if(!pdfjsP)pdfjsP=(async()=>{const srcs=['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDFJS_V+'/','https://cdn.jsdelivr.net/npm/pdfjs-dist@'+PDFJS_V+'/build/'];let err;for(const b of srcs){try{const L=await import(b+'pdf.min.mjs');L.GlobalWorkerOptions.workerSrc=b+'pdf.worker.min.mjs';return L}catch(e){err=e}}pdfjsP=null;throw err})();return pdfjsP}
+async function pdfText(file){const L=await loadPdfJs();const doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let out='';for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();out+=tc.items.map(it=>(it.str||'')+(it.hasEOL?'\n':' ')).join('')+'\n'}return out}
+const ctrEmpty=v=>!v||/ESPA[ÇC]O\s*TESTE|_{3,}|^n[ãa]o se aplica$|^-+$/i.test(v.trim());
+const ctrClean=v=>ctrEmpty(v)?'':v.replace(/\s+/g,' ').replace(/[\s,.;]+$/,'').trim();
+const ctrMoney=v=>{v=ctrClean(v||'');const m=v.match(/\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?/);return m?m[0]:''};
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function parseContrato(raw){const T=raw.replace(/ /g,' ').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,' ').replace(/ESPA[ÇC]O\s*TESTE#*/gi,'ESPAÇO TESTE');
+  const g=(re,s)=>{const m=(s||T).match(re);return m?m[1]:''};
+  const cte=g(/CONTRATANTE:\s*(.+?)\s*CONTRATADA:/i)||'';
+  const r={};
+  r.name=ctrClean(g(/^(.+?),\s*CPF\/CNPJ/i,cte));
+  r.doc=ctrClean(g(/CPF\/CNPJ\s*n?[ºo°]?\s*([\d.\-\/ ]{11,20})/i,cte));
+  r.addr=ctrClean(g(/domic[íi]lio ou sede\s*em\s*(.+?),\s*e-?mail/i,cte));
+  r.email=ctrClean(g(/e-?mail\s*([^\s,;]+@[^\s,;]+)/i,cte));
+  r.rep=ctrClean(g(/se aplic[áa]vel,?\s*por\s*(.+?),\s*doravante/i,cte));
+  const mods=new Set();(T.match(/\[\s*[xX✓✔]\s*\]\s*M[óo]dulo\s*([ABC])/g)||[]).forEach(x=>mods.add(x.slice(-1).toUpperCase()));
+  const mc=g(/M[óo]dulos contratados:\s*([ABC ,e]+?)\./i);if(mc)(mc.match(/[ABC]/g)||[]).forEach(x=>mods.add(x));
+  r.mods=[...mods].sort();
+  const sec=k=>{const i=T.search(new RegExp('M[ÓO]DULO\\s*'+k+'\\s*[—–-]\\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ ]{6,}\\s*Entreg','i'));if(i<0)return '';const rest=T.slice(i+10),j=rest.search(/M[ÓO]DULO\s*[ABC]\s*[—–-]|CONDI[ÇC][ÕO]ES COMERCIAIS/i);return rest.slice(0,j<0?undefined:j)};
+  r.val={};['A','B','C'].forEach(k=>{r.val[k]=ctrMoney(g(/Investimento:\s*R\$\s*([^.]*?\d[\d.,]*|[^.]*?)(?:\s*por m[êe]s)?\.\s/i,sec(k)))});
+  r.vig=ctrClean(g(/Vig[êe]ncia:\s*(\d+)\s*meses/i,sec('B')));
+  const v51=ctrMoney(g(/o valor de R\$\s*(.+?)\s*e\/ou/i)),m51=ctrMoney(g(/mensalidade de R\$\s*(.+?),\s*conforme/i));
+  r.mensal=r.val.B||m51;r.total=[r.val.A,r.val.C].filter(Boolean).length?money([r.val.A,r.val.C].filter(Boolean).reduce((a,x)=>a+Number(x.replace(/\./g,'').replace(',','.')),0)):v51;
+  const pay=ctrClean(g(/Pagamento e vencimentos:\s*(.+?)\s*[ÍI]ndice de corre/i));r.payTxt=pay;
+  const d1=(pay.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/)||[]);r.first=d1.length?((d1[3].length===2?'20'+d1[3]:d1[3])+'-'+d1[2].padStart(2,'0')+'-'+d1[1].padStart(2,'0')):'';
+  r.day=g(/dia\s*(\d{1,2})/i,pay);r.n=g(/(\d{1,2})\s*(?:x|vezes|parcelas)/i,pay);
+  r.method=/boleto/i.test(pay)?'boleto':/pix/i.test(pay)?'pix':'';
+  const ctt=g(/Pontos focais e contatos:.*?CONTRATANTE:\s*(.+?)\.\s*Observa/i);r.phone=ctrClean((ctt.match(/\(?\d{2}\)?\s*9?\s?\d{4}[\s.-]?\d{4}/)||[''])[0]);
+  if(!r.phone){const ph=cte.match(/\(?\d{2}\)?\s*9\s?\d{4}[\s.-]?\d{4}/);r.phone=ph?ph[0]:''}
+  const sd=T.match(/,\s*(\d{1,2})\s*de\s*([a-zç]+)\s*de\s*(\d{4})\.\s*(?:SOLIS|CONTRATANTE|$)/i);if(sd){const mi=MESES.indexOf(sd[2].toLowerCase());if(mi>=0)r.signed=sd[3]+'-'+String(mi+1).padStart(2,'0')+'-'+sd[1].padStart(2,'0')}
+  r.obs=ctrClean(g(/Observa[çc][õo]es espec[íi]ficas:\s*(.+?)\.\s*A aprova/i));
+  return r}
+const MODN={A:'Identidade Visual e Branding',B:'Assessoria em Marketing',C:'Consultoria e Estruturação Societária'};
+function ctrSet(id,v){const el=$(id);if(!el||!v)return false;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.classList.add('ctrfill');return true}
+function nextDayIso(day,from){const d=new Date((from||todayIso())+'T12:00');let t=new Date(d.getFullYear(),d.getMonth(),Math.min(+day,28)>0?+day:1,12);if(t<d)t=new Date(d.getFullYear(),d.getMonth()+1,+day,12);return t.toISOString().slice(0,10)}
+function fillFromContract(r){document.querySelectorAll('.ctrfill').forEach(x=>x.classList.remove('ctrfill'));
+  const mensal=r.mods.includes('B')||(!!r.mensal&&!r.total);const mode=mensal?'cm':'ca';setMode(mode);
+  const got=[],miss=[];const chk=(ok,lb)=>(ok?got:miss).push(lb);
+  const docOnly=(r.doc||'').replace(/\D/g,'');
+  const serv=r.mods.map((k,i)=>(i+1)+'. '+MODN[k]).join('\n');
+  const first=r.first||(r.day?nextDayIso(r.day,r.signed):'');
+  if(mode==='cm'){chk(ctrSet('cmName',r.name),'nome');chk(ctrSet('cmCpf',docOnly.length===11?docOnly:r.doc),'CPF/CNPJ');ctrSet('cmContact',r.rep);chk(ctrSet('cmEmail',r.email),'e-mail');chk(ctrSet('cmPhone',r.phone),'telefone');chk(ctrSet('cmValue',r.mensal),'mensalidade');
+    if(r.method){setSeg('cmMethod',r.method);got.push('forma de pagamento')}else miss.push('forma de pagamento');chk(ctrSet('cmDay',first),'data do pagamento');chk(ctrSet('cmServ',serv),'serviços');
+    const extra=[r.addr&&('Endereço: '+r.addr),r.vig&&('Vigência: '+r.vig+' meses'),r.total&&('Também contratou projeto pontual de R$ '+r.total+' (cadastre como cliente avulso)'),r.obs&&('Obs. do contrato: '+r.obs),'Importado do contrato'+(r.signed?' assinado em '+fmtDM(r.signed):'')].filter(Boolean).join('\n');ctrSet('cmNotes',extra)}
+  else{chk(ctrSet('caName',r.name),'nome');chk(ctrSet('caServ',r.mods.map(k=>MODN[k]).join(' + ')),'serviço');chk(ctrSet('caTotal',r.total),'valor total');
+    if(r.n&&$('caN').querySelector('[data-v="'+(+r.n)+'"]')){$('caN').querySelector('[data-v="'+(+r.n)+'"]').click();got.push('parcelas')}else miss.push('parcelas');
+    if(r.method){setSeg('caMethod',r.method);got.push('forma de pagamento')}else miss.push('forma de pagamento');chk(ctrSet('caFirst',first),'data da 1ª parcela');try{caBuildDates();caPreview()}catch(e){}}
+  const box=$('ctrRes');box.hidden=false;box.innerHTML='<b>'+(mode==='cm'?'Cliente mensal':'Cliente avulso')+'</b> · módulos '+(r.mods.join(', ')||'?')+'<br>✓ Preenchi: '+(got.join(', ')||'nada')+(miss.length?'<br><span class="miss">⚠ Não achei no contrato: '+miss.join(', ')+'. Complete à mão.</span>':'')+'<br>Confira os campos marcados antes de salvar.';
+  $('ctrSub').textContent='Contrato lido. Pode escolher outro se precisar.'}
+$('ctrIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){toast('Escolha um arquivo PDF.');return}
+  $('ctrSub').textContent='Lendo o contrato…';try{const txt=await pdfText(f);if(txt.replace(/\s/g,'').length<50){$('ctrSub').textContent='Esse PDF parece ser uma foto ou digitalização: não tem texto para ler.';return}fillFromContract(parseContrato(txt))}catch(err){$('ctrSub').textContent='Não consegui ler esse PDF. Verifique a internet e tente de novo.'}});
 /* agendar: cliente, sugestões e avulso */
 function evUI(){const nm=$('evClient').value.trim(),c=findCl(nm),a=c?null:findIn(avulsos(),nm);
   const info=c?'Cliente mensal · '+[c.contact&&('falar com '+c.contact),c.phone,c.payDay&&('paga dia '+c.payDay)].filter(Boolean).join(' · '):a?'Cliente avulso · '+[a.service,a.total&&brl(a.total)].filter(Boolean).join(' · '):nm?'Cliente ainda não cadastrado: ao salvar, você cadastra ele.':'';
@@ -1738,7 +1797,7 @@ let unlocked=false;
 function lockUI(){const c=cfg(),need=false;$('lockScr').hidden=!need;if(!need)setTimeout(maybeAlert,300);
   $('lockName').textContent=c.name||'Sprime Hub';setLogo($('lockAv'),c);
   $('pinOff').hidden=!!c.pinHash;$('pinOn').hidden=!c.pinHash;
-  $('accState').textContent=(c.pinHash?'Senha ativada. ':'Sem senha. ')+(mode==='db'?'Seus dados estão salvos na sua conta Claude.':'Seus dados estão só neste navegador.')}
+  $('accState').textContent=(c.pinHash?'Senha ativada. ':'Sem senha. ')+(mode==='db'?'Seus dados estão salvos na sua conta.':'Seus dados estão só neste navegador.')}
 $('pinSave').onclick=async()=>{const a=$('pin1').value.trim(),b=$('pin2').value.trim();
   if(!/^\d{4,6}$/.test(a)){toast('A senha precisa ter de 4 a 6 números.');return}if(a!==b){toast('As duas senhas não são iguais.');return}
   $('pin1').value=$('pin2').value='';unlocked=true;saveCfg({pinHash:await hashPin(a)});toast('Senha ativada.')};
@@ -1782,7 +1841,7 @@ async function loadWxGeo(force){$('cwxa').hidden=true;let c=null;try{c=JSON.pars
     let name='Aqui';try{const g=await (await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt&latitude='+pos.lat+'&longitude='+pos.lon)).json();name=g.city||g.locality||g.principalSubdivision||name}catch(e){}
     const w={city:'@gps',name,temp:Number(f.current.temperature_2m),code:Number(f.current.weather_code),hi:f.daily&&f.daily.temperature_2m_max?Number(f.daily.temperature_2m_max[0]):null,lo:f.daily&&f.daily.temperature_2m_min?Number(f.daily.temperature_2m_min[0]):null,t:Date.now()};if(!isFinite(w.temp))throw 'fail';
     try{localStorage.setItem('agenda-wxgeo',JSON.stringify(w))}catch(e){}showWx(w);$('sGeoS').textContent='Agora em '+name}
-  catch(e){if(!c)wxFallback();if(e==='denied'){$('sGeoS').textContent='Permissão negada. Libere a localização no navegador.';if(force)toast('O navegador bloqueou a localização. Libere nas configurações do Safari.')}else if(e==='nogeo'||e==='fail'){if(force)toast('Não deu para pegar a localização ou o clima agora.')}else if(force)toast('O clima não carrega aqui dentro do Claude. Funciona no site publicado (GitHub).')}
+  catch(e){if(!c)wxFallback();if(e==='denied'){$('sGeoS').textContent='Permissão negada. Libere a localização no navegador.';if(force)toast('O navegador bloqueou a localização. Libere nas configurações do Safari.')}else if(e==='nogeo'||e==='fail'){if(force)toast('Não deu para pegar a localização ou o clima agora.')}else if(force)toast('Não deu para carregar o clima agora. Tente de novo em instantes.')}
   finally{wxBusy=false}}
 $('sGeo').onclick=()=>{const on=!cfg().wxGeo;saveCfg({wxGeo:on});if(on){$('sCity').value='';toast('Buscando sua localização…');setTimeout(()=>loadWx(true),200)}else setTimeout(()=>loadWx(true),200)};
 function geoUI(){const on=!!cfg().wxGeo;$('sGeo').setAttribute('aria-pressed',String(on));$('sGeoT').textContent=on?'✓ Usando minha localização':'Usar minha localização';if(!on)$('sGeoS').textContent='O clima segue onde você estiver';$('sCity').disabled=on;$('sCity').style.opacity=on?.5:1}
