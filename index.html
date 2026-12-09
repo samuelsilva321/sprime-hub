@@ -19,6 +19,11 @@
 <meta property="og:url" content="https://sprimehub.com.br/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sprime Hub","alternateName":["SprimeHub","sprimehub.com.br"],"url":"https://sprimehub.com.br/"}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7a1a'/%3E%3Cstop offset='1' stop-color='%23c2410c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#102058">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sprime Hub">
 <link rel="apple-touch-icon" sizes="180x180" href="IMG_7783.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -843,6 +848,7 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 @media(min-width:1100px){nav .tab{padding:0 18px}}
 @media(min-width:701px) and (max-width:1200px){nav .tab{padding:0 10px;font-size:13.5px!important}header{gap:10px}}
 .card .t{min-width:0}
+.instpill{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--or);background:var(--orS);color:var(--orInk);font-weight:800;font-size:13px;white-space:nowrap}.instpill[hidden]{display:none}@media(min-width:701px){header .instpill{order:3}}@media(max-width:700px){.instpill span{display:none}}
 header #t-nuvem{flex:none;position:relative;background:var(--bg);color:var(--ink)!important}header #t-nuvem .cdot{top:7px;right:7px;width:9px;height:9px;border:2px solid var(--bg)}
 .onpill{min-height:44px}@media(min-width:701px){.onpill .onl{display:none}.onpill{padding:0 14px}header .onpill,header #t-nuvem{order:3}}
 @media(min-width:1201px) and (max-width:1440px){nav .tab{padding:0 11px!important;font-size:14px!important}header{gap:10px}}
@@ -1018,6 +1024,7 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 <header>
   <div class="brand"><i id="brandI">S</i><span id="brandName">Sprime Hub</span></div>
   <button type="button" id="onBtn" class="onpill" hidden title="Quem está on-line"><i></i><span id="onN">0</span><span class="onl"> on-line</span></button>
+  <button type="button" id="instTop" class="instpill" hidden title="Baixar aplicativo">📲 <span>Baixar app</span></button>
   <button type="button" id="chatBtn" class="round" hidden aria-label="Conversas" title="Conversas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="chatlbl">Conversas</span><span id="chatN" hidden>0</span></button>
   <button type="button" id="t-nuvem" class="round cloudbtn" aria-label="Nuvem" title="Nuvem: onde seus dados ficam salvos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 .9-9.92A6 6 0 0 1 19.5 11a4 4 0 0 1-2 8Z"/></svg><span class="cdot" id="cloudDot" aria-hidden="true"></span></button>
   <button type="button" id="bellBtn" class="round" aria-label="Notificações" title="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span id="bellBadge" hidden></span></button>
@@ -1325,6 +1332,14 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
     <form class="chatform" id="chatForm" autocomplete="off"><button type="button" class="cicon" id="emoBtn" aria-label="Emojis" title="Emojis">😊</button><textarea id="chatIn" rows="1" placeholder="Escreva uma mensagem" aria-label="Mensagem"></textarea><button type="button" class="cicon" id="micBtn" aria-label="Gravar áudio" title="Gravar áudio">🎤</button><button type="submit" class="pri" id="chatSendBtn">Enviar</button></form>
   </div>
 </div>
+<div class="overlay" id="instOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="instHead" style="text-align:center">
+    <img src="/icon-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block;margin:0 auto 8px">
+    <h2 id="instHead" style="margin:0 0 6px">Baixar o Sprime Hub</h2>
+    <div id="instBody" class="mute" style="font-size:14.5px;text-align:left;line-height:1.55"></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="pri" id="instGo" style="flex:1">Instalar</button><button type="button" class="ghost" id="instClose">Fechar</button></div>
+  </div>
+</div>
 <div class="overlay" id="onOv" hidden>
   <div class="sheet" role="dialog" aria-labelledby="onHead">
     <div style="display:flex;align-items:center;gap:8px"><h2 id="onHead" style="flex:1;margin:0">Quem está on-line</h2><button type="button" class="ghost" id="onClose">Fechar</button></div>
@@ -1468,6 +1483,7 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 <details class="sgrp"><summary><span class="sic" aria-hidden="true">☁️</span><span class="stt"><b>Conta e nuvem</b><small>Login, onde seus dados ficam salvos</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <button type="button" class="layBtn" id="sOnBtn" hidden style="margin-bottom:10px"><span style="font-size:24px" aria-hidden="true">🟢</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Quem está on-line</span><span class="mute" style="font-size:13px;font-weight:600" id="sOnSub">Veja quem está usando o app agora</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>
     <div class="mute" style="font-size:14px" id="sAcct">Seus dados ficam salvos na nuvem, na sua conta.</div>
+    <button type="button" class="layBtn" id="sInstBtn" hidden style="margin-bottom:10px"><span style="font-size:24px" aria-hidden="true">📲</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Baixar aplicativo</span><span class="mute" style="font-size:13px;font-weight:600">Instala o Sprime Hub na tela e na gaveta de apps</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>
     <button type="button" class="layBtn" id="sCloudBtn" style="margin-top:10px"><span style="font-size:24px" aria-hidden="true">☁️</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Abrir Nuvem</span><span class="mute" style="font-size:13px;font-weight:600">Ver o que está salvo, trocar de conta ou sair</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>
     <button type="button" class="layBtn" id="sChatBtn" hidden style="margin-top:10px"><span style="font-size:24px" aria-hidden="true">💬</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Conversas</span><span class="mute" style="font-size:13px;font-weight:600">Fale com o responsável pelo Sprime Hub</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>
     <div class="mute" style="font-size:12.5px;margin-top:8px" id="sPresNote">O responsável pelo Sprime Hub consegue ver quando você está on-line. Seus cadastros continuam só seus.</div>
@@ -1570,7 +1586,7 @@ const plural=(n,a,b)=>n+' '+(n===1?a:b);
 /* ---------- armazenamento ---------- */
 const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
-function centerNav(){const nav=document.querySelector('header nav'),br=document.querySelector('header .brand');if(!nav||!br)return;const R=['onBtn','chatBtn','t-nuvem','bellBtn','gearBtn'].map(id=>document.getElementById(id)).filter(x=>x&&!x.hidden);R.forEach(x=>x.style.marginLeft='');if(innerWidth<701||!R.length)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=R.reduce((a,x)=>a+x.getBoundingClientRect().width,0)+gap*(R.length-1),slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)R[0].style.marginLeft=Math.min(want,slack)+'px'}
+function centerNav(){const nav=document.querySelector('header nav'),br=document.querySelector('header .brand');if(!nav||!br)return;const R=['onBtn','instTop','chatBtn','t-nuvem','bellBtn','gearBtn'].map(id=>document.getElementById(id)).filter(x=>x&&!x.hidden);R.forEach(x=>x.style.marginLeft='');if(innerWidth<701||!R.length)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=R.reduce((a,x)=>a+x.getBoundingClientRect().width,0)+gap*(R.length-1),slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)R[0].style.marginLeft=Math.min(want,slack)+'px'}
 addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
 const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
@@ -2129,7 +2145,7 @@ let viewerName='';let dataReady=false,alertShown=false;const ALERT_MS=(window.__
 function maybeAlert(){if(alertShown||!dataReady||!$('lockScr').hidden)return;alertShown=true;showAlert();alertTimer()}
 /* repete a cada 10 minutos enquanto o app estiver aberto; espera se houver formulário aberto */
 let alT;function alertTimer(){clearTimeout(alT);alT=setTimeout(alertTick,ALERT_MS)}
-function alertTick(){const busy=['chatOv','thrOv','blkOv','onOv','evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
+function alertTick(){const busy=['instOv','chatOv','thrOv','blkOv','onOv','evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
 function showAlert(){const t=todayIso(),soon=cfg().soonDays,lim=addDays(t,soon);
   const ents=events().filter(e=>e.type==='ent'&&!e.done&&e.date<=lim);if(!ents.length)return;
   const dd=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)};
@@ -2364,6 +2380,21 @@ $('blkOut').onclick=async()=>{try{await fb.U.signOut(fb.auth)}catch(e){}$('blkOv
   row('caServ','caTotal');row('caParc','caMethod',true,false);
   row('prCompany','prValue');row('prPd','prStart');
 })();
+/* ---------- baixar aplicativo (PWA) ---------- */
+let instEvt=null;const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instUI(){const can=!isStandalone()&&(location.protocol==='https:'||location.hostname==='localhost');$('sInstBtn').hidden=!can;$('instTop').hidden=!can||!(instEvt||isIOS())||localStorage.getItem('sprime-inst-hide')==='1';try{centerNav()}catch(e){}}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
+addEventListener('appinstalled',()=>{instEvt=null;$('instOv').hidden=true;toast('Pronto! O Sprime Hub foi instalado. Procure o ícone na tela inicial ou na gaveta de apps.');instUI()});
+function instOpen(){const b=$('instBody'),go=$('instGo');$('setOv').hidden=true;
+  if(instEvt){b.innerHTML='O Sprime Hub vai para a <b>tela inicial</b> e para a <b>gaveta de apps</b>, com o nome e o ícone dele. Abre em tela cheia, como um aplicativo.';go.hidden=false}
+  else if(isIOS()){b.innerHTML='No iPhone e no iPad:<br>1. Toque em <b>Compartilhar</b> (o quadrado com a seta ↑) no Safari.<br>2. Escolha <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.';go.hidden=true}
+  else{b.innerHTML='No Chrome do tablet ou celular:<br>1. Toque nos <b>três pontinhos ⋮</b> no canto de cima.<br>2. Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).<br>3. Confirme em <b>Instalar</b>.<br><br>No computador, clique no ícone de instalar ⊕ na barra de endereço.';go.hidden=true}
+  $('instOv').hidden=false}
+$('sInstBtn').onclick=instOpen;$('instTop').onclick=instOpen;$('instClose').onclick=()=>{$('instOv').hidden=true};
+$('instGo').onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{const r=await instEvt.userChoice;if(r&&r.outcome==='accepted')$('instOv').hidden=true}catch(e){}instEvt=null;instUI()};
+instUI();
 /* ---------- gerentes (quem pode bloquear) e conversas ---------- */
 const OWNER_UID='LXKrbgIMYiTot3Q6lLEJWyysM343';
 let admSet=new Set(),admUnsub=null,thrUnsub=null,threads=[],chatWith=null,chatUnsub=null,chatMsgsL=[],thrSeen={};
