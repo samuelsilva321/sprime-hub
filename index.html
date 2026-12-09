@@ -926,6 +926,18 @@ html[data-lay=elegante] .wd.sel{background:light-dark(#2b2118,#f0e3c8)!important
 html[data-lay=elegante] nav .tab[aria-current=page]{color:#8a6a3a;box-shadow:inset 0 -1px 0 #b08d57}
 html[data-lay=elegante] .greet .gh,html[data-lay=elegante] h1{color:light-dark(#2b2118,#f0e3c8)}
 html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118,#f0e3c8)!important;color:light-dark(#f6f0e4,#1b1712)!important;border-radius:2px!important;box-shadow:none}
+
+/* formulário mais compacto em telas grandes (todos os layouts) */
+@media(min-width:701px){html #evForm.sheet{width:min(420px,100%);padding:16px 18px;border-radius:18px}
+html #evForm h2{font-size:17px!important}html #evForm .ghost{min-height:34px}
+html #evForm label,html #evForm .flabel{font-size:12.5px!important;margin:8px 0 3px!important}
+html #evForm :is(input:not([type=checkbox]),select){min-height:36px!important;height:36px;padding:6px 11px!important;font-size:14px!important;border-radius:10px!important}
+html #evForm textarea{min-height:56px!important;height:64px;padding:7px 11px!important;font-size:14px!important;border-radius:10px!important}
+html #evForm .hint{font-size:11.5px;margin-top:2px}
+html #evForm .mseg{margin:8px 0 2px;padding:3px;border-radius:13px}html #evForm .mseg button{min-height:34px;font-size:13px;border-radius:10px}
+html #evForm .segs button{min-height:32px!important;padding:0 11px!important;font-size:13px!important}
+html #evForm .acts{margin-top:12px}html #evForm .acts button{min-height:40px}
+html #evForm .svpdf .btnlike{min-height:34px;font-size:13px}}
 </style>
 </head>
 <body>
