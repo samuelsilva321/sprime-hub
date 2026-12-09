@@ -1201,6 +1201,15 @@ html:is([data-lay=cristal],[data-lay=aurora],[data-lay=oceano],[data-lay=sunset]
 .ssty button{padding:0 7px 0 3px;font-size:11px;gap:4px;min-height:25px}
 .ssty i{width:14px;height:14px}
 @media(max-width:420px){.ssty{flex-wrap:wrap;justify-content:flex-start}}
+
+html[data-sty=escuro] #setOv>.sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-sty=escuro] #setOv :is(.sgrp,.squick button,.layBtn,.sprof,.ssty button,.dgrid button,.mascGrid button,.segs button:not([aria-pressed=true])){background:#1f232b!important;border-color:rgba(255,255,255,.1)!important;color:#f1f2f4!important;box-shadow:none!important}
+html[data-sty=escuro] #setOv .sgrp[open] summary{background:#262b34!important}
+html[data-sty=escuro] #setOv .sgrp .sic{background:#2b303a!important}
+html[data-sty=escuro] #setOv .sgrp[open] .sic{background:var(--or)!important}
+html[data-sty=escuro] #setOv :is(h2,b,strong,label,.flabel,.stt b,.squick b,#spName,.ghost,.dlb){color:#f1f2f4!important}
+html[data-sty=escuro] #setOv :is(small,.mute,.stt small,.squick small,#spHi,#cadSub,.dlb small,.dgt){color:#a3aab6!important;opacity:1!important}
+html[data-sty=escuro] #setOv .ssty button[aria-pressed=true],html[data-sty=escuro] #setOv .dgrid button[aria-pressed=true]{background:rgba(255,255,255,.14)!important;border-color:var(--or)!important}
 </style>
 </head>
 <body>
