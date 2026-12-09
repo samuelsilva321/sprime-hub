@@ -1132,6 +1132,58 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 #setOv .segs button{border-radius:99px}
 @media(max-width:600px){#setOv>.sheet{border-radius:30px 30px 0 0!important}}
 .dgrid .dpv *{animation:none!important;opacity:1}
+
+/* ---- modelos da aba de configurações ---- */
+.ssty{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:10px -2px 2px;padding:2px;scrollbar-width:none}.ssty::-webkit-scrollbar{display:none}
+.sstyl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.55;flex:none;margin-right:2px}
+.ssty button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px 0 6px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:700}
+.ssty button[aria-pressed=true]{border-color:var(--or);background:var(--orS);color:var(--orInk)}
+.ssty i{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.08)}
+.ssty .sw1{background:linear-gradient(135deg,#fff 50%,#eee 50%)}.ssty .sw2{background:conic-gradient(#f3f3f3 0 25%,#fff 0 50%,#f3f3f3 0 75%,#fff 0)}
+.ssty .sw3{background:repeating-linear-gradient(180deg,#fff 0 4px,#ddd 4px 5px)}.ssty .sw4{background:conic-gradient(#ffd6e0,#d6f0ff,#e3ffd6,#fff2c7,#ffd6e0)}
+.ssty .sw5{background:linear-gradient(135deg,rgba(160,200,255,.7),rgba(255,255,255,.4))}.ssty .sw6{background:#1c1f26}
+/* Cartões */
+html[data-sty=cartoes] #setOv .sgrp:not([open]){display:inline-block;width:calc(50% - 5px);vertical-align:top}
+html[data-sty=cartoes] #setOv .sgrp:not([open]) summary{flex-direction:column;justify-content:center;text-align:center;min-height:118px;gap:8px;padding:14px 8px}
+html[data-sty=cartoes] #setOv .sgrp:not([open]) .sic{width:52px;height:52px;border-radius:18px;font-size:26px}
+html[data-sty=cartoes] #setOv .sgrp:not([open]) .stt small{font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[data-sty=cartoes] #setOv .sgrp:not([open]) .sch{display:none}
+html[data-sty=cartoes] #setOv .sgrp{border-radius:24px;margin-top:10px;box-shadow:0 4px 14px -10px rgba(0,0,0,.25)}
+html[data-sty=cartoes] #setOv .sgrp:not([open]):hover{transform:translateY(-2px)}
+html[data-sty=cartoes] #setOv .sgrp{transition:transform .15s}
+/* Lista */
+html[data-sty=lista] #setOv>.sheet{background:var(--soft)}
+html[data-sty=lista] #setOv .sgrp{margin-top:0;border-radius:0;border-width:0 0 1px;box-shadow:none}
+html[data-sty=lista] #setOv .sgrp:first-of-type{margin-top:14px;border-radius:20px 20px 0 0}
+html[data-sty=lista] #setOv .sgrp:last-of-type{border-radius:0 0 20px 20px;border-bottom:0}
+html[data-sty=lista] #setOv .sgrp summary{min-height:54px;padding:10px 14px}
+html[data-sty=lista] #setOv .sgrp .sic{width:32px;height:32px;border-radius:9px;font-size:16px;color:#fff}
+html[data-sty=lista] #setOv .sgrp .stt small{display:none}
+html[data-sty=lista] #setOv .sgrp .stt b{font-size:15px}
+html[data-sty=lista] #setOv .sgrp:nth-of-type(6n+1) .sic{background:#ff9f0a}html[data-sty=lista] #setOv .sgrp:nth-of-type(6n+2) .sic{background:#30b0c7}
+html[data-sty=lista] #setOv .sgrp:nth-of-type(6n+3) .sic{background:#34c759}html[data-sty=lista] #setOv .sgrp:nth-of-type(6n+4) .sic{background:#af52de}
+html[data-sty=lista] #setOv .sgrp:nth-of-type(6n+5) .sic{background:#ff375f}html[data-sty=lista] #setOv .sgrp:nth-of-type(6n) .sic{background:#007aff}
+html[data-sty=lista] #setOv .sgrp[open] summary{background:var(--bg)}
+/* Pastel */
+html[data-sty=pastel] #setOv .sgrp{border:0;border-radius:24px;margin-top:10px}
+html[data-sty=pastel] #setOv .sgrp:nth-of-type(6n+1){background:#ffeef2}html[data-sty=pastel] #setOv .sgrp:nth-of-type(6n+2){background:#eaf6ff}
+html[data-sty=pastel] #setOv .sgrp:nth-of-type(6n+3){background:#ecfbe9}html[data-sty=pastel] #setOv .sgrp:nth-of-type(6n+4){background:#fff7de}
+html[data-sty=pastel] #setOv .sgrp:nth-of-type(6n+5){background:#f3edff}html[data-sty=pastel] #setOv .sgrp:nth-of-type(6n){background:#e9fbf7}
+html[data-sty=pastel] #setOv .sgrp .sic{background:rgba(255,255,255,.85)}
+html[data-sty=pastel] #setOv .sgrp[open] summary{background:transparent;border-bottom-color:rgba(0,0,0,.06)}
+html[data-sty=pastel] #setOv .sgrp[open] .sic{background:#fff;color:inherit;box-shadow:0 4px 10px -6px rgba(0,0,0,.3)}
+html[data-sty=pastel] #setOv .sgrp :is(input,select,textarea,.segs button,.dgrid button,.mascGrid button){background:rgba(255,255,255,.8)}
+/* Vidro */
+html[data-sty=vidro] #setOv{background:rgba(120,140,190,.18);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html[data-sty=vidro] #setOv>.sheet{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -20px rgba(20,30,80,.35)}
+html[data-sty=vidro] #setOv .sgrp,html[data-sty=vidro] #setOv .squick button,html[data-sty=vidro] #setOv .layBtn,html[data-sty=vidro] #setOv .sprof{background:rgba(255,255,255,.5)!important;border-color:rgba(255,255,255,.95)!important}
+html[data-sty=vidro] #setOv .sgrp[open] summary{background:rgba(255,255,255,.55)}
+/* Escuro */
+html[data-sty=escuro] #setOv>.sheet{--bg:#15171c;--soft:#22262e;--line:rgba(255,255,255,.11);--ink:#f1f2f4;--mute:#9aa1ad;--orS:rgba(255,255,255,.08);--orInk:#fff;background:#15171c!important;color:#f1f2f4;border:1px solid rgba(255,255,255,.08)}
+html[data-sty=escuro] #setOv>.sheet :is(input,select,textarea){background:#22262e!important;color:#f1f2f4!important;border-color:rgba(255,255,255,.12)!important}
+html[data-sty=escuro] #setOv>.sheet :is(.ghost,h2,b,label,.flabel,summary){color:#f1f2f4}
+html[data-sty=escuro] #setOv>.sheet .gdood{color:#f1f2f4}
+html[data-sty=escuro] #setOv>.sheet .segs button[aria-pressed=true]{background:#f1f2f4;color:#15171c}
 </style>
 </head>
 <body>
@@ -1557,6 +1609,7 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 <div class="overlay" id="setOv" hidden>
   <div class="sheet" role="dialog" aria-labelledby="setHead">
     <div style="display:flex;align-items:center;gap:8px"><h2 id="setHead" style="flex:1;margin:0">Configurações</h2><button type="button" class="ghost" id="setClose">Fechar</button></div>
+    <div class="ssty" id="sSty" role="group" aria-label="Modelo da aba de configurações"><span class="sstyl">Modelo</span><button type="button" data-v="classico"><i class="sw1"></i>Clássico</button><button type="button" data-v="cartoes"><i class="sw2"></i>Cartões</button><button type="button" data-v="lista"><i class="sw3"></i>Lista</button><button type="button" data-v="pastel"><i class="sw4"></i>Pastel</button><button type="button" data-v="vidro"><i class="sw5"></i>Vidro</button><button type="button" data-v="escuro"><i class="sw6"></i>Escuro</button></div>
     <div class="sprof"><div class="sprof-av" id="spAv">S</div><div style="flex:1;min-width:0"><b id="spName">Sprime Hub</b><span id="spHi">Olá!</span></div><div class="masc sm" id="spM" aria-hidden="true"></div></div>
     <div class="squick">
       <button type="button" data-q="tema"><span class="qi" aria-hidden="true">🎨</span><b>Tema</b><small id="qTema">Automático</small></button>
@@ -1739,7 +1792,7 @@ const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
 function centerNav(){const nav=document.querySelector('header nav'),br=document.querySelector('header .brand');if(!nav||!br)return;const R=['onBtn','instTop','chatBtn','t-nuvem','bellBtn','gearBtn'].map(id=>document.getElementById(id)).filter(x=>x&&!x.hidden);R.forEach(x=>x.style.marginLeft='');if(innerWidth<701||!R.length)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=R.reduce((a,x)=>a+x.getBoundingClientRect().width,0)+gap*(R.length-1),slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)R[0].style.marginLeft=Math.min(want,slack)+'px'}
 addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
-const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,mcBtn:false,lunchOn:true,lunchT:'12:00',lunchB:10,lunchD:'uteis',fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
+const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,mcBtn:false,setSty:'classico',lunchOn:true,lunchT:'12:00',lunchB:10,lunchD:'uteis',fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
 /* armazenamento local: dados e imagens em chaves separadas, para uma foto grande nunca impedir o cadastro de salvar */
 let lsOk=true;
@@ -2131,7 +2184,7 @@ let lastWs=null;
 function applyCfg(){const c=cfg();{const wk2=(c.wxGeo?'geo':'')+'|'+(c.city||'').trim();if(c.wxGeo)wxRemember(true);if(window.__wxKey!==undefined&&window.__wxKey!==wk2)setTimeout(()=>loadWx(false),50);window.__wxKey=wk2}if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo'].includes(c.theme)?'dark':'light')}
   $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);try{applyIconCfg(c)}catch(e){}$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
-  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sLunch',c.lunchOn!==false);$('sLunchMore').hidden=c.lunchOn===false;mark('sLunchB',c.lunchB??10);mark('sLunchD',c.lunchD||'uteis');if(document.activeElement!==$('sLunchT'))$('sLunchT').value=c.lunchT||'12:00';mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
+  applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sSty',c.setSty||'classico');r.dataset.sty=c.setSty||'classico';mark('sLunch',c.lunchOn!==false);$('sLunchMore').hidden=c.lunchOn===false;mark('sLunchB',c.lunchB??10);mark('sLunchD',c.lunchD||'uteis');if(document.activeElement!==$('sLunchT'))$('sLunchT').value=c.lunchT||'12:00';mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
 function saveCfg(p){const c=Object.assign(cfg(),p);put(Object.assign({id:'s-config',kind:'s'},c))}
 $('gearBtn').onclick=()=>{try{const st=($('status')&&$('status').textContent)||'';$('sAcct').textContent=/nuvem/i.test(st)?st.replace(/^☁\s*/,''):'Seus dados ficam salvos na nuvem, na sua conta.'}catch(e){}applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
@@ -2143,6 +2196,7 @@ const THEMES=[['auto','Automático','linear-gradient(135deg,#ffffff 50%,#121110 
 $('sTheme').innerHTML=[['claro','☀️ Claros'],['escuro','🌙 Escuros']].map(([g,h])=>'<div class="thg">'+h+'</div>'+THEMES.filter(t=>t[5]===g).map(([v,l,bg,ink,ln])=>'<button type="button" data-v="'+v+'"><span class="pv" style="background:'+bg+'"><i style="width:70%;background:'+ink+'"></i><i style="width:45%;background:'+ln+'"></i><i class="acc" style="width:30%;background:var(--or)"></i></span>'+l+'</button>').join('')).join('');
 $('sTheme').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({theme:b.dataset.v})});
 $('sWeek').addEventListener('click',e=>{const b=e.target.closest('button');if(b){saveCfg({weekStart:+b.dataset.v});wk=monday(sel);render()}});
+$('sSty').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({setSty:b.dataset.v})});
 $('sSoon').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({soonDays:+b.dataset.v})});
 $('sName').addEventListener('input',()=>{clearTimeout(nameT);$('brandName').textContent=$('sName').value.trim()||'Sprime Hub';fitBrand();nameT=setTimeout(()=>saveCfg({name:$('sName').value.trim()}),700)});
 $('wipeTxt').addEventListener('input',()=>{$('wipeBtn').disabled=$('wipeTxt').value.trim().toUpperCase()!=='APAGAR'});
