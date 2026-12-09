@@ -251,6 +251,16 @@ body[data-mod=soc] #addbox-brand{display:none}
 .cpick input::-webkit-color-swatch-wrapper{padding:4px}.cpick input::-webkit-color-swatch{border:0;border-radius:10px}
 .logoprev{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--or),var(--orInk));color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;flex:none;overflow:hidden}
 .logoprev img,.brand i img,.lockav img{width:100%;height:100%;object-fit:cover;display:block}
+.icgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}.icgrid button{min-height:42px;padding:0;font-size:20px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}.icgrid button[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 2px var(--or);background:var(--orS)}.icgrid button.tx{font-size:15px;font-weight:900}
+.brand i{position:relative;transition:transform .2s}.brand i.emo{font-size:19px;line-height:1}
+html[data-ifx=flutuar] .brand i{animation:ifxFloat 3s ease-in-out infinite}@keyframes ifxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+html[data-ifx=brilho] .brand i{animation:ifxFloat 3s ease-in-out infinite}html[data-ifx=brilho] .brand i:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);background-size:250% 100%;animation:ifxShine 2.6s ease-in-out infinite;pointer-events:none}@keyframes ifxShine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+html[data-ifx=pulsar] .brand i{animation:ifxPulse 2.2s ease-in-out infinite}@keyframes ifxPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--or) 55%,transparent)}50%{transform:scale(1.07);box-shadow:0 0 0 8px transparent}}
+html[data-ifx=girar] .brand i{animation:ifxSpin 6s linear infinite}@keyframes ifxSpin{to{transform:rotate(360deg)}}
+html[data-ifx=balanco] .brand i{animation:ifxWobble 2.4s ease-in-out infinite}@keyframes ifxWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+html[data-ifx=neon] .brand i{animation:ifxFloat 3s ease-in-out infinite,ifxNeon 2s ease-in-out infinite}@keyframes ifxNeon{0%,100%{box-shadow:0 0 6px var(--or),0 0 0 transparent}50%{box-shadow:0 0 16px var(--or),0 0 28px color-mix(in srgb,var(--or) 60%,transparent)}}
+.brand i:hover{transform:scale(1.12) rotate(-6deg)}
+@media(prefers-reduced-motion:reduce){html[data-ifx] .brand i,html[data-ifx] .brand i:after{animation:none!important}}
 .btnlike{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--pill);font-weight:700;font-size:14px;cursor:pointer}
 .brand i{background:linear-gradient(135deg,var(--or),var(--orInk))!important;overflow:hidden;box-shadow:0 4px 12px -4px var(--or)}
 .brand i.img{background:var(--bg)!important;box-shadow:0 0 0 1px var(--line)}
@@ -1408,6 +1418,11 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
     <div class="flabel">Sua logo</div>
     <div style="display:flex;gap:12px;align-items:center"><div class="logoprev" id="logoPrev">S</div><div class="tools" style="margin:0"><label class="btnlike" for="logoIn">Escolher imagem</label><input type="file" id="logoIn" accept="image/*" hidden><button type="button" id="logoRm" hidden>Tirar logo</button></div></div>
     <div class="mute" style="font-size:13px;margin-top:4px">Aparece no topo do app e na tela da senha.</div>
+    <div class="flabel">Ícone do topo <span class="opt">quando não tem logo</span></div>
+    <div class="icgrid" id="sIcon"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="sIconTxt" maxlength="2" placeholder="Letras (ex.: SP)" style="flex:1"><button type="button" id="sIconTxtOk" class="ghost" style="min-height:40px">Usar</button></div>
+    <div class="flabel">Efeito do ícone</div>
+    <div class="segs" id="sIconFx"></div>
     <label for="sMe">Como quer ser chamado <span class="opt">opcional</span></label><input id="sMe" placeholder="Ex.: Victor" maxlength="30">
     <div class="mute" style="font-size:13px;margin-top:4px">Deixe vazio para usar o nome da conta de quem abriu o app.</div>
     </div></details>
@@ -1557,7 +1572,7 @@ const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
 function centerNav(){const nav=document.querySelector('header nav'),br=document.querySelector('header .brand');if(!nav||!br)return;const R=['onBtn','chatBtn','t-nuvem','bellBtn','gearBtn'].map(id=>document.getElementById(id)).filter(x=>x&&!x.hidden);R.forEach(x=>x.style.marginLeft='');if(innerWidth<701||!R.length)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=R.reduce((a,x)=>a+x.getBoundingClientRect().width,0)+gap*(R.length-1),slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)R[0].style.marginLeft=Math.min(want,slack)+'px'}
 addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
-const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
+const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',icon:'',ifx:'flutuar',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
 /* armazenamento local: dados e imagens em chaves separadas, para uma foto grande nunca impedir o cadastro de salvar */
 let lsOk=true;
@@ -1945,7 +1960,7 @@ let cityT;$('sCity').addEventListener('input',()=>{clearTimeout(cityT);cityT=set
 setInterval(()=>loadWx(false),10*60e3);
 let lastWs=null;
 function applyCfg(){const c=cfg();if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo'].includes(c.theme)?'dark':'light')}
-  $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
+  $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);try{applyIconCfg(c)}catch(e){}$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
   applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);mark('sGreet',c.greet!==false);if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();mark('sMasc',MASCS.some(x=>x[0]===c.mascot)?c.mascot:'raposa');if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
@@ -2128,8 +2143,18 @@ $('alSee').onclick=()=>{$('alOv').hidden=true;alertTimer();show('compromissos');
 
 
 /* ---------- personalizar ---------- */
-function setLogo(el,c){if(c.logo){if(!el.querySelector('img')||el.querySelector('img').getAttribute('src')!==c.logo)el.innerHTML='<img alt="" src="'+c.logo+'">'}else el.textContent=((c.name||'').trim()[0]||'S').toUpperCase()}
+function setLogo(el,c){el.classList.remove('emo');if(c.logo){if(!el.querySelector('img')||el.querySelector('img').getAttribute('src')!==c.logo)el.innerHTML='<img alt="" src="'+c.logo+'">'}else{const ic=c.icon||'';el.textContent=ic||((c.name||'').trim()[0]||'S').toUpperCase();if(ic&&!/^[A-Za-z0-9]{1,2}$/.test(ic))el.classList.add('emo')}}
 $('logoIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const S=160,cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d');const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);let u;try{u=cv.toDataURL('image/jpeg',.85)}catch(er){toast('Não deu para usar essa imagem.');return}saveCfg({logo:u});toast('Logo atualizada.')};im.onerror=()=>toast('Não deu para abrir essa imagem.');im.src=rd.result};rd.readAsDataURL(f);e.target.value=''});
+/* ícone do topo e efeito */
+const ICONS=['','⭐','🚀','💼','📈','🔥','💎','⚡','🌙','☀️','🌿','🎯','🧠','💡','🦊','🦁','👑','🏛️','🎨','📣','✨','❤️','✅','💰'];
+const IFX=[['nenhum','Parado'],['flutuar','Flutuar'],['brilho','Brilho'],['pulsar','Pulsar'],['balanco','Balançar'],['neon','Neon'],['girar','Girar']];
+$('sIcon').innerHTML=ICONS.map(v=>'<button type="button" data-v="'+v+'" class="'+(v?'':'tx')+'" title="'+(v?v:'Letra do nome')+'">'+(v||'Aa')+'</button>').join('');
+$('sIconFx').innerHTML=IFX.map(([v,l])=>'<button type="button" data-v="'+v+'">'+l+'</button>').join('');
+$('sIcon').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('sIconTxt').value='';saveCfg({icon:b.dataset.v})}});
+$('sIconTxtOk').onclick=()=>{const v=$('sIconTxt').value.trim().toUpperCase().slice(0,2);saveCfg({icon:v});if(!v)toast('Voltou para a letra do nome.')};
+$('sIconTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('sIconTxtOk').click()}});
+$('sIconFx').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({ifx:b.dataset.v})});
+function applyIconCfg(c){document.documentElement.setAttribute('data-ifx',c.ifx||'flutuar');$('sIcon').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(ICONS.includes(c.icon||'')?(c.icon||''):'__'))));$('sIconFx').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(c.ifx||'flutuar'))))}
 $('logoRm').onclick=()=>{saveCfg({logo:''});toast('Logo removida.')};
 $('sColorFree').addEventListener('input',e=>applyAccent(e.target.value));
 $('sColorFree').addEventListener('change',e=>saveCfg({accent:e.target.value}));
