@@ -791,8 +791,12 @@ html.hasbg .svtbl{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 @media(min-width:1100px){nav .tab{padding:0 18px}}
 @media(min-width:701px) and (max-width:1200px){nav .tab{padding:0 10px;font-size:13.5px!important}header{gap:10px}}
 .card .t{min-width:0}
-.onpill{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:800;color:var(--ink);order:3}.onpill[hidden]{display:none}.onpill i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22);animation:onpulse 2s ease-in-out infinite}@keyframes onpulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}@media(max-width:700px){.onpill .onl{display:none}}
+header #t-nuvem{flex:none;position:relative;background:var(--bg);color:var(--ink)!important}header #t-nuvem .cdot{top:7px;right:7px;width:9px;height:9px;border:2px solid var(--bg)}
+.onpill{min-height:44px}@media(min-width:701px){.onpill .onl{display:none}.onpill{padding:0 14px}header .onpill,header #t-nuvem{order:3}}
+@media(min-width:1201px) and (max-width:1440px){nav .tab{padding:0 11px!important;font-size:14px!important}header{gap:10px}}
+.onpill{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:800;color:var(--ink)}.onpill[hidden]{display:none}.onpill i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22);animation:onpulse 2s ease-in-out infinite}@keyframes onpulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}@media(max-width:700px){.onpill .onl{display:none}}
 .onrow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line)}.onrow:first-child{border-top:0}.onav{width:40px;height:40px;border-radius:50%;background:var(--orS);color:var(--orInk);display:grid;place-items:center;font-weight:800;position:relative;flex:none}.onav i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--bg);background:#a1a1aa}.onrow.on .onav i{background:#22c55e}.onrow b{display:block}.onrow small{color:var(--mute);font-size:12.5px}.onst{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--mute);text-align:right;white-space:nowrap}.onrow.on .onst{color:#16a34a}
+.onst{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.blkbtn{min-height:30px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:800;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c}.blkbtn.un{border-color:var(--line);background:var(--bg);color:var(--ink)}.blkbtn.sure{background:#dc2626;color:#fff;border-color:#dc2626}.onrow.blk{opacity:.8}.onrow.blk .onav{background:#fee2e2;color:#b91c1c}.blktag{font-size:11.5px;font-weight:800;color:#b91c1c}
 html .kpi.or{background:var(--orS)}html[data-lay] .kpi.or,html[data-lay] .kpi.or b{color:var(--ink)!important}html[data-lay] .kpi.or span{color:var(--mute)!important;opacity:1}
 html[data-lay=barra] header .cloudtab,html[data-lay=vidro] header .cloudtab{color:#fff!important}
 #brandName{overflow:hidden;text-overflow:ellipsis;min-width:0;display:block}
@@ -883,6 +887,7 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
 <header>
   <div class="brand"><i id="brandI">S</i><span id="brandName">Sprime Hub</span></div>
   <button type="button" id="onBtn" class="onpill" hidden title="Quem está on-line"><i></i><span id="onN">0</span><span class="onl"> on-line</span></button>
+  <button type="button" id="t-nuvem" class="round cloudbtn" aria-label="Nuvem" title="Nuvem: onde seus dados ficam salvos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 .9-9.92A6 6 0 0 1 19.5 11a4 4 0 0 1-2 8Z"/></svg><span class="cdot" id="cloudDot" aria-hidden="true"></span></button>
   <button type="button" id="bellBtn" class="round" aria-label="Notificações" title="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span id="bellBadge" hidden></span></button>
   <button type="button" id="gearBtn" class="round" aria-label="Configurações" title="Configurações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button>
   <nav aria-label="Seções">
@@ -892,7 +897,6 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
     <button type="button" class="tab" data-view="avulsos" id="t-avulsos">Clientes Avulsos</button>
     <button type="button" class="tab" data-view="processos" id="t-societario">Societário</button>
     <button type="button" class="tab" data-view="servicos" id="t-servicos">Serviços</button>
-    <button type="button" class="tab cloudtab" id="t-nuvem"><span class="cdot" id="cloudDot" aria-hidden="true"></span>☁ Nuvem</button>
   </nav>
   <div class="hdr-r"><button class="pri" id="newBtn" type="button">+ Novo</button></div>
 </header>
@@ -1154,10 +1158,18 @@ html[data-lay=elegante] :is(.fab,.addbox .bigplus){background:light-dark(#2b2118
     <div id="cadList"></div>
   </div>
 </div>
+<div class="overlay" id="blkOv" hidden style="z-index:9999">
+  <div class="sheet" role="alertdialog" aria-labelledby="blkHead" style="text-align:center;max-width:420px">
+    <div style="font-size:44px" aria-hidden="true">🔒</div>
+    <h2 id="blkHead" style="margin:6px 0">Acesso bloqueado</h2>
+    <p class="mute" style="font-size:15px;margin:0 0 16px">O responsável pelo Sprime Hub bloqueou o acesso desta conta. Se achar que é um engano, fale com ele.</p>
+    <button type="button" class="pri" id="blkOut" style="width:100%">Sair da conta</button>
+  </div>
+</div>
 <div class="overlay" id="onOv" hidden>
   <div class="sheet" role="dialog" aria-labelledby="onHead">
     <div style="display:flex;align-items:center;gap:8px"><h2 id="onHead" style="flex:1;margin:0">Quem está on-line</h2><button type="button" class="ghost" id="onClose">Fechar</button></div>
-    <p class="mute" style="font-size:14px;margin:6px 0 12px">Pessoas que entraram no Sprime Hub com login. Atualiza sozinho.</p>
+    <p class="mute" style="font-size:14px;margin:6px 0 12px">Pessoas que entraram no Sprime Hub com login. Atualiza sozinho. Toque em Bloquear para impedir alguém de usar o app.</p>
     <div id="onList"></div>
   </div>
 </div>
@@ -1392,7 +1404,7 @@ const plural=(n,a,b)=>n+' '+(n===1?a:b);
 /* ---------- armazenamento ---------- */
 const items=new Map();let col=null,mode='local';const LS='clientes-agenda-v1';
 function fitBrand(){const el=document.getElementById('brandName');if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize)||18;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<20){f-=1;el.style.fontSize=f+'px'}}
-function centerNav(){const nav=document.querySelector('header nav'),bell=document.getElementById('bellBtn'),br=document.querySelector('header .brand'),g=document.getElementById('gearBtn');if(!nav||!bell||!br)return;bell.style.marginLeft='';if(innerWidth<701)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=bell.getBoundingClientRect().width+g.getBoundingClientRect().width+gap,slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)bell.style.marginLeft=Math.min(want,slack)+'px'}
+function centerNav(){const nav=document.querySelector('header nav'),br=document.querySelector('header .brand');if(!nav||!br)return;const R=['onBtn','t-nuvem','bellBtn','gearBtn'].map(id=>document.getElementById(id)).filter(x=>x&&!x.hidden);R.forEach(x=>x.style.marginLeft='');if(innerWidth<701||!R.length)return;const hb=nav.parentElement.getBoundingClientRect(),cs=getComputedStyle(nav.parentElement),inner=hb.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=parseFloat(cs.columnGap)||16,bw=br.getBoundingClientRect().width,iw=R.reduce((a,x)=>a+x.getBoundingClientRect().width,0)+gap*(R.length-1),slack=inner-bw-iw-nav.scrollWidth-gap*2,want=bw-iw;if(slack>0&&want>0)R[0].style.marginLeft=Math.min(want,slack)+'px'}
 addEventListener('resize',()=>{fitBrand();centerNav()});setTimeout(centerNav,300);
 const CFG0={name:'',theme:'auto',weekStart:1,soonDays:5,accent:'laranja',pinHash:'',city:'',logo:'',me:'',greet:true,fsize:'n',hideTabs:[],layout:'padrao',mascot:'raposa',doodle:'auto',bg:'',bgDim:'m',wxGeo:false,clock:'moderno',cal:'padrao'};
 function cfg(){const c=Object.assign({},CFG0,items.get('s-config')||{});if(c.theme==='salvia')c.theme='auto';if(/^minha agenda$/i.test((c.name||'').trim()))c.name='';if(c.accent==='salvia')c.accent='laranja';return c}
@@ -1949,7 +1961,7 @@ let viewerName='';let dataReady=false,alertShown=false;const ALERT_MS=(window.__
 function maybeAlert(){if(alertShown||!dataReady||!$('lockScr').hidden)return;alertShown=true;showAlert();alertTimer()}
 /* repete a cada 10 minutos enquanto o app estiver aberto; espera se houver formulário aberto */
 let alT;function alertTimer(){clearTimeout(alT);alT=setTimeout(alertTick,ALERT_MS)}
-function alertTick(){const busy=['onOv','evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
+function alertTick(){const busy=['blkOv','onOv','evOv','setOv','ntfOv','alOv','layOv','temaOv','clkOv','calOv','cadOv','cloudOv','svOv'].some(id=>!$(id).hidden)||!$('lockScr').hidden;if(busy){alT=setTimeout(alertTick,15000);return}showAlert();alertTimer()}
 function showAlert(){const t=todayIso(),soon=cfg().soonDays,lim=addDays(t,soon);
   const ents=events().filter(e=>e.type==='ent'&&!e.done&&e.date<=lim);if(!ents.length)return;
   const dd=d=>{const x=toD(d);return pad(x.getDate())+'/'+pad(x.getMonth()+1)};
@@ -2122,21 +2134,28 @@ async function initFirebase(cfg){
 /* ---------- quem está on-line (Firebase). Quem pode ver a lista é definido nas Regras do Firestore. ---------- */
 let presT=null,presUnsub=null,presList=[],presAdmin=false;
 function presBeat(on){if(!fb||!fbUser)return;const u=fbUser;try{fb.F.setDoc(fb.F.doc(fb.fdb,'presence',u.uid),{name:(u.displayName||'').trim(),email:u.email||'',last:fb.F.serverTimestamp(),on:on!==false,dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computador'},{merge:true}).catch(()=>{})}catch(e){}}
-function presStart(){presStop();presBeat(true);presT=setInterval(()=>{if(document.visibilityState==='visible')presBeat(true)},60000);presWatch()}
-function presStop(){clearInterval(presT);presT=null;if(presUnsub){presUnsub();presUnsub=null}presAdmin=false;$('onBtn').hidden=true;$('sOnBtn').hidden=true;$('sPresNote').hidden=false}
+function presStart(){presStop();blkWatchMe();presBeat(true);presT=setInterval(()=>{if(document.visibilityState==='visible')presBeat(true)},60000);presWatch()}
+function presStop(){clearInterval(presT);presT=null;if(blkUnsubAdm){blkUnsubAdm();blkUnsubAdm=null}if(blkUnsubMe){blkUnsubMe();blkUnsubMe=null}blkSet=new Set();if(presUnsub){presUnsub();presUnsub=null}presAdmin=false;$('onBtn').hidden=true;$('sOnBtn').hidden=true;$('sPresNote').hidden=false}
 document.addEventListener('visibilitychange',()=>{if(fbUser)presBeat(document.visibilityState==='visible')});
 addEventListener('pagehide',()=>{if(fbUser)presBeat(false)});
 const presMs=p=>p.last&&p.last.toMillis?p.last.toMillis():0;
 const presOn=p=>p.on!==false&&Date.now()-presMs(p)<150000;
 function agoTxt(ms){if(!ms)return 'nunca';const m=Math.round((Date.now()-ms)/60000);if(m<1)return 'agora há pouco';if(m<60)return 'há '+m+' min';const h=Math.round(m/60);if(h<24)return 'há '+h+' h';const d=Math.round(h/24);return d===1?'ontem':'há '+d+' dias'}
-function presWatch(){try{presUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'presence'),snap=>{presAdmin=true;$('onBtn').hidden=false;$('sOnBtn').hidden=false;$('sPresNote').hidden=true;presList=snap.docs.map(d=>({id:d.id,...d.data()}));presRender()},()=>{presAdmin=false;$('onBtn').hidden=true;$('sOnBtn').hidden=true})}catch(e){}}
-function presRender(){const me=fbUser&&fbUser.uid,L=presList.slice().sort((a,b)=>(presOn(b)-presOn(a))||(presMs(b)-presMs(a)));const nOn=L.filter(p=>presOn(p)&&p.id!==me).length;
+function presWatch(){try{presUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'presence'),snap=>{presAdmin=true;blkWatchAdm();$('onBtn').hidden=false;setTimeout(()=>{try{centerNav()}catch(e){}},0);$('sOnBtn').hidden=false;$('sPresNote').hidden=true;presList=snap.docs.map(d=>({id:d.id,...d.data()}));presRender()},()=>{presAdmin=false;$('onBtn').hidden=true;$('sOnBtn').hidden=true})}catch(e){}}
+function presRender(){const me=fbUser&&fbUser.uid,L=presList.slice().sort((a,b)=>(presOn(b)-presOn(a))||(presMs(b)-presMs(a)));const nOn=L.filter(p=>presOn(p)&&p.id!==me&&!blkSet.has(p.id)).length;
   $('onN').textContent=nOn;$('sOnSub').textContent=nOn?plural(nOn,'pessoa on-line agora','pessoas on-line agora'):'Ninguém mais on-line agora';
-  $('onList').innerHTML=L.length?L.map(p=>{const on=presOn(p),nm=p.name||(p.email||'').split('@')[0]||'Sem nome';return '<div class="onrow'+(on?' on':'')+'"><div class="onav">'+esc((nm[0]||'?').toUpperCase())+'<i></i></div><div style="min-width:0"><b>'+esc(nm)+(p.id===me?' <span class="mute" style="font-weight:600">(você)</span>':'')+'</b><small>'+esc(p.email||'')+(p.dev?' · '+esc(p.dev):'')+'</small></div><div class="onst">'+(on?'● On-line':'Visto '+agoTxt(presMs(p)))+'</div></div>'}).join(''):'<div class="empty">Ninguém entrou ainda.</div>'}
+  $('onList').innerHTML=L.length?L.map(p=>{const on=presOn(p),nm=p.name||(p.email||'').split('@')[0]||'Sem nome';return '<div class="onrow'+(on&&!blkSet.has(p.id)?' on':'')+(blkSet.has(p.id)?' blk':'')+'"><div class="onav">'+esc((nm[0]||'?').toUpperCase())+'<i></i></div><div style="min-width:0"><b>'+esc(nm)+(p.id===me?' <span class="mute" style="font-weight:600">(você)</span>':'')+'</b><small>'+esc(p.email||'')+(p.dev?' · '+esc(p.dev):'')+'</small></div><div class="onst"><span>'+(blkSet.has(p.id)?'<span class="blktag">🔒 Bloqueado</span>':on?'● On-line':'Visto '+agoTxt(presMs(p)))+'</span>'+(p.id===me?'':blkSet.has(p.id)?'<button type="button" class="blkbtn un" data-blk="'+esc(p.id)+'">Desbloquear</button>':'<button type="button" class="blkbtn'+(blkSure===p.id?' sure':'')+'" data-blk="'+esc(p.id)+'">'+(blkSure===p.id?'Tocar de novo para bloquear':'Bloquear')+'</button>')+'</div></div>'}).join(''):'<div class="empty">Ninguém entrou ainda.</div>'}
 setInterval(()=>{if(presAdmin)presRender()},30000);
 $('onBtn').onclick=()=>{presRender();$('onOv').hidden=false};
 $('sOnBtn').onclick=()=>{$('setOv').hidden=true;presRender();$('onOv').hidden=false};
 $('onClose').onclick=()=>{$('onOv').hidden=true};
+/* ---------- bloqueio de acesso ---------- */
+let blkSet=new Set(),blkUnsubAdm=null,blkUnsubMe=null,blkSure=null;
+function blkWatchMe(){if(blkUnsubMe){blkUnsubMe();blkUnsubMe=null}if(!fb||!fbUser)return;try{blkUnsubMe=fb.F.onSnapshot(fb.F.doc(fb.fdb,'blocked',fbUser.uid),d=>{const b=!!(d&&d.exists&&d.exists());$('blkOv').hidden=!b;if(b){if(fbUnsub){fbUnsub();fbUnsub=null}items.clear();render()}},()=>{})}catch(e){}}
+function blkWatchAdm(){if(blkUnsubAdm)return;try{blkUnsubAdm=fb.F.onSnapshot(fb.F.collection(fb.fdb,'blocked'),snap=>{blkSet=new Set(snap.docs.map(d=>d.id));presRender()},()=>{})}catch(e){}}
+async function blkSet1(uid,on,p){const nm=p.name||p.email||'a pessoa';try{const ref=fb.F.doc(fb.fdb,'blocked',uid);if(on)await fb.F.setDoc(ref,{name:p.name||'',email:p.email||'',when:fb.F.serverTimestamp()});else await fb.F.deleteDoc(ref);toast(on?'Acesso de '+nm+' bloqueado.':'Acesso de '+nm+' liberado.')}catch(e){toast(e&&e.code==='permission-denied'?'O Firebase não deixou. Falta atualizar as Regras do Firestore.':'Não deu para salvar. Tente de novo.')}}
+$('onList').addEventListener('click',e=>{const b=e.target.closest('[data-blk]');if(!b)return;const uid=b.dataset.blk,p=presList.find(x=>x.id===uid)||{};if(blkSet.has(uid)){blkSet1(uid,false,p);return}if(blkSure!==uid){blkSure=uid;presRender();setTimeout(()=>{if(blkSure===uid){blkSure=null;presRender()}},4000);return}blkSure=null;blkSet1(uid,true,p)});
+$('blkOut').onclick=async()=>{try{await fb.U.signOut(fb.auth)}catch(e){}$('blkOv').hidden=true};
 let lgMode='in';
 function lgUI(){$('lgTitle').textContent=lgMode==='in'?'Entrar no Sprime Hub':'Criar sua conta';$('lgSubmit').textContent=lgMode==='in'?'Entrar':'Criar conta';$('lgToggle').textContent=lgMode==='in'?'Não tem conta? Criar conta':'Já tem conta? Entrar';$('lgPass').autocomplete=lgMode==='in'?'current-password':'new-password';$('lgErr').hidden=true}
 function lgErr(m){$('lgErr').textContent=m;$('lgErr').hidden=false}
