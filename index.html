@@ -1028,6 +1028,15 @@ html #evForm:has(#fCm:not([hidden])) .acts button,html #evForm:has(#fCa:not([hid
 @keyframes instBob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){#instTop svg{animation:none}}
 @media(min-width:701px){header #instTop{order:3}}
+
+#chatSub.typing{color:var(--ok,#16a34a);font-weight:700}
+.ctyp{align-self:flex-start;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:16px;background:var(--soft);color:var(--ink2,#666);font-size:13px;font-weight:600;margin:4px 0;width:max-content;animation:ctypIn .2s ease}
+.ctyp[hidden]{display:none!important}
+.ctypd{display:inline-flex;gap:3px}.ctypd i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4;animation:ctypB 1.2s infinite}
+.ctypd i:nth-child(2){animation-delay:.15s}.ctypd i:nth-child(3){animation-delay:.3s}
+.ctyp.aud .ctypd i{background:#e11d48}
+@keyframes ctypB{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+@keyframes ctypIn{from{opacity:0;transform:translateY(4px)}}
 </style>
 </head>
 <body>
@@ -2413,8 +2422,8 @@ const myName=()=>{const u=fbUser||{};return (u.displayName||'').trim()||(u.email
 const cidOf=(a,b)=>[a,b].sort().join('_');
 function admWatch(){if(admUnsub)return;try{admUnsub=fb.F.onSnapshot(fb.F.doc(fb.fdb,'config','admins'),d=>{const x=d&&d.exists&&d.exists()?(d.data()||{}):{};admSet=new Set(x.uids||[]);if(presAdmin)presRender();if(!presAdmin&&fbUser&&(isOwner()||admSet.has(fbUser.uid))){if(presUnsub){presUnsub();presUnsub=null}presWatch()}},()=>{})}catch(e){}}
 async function admToggle(uid){const nx=new Set(admSet);nx.has(uid)?nx.delete(uid):nx.add(uid);const p=presList.find(x=>x.id===uid)||{};try{await fb.F.setDoc(fb.F.doc(fb.fdb,'config','admins'),{uids:[...nx]});toast(nx.has(uid)?(p.name||'A pessoa')+' agora pode bloquear e ver quem está on-line.':(p.name||'A pessoa')+' não pode mais bloquear.')}catch(e){toast(e&&e.code==='permission-denied'?'O Firebase não deixou. Falta atualizar as Regras do Firestore.':'Não deu para salvar. Tente de novo.')}}
-function thrWatch(){if(thrUnsub)return;try{thrUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'inbox',fbUser.uid,'threads'),snap=>{const old=threads;threads=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));
-  threads.forEach(t=>{const o=old.find(x=>x.id===t.id);if(old.length&&t.lastFrom&&t.lastFrom!==fbUser.uid&&(!o||(o.t||0)<(t.t||0))&&chatWith!==t.id)toast('💬 '+(t.name||'Alguém')+': '+String(t.last||'').slice(0,60))});thrRender()},()=>{})}catch(e){}}
+function thrWatch(){if(thrUnsub)return;try{thrUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'inbox',fbUser.uid,'threads'),snap=>{const old=threads;const all=snap.docs.map(d=>({id:d.id,...d.data()}));typMap={};all.forEach(d=>{if(d.typ)typMap[d.id]={k:d.typ,t:d.typT||0}});threads=all.filter(d=>d.t).sort((a,b)=>(b.t||0)-(a.t||0));
+  threads.forEach(t=>{const o=old.find(x=>x.id===t.id);if(old.length&&t.lastFrom&&t.lastFrom!==fbUser.uid&&(!o||(o.t||0)<(t.t||0))&&chatWith!==t.id)toast('💬 '+(t.name||'Alguém')+': '+String(t.last||'').slice(0,60))});thrRender();typShow()},()=>{})}catch(e){}}
 const thrUnread=t=>t.lastFrom&&fbUser&&t.lastFrom!==fbUser.uid&&(t.t||0)>(t.seen||0);
 function thrRender(){const n=threads.filter(thrUnread).length;$('chatN').textContent=n;$('chatN').hidden=!n;$('chatBtn').hidden=!fbUser;setTimeout(()=>{try{centerNav()}catch(e){}},0);
   $('thrList').innerHTML=threads.length?threads.map(t=>'<button type="button" class="thr" data-chat="'+esc(t.id)+'"><div class="onav">'+esc(((t.name||'?')[0]||'?').toUpperCase())+'</div><div style="flex:1;min-width:0"><b>'+esc(t.name||'Sem nome')+'</b><small>'+(t.lastFrom===(fbUser&&fbUser.uid)?'Você: ':'')+esc(t.last||'')+'</small></div>'+(thrUnread(t)?'<span class="dotu" aria-label="não lida"></span>':'<small>'+esc(agoTxt(t.t||0))+'</small>')+'</button>').join(''):'<div class="empty">Nenhuma conversa ainda.'+(presAdmin?' Escolha alguém abaixo para começar.':'')+'</div>';
@@ -2422,7 +2431,7 @@ function thrRender(){const n=threads.filter(thrUnread).length;$('chatN').textCon
   const me=fbUser&&fbUser.uid,ppl=presAdmin?presList.filter(p=>p.id!==me&&!threads.some(t=>t.id===p.id)):[];$('thrNewW').hidden=!ppl.length;
   $('thrNew').innerHTML=ppl.map(p=>{const nm=p.name||(p.email||'').split('@')[0]||'Sem nome';return '<button type="button" class="thr" data-chat="'+esc(p.id)+'"><div class="onav">'+esc((nm[0]||'?').toUpperCase())+'</div><div style="flex:1;min-width:0"><b>'+esc(nm)+'</b><small>'+(presOn(p)?'● On-line':'Visto '+esc(agoTxt(presMs(p))))+'</small></div><span aria-hidden="true">💬</span></button>'}).join('');$('sChatBtn').hidden=!fbUser||isOwner()}
 function chatOpen(uid,name){if(!fb||!fbUser)return;chatWith=uid;const t=threads.find(x=>x.id===uid),p=presList.find(x=>x.id===uid);const nm=name||(t&&t.name)||(p&&p.name)||(uid===OWNER_UID?'Responsável':'Conversa');
-  $('chatHead').textContent=nm;$('chatSub').textContent=p?(presOn(p)?'● On-line':'Visto '+agoTxt(presMs(p))):'';$('chatOv').dataset.name=nm;
+  $('chatHead').textContent=nm;$('chatSub').dataset.base=p?(presOn(p)?'● On-line':'Visto '+agoTxt(presMs(p))):'';$('chatSub').textContent=$('chatSub').dataset.base;$('chatOv').dataset.name=nm;
   ['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);$('chatOv').hidden=false;$('chatMsgs').innerHTML='<div class="empty">Carregando…</div>';
   if(chatUnsub){chatUnsub();chatUnsub=null}
   chatUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'chats',cidOf(fbUser.uid,uid),'msgs'),snap=>{chatMsgsL=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));chatRender();chatSeen()},err=>{$('chatMsgs').innerHTML='<div class="empty">'+(err&&err.code==='permission-denied'?'Falta liberar as conversas nas Regras do Firestore.':'Não deu para carregar a conversa.')+'</div>'});
@@ -2430,7 +2439,7 @@ function chatOpen(uid,name){if(!fb||!fbUser)return;chatWith=uid;const t=threads.
 function chatSeen(){if(!chatWith||!fbUser)return;const t=threads.find(x=>x.id===chatWith);if(t&&thrUnread(t)){try{fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',fbUser.uid,'threads',chatWith),{seen:Date.now()},{merge:true})}catch(e){}}}
 function chatRender(){const me=fbUser.uid;let lastDay='';const box=$('chatMsgs');
   box.innerHTML=chatMsgsL.length?chatMsgsL.map(m=>{const d=new Date(m.t||0),day=d.toLocaleDateString('pt-BR');const sep=day!==lastDay?'<div class="chatday">'+(day===new Date().toLocaleDateString('pt-BR')?'Hoje':day)+'</div>':'';lastDay=day;return sep+'<div class="cmsg'+(m.from===me?' me':'')+'">'+(m.audio?'<audio controls preload="metadata" src="data:'+(/^audio\/[a-z0-9.+-]+$/i.test(m.mime||'')?m.mime:'audio/webm')+';base64,'+String(m.audio).replace(/[^A-Za-z0-9+\/=]/g,'')+'"></audio>':esc(m.text))+'<small>'+pad(d.getHours())+':'+pad(d.getMinutes())+'</small></div>'}).join(''):'<div class="empty">Nenhuma mensagem ainda. Diga um oi!</div>';
-  box.scrollTop=box.scrollHeight}
+  box.insertAdjacentHTML('beforeend','<div class="ctyp" id="chatTyp" hidden><span class="ctypi"></span><span class="ctypd"><i></i><i></i><i></i></span></div>');typShow();box.scrollTop=box.scrollHeight}
 async function chatSend(text,aud){const me=fbUser.uid,to=chatWith,t=Date.now(),nmTo=$('chatOv').dataset.name||'';const prev=aud?'🎤 Áudio ('+Math.floor(aud.dur/60)+':'+pad(aud.dur%60)+')':text;
   try{await fb.F.setDoc(fb.F.doc(fb.fdb,'chats',cidOf(me,to),'msgs','m'+t+uid().slice(0,4)),aud?{from:me,text:'',t,audio:aud.a,mime:aud.mime,dur:aud.dur}:{from:me,text,t});
     await fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',me,'threads',to),{name:nmTo,last:prev.slice(0,120),lastFrom:me,t,seen:t},{merge:true});
@@ -2438,7 +2447,7 @@ async function chatSend(text,aud){const me=fbUser.uid,to=chatWith,t=Date.now(),n
   catch(e){toast(e&&e.code==='permission-denied'?'Não deu para enviar: falta liberar as conversas nas Regras do Firestore.':'Não deu para enviar. Tente de novo.')}}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatIn').value.trim();if(!v||!chatWith)return;$('chatIn').value='';chatSend(v.slice(0,2000))});
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();$('chatForm').requestSubmit()}});
-const chatClose=()=>{recStop(false);$('emoPan').hidden=true;$('emoBtn').classList.remove('on');$('chatOv').hidden=true;chatWith=null;if(chatUnsub){chatUnsub();chatUnsub=null}};
+const chatClose=()=>{typSend('');recStop(false);$('emoPan').hidden=true;$('emoBtn').classList.remove('on');$('chatOv').hidden=true;chatWith=null;if(chatUnsub){chatUnsub();chatUnsub=null}};
 $('chatClose').onclick=chatClose;$('chatBack').onclick=()=>{chatClose();thrRender();$('thrOv').hidden=false};
 $('chatBtn').onclick=()=>{thrRender();$('thrOv').hidden=false};$('thrClose').onclick=()=>{$('thrOv').hidden=true};
 $('sChatBtn').onclick=()=>{$('setOv').hidden=true;thrRender();$('thrOv').hidden=false};
@@ -2451,7 +2460,7 @@ $('emoBtn').onclick=()=>{const o=$('emoPan').hidden;$('emoPan').hidden=!o;$('emo
 $('emoPan').addEventListener('click',e=>{const b=e.target.closest('[data-emo]');if(!b)return;const t=$('chatIn'),a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+b.dataset.emo+t.value.slice(z);const p=a+b.dataset.emo.length;try{t.setSelectionRange(p,p)}catch(x){}});
 let rec=null,recChunks=[],recT0=0,recTimer=null,recStream=null;const REC_MAX=60;
 function recUI(on){$('recBar').hidden=!on;$('chatForm').style.display=on?'none':'';$('emoPan').hidden=true;$('emoBtn').classList.remove('on')}
-function recStop(send){if(!rec)return;rec._send=send;try{rec.stop()}catch(e){}clearInterval(recTimer);recUI(false)}
+function recStop(send){if(!rec)return;typSend('');rec._send=send;try{rec.stop()}catch(e){}clearInterval(recTimer);recUI(false)}
 $('micBtn').onclick=async()=>{if(!navigator.mediaDevices||!window.MediaRecorder){toast('Este navegador não grava áudio.');return}
   try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Libere o microfone no navegador para gravar áudio.');return}
   const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
@@ -2460,9 +2469,21 @@ $('micBtn').onclick=async()=>{if(!navigator.mediaDevices||!window.MediaRecorder)
   rec.onstop=async()=>{const send=rec&&rec._send,mime=(rec&&rec.mimeType)||mt||'audio/webm',dur=Math.round((Date.now()-recT0)/1000);try{recStream.getTracks().forEach(t=>t.stop())}catch(e){}rec=null;
     if(!send||!recChunks.length)return;const blob=new Blob(recChunks,{type:mime});if(blob.size>500000){toast('Áudio muito grande. Grave um mais curto.');return}
     const rd=new FileReader();rd.onload=()=>{chatSend('',{a:String(rd.result).split(',')[1]||'',mime:mime.split(';')[0],dur})};rd.readAsDataURL(blob)};
-  rec.start();recT0=Date.now();recUI(true);$('recT').textContent='0:00';
-  recTimer=setInterval(()=>{const s=Math.round((Date.now()-recT0)/1000);$('recT').textContent=Math.floor(s/60)+':'+pad(s%60);if(s>=REC_MAX){recStop(true);toast('Limite de 1 minuto. Áudio enviado.')}},250)};
+  rec.start();recT0=Date.now();recUI(true);typCur='';typSend('audio');$('recT').textContent='0:00';
+  recTimer=setInterval(()=>{const s=Math.round((Date.now()-recT0)/1000);$('recT').textContent=Math.floor(s/60)+':'+pad(s%60);typSend('audio');if(s>=REC_MAX){recStop(true);toast('Limite de 1 minuto. Áudio enviado.')}},250)};
 $('recCancel').onclick=()=>recStop(false);$('recSend').onclick=()=>recStop(true);
+
+/* ---------- digitando / gravando ---------- */
+let typMap={},typLast=0,typOff=null,typCur='';
+function typSend(k){if(!fb||!fbUser||!chatWith)return;const now=Date.now();if(k&&k===typCur&&now-typLast<3000)return;if(!k&&!typCur)return;typCur=k;typLast=now;
+  try{fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',chatWith,'threads',fbUser.uid),{typ:k,typT:k?now:0},{merge:true}).catch(()=>{})}catch(e){}}
+function typShow(){const sub=$('chatSub'),b=$('chatTyp');if(!sub)return;const x=chatWith&&typMap[chatWith],on=x&&x.k&&Date.now()-x.t<7000;
+  const txt=on?(x.k==='audio'?'🎤 gravando áudio…':'✍️ digitando…'):'';sub.textContent=txt||sub.dataset.base||'';sub.classList.toggle('typing',!!txt);
+  if(b){const was=!b.hidden;b.hidden=!on;if(on){b.querySelector('.ctypi').textContent=x.k==='audio'?'🎤 gravando áudio':'digitando';b.classList.toggle('aud',x.k==='audio')}
+    if(on&&!was){const box=$('chatMsgs');box.scrollTop=box.scrollHeight}}}
+setInterval(()=>{if(chatWith)typShow()},1000);
+$('chatIn').addEventListener('input',()=>{if(!chatWith)return;clearTimeout(typOff);if($('chatIn').value.trim()){typSend('text');typOff=setTimeout(()=>typSend(''),4000)}else typSend('')});
+$('chatForm').addEventListener('submit',()=>{clearTimeout(typOff);typSend('')},true);
 function chatStop(){[admUnsub,thrUnsub,chatUnsub].forEach(f=>{try{f&&f()}catch(e){}});admUnsub=thrUnsub=chatUnsub=null;threads=[];admSet=new Set();chatWith=null;try{$('chatBtn').hidden=true;$('chatOv').hidden=true;$('thrOv').hidden=true;$('sChatBtn').hidden=true}catch(e){}}
 let lgMode='in';
 function lgUI(){$('lgTitle').textContent=lgMode==='in'?'Entrar no Sprime Hub':'Criar sua conta';$('lgSubmit').textContent=lgMode==='in'?'Entrar':'Criar conta';$('lgToggle').textContent=lgMode==='in'?'Não tem conta? Criar conta':'Já tem conta? Entrar';$('lgPass').autocomplete=lgMode==='in'?'current-password':'new-password';$('lgErr').hidden=true}
