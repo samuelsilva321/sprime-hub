@@ -1360,7 +1360,7 @@ html[data-theme=dark] #chatMsgs,html:not([data-theme=light]) #chatMsgs{}
     <div class="spsub" id="spSubT">POR SOLIS PRIME</div>
   </div>
 </div>
-<script>(function(){try{window.__spT0=Date.now();if(localStorage.getItem('sprime-was-in')!=='1'||localStorage.getItem('sprime-splash-off')==='1')return;var e=document.getElementById('splash');e.hidden=false;e.dataset.early='1';if(localStorage.getItem('sprime-splash-sty')==='zoom')e.classList.add('zoom');
+<script>(function(){try{window.__spT0=Date.now();if(localStorage.getItem('sprime-splash-off')==='1')return;var e=document.getElementById('splash');e.hidden=false;e.dataset.early='1';if(localStorage.getItem('sprime-splash-sty')==='zoom')e.classList.add('zoom');
 var n=(localStorage.getItem('sprime-splash-name')||'').trim()||'Sprime Hub',sb=localStorage.getItem('sprime-splash-sub');if(sb===null)sb='por Solis Prime';var w=n.split(/\s+/),a,b;if(w.length>1){a=w[0];b=w.slice(1).join(' ')}else{var m=n.match(/^(.*?)(hub|prime|app)$/i);if(m&&m[1]){a=m[1];b=m[2]}else{a=n;b=''}}
 document.getElementById('spNB').textContent=a.toUpperCase();document.getElementById('spNL').textContent=b.toUpperCase();var st=document.getElementById('spSubT');st.textContent=sb.toUpperCase();st.hidden=!sb.trim();
 setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setTimeout(function(){e.hidden=true},460)}},9000)}catch(x){}})();</script>
