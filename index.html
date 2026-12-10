@@ -1488,6 +1488,58 @@ body.on-notas #ntScene.on~* .x{}
 header.navwrap nav{order:50;flex:1 1 100%;width:100%}header.navwrap nav .tab{flex:1 1 auto}header.navwrap .brand{flex:1 1 auto!important}header.navwrap{row-gap:12px;flex-wrap:wrap!important}}</style>
 <script>(function(){function fit(){var h=document.querySelector('header'),n=h&&h.querySelector('nav');if(!n)return;if(innerWidth<=700){h.classList.remove('navwrap');return}h.classList.remove('navwrap');if(n.scrollWidth>n.clientWidth||n.getBoundingClientRect().top>h.querySelector('.brand').getBoundingClientRect().bottom)h.classList.add('navwrap')}
 window.navFit=fit;addEventListener('resize',fit);addEventListener('load',function(){fit();setTimeout(fit,600);setTimeout(fit,2500);try{new MutationObserver(function(){requestAnimationFrame(fit)}).observe(document.querySelector('header nav'),{attributes:true,subtree:true,childList:true});new MutationObserver(function(){requestAnimationFrame(fit)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lay','data-skin','class']})}catch(e){}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
+<style id="chatWide">
+.chatmain{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+#chatSide{display:none}
+.csHead{display:flex;align-items:center;padding:4px 4px 10px}.csHead b{font-size:18px}
+#csSearch{min-height:38px;border-radius:99px;font-size:14px;margin-bottom:8px}
+#csList{flex:1;overflow:auto;margin:0 -4px}
+#csList .thr{border-radius:12px;border-top:0;padding:10px 8px;margin:1px 0}
+#csList .thr:hover{background:var(--soft)}
+#csList .thr.on{background:light-dark(#f0f2f5,#2a3942)}
+#csList .csSec{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:12px 8px 4px}
+#csList .onav{width:42px;height:42px}
+#csList .thr .cst{font-size:11px;color:var(--mute);align-self:flex-start;margin-top:4px;white-space:nowrap}
+#csList .thr.un .cst{color:#25d366;font-weight:800}
+.chatEmpty{flex:1;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14.5px;padding:20px}
+.chatEmpty b{display:block;font-size:20px;color:var(--ink);margin:10px 0 4px}
+@media(min-width:900px){
+ #chatOv .sheet.chatwin{width:min(1060px,94vw)!important;max-width:none!important;height:min(86vh,760px)!important;flex-direction:row!important;gap:0;padding:0!important;overflow:hidden}
+ #chatSide{display:flex;flex-direction:column;width:300px;flex:none;padding:16px 12px 12px;border-right:1px solid var(--line);min-height:0}
+ #chatOv .chatmain{padding:14px 16px 12px}
+ #chatOv #chatBack{display:none}
+ #chatOv .chatTop .onav{display:grid}
+ #chatOv .chatmain.noconv>*:not(.chatEmpty){display:none!important}
+}
+.chatTop .onav{display:none;width:40px;height:40px}
+/* audio estilo WhatsApp */
+#chatMsgs .cmsg.hasaud{min-width:min(290px,72vw)}
+.wa{display:flex;align-items:center;gap:8px;padding:2px 0 0}
+.wa .wav{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:15px;background:light-dark(#dfe5e7,#2a3942);color:light-dark(#54656f,#aebac1);position:relative}
+.wa .wav i{position:absolute;right:-3px;bottom:-2px;font-style:normal;font-size:12px;color:#25d366}
+.cmsg.me .wa .wav{background:light-dark(#b9e9b0,#0a7a65);color:light-dark(#1f5b2b,#d9fdd3)}
+.wa .wplay{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;background:none!important;border:0!important;color:light-dark(#54656f,#aebac1)!important;display:grid;place-items:center;flex:none}
+.wa .wplay svg{width:24px;height:24px}
+.wa .wbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wa .wwave{display:flex;align-items:center;gap:2px;height:28px;cursor:pointer;position:relative}
+.wa .wwave b{flex:1;min-width:2px;max-width:4px;border-radius:2px;background:light-dark(#b8c1c6,#5a6b75);transition:background .1s}
+.wa .wwave b.p{background:light-dark(#34b7f1,#53bdeb)}
+.cmsg.me .wa .wwave b{background:light-dark(#9ccf94,#3a8f7d)}.cmsg.me .wa .wwave b.p{background:light-dark(#1a8b3c,#9ff0c8)}
+.wa .wmeta{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:20px;font-size:11px;color:light-dark(#667781,#8696a0)}
+.wa .wspd{min-height:0;height:20px;padding:0 7px;font-size:11px;font-weight:800;border-radius:99px;background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12))!important;color:inherit!important;border:0!important}
+.wa.playing .wspd{display:inline-block}.wa .wspd{display:none}
+#chatMsgs .cmsg.hasaud small{margin-top:-14px!important}
+</style>
+<style id="sheetRound">
+html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px!important;overflow-x:hidden}
+@media(max-width:700px){html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px 28px 0 0!important}}
+.overlay .sheet::-webkit-scrollbar,.overlay .sheet *::-webkit-scrollbar{width:12px;height:12px}
+.overlay .sheet::-webkit-scrollbar-track,.overlay .sheet *::-webkit-scrollbar-track{background:transparent;margin:24px 0}
+.overlay .sheet::-webkit-scrollbar-thumb,.overlay .sheet *::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 22%,transparent);border-radius:99px;border:4px solid transparent;background-clip:padding-box;min-height:40px}
+.overlay .sheet::-webkit-scrollbar-thumb:hover,.overlay .sheet *::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--ink) 38%,transparent)}
+.overlay .sheet::-webkit-scrollbar-button,.overlay .sheet *::-webkit-scrollbar-button{display:none;height:0;width:0}
+.overlay .sheet::-webkit-scrollbar-corner{background:transparent}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -1950,11 +2002,14 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
 </div>
 <div class="overlay" id="chatOv" hidden>
   <div class="sheet chatwin" role="dialog" aria-labelledby="chatHead">
-    <div style="display:flex;align-items:center;gap:8px"><button type="button" class="ghost" id="chatBack" aria-label="Voltar">‹</button><div style="flex:1;min-width:0"><h2 id="chatHead" style="margin:0;font-size:18px">Conversa</h2><small class="mute" id="chatSub"></small></div><button type="button" class="ghost" id="chatClose">Fechar</button></div>
+   <aside id="chatSide" aria-label="Suas conversas"><div class="csHead"><b>Conversas</b></div><input type="search" id="csSearch" placeholder="Buscar conversa" aria-label="Buscar conversa"><div id="csList"></div></aside>
+   <div class="chatmain">
+    <div class="chatTop" style="display:flex;align-items:center;gap:8px"><button type="button" class="ghost" id="chatBack" aria-label="Voltar">‹</button><div style="flex:1;min-width:0"><h2 id="chatHead" style="margin:0;font-size:18px">Conversa</h2><small class="mute" id="chatSub"></small></div><button type="button" class="ghost" id="chatClose">Fechar</button></div>
     <div class="chatmsgs" id="chatMsgs" aria-live="polite"></div>
     <div class="emopan" id="emoPan" hidden></div>
     <div class="recbar" id="recBar" hidden><span class="recdot" aria-hidden="true"></span><span id="recT">0:00</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="mute">Gravando…</span><button type="button" class="ghost" id="recCancel">Cancelar</button><button type="button" class="pri" id="recSend">Enviar áudio</button></div>
     <form class="chatform" id="chatForm" autocomplete="off"><button type="button" class="cicon" id="emoBtn" aria-label="Emojis" title="Emojis">😊</button><textarea id="chatIn" rows="1" placeholder="Mensagem" aria-label="Mensagem"></textarea><button type="button" class="cicon" id="micBtn" aria-label="Gravar áudio" title="Gravar áudio">🎤</button><button type="submit" class="pri" id="chatSendBtn" aria-label="Enviar" title="Enviar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" fill="currentColor"/></svg></button></form>
+   </div>
   </div>
 </div>
 <div class="overlay" id="instOv" hidden>
@@ -3432,7 +3487,7 @@ const cidOf=(a,b)=>[a,b].sort().join('_');
 function admWatch(){if(admUnsub)return;try{admUnsub=fb.F.onSnapshot(fb.F.doc(fb.fdb,'config','admins'),d=>{const x=d&&d.exists&&d.exists()?(d.data()||{}):{};admSet=new Set(x.uids||[]);if(presAdmin)presRender();if(!presAdmin&&fbUser&&(isOwner()||admSet.has(fbUser.uid))){if(presUnsub){presUnsub();presUnsub=null}presWatch()}},()=>{})}catch(e){}}
 async function admToggle(uid){const nx=new Set(admSet);nx.has(uid)?nx.delete(uid):nx.add(uid);const p=presList.find(x=>x.id===uid)||{};try{await fb.F.setDoc(fb.F.doc(fb.fdb,'config','admins'),{uids:[...nx]});toast(nx.has(uid)?(p.name||'A pessoa')+' agora pode bloquear e ver quem está on-line.':(p.name||'A pessoa')+' não pode mais bloquear.')}catch(e){toast(e&&e.code==='permission-denied'?'O Firebase não deixou. Falta atualizar as Regras do Firestore.':'Não deu para salvar. Tente de novo.')}}
 function thrWatch(){if(thrUnsub)return;try{thrUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'inbox',fbUser.uid,'threads'),snap=>{const old=threads;const all=snap.docs.map(d=>({id:d.id,...d.data()}));typMap={};all.forEach(d=>{if(d.typ)typMap[d.id]={k:d.typ,t:d.typT||0}});threads=all.filter(d=>d.t).sort((a,b)=>(b.t||0)-(a.t||0));
-  threads.forEach(t=>{const o=old.find(x=>x.id===t.id);if(old.length&&t.lastFrom&&t.lastFrom!==fbUser.uid&&(!o||(o.t||0)<(t.t||0))&&chatWith!==t.id)toast('💬 '+(t.name||'Alguém')+': '+String(t.last||'').slice(0,60))});thrRender();typShow();try{const th=threads.find(x=>x.id===chatWith);const ps=th&&th.peerSeen||0;if(chatWith&&!$('chatOv').hidden&&ps!==window.__peerSeen){window.__peerSeen=ps;chatRender()}}catch(e){}},()=>{})}catch(e){}}
+  threads.forEach(t=>{const o=old.find(x=>x.id===t.id);if(old.length&&t.lastFrom&&t.lastFrom!==fbUser.uid&&(!o||(o.t||0)<(t.t||0))&&chatWith!==t.id)toast('💬 '+(t.name||'Alguém')+': '+String(t.last||'').slice(0,60))});thrRender();typShow();try{if(!$('chatOv').hidden)csRender()}catch(e){}try{const th=threads.find(x=>x.id===chatWith);const ps=th&&th.peerSeen||0;if(chatWith&&!$('chatOv').hidden&&ps!==window.__peerSeen){window.__peerSeen=ps;chatRender()}}catch(e){}},()=>{})}catch(e){}}
 const thrUnread=t=>t.lastFrom&&fbUser&&t.lastFrom!==fbUser.uid&&(t.t||0)>(t.seen||0);
 function thrRender(){const n=threads.filter(thrUnread).length;$('chatN').textContent=n;$('chatN').hidden=!n;$('chatBtn').hidden=!fbUser;setTimeout(()=>{try{centerNav()}catch(e){}},0);
   $('thrList').innerHTML=threads.length?threads.map(t=>'<button type="button" class="thr" data-chat="'+esc(t.id)+'"><div class="onav">'+esc(((t.name||'?')[0]||'?').toUpperCase())+'</div><div style="flex:1;min-width:0"><b>'+esc(t.name||'Sem nome')+'</b><small>'+(t.lastFrom===(fbUser&&fbUser.uid)?'Você: ':'')+esc(t.last||'')+'</small></div>'+(thrUnread(t)?'<span class="dotu" aria-label="não lida"></span>':'<small>'+esc(agoTxt(t.t||0))+'</small>')+'</button>').join(''):'<div class="empty">Nenhuma conversa ainda.'+(presAdmin?' Escolha alguém abaixo para começar.':'')+'</div>';
@@ -3444,12 +3499,12 @@ function chatOpen(uid,name){if(!fb||!fbUser)return;chatWith=uid;const t=threads.
   ['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);$('chatOv').hidden=false;$('chatMsgs').innerHTML='<div class="empty">Carregando…</div>';
   if(chatUnsub){chatUnsub();chatUnsub=null}
   chatUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'chats',cidOf(fbUser.uid,uid),'msgs'),snap=>{chatMsgsL=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));chatRender();chatSeen()},err=>{$('chatMsgs').innerHTML='<div class="empty">'+(err&&err.code==='permission-denied'?'Falta liberar as conversas nas Regras do Firestore.':'Não deu para carregar a conversa.')+'</div>'});
-  setTimeout(()=>$('chatIn').focus(),100)}
+  setTimeout(()=>$('chatIn').focus(),100);try{chatTopAv();csRender();const ce=$('chatEmpty');if(ce)ce.remove();document.querySelector('#chatOv .chatmain').classList.remove('noconv')}catch(e){}}
 function chatSeen(){if(!chatWith||!fbUser)return;const t=threads.find(x=>x.id===chatWith);if(t&&thrUnread(t)){const now=Date.now();try{fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',fbUser.uid,'threads',chatWith),{seen:now},{merge:true});fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',chatWith,'threads',fbUser.uid),{peerSeen:now},{merge:true}).catch(()=>{})}catch(e){}}}
 const WA_TK='<svg viewBox="0 0 18 11" width="16" height="10" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8l1 1 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',WA_TK1='<svg viewBox="0 0 18 11" width="12" height="10" aria-hidden="true"><path d="M3 6l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function chatTick(m){const th=threads.find(x=>x.id===chatWith)||{},ps=th.peerSeen||0;if(ps&&m.t<=ps)return '<span class="wtk rd" title="Lida">'+WA_TK+'</span>';const p=presList.find(x=>x.id===chatWith);let ls=0;try{ls=p?presMs(p):0}catch(e){}return ls>=(m.t||0)?'<span class="wtk" title="Entregue">'+WA_TK+'</span>':'<span class="wtk" title="Enviada">'+WA_TK1+'</span>'}
 function chatRender(){const me=fbUser.uid;let lastDay='',lastFrom='';const box=$('chatMsgs');
-  box.innerHTML=chatMsgsL.length?chatMsgsL.map(m=>{const d=new Date(m.t||0),day=d.toLocaleDateString('pt-BR');const sep=day!==lastDay?'<div class="chatday">'+(day===new Date().toLocaleDateString('pt-BR')?'Hoje':day)+'</div>':'';lastDay=day;const first=sep||m.from!==lastFrom;lastFrom=m.from;return sep+'<div class="cmsg'+(m.from===me?' me':'')+(first?' tail':'')+'">'+(m.audio?'<audio controls preload="metadata" src="data:'+(/^audio\/[a-z0-9.+-]+$/i.test(m.mime||'')?m.mime:'audio/webm')+';base64,'+String(m.audio).replace(/[^A-Za-z0-9+\/=]/g,'')+'"></audio>':esc(m.text))+'<small>'+pad(d.getHours())+':'+pad(d.getMinutes())+(m.from===me?chatTick(m):'')+'</small></div>'}).join(''):'<div class="empty">Nenhuma mensagem ainda. Diga um oi!</div>';
+  box.innerHTML=chatMsgsL.length?chatMsgsL.map(m=>{const d=new Date(m.t||0),day=d.toLocaleDateString('pt-BR');const sep=day!==lastDay?'<div class="chatday">'+(day===new Date().toLocaleDateString('pt-BR')?'Hoje':day)+'</div>':'';lastDay=day;const first=sep||m.from!==lastFrom;lastFrom=m.from;return sep+'<div class="cmsg'+(m.from===me?' me':'')+(first?' tail':'')+(m.audio?' hasaud':'')+'">'+(m.audio?waHtml(m,me):esc(m.text))+'<small>'+pad(d.getHours())+':'+pad(d.getMinutes())+(m.from===me?chatTick(m):'')+'</small></div>'}).join(''):'<div class="empty">Nenhuma mensagem ainda. Diga um oi!</div>';
   box.insertAdjacentHTML('beforeend','<div class="ctyp" id="chatTyp" hidden><span class="ctypi"></span><span class="ctypd"><i></i><i></i><i></i></span></div>');typShow();box.scrollTop=box.scrollHeight}
 async function chatSend(text,aud){const me=fbUser.uid,to=chatWith,t=Date.now(),nmTo=$('chatOv').dataset.name||'';const prev=aud?'🎤 Áudio ('+Math.floor(aud.dur/60)+':'+pad(aud.dur%60)+')':text;
   try{await fb.F.setDoc(fb.F.doc(fb.fdb,'chats',cidOf(me,to),'msgs','m'+t+uid().slice(0,4)),aud?{from:me,text:'',t,audio:aud.a,mime:aud.mime,dur:aud.dur}:{from:me,text,t});
@@ -3460,10 +3515,45 @@ $('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatIn
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();$('chatForm').requestSubmit()}});
 const chatClose=()=>{typSend('');recStop(false);$('emoPan').hidden=true;$('emoBtn').classList.remove('on');$('chatOv').hidden=true;chatWith=null;if(chatUnsub){chatUnsub();chatUnsub=null}};
 $('chatClose').onclick=chatClose;$('chatBack').onclick=()=>{chatClose();thrRender();$('thrOv').hidden=false};
-$('chatBtn').onclick=()=>{thrRender();$('thrOv').hidden=false};$('thrClose').onclick=()=>{$('thrOv').hidden=true};
-$('sChatBtn').onclick=()=>{$('setOv').hidden=true;thrRender();$('thrOv').hidden=false};
+$('chatBtn').onclick=()=>{thrRender();if(chatWideOn())chatWideOpen();else $('thrOv').hidden=false};
+function chatWideOpen(){if(!fbUser)return;['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);if(threads.length){chatOpen(threads[0].id);return}
+  $('chatOv').hidden=false;chatWith=null;const mn=document.querySelector('#chatOv .chatmain');mn.classList.add('noconv');$('chatHead').textContent='Conversas';$('chatSub').textContent='';csRender();
+  if(!$('chatEmpty'))mn.insertAdjacentHTML('afterbegin','<div class="chatEmpty" id="chatEmpty"><div><div style="font-size:44px">💬</div><b>Sprime Hub Conversas</b>Escolha alguém na lista ao lado para conversar.</div></div>')}$('thrClose').onclick=()=>{$('thrOv').hidden=true};
+$('sChatBtn').onclick=()=>{$('setOv').hidden=true;thrRender();if(chatWideOn())chatWideOpen();else $('thrOv').hidden=false};
 $('thrBoss').onclick=()=>chatOpen(OWNER_UID,'Responsável pelo Sprime Hub');
 document.addEventListener('click',e=>{const c=e.target.closest('[data-chat]');if(c){e.preventDefault();chatOpen(c.dataset.chat)}const m=e.target.closest('[data-mgr]');if(m){e.preventDefault();admToggle(m.dataset.mgr)}});
+
+/* ---------- áudio estilo WhatsApp ---------- */
+const WA_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',WA_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>';
+function waBars(seed){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;const out=[];for(let i=0;i<32;i++){h=(h*1103515245+12345)>>>0;const r=(h>>>16)/65536;const env=.55+.45*Math.sin(i/31*Math.PI);out.push(Math.max(14,Math.round((.25+r*.75)*env*100)))}return out}
+const waFmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+pad(s%60)};
+function waHtml(m,me){const mime=/^audio\/[a-z0-9.+-]+$/i.test(m.mime||'')?m.mime:'audio/webm';const src='data:'+mime+';base64,'+String(m.audio).replace(/[^A-Za-z0-9+\/=]/g,'');
+  const nm=m.from===me?myName():($('chatOv').dataset.name||'?');const ini=esc(((nm||'?').trim()[0]||'?').toUpperCase());
+  return '<div class="wa" data-dur="'+(+m.dur||0)+'"><span class="wav">'+ini+'<i>🎤</i></span><button type="button" class="wplay" aria-label="Tocar áudio">'+WA_PLAY+'</button><div class="wbody"><div class="wwave" role="slider" aria-label="Posição do áudio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">'+waBars(m.id||m.t).map(v=>'<b style="height:'+v+'%"></b>').join('')+'</div><div class="wmeta"><span class="wtime">'+waFmt(m.dur)+'</span><button type="button" class="wspd" aria-label="Velocidade">1x</button></div></div><audio preload="none" src="'+src+'"></audio></div>'}
+let waCur=null;
+function waDur(w){const a=w.querySelector('audio');const d=a.duration;return isFinite(d)&&d>0?d:(+w.dataset.dur||0)}
+function waPaint(w){const a=w.querySelector('audio'),d=waDur(w),f=d?Math.min(1,a.currentTime/d):0,bars=w.querySelectorAll('.wwave b'),n=Math.round(f*bars.length);bars.forEach((b,i)=>b.classList.toggle('p',i<n));w.querySelector('.wwave').setAttribute('aria-valuenow',Math.round(f*100));w.querySelector('.wtime').textContent=waFmt(a.paused&&!a.currentTime?d:a.currentTime)}
+function waBind(w){const a=w.querySelector('audio');if(a._b)return a;a._b=1;
+  a.addEventListener('timeupdate',()=>waPaint(w));
+  a.addEventListener('ended',()=>{w.classList.remove('playing');w.querySelector('.wplay').innerHTML=WA_PLAY;a.currentTime=0;waPaint(w);if(waCur===w)waCur=null});
+  a.addEventListener('pause',()=>{w.querySelector('.wplay').innerHTML=WA_PLAY;w.querySelector('.wplay').setAttribute('aria-label','Tocar áudio')});
+  a.addEventListener('play',()=>{w.classList.add('playing');w.querySelector('.wplay').innerHTML=WA_PAUSE;w.querySelector('.wplay').setAttribute('aria-label','Pausar áudio')});return a}
+$('chatMsgs').addEventListener('click',e=>{const w=e.target.closest('.wa');if(!w)return;const a=waBind(w);
+  if(e.target.closest('.wplay')){if(a.paused){if(waCur&&waCur!==w){try{waCur.querySelector('audio').pause()}catch(x){}}waCur=w;a.play().catch(()=>toast('Não deu para tocar este áudio.'))}else a.pause();return}
+  if(e.target.closest('.wspd')){const sp=[1,1.5,2],i=(sp.indexOf(a.playbackRate)+1)%3;a.playbackRate=sp[i];e.target.closest('.wspd').textContent=String(sp[i]).replace('.',',')+'x';return}
+  const wv=e.target.closest('.wwave');if(wv){const r=wv.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),d=waDur(w);if(d){try{a.currentTime=f*d}catch(x){}waPaint(w)}}});
+/* ---------- conversa larga com lista ao lado ---------- */
+const chatWideOn=()=>matchMedia('(min-width:900px)').matches;
+function csRender(){const L=$('csList');if(!L||!fbUser)return;const q=($('csSearch').value||'').trim().toLowerCase(),me=fbUser.uid;
+  const row=(id,nm,sub,right,un)=>'<button type="button" class="thr'+(id===chatWith?' on':'')+(un?' un':'')+'" data-chat="'+esc(id)+'"><div class="onav">'+esc(((nm||'?')[0]||'?').toUpperCase())+'</div><div style="flex:1;min-width:0"><b>'+esc(nm||'Sem nome')+'</b><small>'+sub+'</small></div><span class="cst">'+right+'</span>'+(un?'<span class="dotu" aria-label="não lida"></span>':'')+'</button>';
+  const th=threads.filter(t=>!q||(t.name||'').toLowerCase().includes(q));
+  let h=th.map(t=>{const tm=new Date(t.t||0),today=tm.toDateString()===new Date().toDateString();return row(t.id,t.name,(t.lastFrom===me?'Você: ':'')+esc(t.last||''),today?pad(tm.getHours())+':'+pad(tm.getMinutes()):tm.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),thrUnread(t))}).join('');
+  const ppl=presAdmin?presList.filter(p=>p.id!==me&&!threads.some(t=>t.id===p.id)).filter(p=>!q||((p.name||p.email||'')+'').toLowerCase().includes(q)):[];
+  if(!isOwner()&&!threads.some(t=>t.id===OWNER_UID)&&(!q||'responsável'.includes(q)))h+=row(OWNER_UID,'Responsável pelo Sprime Hub','Começar conversa','',false);
+  if(ppl.length)h+='<div class="csSec">Começar conversa</div>'+ppl.map(p=>{const nm=p.name||(p.email||'').split('@')[0]||'Sem nome';return row(p.id,nm,presOn(p)?'● On-line':'Visto '+esc(agoTxt(presMs(p))),'',false)}).join('');
+  L.innerHTML=h||'<div class="empty" style="margin:10px 8px">Nenhuma conversa'+(q?' encontrada.':' ainda.')+'</div>'}
+$('csSearch').addEventListener('input',csRender);
+function chatTopAv(){const top=document.querySelector('#chatOv .chatTop');if(!top)return;let av=top.querySelector('.onav');if(!av){av=document.createElement('div');av.className='onav';av.setAttribute('aria-hidden','true');top.insertBefore(av,top.children[1])}av.textContent=((($('chatHead').textContent||'?').trim()[0])||'?').toUpperCase()}
 /* ---------- emojis e áudio no chat ---------- */
 const EMOS='😀 😁 😂 🤣 😊 😍 😘 😎 🤩 🙂 😉 😅 😇 🤔 🤗 😴 😢 😭 😡 😱 👍 👎 👏 🙌 🙏 💪 🤝 👋 ✌️ 👌 ❤️ 🧡 💛 💚 💙 💜 🔥 ✨ ⭐ 🎉 🎊 ✅ ❌ ⚠️ ⏰ 📅 📄 📎 💰 💵 💳 📈 📊 🏢 🎨 📣 💡 🚀 ☕ 🍕'.split(' ');
 $('emoPan').innerHTML=EMOS.map(e=>'<button type="button" data-emo="'+e+'">'+e+'</button>').join('');
