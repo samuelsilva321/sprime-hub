@@ -1484,6 +1484,10 @@ body.on-notas #ntScene.on~* .x{}
 .scth{display:block;width:100%;aspect-ratio:3/2;border-radius:11px;overflow:hidden;background:#eee}.scth svg{width:100%;height:100%;display:block}.scth.none{display:grid;place-items:center;font-size:26px;color:var(--mute)}
 @media(max-width:700px){.ntstats{grid-template-columns:repeat(2,minmax(0,1fr))}.scbody{grid-template-columns:1fr}.scphone{width:170px;margin:0 auto}.scgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.nttop{flex-wrap:wrap}.nttop input{flex:1 1 100%}.ntlistbtn,.nttop .pri{flex:1}}
 </style>
+<style id="navFit">@media(min-width:701px){header nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar{display:none}header nav .tab{white-space:nowrap}
+header.navwrap nav{order:50;flex:1 1 100%;width:100%}header.navwrap nav .tab{flex:1 1 auto}header.navwrap .brand{flex:1 1 auto!important}header.navwrap{row-gap:12px;flex-wrap:wrap!important}}</style>
+<script>(function(){function fit(){var h=document.querySelector('header'),n=h&&h.querySelector('nav');if(!n)return;if(innerWidth<=700){h.classList.remove('navwrap');return}h.classList.remove('navwrap');if(n.scrollWidth>n.clientWidth||n.getBoundingClientRect().top>h.querySelector('.brand').getBoundingClientRect().bottom)h.classList.add('navwrap')}
+window.navFit=fit;addEventListener('resize',fit);addEventListener('load',function(){fit();setTimeout(fit,600);setTimeout(fit,2500);try{new MutationObserver(function(){requestAnimationFrame(fit)}).observe(document.querySelector('header nav'),{attributes:true,subtree:true,childList:true});new MutationObserver(function(){requestAnimationFrame(fit)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lay','data-skin','class']})}catch(e){}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
