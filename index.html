@@ -2221,6 +2221,30 @@ html[data-cvsty=fofo] body .nbcov.act-nervous:not(.add){animation:act_nervous 1.
 .nbcvgrid button:nth-child(2n) .nbcov[class*=" act-"]{animation-delay:-.6s!important}.nbcvgrid button:nth-child(3n) .nbcov[class*=" act-"]{animation-delay:-1.1s!important}
 @media(prefers-reduced-motion:reduce){html[data-cvsty=fofo] body .nbcov[class*=" act-"]{animation:none!important}}
 </style>
+<style id="callCss">
+.cicall{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;background:color-mix(in srgb,#10b981 14%,transparent);color:#059669;cursor:pointer;padding:0;min-height:0}
+.cicall:hover{background:color-mix(in srgb,#10b981 24%,transparent)}
+.callov{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at 50% 30%,#1f3a4d,#0b1218 75%);color:#fff;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-family:inherit}
+.callov[hidden]{display:none!important}
+#callRemote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#000}
+.callov.isvid.live #callRemote{opacity:1}
+.callinfo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12vh;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.callinfo b{font-size:26px;font-weight:800}.callinfo small{opacity:.75;font-size:14px}#callStat{font-size:15px;opacity:.9;min-height:20px}
+.callav{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;background:linear-gradient(145deg,#34d399,#0e7490);box-shadow:0 0 0 0 rgba(52,211,153,.5);margin-bottom:8px}
+.callov.ringing .callav,.callov:not(.live) .callav{animation:callPulse 1.6s ease-out infinite}
+@keyframes callPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}100%{box-shadow:0 0 0 34px rgba(52,211,153,0)}}
+.callov.isvid.live .callinfo{margin-top:4vh}.callov.isvid.live .callav,.callov.isvid.live .callinfo small{display:none}
+#callLocal{position:absolute;z-index:3;right:16px;top:16px;width:min(26vw,190px);aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:scaleX(-1);display:none}
+.callov.isvid #callLocal{display:block}.callov.ringing #callLocal{display:none!important}.callov.back #callLocal{transform:none}.callov.camoff #callLocal{opacity:.25}
+.callbar{position:absolute;z-index:3;bottom:max(36px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:18px}
+.callbar[hidden]{display:none!important}
+#callBarIn{gap:80px}#callBarIn>div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px}
+.cb{width:60px;height:60px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;backdrop-filter:blur(8px);padding:0;min-height:0}
+.cb:hover{background:rgba(255,255,255,.28)}.cb.red{background:#ef4444}.cb.red:hover{background:#dc2626}.cb.green{background:#22c55e;width:68px;height:68px}
+.cb.pulse{animation:callBtn 1.2s ease-in-out infinite}@keyframes callBtn{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.cb .slash{display:none}.cb[aria-pressed=true]{background:#fff;color:#111}.cb[aria-pressed=true] .slash{display:block}
+.cb[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2691,11 +2715,18 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div id="thrNewW" hidden><div class="flabel" style="margin-top:16px">Começar conversa com</div><div id="thrNew"></div></div>
   </div>
 </div>
+<div class="callov" id="callOv" hidden role="dialog" aria-label="Chamada">
+  <video id="callRemote" autoplay playsinline></video>
+  <div class="callinfo"><div class="callav" id="callAv">S</div><b id="callName">Contato</b><small id="callKind">Chamada de vídeo</small><span id="callStat"></span></div>
+  <video id="callLocal" autoplay playsinline muted></video>
+  <div class="callbar" id="callBarIn" hidden><div><button type="button" class="cb red" id="callDec" aria-label="Recusar"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 9c-1.6 0-3.2.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.2a1 1 0 0 1 0-1.4C3.3 8.9 7.5 7.2 12 7.2s8.7 1.7 11.7 4.6a1 1 0 0 1 0 1.4l-2.4 2.4c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.7-1.8-.4-.2-.6-.5-.6-.9V9.8A15 15 0 0 0 12 9z" fill="#fff"/></svg></button><small>Recusar</small></div><div><button type="button" class="cb green pulse" id="callAcc" aria-label="Atender"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></button><small>Atender</small></div></div>
+  <div class="callbar" id="callBarOn" hidden><button type="button" class="cb" id="callMic" aria-label="Desligar microfone" title="Microfone"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z" fill="currentColor"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="cb" id="callCam" aria-label="Desligar câmera" title="Câmera"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 6h11a2 2 0 0 1 2 2v1.5l3.4-2.3c.7-.4 1.6.1 1.6.9v7.8c0 .8-.9 1.3-1.6.9L17 14.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="cb" id="callFlip" aria-label="Trocar câmera" title="Trocar câmera"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 4h6l1.5 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5zM8 13a4 4 0 0 0 7 2.6M16 13a4 4 0 0 0-7-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 16.5l.3-2.4 2.2.9zM9 9.5l-.3 2.4-2.2-.9z" fill="currentColor"/></svg></button><button type="button" class="cb red" id="callEnd" aria-label="Desligar" title="Desligar"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 9c-1.6 0-3.2.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.2a1 1 0 0 1 0-1.4C3.3 8.9 7.5 7.2 12 7.2s8.7 1.7 11.7 4.6a1 1 0 0 1 0 1.4l-2.4 2.4c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.7-1.8-.4-.2-.6-.5-.6-.9V9.8A15 15 0 0 0 12 9z" fill="#fff"/></svg></button></div>
+</div>
 <div class="overlay" id="chatOv" hidden>
   <div class="sheet chatwin" role="dialog" aria-labelledby="chatHead">
    <aside id="chatSide" aria-label="Suas conversas"><div class="csHead"><b>Conversas</b></div><input type="search" id="csSearch" placeholder="Buscar conversa" aria-label="Buscar conversa"><div id="csList"></div></aside>
    <div class="chatmain">
-    <div class="chatTop" style="display:flex;align-items:center;gap:8px"><button type="button" class="ghost" id="chatBack" aria-label="Voltar">‹</button><div style="flex:1;min-width:0"><h2 id="chatHead" style="margin:0;font-size:18px">Conversa</h2><small class="mute" id="chatSub"></small></div><button type="button" class="ghost" id="chatClose">Fechar</button></div>
+    <div class="chatTop" style="display:flex;align-items:center;gap:8px"><button type="button" class="ghost" id="chatBack" aria-label="Voltar">‹</button><div style="flex:1;min-width:0"><h2 id="chatHead" style="margin:0;font-size:18px">Conversa</h2><small class="mute" id="chatSub"></small></div><button type="button" class="cicall" id="callAud" aria-label="Ligação de voz" title="Ligação de voz"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></button><button type="button" class="cicall" id="callVid" aria-label="Chamada de vídeo" title="Chamada de vídeo"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M4 6h11a2 2 0 0 1 2 2v1.5l3.4-2.3c.7-.4 1.6.1 1.6.9v7.8c0 .8-.9 1.3-1.6.9L17 14.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor"/></svg></button><button type="button" class="ghost" id="chatClose">Fechar</button></div>
     <div class="chatmsgs" id="chatMsgs" aria-live="polite"></div>
     <div class="emopan" id="emoPan" hidden></div>
     <div class="recbar" id="recBar" hidden><span class="recdot" aria-hidden="true"></span><span id="recT">0:00</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="mute">Gravando…</span><button type="button" class="ghost" id="recCancel">Cancelar</button><button type="button" class="pri" id="recSend">Enviar áudio</button></div>
@@ -4621,7 +4652,7 @@ const myName=()=>{const u=fbUser||{};return (u.displayName||'').trim()||(u.email
 const cidOf=(a,b)=>[a,b].sort().join('_');
 function admWatch(){if(admUnsub)return;try{admUnsub=fb.F.onSnapshot(fb.F.doc(fb.fdb,'config','admins'),d=>{const x=d&&d.exists&&d.exists()?(d.data()||{}):{};admSet=new Set(x.uids||[]);if(presAdmin)presRender();if(!presAdmin&&fbUser&&(isOwner()||admSet.has(fbUser.uid))){if(presUnsub){presUnsub();presUnsub=null}presWatch()}},()=>{})}catch(e){}}
 async function admToggle(uid){const nx=new Set(admSet);nx.has(uid)?nx.delete(uid):nx.add(uid);const p=presList.find(x=>x.id===uid)||{};try{await fb.F.setDoc(fb.F.doc(fb.fdb,'config','admins'),{uids:[...nx]});toast(nx.has(uid)?(p.name||'A pessoa')+' agora pode bloquear e ver quem está on-line.':(p.name||'A pessoa')+' não pode mais bloquear.')}catch(e){toast(e&&e.code==='permission-denied'?'O Firebase não deixou. Falta atualizar as Regras do Firestore.':'Não deu para salvar. Tente de novo.')}}
-function thrWatch(){if(thrUnsub)return;try{thrUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'inbox',fbUser.uid,'threads'),snap=>{const old=threads;const all=snap.docs.map(d=>({id:d.id,...d.data()}));typMap={};all.forEach(d=>{if(d.typ)typMap[d.id]={k:d.typ,t:d.typT||0}});threads=all.filter(d=>d.t).sort((a,b)=>(b.t||0)-(a.t||0));
+function thrWatch(){if(thrUnsub)return;try{thrUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'inbox',fbUser.uid,'threads'),snap=>{const old=threads;const all=snap.docs.map(d=>({id:d.id,...d.data()}));typMap={};all.forEach(d=>{if(d.typ)typMap[d.id]={k:d.typ,t:d.typT||0}});try{callCheck(all)}catch(e){}threads=all.filter(d=>d.t).sort((a,b)=>(b.t||0)-(a.t||0));
   threads.forEach(t=>{const o=old.find(x=>x.id===t.id);if(old.length&&t.lastFrom&&t.lastFrom!==fbUser.uid&&(!o||(o.t||0)<(t.t||0))&&chatWith!==t.id)toast('💬 '+(t.name||'Alguém')+': '+String(t.last||'').slice(0,60))});thrRender();typShow();try{if(!$('chatOv').hidden)csRender()}catch(e){}try{const th=threads.find(x=>x.id===chatWith);const ps=th&&th.peerSeen||0;if(chatWith&&!$('chatOv').hidden&&ps!==window.__peerSeen){window.__peerSeen=ps;chatRender()}}catch(e){}},()=>{})}catch(e){}}
 const thrUnread=t=>t.lastFrom&&fbUser&&t.lastFrom!==fbUser.uid&&(t.t||0)>(t.seen||0);
 function thrRender(){const n=threads.filter(thrUnread).length;$('chatN').textContent=n;$('chatN').hidden=!n;$('chatBtn').hidden=!fbUser;setTimeout(()=>{try{centerNav()}catch(e){}},0);
@@ -4633,7 +4664,7 @@ function chatOpen(uid,name){if(!fb||!fbUser)return;chatWith=uid;const t=threads.
   $('chatHead').textContent=nm;$('chatSub').dataset.base=p?(presOn(p)?'● On-line':'Visto '+agoTxt(presMs(p))):'';$('chatSub').textContent=$('chatSub').dataset.base;$('chatOv').dataset.name=nm;
   ['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);$('chatOv').hidden=false;$('chatMsgs').innerHTML='<div class="empty">Carregando…</div>';
   if(chatUnsub){chatUnsub();chatUnsub=null}
-  chatUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'chats',cidOf(fbUser.uid,uid),'msgs'),snap=>{chatMsgsL=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));chatRender();chatSeen()},err=>{$('chatMsgs').innerHTML='<div class="empty">'+(err&&err.code==='permission-denied'?'Falta liberar as conversas nas Regras do Firestore.':'Não deu para carregar a conversa.')+'</div>'});
+  chatUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'chats',cidOf(fbUser.uid,uid),'msgs'),snap=>{chatMsgsL=snap.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.kind!=='call'&&!String(m.id).startsWith('zc_')).sort((a,b)=>(a.t||0)-(b.t||0));chatRender();chatSeen()},err=>{$('chatMsgs').innerHTML='<div class="empty">'+(err&&err.code==='permission-denied'?'Falta liberar as conversas nas Regras do Firestore.':'Não deu para carregar a conversa.')+'</div>'});
   setTimeout(()=>$('chatIn').focus(),100);try{chatTopAv();csRender();const ce=$('chatEmpty');if(ce)ce.remove();document.querySelector('#chatOv .chatmain').classList.remove('noconv')}catch(e){}}
 function chatSeen(){if(!chatWith||!fbUser)return;const t=threads.find(x=>x.id===chatWith);if(t&&thrUnread(t)){const now=Date.now();try{fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',fbUser.uid,'threads',chatWith),{seen:now},{merge:true});fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',chatWith,'threads',fbUser.uid),{peerSeen:now},{merge:true}).catch(()=>{})}catch(e){}}}
 const WA_TK='<svg viewBox="0 0 18 11" width="16" height="10" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8l1 1 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',WA_TK1='<svg viewBox="0 0 18 11" width="12" height="10" aria-hidden="true"><path d="M3 6l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -4651,6 +4682,70 @@ $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mo
 const chatClose=()=>{typSend('');recStop(false);$('emoPan').hidden=true;$('emoBtn').classList.remove('on');$('chatOv').hidden=true;chatWith=null;if(chatUnsub){chatUnsub();chatUnsub=null}};
 $('chatClose').onclick=chatClose;$('chatBack').onclick=()=>{chatClose();thrRender();$('thrOv').hidden=false};
 $('chatBtn').onclick=()=>{thrRender();if(chatWideOn())chatWideOpen();else $('thrOv').hidden=false};
+/* ===== Chamadas de voz e vídeo (WebRTC + Firestore) ===== */
+const CALL_ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+let call=null;const callSeen=new Set();
+const callRef=(peer,id,side)=>fb.F.doc(fb.fdb,'chats',cidOf(fbUser.uid,peer),'msgs','zc_'+id+'_'+side);
+function callFmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+pad(s%60)}
+function callStat(t){$('callStat').textContent=t}
+function callTone(kind){callToneStop();try{const ac=new (window.AudioContext||window.webkitAudioContext)();const beep=()=>{const pairs=kind==='in'?[[880,0],[660,.22],[880,.44],[660,.66]]:[[425,0]];pairs.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t0=ac.currentTime+d,len=kind==='in'?.2:1;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(kind==='in'?.18:.08,t0+.02);g.gain.setValueAtTime(kind==='in'?.18:.08,t0+len-.05);g.gain.linearRampToValueAtTime(0,t0+len);o.start(t0);o.stop(t0+len)});if(kind==='in')try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}};beep();const iv=setInterval(beep,kind==='in'?2200:3000);window.__callTone={ac,iv}}catch(e){}}
+function callToneStop(){const t=window.__callTone;if(t){clearInterval(t.iv);try{t.ac.close()}catch(e){}window.__callTone=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function callShow(mode){const c=call;$('callOv').hidden=false;$('callOv').classList.toggle('isvid',!!c.video);$('callOv').classList.toggle('ringing',mode==='in');$('callName').textContent=c.peerName||'Contato';$('callAv').textContent=((c.peerName||'?')[0]||'?').toUpperCase();$('callBarIn').hidden=mode!=='in';$('callBarOn').hidden=mode==='in';$('callKind').textContent=c.video?'Chamada de vídeo':'Chamada de voz';$('callCam').hidden=!c.video;$('callFlip').hidden=!c.video||!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);callPaintBtns()}
+function callPaintBtns(){if(!call)return;$('callMic').setAttribute('aria-pressed',String(!!call.muted));$('callCam').setAttribute('aria-pressed',String(!!call.camOff));$('callOv').classList.toggle('camoff',!!call.camOff)}
+async function callMedia(video,facing){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:facing||'user',width:{ideal:1280},height:{ideal:720}}:false})}
+function callPc(){const c=call,pc=new RTCPeerConnection(CALL_ICE);c.pc=pc;c.myCands=[];c.added=0;c.pendingCands=[];
+  c.local.getTracks().forEach(t=>pc.addTrack(t,c.local));
+  pc.onicecandidate=e=>{if(!e.candidate||!call||call!==c)return;c.myCands.push(JSON.stringify(e.candidate.toJSON()));clearTimeout(c.candT);c.candT=setTimeout(()=>{fb.F.setDoc(callRef(c.peer,c.id,c.role==='caller'?'a':'b'),{cands:c.myCands.slice()},{merge:true}).catch(()=>{})},150)};
+  pc.ontrack=e=>{const v=$('callRemote');if(v.srcObject!==e.streams[0]){v.srcObject=e.streams[0];v.play().catch(()=>{})}};
+  pc.onconnectionstatechange=()=>{if(!call||call!==c)return;const s=pc.connectionState;if(s==='connected'){if(!c.t0){c.t0=Date.now();callToneStop();clearTimeout(c.ringT);c.tick=setInterval(()=>callStat(callFmt((Date.now()-c.t0)/1000)),1000);callStat('0:00');$('callOv').classList.add('live')}}else if(s==='disconnected')callStat('Reconectando…');else if(s==='failed'){callStat('A conexão falhou');setTimeout(()=>callHang(),1800)}};return pc}
+async function callAddCands(list){const c=call;if(!c||!c.pc||!list)return;for(;c.added<list.length;c.added++){try{const cd=JSON.parse(list[c.added]);if(c.pc.remoteDescription)await c.pc.addIceCandidate(cd);else c.pendingCands.push(cd)}catch(e){}}}
+async function callFlushCands(){const c=call;if(!c||!c.pc)return;const l=c.pendingCands.splice(0);for(const cd of l){try{await c.pc.addIceCandidate(cd)}catch(e){}}}
+async function callStart(video){if(!fb||!fbUser||!chatWith){return}if(call){toast('Você já está em uma chamada.');return}
+  if(!window.RTCPeerConnection||!navigator.mediaDevices){toast('Este navegador não faz chamadas. Tente o Chrome ou o Edge atualizados.');return}
+  const peer=chatWith,peerName=$('chatOv').dataset.name||'Contato',id=Date.now().toString(36)+uid().slice(0,4);
+  call={id,peer,peerName,video:!!video,role:'caller',unsubs:[],facing:'user'};callShow('out');callStat('Abrindo '+(video?'câmera':'microfone')+'…');
+  try{call.local=await callMedia(video)}catch(e){const n=e&&e.name;callCleanup();toast(n==='NotAllowedError'?'Permita o acesso à câmera e ao microfone para ligar.':n==='NotFoundError'?'Não achei câmera ou microfone neste aparelho.':'Não deu para abrir a câmera/microfone.');return}
+  if(!call||call.id!==id){try{call&&call.local&&call.local.getTracks().forEach(t=>t.stop())}catch(e){}return}
+  $('callLocal').srcObject=call.local;$('callLocal').play().catch(()=>{});const c=call,pc=callPc();
+  try{const off=await pc.createOffer();await pc.setLocalDescription(off);
+    await fb.F.setDoc(callRef(peer,id,'a'),{from:fbUser.uid,t:Date.now(),text:'',kind:'call',video:!!video,state:'ring',offer:{type:off.type,sdp:off.sdp},cands:c.myCands.slice()});
+    await fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',peer,'threads',fbUser.uid),{name:myName(),call:{id,from:fbUser.uid,name:myName(),video:!!video,t:Date.now(),state:'ring'}},{merge:true})}
+  catch(e){callCleanup();toast(e&&e.code==='permission-denied'?'Não deu para ligar: falta liberar as conversas nas Regras do Firestore.':'Não deu para iniciar a chamada.');return}
+  callStat('Chamando…');callTone('out');
+  c.unsubs.push(fb.F.onSnapshot(callRef(peer,id,'b'),async d=>{if(!call||call!==c)return;const x=d&&d.exists&&d.exists()?d.data():null;if(!x)return;
+    if(x.state==='decline'){callStat('Recusou a chamada');callToneStop();callLog(c,'📞 Chamada recusada');setTimeout(()=>callCleanup(),1500);return}
+    if(x.state==='end'){callStat('Chamada encerrada');callLog(c);setTimeout(()=>callCleanup(),900);return}
+    if(x.answer&&!pc.currentRemoteDescription){try{await pc.setRemoteDescription(x.answer);await callFlushCands();callStat('Conectando…')}catch(e){}}
+    callAddCands(x.cands)},()=>{}));
+  c.ringT=setTimeout(()=>{if(call===c&&!c.t0){callStat('Sem resposta');callLog(c,'📞 Chamada perdida');callSignalEnd(c);setTimeout(()=>callCleanup(),1500)}},45000)}
+function callCheck(all){if(!fbUser)return;all.forEach(d=>{const cl=d.call;if(!cl||!cl.id)return;
+  if(cl.state==='ring'&&Date.now()-(cl.t||0)<45000&&!callSeen.has(cl.id)){callSeen.add(cl.id);if(call){fb.F.setDoc(callRef(d.id,cl.id,'b'),{from:fbUser.uid,t:Date.now(),text:'',kind:'call',state:'decline',busy:true}).catch(()=>{});return}callIncoming(d.id,cl)}
+  if(cl.state==='end'&&call&&call.id===cl.id&&call.role==='callee'&&!call.t0){callStat('Chamada cancelada');callToneStop();setTimeout(()=>callCleanup(),1200)}})}
+function callIncoming(peer,cl){call={id:cl.id,peer,peerName:cl.name||'Contato',video:!!cl.video,role:'callee',unsubs:[],facing:'user'};const c=call;callShow('in');callStat('está te ligando…');callTone('in');try{toast((cl.video?'🎥 ':'📞 ')+(cl.name||'Alguém')+' está te ligando')}catch(e){}
+  c.unsubs.push(fb.F.onSnapshot(callRef(peer,cl.id,'a'),d=>{if(!call||call!==c)return;const x=d&&d.exists&&d.exists()?d.data():null;if(!x)return;c.offerDoc=x;if(x.state==='end'){if(c.t0){callStat('Chamada encerrada');setTimeout(()=>callCleanup(),900)}else{callStat('Chamada cancelada');callToneStop();setTimeout(()=>callCleanup(),1200)}return}if(c.pc)callAddCands(x.cands)},()=>{}));
+  c.ringT=setTimeout(()=>{if(call===c&&!c.pc){callStat('Chamada perdida');callToneStop();setTimeout(()=>callCleanup(),1200)}},45000)}
+async function callAccept(){const c=call;if(!c||c.role!=='callee'||c.pc)return;callToneStop();$('callBarIn').hidden=true;$('callBarOn').hidden=false;$('callOv').classList.remove('ringing');callStat('Conectando…');
+  try{c.local=await callMedia(c.video)}catch(e){toast('Permita o acesso à câmera e ao microfone para atender.');callDecline();return}
+  if(call!==c){c.local.getTracks().forEach(t=>t.stop());return}
+  $('callLocal').srcObject=c.local;$('callLocal').play().catch(()=>{});const pc=callPc();
+  for(let i=0;i<30&&!c.offerDoc;i++)await new Promise(r=>setTimeout(r,200));
+  if(!c.offerDoc||!c.offerDoc.offer){callStat('Não deu para conectar');setTimeout(()=>callCleanup(),1500);return}
+  try{await pc.setRemoteDescription(c.offerDoc.offer);await callFlushCands();const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+    await fb.F.setDoc(callRef(c.peer,c.id,'b'),{from:fbUser.uid,t:Date.now(),text:'',kind:'call',state:'on',answer:{type:ans.type,sdp:ans.sdp},cands:c.myCands.slice()});
+    callAddCands(c.offerDoc.cands)}catch(e){callStat('Não deu para conectar');setTimeout(()=>callHang(),1500)}}
+function callDecline(){const c=call;if(!c)return;callToneStop();try{fb.F.setDoc(callRef(c.peer,c.id,'b'),{from:fbUser.uid,t:Date.now(),text:'',kind:'call',state:'decline'}).catch(()=>{})}catch(e){}callCleanup()}
+function callSignalEnd(c){try{fb.F.setDoc(callRef(c.peer,c.id,c.role==='caller'?'a':'b'),{from:fbUser.uid,t:Date.now(),text:'',kind:'call',state:'end'},{merge:true}).catch(()=>{});if(c.role==='caller')fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',c.peer,'threads',fbUser.uid),{call:{id:c.id,from:fbUser.uid,state:'end',t:Date.now()}},{merge:true}).catch(()=>{})}catch(e){}}
+function callHang(){const c=call;if(!c)return;if(c.role==='callee'&&!c.pc){callDecline();return}callSignalEnd(c);if(c.role==='caller')callLog(c,c.t0?null:'📞 Chamada cancelada');callStat('Chamada encerrada');callToneStop();setTimeout(()=>callCleanup(),500)}
+function callLog(c,txt){if(!c||c.role!=='caller'||c.logged)return;c.logged=true;const dur=c.t0?(Date.now()-c.t0)/1000:0;txt=txt||((c.video?'🎥 Chamada de vídeo':'📞 Chamada de voz')+' · '+callFmt(dur));const me=fbUser.uid,to=c.peer,t=Date.now();
+  fb.F.setDoc(fb.F.doc(fb.fdb,'chats',cidOf(me,to),'msgs','m'+t+uid().slice(0,4)),{from:me,text:txt,t}).then(()=>Promise.all([fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',me,'threads',to),{name:c.peerName,last:txt,lastFrom:me,t,seen:t},{merge:true}),fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',to,'threads',me),{name:myName(),last:txt,lastFrom:me,t},{merge:true})])).catch(()=>{})}
+function callCleanup(){const c=call;callToneStop();if(c){clearTimeout(c.ringT);clearTimeout(c.candT);clearInterval(c.tick);(c.unsubs||[]).forEach(u=>{try{u()}catch(e){}});try{c.local&&c.local.getTracks().forEach(t=>t.stop())}catch(e){}try{c.pc&&c.pc.close()}catch(e){}}call=null;['callRemote','callLocal'].forEach(i=>{try{$(i).srcObject=null}catch(e){}});$('callOv').hidden=true;$('callOv').classList.remove('live','isvid','ringing','camoff')}
+$('callVid').onclick=()=>callStart(true);$('callAud').onclick=()=>callStart(false);
+$('callAcc').onclick=callAccept;$('callDec').onclick=callDecline;$('callEnd').onclick=callHang;
+$('callMic').onclick=()=>{if(!call||!call.local)return;call.muted=!call.muted;call.local.getAudioTracks().forEach(t=>t.enabled=!call.muted);callPaintBtns()};
+$('callCam').onclick=()=>{if(!call||!call.local)return;call.camOff=!call.camOff;call.local.getVideoTracks().forEach(t=>t.enabled=!call.camOff);callPaintBtns()};
+$('callFlip').onclick=async()=>{const c=call;if(!c||!c.local||!c.video)return;c.facing=c.facing==='user'?'environment':'user';try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:c.facing}});const nt=s.getVideoTracks()[0];const snd=c.pc&&c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(snd)await snd.replaceTrack(nt);c.local.getVideoTracks().forEach(t=>{c.local.removeTrack(t);t.stop()});c.local.addTrack(nt);$('callLocal').srcObject=c.local;$('callOv').classList.toggle('back',c.facing!=='user')}catch(e){toast('Não deu para trocar a câmera.')}};
+window.addEventListener('beforeunload',()=>{if(call)callSignalEnd(call)});
+
 function chatWideOpen(){if(!fbUser)return;['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);if(threads.length){chatOpen(threads[0].id);return}
   $('chatOv').hidden=false;chatWith=null;const mn=document.querySelector('#chatOv .chatmain');mn.classList.add('noconv');$('chatHead').textContent='Conversas';$('chatSub').textContent='';csRender();
   if(!$('chatEmpty'))mn.insertAdjacentHTML('afterbegin','<div class="chatEmpty" id="chatEmpty"><div><div style="font-size:44px">💬</div><b>Sprime Hub Conversas</b>Escolha alguém na lista ao lado para conversar.</div></div>')}$('thrClose').onclick=()=>{$('thrOv').hidden=true};
