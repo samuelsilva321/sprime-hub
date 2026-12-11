@@ -1702,6 +1702,112 @@ html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px!important;overf
 #ntScene.ntlite .ntaur,#ntScene.ntlite .ntrays,#ntScene.ntlite .ntglow,#ntScene.ntlite .nttree,#ntScene.ntlite .ntweed,#ntScene.ntlite .ntwins rect{animation:none!important}
 #ntScene.ntlite .ntsway{animation-duration:6s!important}
 </style>
+<style id="notas3">
+/* topo enxuto */
+.ntstats{display:flex!important;gap:6px!important;flex-wrap:wrap;margin:2px 0 10px!important}
+.ntstats>div{flex:0 0 auto;flex-direction:row!important;align-items:baseline;gap:5px!important;padding:6px 12px!important;border-radius:99px!important}
+.ntstats b{font-size:15px!important}.ntstats b small{font-size:11px!important}.ntstats span{font-size:12px!important}
+/* nota rápida */
+.ntquick{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border:1.5px solid color-mix(in srgb,var(--or) 35%,var(--line));border-radius:99px;padding:4px 4px 4px 14px;margin-bottom:10px;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
+.ntquick input{flex:1;border:0!important;background:transparent!important;box-shadow:none!important;min-height:40px;font-size:15px;padding:0!important}
+.ntquick button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:18px;flex:none}
+/* estante */
+.nbshelf{position:relative;margin:6px 0 14px;padding:0 4px}
+.nbshelf::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:16px;border-radius:4px;background:linear-gradient(#b98149,#8a5a2b 55%,#6e4520);box-shadow:0 10px 14px -8px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.25);z-index:0}
+.nbshelf::before{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:10px;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),transparent 70%);z-index:0}
+.nbshelf .nbrow{position:relative;z-index:1;align-items:flex-end;gap:16px!important;padding:10px 8px 14px!important}
+.nbshelf .nbcard{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:4px 2px 4px!important;width:92px!important;transition:transform .35s cubic-bezier(.3,1.5,.6,1)!important}
+.nbshelf .nbcard b{font-size:13px;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:1px 8px;border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbshelf .nbcard small{display:none}
+.nbshelf .nbcard[aria-pressed=true]{transform:translateY(-12px)}
+.nbshelf .nbcard[aria-pressed=true] b{background:var(--or);color:#fff}
+.nbshelf .nbcard.add .nbcov{border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)!important;background:color-mix(in srgb,var(--bg) 70%,transparent)!important}
+/* filtros e modo */
+.ntctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.ntfilt{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;min-width:0;scrollbar-width:none;padding:2px}
+.ntfilt::-webkit-scrollbar{display:none}
+.ntfilt button{flex:none;min-height:34px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink)}
+.ntfilt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ntfilt button.tg{border-color:color-mix(in srgb,var(--tgc) 45%,transparent);color:color-mix(in srgb,var(--tgc) 75%,var(--ink))}
+.ntfilt button.tg[aria-pressed=true]{background:var(--tgc);color:#fff;border-color:var(--tgc)}
+.ntview{display:flex;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.ntview button{min-height:32px;padding:0 11px;border-radius:99px;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--mute)}
+.ntview button[aria-pressed=true]{background:var(--or);color:#fff}
+@media(max-width:700px){.ntview button span{display:none}.ntctl{flex-wrap:nowrap}}
+/* linha do tempo */
+.ntsec{display:flex;align-items:center;gap:8px}
+#ntList .ntsec>*:first-child,#ntList .ntsec{text-shadow:none}
+#ntList .ntsec{font-size:12px}
+#ntList .ntsec::before{content:none}
+.ntsec{position:relative}
+#ntList .ntsec{padding:0}
+#ntList .ntsec{--x:0}
+.ntsecp{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:4px 12px;border-radius:99px;border:1px solid var(--line)}
+@media(max-width:700px){.ntstats{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.ntstats::-webkit-scrollbar{display:none}}
+.ntsec::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+/* etiquetas */
+.nttagc{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px;background:color-mix(in srgb,var(--tgc) 16%,transparent);color:color-mix(in srgb,var(--tgc) 80%,#000);margin:0 4px 4px 0}
+.ntclic{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.ntcard .ntchips{margin-top:6px}
+.ntmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 8px}
+.nttags{display:contents}
+.nttags .nttagc button{border:0;background:none;padding:0 0 0 2px;min-height:0;font-size:13px;line-height:1;color:inherit;cursor:pointer}
+.nttagin{width:110px!important;min-height:32px!important;border-radius:99px!important;font-size:13px!important;padding:0 12px!important}
+.ntcli{min-height:32px!important;border-radius:99px!important;font-size:13px!important;padding:0 10px!important;width:auto!important;max-width:220px}
+/* mural de post-its */
+.ntgrid.postit{columns:3 210px;column-gap:16px;padding:6px 4px}
+.ntgrid.postit .ntcard{--pc:var(--ntc,#fff3a8);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 92%,#fff) 0,var(--pc) 100%)!important;border:0!important;border-radius:3px 3px 14px 3px!important;box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 18px -10px rgba(0,0,0,.45)!important;color:#2b2416!important;margin-bottom:18px;position:relative;transform:rotate(var(--rot,0deg));transition:transform .25s cubic-bezier(.3,1.5,.6,1),box-shadow .25s}
+.ntgrid.postit .ntcard *{color:inherit}
+.ntgrid.postit .ntcard .mute,.ntgrid.postit .ntcard footer{color:rgba(43,36,22,.62)!important}
+.ntgrid.postit .ntcard::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.12);transform:rotate(-3deg);backdrop-filter:blur(2px)}
+.ntgrid.postit .ntcard:hover{transform:rotate(0) translateY(-4px) scale(1.02);box-shadow:0 2px 2px rgba(0,0,0,.08),0 18px 26px -12px rgba(0,0,0,.5)!important;z-index:2}
+.ntgrid.postit .ntcard h3{font-size:17px}
+.ntgrid.postit .ntcard .ntnbchip{background:rgba(255,255,255,.55)!important;color:#2b2416!important}
+.ntgrid.postit .ntcard .nttagc{background:rgba(255,255,255,.6);color:color-mix(in srgb,var(--tgc) 75%,#000)}
+@media(max-width:700px){.ntgrid.postit{columns:2 140px;column-gap:12px}}
+/* caderno para folhear */
+.ntbook{display:flex;flex-direction:column;align-items:center;gap:10px;margin:4px 0 10px}
+.ntbookin{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(900px,100%);perspective:1600px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.28))}
+.ntbookin.one{grid-template-columns:1fr;width:min(460px,100%)}
+.ntpage{position:relative;min-height:470px;max-height:560px;overflow:hidden;padding:30px 26px 40px 44px;background:#fffdf6;color:#26303c;cursor:pointer;
+ background-image:linear-gradient(90deg,transparent 34px,rgba(225,80,80,.45) 34px,rgba(225,80,80,.45) 36px,transparent 36px),repeating-linear-gradient(#fffdf6 0 27px,#c9dcf2 27px 28px);background-position:0 0,0 18px}
+.ntpage:first-child{border-radius:12px 2px 2px 12px;box-shadow:inset -18px 0 22px -18px rgba(0,0,0,.35)}
+.ntpage:last-child{border-radius:2px 12px 12px 2px;box-shadow:inset 18px 0 22px -18px rgba(0,0,0,.35)}
+.ntbookin.one .ntpage{border-radius:4px 14px 14px 4px;box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.35)}
+.ntpage.blank{cursor:default;background-color:#fbf8ef}
+.ntpage h3{font-size:22px;margin:0 0 2px;line-height:28px;color:#1b2a3a}
+.ntpage .pgwhen{font-size:12px;color:#8a93a0;line-height:28px}
+.ntpage .pgbody{font-size:16px;line-height:28px;color:#2c3a4a}
+.ntpage .pgbody *{line-height:28px!important;margin:0!important;font-size:16px}
+.ntpage .pgbody img{max-width:100%;border-radius:6px}
+.ntpage .pgtd div{line-height:28px;font-size:16px}.ntpage .pgtd .dn{text-decoration:line-through;color:#9aa3ad}
+.ntpage .pgnum{position:absolute;bottom:12px;right:20px;font-size:12px;color:#9aa3ad}
+.ntpage .pgchips{line-height:28px}
+.ntpage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#fffdf6 70%);pointer-events:none}
+.ntholes{position:absolute;left:12px;top:30px;bottom:30px;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;z-index:2}
+.ntholes i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#c8c2b4,#8f887a);box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
+.ntspine{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.25),rgba(0,0,0,.12));z-index:3}
+.ntbookin.one .ntspine{display:none}
+.ntflip{position:absolute;top:0;bottom:0;width:50%;z-index:5;transform-style:preserve-3d;pointer-events:none;background:#fffdf6;background-image:repeating-linear-gradient(#fffdf6 0 27px,#c9dcf2 27px 28px);background-position:0 18px;box-shadow:0 0 30px rgba(0,0,0,.25)}
+.ntflip.next{right:0;transform-origin:left center;border-radius:2px 12px 12px 2px;animation:ntFlipN .55s cubic-bezier(.4,.1,.3,1) forwards}
+.ntflip.prev{left:0;transform-origin:right center;border-radius:12px 2px 2px 12px;animation:ntFlipP .55s cubic-bezier(.4,.1,.3,1) forwards}
+.ntbookin.one .ntflip{width:100%;left:0;right:auto}
+.ntbookin.one .ntflip.next{transform-origin:left center}.ntbookin.one .ntflip.prev{transform-origin:left center;animation-name:ntFlipP1}
+@keyframes ntFlipN{from{transform:rotateY(0)}to{transform:rotateY(-180deg);opacity:.2}}
+@keyframes ntFlipP{from{transform:rotateY(0)}to{transform:rotateY(180deg);opacity:.2}}
+@keyframes ntFlipP1{from{transform:rotateY(-180deg);opacity:.2}to{transform:rotateY(0);opacity:1}}
+.ntbooknav{display:flex;align-items:center;gap:14px}
+.ntbooknav button{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;font-size:22px;font-weight:800;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--line);box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
+.ntbooknav button:disabled{opacity:.35}
+.ntbooknav span{font-weight:800;font-size:14px;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:6px 14px;border-radius:99px}
+.ntbookhint{font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:3px 10px;border-radius:99px}
+@media(max-width:700px){.ntpage{min-height:420px;padding:24px 18px 36px 40px}}
+@media(prefers-reduced-motion:reduce){.ntflip{display:none}}
+/* notas na ficha do cliente */
+.clinotes{margin-top:2px}.clinotes summary{cursor:pointer;font-weight:700;font-size:14px}
+.clinote{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:10px;background:color-mix(in srgb,var(--ntc,#fff3a8) 55%,var(--bg));margin-top:6px;cursor:pointer;font-size:13.5px}
+.clinote b{display:block}.clinote small{color:var(--mute)}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -1862,9 +1968,11 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
   <section id="v-notas" hidden>
     <div class="nthero"><div><div class="kick">Cadernos, listas e post-its</div><h1>Notas</h1></div><button type="button" class="ntchip ntscbtn" id="ntSceneBtn">🖼️ Fundo</button></div>
     <div class="ntstats" id="ntStats"></div>
-    <div class="nttop"><input id="ntQ" type="search" placeholder="Buscar nas notas…" autocomplete="off" aria-label="Buscar nas notas"><button type="button" class="ghost ntlistbtn" id="ntNewList">☑ Lista</button><button type="button" class="pri" id="ntNew">+ Nota</button></div>
-    <div class="nbrow" id="nbRow"></div>
+    <form class="ntquick" id="ntQuick" autocomplete="off"><span aria-hidden="true">✏️</span><input id="ntQuickIn" maxlength="300" placeholder="Escreva uma nota rápida e aperte Enter…" aria-label="Nota rápida"><button type="submit" class="pri" aria-label="Salvar nota rápida">↵</button></form>
+    <div class="nttop"><input id="ntQ" type="search" placeholder="🔍 Buscar nas notas…" autocomplete="off" aria-label="Buscar nas notas"><button type="button" class="ghost ntlistbtn" id="ntNewList">☑ Lista</button><button type="button" class="pri" id="ntNew">+ Nota</button></div>
+    <div class="nbshelf"><div class="nbrow" id="nbRow"></div></div>
     <div class="nbbar" id="nbBar" hidden></div>
+    <div class="ntctl"><div class="ntfilt" id="ntFilt" role="group" aria-label="Filtros"></div><div class="ntview" id="ntView" role="group" aria-label="Como mostrar"><button type="button" data-ntv="postit" title="Mural de post-its">🗒️<span> Post-its</span></button><button type="button" data-ntv="cards" title="Cartões">🗂️<span> Cartões</span></button><button type="button" data-ntv="book" title="Folhear como caderno">📖<span> Folhear</span></button></div></div>
     <div id="ntList"></div>
   </section>
 
@@ -1892,6 +2000,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     </div>
     <div class="ntcols" id="ntCols" role="group" aria-label="Cor da nota"></div>
     <input id="ntTitle" class="nttitle" placeholder="Título" maxlength="120" autocomplete="off" aria-label="Título da nota">
+    <div class="ntmeta"><div class="nttags" id="ntTags"></div><input id="ntTagIn" class="nttagin" maxlength="20" placeholder="+ etiqueta" list="ntTagList" aria-label="Adicionar etiqueta"><datalist id="ntTagList"></datalist><select id="ntCli" class="ntcli" aria-label="Ligar a um cliente"></select></div>
     <div class="nttool" id="ntTool" role="toolbar" aria-label="Formatação">
       <button type="button" data-cmd="bold" title="Negrito" aria-label="Negrito"><b>B</b></button>
       <button type="button" data-cmd="italic" title="Itálico" aria-label="Itálico"><i>I</i></button>
@@ -2785,6 +2894,7 @@ function renderClients(){const q='',cs=clients();
     +'<div class="cc-info">'+(c.contact?'<div><span class="mute">Contato</span> '+esc(c.contact)+'</div>':'')+(c.email?'<div style="overflow-wrap:anywhere"><span class="mute">E-mail</span> '+esc(c.email)+'</div>':'')+(c.phone?'<div><span class="mute">Telefone</span> <span class="nw">'+esc(c.phone)+'</span>'+(wa?' · <a class="wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>':'')+(c.notes?'<div class="mute">'+esc(c.notes)+'</div>':'')+'</div>'
     +(()=>{const hs=events().filter(e=>e.clientId===c.id),tot=hs.reduce((a2,e)=>a2+(Number(e.value)||0),0);if(!hs.length)return'';
       return '<details class="hist"><summary>'+plural(hs.length,'serviço','serviços')+(tot?' · '+brl(tot):'')+' · ver histórico</summary>'+hs.slice().reverse().slice(0,10).map(e=>'<div class="hrow'+(e.done?' hdone':'')+'"><span class="nw">'+esc(e.date.slice(8)+'/'+e.date.slice(5,7))+'</span><span style="flex:1">'+esc(e.title)+'</span>'+(e.value?'<span class="nw b">'+brl(e.value)+'</span>':'')+'</div>').join('')+'</details>'})()
+    +cliNotesHtml(c.id)
     +'<div class="cc-acts">'+(c.contract?'<button class="ghost" data-ctr="'+esc(c.id)+'">📄 Contrato</button>':'')+'<button class="ghost" data-cedit="'+esc(c.id)+'">Editar</button><button class="del" data-del="'+esc(c.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
     '<div class="empty">Nenhum cliente mensal ainda. Cadastre pelo botão + da Agenda, em “Cliente mensal”.</div>'}
 
@@ -2900,6 +3010,7 @@ function renderAvulsos(){const t=todayIso(),avAll=avulsos(),ps=allParcels(),avDo
     return '<article class="cc"><div class="cc-top"><div class="av" style="background:'+col(a.name)+'">'+esc((a.name.trim()[0]||'?').toUpperCase())+'</div><div class="cc-n"><div class="b" style="font-size:17px;line-height:1.25">'+esc(a.name)+'</div><div class="mute" style="font-size:13px">'+esc(a.service||'')+'</div></div><div class="cc-v nw">'+brl(cmp?falta:a.total)+'<div class="mute" style="font-size:12px;font-weight:600;text-align:right">'+(cmp?'pendente':'total')+'</div></div></div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+(a.delivered?'<span class="st st-ok">Entregue</span>':'')+(cmp?'':'<span class="st '+(paidN===P.length?'st-ok':'st-wait')+'">'+(paidN===P.length?'Quitado':paidN+' de '+P.length+' pagas · falta '+brl(falta))+'</span>')+(a.method?'<span class="mchip">'+methodName(a.method)+'</span>':'')+'</div>'
     +'<div>'+P.map((p,i)=>cmp&&p.paid?'':'<div class="prow'+(p.paid?' paid':p.date<t?' late':'')+'"><span class="pn">'+(i+1)+'ª</span><span class="pd">'+dl(p.date)+(p.paid?' · paga':p.date<t?' · atrasada':'')+'</span><span class="pv">'+brl(p.value)+'</span><button type="button" class="paybtn'+(p.paid?' ok':'')+'" data-pp="'+esc(a.id)+'|'+i+'">'+(p.paid?'✓':'Marcar paga')+'</button></div>').join('')+'</div>'
+    +cliNotesHtml(a.id)
     +'<div class="cc-acts"><button class="ghost" data-adeliv="'+esc(a.id)+'">'+(a.delivered?'Desfazer entrega':'Marcar entregue')+'</button>'+(a.contract?'<button class="ghost" data-ctr="'+esc(a.id)+'">📄 Contrato</button>':'')+'<button class="ghost" data-aedit="'+esc(a.id)+'">Editar</button><button class="del" data-del="'+esc(a.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
     '<div class="empty">'+(avDone.length?'Nenhum valor pendente. As demandas entregues e pagas saíram da lista.':'Nenhum cliente avulso ainda. Cadastre pelo botão + da Agenda, em “Cliente avulso”.')+'</div>';
   if(avHid.length||avShowDone&&avDone.length)$('avList').insertAdjacentHTML('beforeend','<div style="text-align:center;margin-top:14px"><button type="button" class="ghost" id="avDoneBtn">'+(avShowDone?'Esconder entregues':'Ver entregues e pagas ('+avHid.length+')')+'</button></div>');
@@ -2991,6 +3102,7 @@ function renderSocClients(){const all=[...accs().map(x=>['k',x]),...clients().ma
     if(k==='a')extra='<div><span class="mute">Serviço</span> '+esc(c.service||'')+' · <b>'+brl(c.total)+'</b></div>';
     return '<article class="cc"><div class="cc-top"><div class="cc-n"><div class="b" style="font-size:17px;line-height:1.25">'+esc(c.name)+'</div><div style="margin-top:4px"><span class="kchip '+k+'">'+LBL[k]+'</span></div></div></div>'
     +'<div class="cc-info">'+(c.contact?'<div><span class="mute">Contato</span> '+esc(c.contact)+'</div>':'')+(c.phone?'<div><span class="mute">Telefone</span> <span class="nw">'+esc(c.phone)+'</span>'+(wa?' · <a class="wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>':'')+(c.email?'<div style="overflow-wrap:anywhere"><span class="mute">E-mail</span> '+esc(c.email)+'</div>':'')+extra+'</div>'
+    +(k==='k'?cliNotesHtml(c.id):'')
     +'<div class="cc-acts"><button class="ghost" '+(k==='k'?'data-kedit':k==='c'?'data-cedit':'data-aedit')+'="'+esc(c.id)+'">Editar</button><button class="del" data-del="'+esc(c.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
     '<div class="empty">Nenhum cliente aqui ainda. Contabilidades são cadastradas pelo + da aba Processos.</div>'}
 
@@ -3455,7 +3567,91 @@ function ntCard(n){const nb=n.nb&&items.get(n.nb),txt=ntText(n.html),td=n.todos|
    +(txt?'<p>'+esc(txt.slice(0,220))+(txt.length>220?'…':'')+'</p>':'')
    +(td.length?'<div class="nttd">'+td.slice(0,n.mode==='lista'?10:4).map(x=>'<div class="'+(x.d?'dn':'')+'">'+(x.d?'☑':'☐')+' '+esc(x.t)+'</div>').join('')+(td.length>(n.mode==='lista'?10:4)?'<div class="mute">+'+(td.length-(n.mode==='lista'?10:4))+' itens</div>':'')+'<div class="ntbar"><i style="width:'+Math.round(dn/td.length*100)+'%"></i></div><small class="mute">'+dn+' de '+td.length+' feitos</small></div>':'')
    +(!n.title&&!txt&&!td.length&&!n.draw?'<p class="mute">Nota vazia</p>':'')
+   +ntChips(n)
    +'<footer>'+(nb?'<span class="ntnbchip" style="--nbc:'+esc(nb.color||'#f07a1a')+'">'+esc(nb.emoji||'📒')+' '+esc(nb.name)+'</span>':'<span></span>')+'<span>'+ntWhen(n.t)+'</span></footer></article>'}
+
+/* ---------- notas: filtros, linha do tempo, post-its, folhear, etiquetas ---------- */
+let ntFilt='all',ntPg=0;
+const NT_PI=['#fff3a8','#ffd6a5','#ffc8dd','#cde7ff','#c9f2d0','#e4d4ff','#fde2b8'];
+const ntTagCol=t=>{const P=['#e8692c','#7c3aed','#0891b2','#16a34a','#db2777','#2563eb','#b45309','#0f766e'];let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return P[h%P.length]};
+const ntHash=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const ntCliList=()=>[...items.values()].filter(o=>o&&(o.kind==='c'||o.kind==='a'||o.kind==='k')&&o.name).sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt-BR'));
+function ntChips(n){const tg=(n.tags||[]).filter(Boolean),cl=n.client&&items.get(n.client);if(!tg.length&&!cl)return '';
+  return '<div class="ntchips">'+(cl?'<div class="ntclic">👤 '+esc(cl.name)+'</div>':'')+tg.map(t=>'<span class="nttagc" style="--tgc:'+ntTagCol(t)+'">#'+esc(t)+'</span>').join('')+'</div>'}
+function ntViewMode(){const v=cfg().ntView;return v==='cards'||v==='book'?v:'postit'}
+function ntPaintView(){const v=ntViewMode();document.querySelectorAll('#ntView [data-ntv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ntv===v)))}
+function ntApplyFilt(l){const today=new Date().toDateString();
+  if(ntFilt==='pin')return l.filter(n=>n.pinned);if(ntFilt==='list')return l.filter(n=>n.mode==='lista'||(n.todos||[]).length);
+  if(ntFilt==='draw')return l.filter(n=>n.draw);if(ntFilt==='today')return l.filter(n=>new Date(n.t||0).toDateString()===today);
+  if(ntFilt==='cli')return l.filter(n=>n.client&&items.get(n.client));
+  if(ntFilt.startsWith('tag:')){const t=ntFilt.slice(4);return l.filter(n=>(n.tags||[]).includes(t))}return l}
+function ntRenderFilt(base){const tags={};base.forEach(n=>(n.tags||[]).forEach(t=>tags[t]=(tags[t]||0)+1));
+  if(ntFilt.startsWith('tag:')&&!tags[ntFilt.slice(4)])ntFilt='all';
+  const F=[['all','Todas'],['pin','📌 Fixadas'],['list','☑ Listas'],['draw','🎨 Desenhos'],['today','🕐 Hoje'],['cli','👤 Com cliente']];
+  $('ntFilt').innerHTML=F.map(([k,l])=>'<button type="button" data-ntf="'+k+'" aria-pressed="'+(ntFilt===k)+'">'+l+'</button>').join('')
+   +Object.keys(tags).sort((a,b)=>tags[b]-tags[a]).slice(0,12).map(t=>'<button type="button" class="tg" style="--tgc:'+ntTagCol(t)+'" data-ntf="tag:'+esc(t)+'" aria-pressed="'+(ntFilt==='tag:'+t)+'">#'+esc(t)+'</button>').join('');ntPaintView()}
+function ntGroup(t){const d=new Date(t||0),now=new Date(),day=864e5,t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  if(d.getTime()>=t0)return 'Hoje';if(d.getTime()>=t0-day)return 'Ontem';if(d.getTime()>=t0-6*day)return 'Esta semana';if(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear())return 'Este mês';
+  return d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())}
+function ntPostCard(n){const h=ntHash(n.id),rot=((h%7)-3)*.7;let html=ntCard(n);const col=n.color||NT_PI[h%NT_PI.length];
+  return html.replace('<article class="ntcard','<article style="--rot:'+rot.toFixed(1)+'deg;--ntc:'+col+'" class="ntcard')}
+function ntRenderList(l){const v=ntViewMode();ntPaintView();if(v==='book'){ntRenderBook(l);return}
+  const mk=v==='postit'?ntPostCard:ntCard,cls='ntgrid'+(v==='postit'?' postit':'');
+  const pin=l.filter(n=>n.pinned),rest=l.filter(n=>!n.pinned);let h='';
+  if(pin.length)h+='<div class="ntsec"><span class="ntsecp">📌 Fixadas</span></div><div class="'+cls+'">'+pin.map(mk).join('')+'</div>';
+  const groups=[];rest.forEach(n=>{const g=ntGroup(n.t);let G=groups.find(x=>x.g===g);if(!G){G={g,l:[]};groups.push(G)}G.l.push(n)});
+  groups.forEach(G=>{h+='<div class="ntsec"><span class="ntsecp">'+esc(G.g)+' <small class="mute">· '+G.l.length+'</small></span></div><div class="'+cls+'">'+G.l.map(mk).join('')+'</div>'});
+  $('ntList').innerHTML=h}
+function ntPageHtml(n,num,tot){if(!n)return '<div class="ntpage blank"><div class="ntholes"><i></i><i></i><i></i><i></i><i></i></div><div class="pgnum">fim</div></div>';
+  const nb=n.nb&&items.get(n.nb),td=n.todos||[];
+  return '<div class="ntpage" data-nt="'+esc(n.id)+'" role="button" tabindex="0" aria-label="Abrir nota '+esc(n.title||'sem título')+'"><div class="ntholes"><i></i><i></i><i></i><i></i><i></i></div>'
+   +'<h3>'+(n.pinned?'📌 ':'')+esc(n.title||'Sem título')+'</h3><div class="pgwhen">'+esc(ntWhen(n.t))+(nb?' · '+esc(nb.emoji||'📒')+' '+esc(nb.name):'')+'</div>'
+   +'<div class="pgchips">'+ntChips(n)+'</div>'
+   +(n.draw?'<div class="pgbody"><img src="'+esc(n.draw)+'" alt="Desenho"></div>':'')
+   +(n.html?'<div class="pgbody">'+ntClean(n.html)+'</div>':'')
+   +(td.length?'<div class="pgtd">'+td.map(x=>'<div class="'+(x.d?'dn':'')+'">'+(x.d?'☑':'☐')+' '+esc(x.t)+'</div>').join('')+'</div>':'')
+   +'<div class="pgnum">'+num+' / '+tot+'</div></div>'}
+function ntBookTwo(){return matchMedia('(min-width:820px)').matches}
+function ntRenderBook(l){window.__ntBookL=l;const two=ntBookTwo(),step=two?2:1,tot=l.length;ntPg=Math.max(0,Math.min(ntPg,Math.max(0,tot-1)));if(two)ntPg-=ntPg%2;
+  const a=l[ntPg],b=two?l[ntPg+1]:null;
+  $('ntList').innerHTML='<div class="ntbook"><div class="ntbookin'+(two?'':' one')+'" id="ntBookIn">'+ntPageHtml(a,ntPg+1,tot)+(two?ntPageHtml(b,ntPg+2,tot):'')+'<div class="ntspine"></div></div>'
+   +'<div class="ntbooknav"><button type="button" id="ntPgPrev" aria-label="Página anterior"'+(ntPg<=0?' disabled':'')+'>‹</button><span>'+(two&&b?(ntPg+1)+'–'+(ntPg+2):(ntPg+1))+' de '+tot+'</span><button type="button" id="ntPgNext" aria-label="Próxima página"'+(ntPg+step>=tot?' disabled':'')+'>›</button></div>'
+   +'<div class="ntbookhint">Arraste para o lado ou use as setas · toque na página para abrir</div></div>'}
+function ntFlip(dir){const l=window.__ntBookL||[],two=ntBookTwo(),step=two?2:1,np=ntPg+dir*step;if(np<0||np>=l.length)return;
+  const bk=$('ntBookIn');if(!bk||matchMedia('(prefers-reduced-motion:reduce)').matches){ntPg=np;renderNotas();return}
+  const f=document.createElement('div');f.className='ntflip '+(dir>0?'next':'prev');bk.appendChild(f);
+  setTimeout(()=>{ntPg=np;renderNotas()},dir>0||two?330:40)}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#ntPgPrev')){ntFlip(-1);return}if(e.target.closest('#ntPgNext')){ntFlip(1);return}
+  const f=e.target.closest('[data-ntf]');if(f){ntFilt=f.dataset.ntf;ntPg=0;renderNotas();return}
+  if(e.target.closest('[data-ntfclear]')){ntFilt='all';$('ntQ').value='';renderNotas();return}
+  const v=e.target.closest('[data-ntv]');if(v){ntPg=0;saveCfg({ntView:v.dataset.ntv});setTimeout(renderNotas,20);return}
+  const cn=e.target.closest('[data-clinote]');if(cn){ntOpen(cn.dataset.clinote);return}
+  const nn=e.target.closest('[data-cnote]');if(nn){ntOpen();if(ntCur){ntCur.client=nn.dataset.cnote;ntPaintMeta()}return}});
+document.addEventListener('keydown',e=>{if($('v-notas').hidden||ntViewMode()!=='book'||document.querySelector('.overlay:not([hidden])'))return;if(e.target.matches&&e.target.matches('input,textarea,[contenteditable=true]'))return;if(e.key==='ArrowRight')ntFlip(1);if(e.key==='ArrowLeft')ntFlip(-1);if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.ntpage[data-nt]')){e.preventDefault();ntOpen(e.target.dataset.nt)}});
+{let sx=0,sy=0,on=false;document.addEventListener('touchstart',e=>{const b=e.target.closest&&e.target.closest('#ntBookIn');if(!b)return;on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{if(!on)return;on=false;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)ntFlip(dx<0?1:-1)},{passive:true})}
+/* nota rápida */
+$('ntQuick').addEventListener('submit',e=>{e.preventDefault();const t=$('ntQuickIn').value.trim();if(!t)return;const nb=ntNbSel!=='all'&&ntNbSel!=='none'&&items.get(ntNbSel)&&!nbLocked(ntNbSel)?ntNbSel:'';
+  const tags=[...new Set((t.match(/#([\p{L}\p{N}_-]{1,20})/gu)||[]).map(x=>x.slice(1).toLowerCase()))].slice(0,8);
+  const title=t.replace(/#([\p{L}\p{N}_-]{1,20})/gu,'').replace(/\s+/g,' ').trim()||t;
+  put({id:'n-'+uid(),kind:'n',nb,title:title.slice(0,120),html:title.length>120?esc(title):'',todos:[],color:'',pinned:false,sticky:false,tags,t:Date.now(),c:Date.now(),mode:''});
+  $('ntQuickIn').value='';if(ntFilt!=='all'&&ntFilt!=='today')ntFilt='all';toast('📝 Nota salva!'+(tags.length?' Etiqueta: #'+tags.join(' #'):''))});
+/* editor: etiquetas e cliente */
+function ntPaintMeta(){if(!ntCur)return;const tg=ntCur.tags||[];
+  $('ntTags').innerHTML=tg.map((t,i)=>'<span class="nttagc" style="--tgc:'+ntTagCol(t)+'">#'+esc(t)+'<button type="button" data-ntagx="'+i+'" aria-label="Tirar etiqueta '+esc(t)+'">×</button></span>').join('');
+  const all={};notes().forEach(n=>(n.tags||[]).forEach(t=>all[t]=1));$('ntTagList').innerHTML=Object.keys(all).filter(t=>!tg.includes(t)).map(t=>'<option value="'+esc(t)+'">').join('');
+  const cl=ntCliList(),cur=ntCur.client||'';$('ntCli').innerHTML='<option value="">👤 Ligar a um cliente…</option>'+cl.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===cur?' selected':'')+'>'+(c.kind==='c'?'🔁 ':c.kind==='a'?'🧾 ':'🏢 ')+esc(c.name)+'</option>').join('')+(cur&&!cl.some(c=>c.id===cur)?'<option value="" selected>(cliente apagado)</option>':'')}
+function ntAddTag(v){v=String(v||'').replace(/^#/,'').trim().toLowerCase().replace(/\s+/g,'-').slice(0,20);if(!v||!ntCur)return;ntCur.tags=ntCur.tags||[];if(!ntCur.tags.includes(v)&&ntCur.tags.length<8)ntCur.tags.push(v);$('ntTagIn').value='';ntPaintMeta();ntLater()}
+$('ntTagIn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();ntAddTag($('ntTagIn').value)}});
+$('ntTagIn').addEventListener('change',()=>{if($('ntTagIn').value.trim())ntAddTag($('ntTagIn').value)});
+$('ntTagIn').addEventListener('blur',()=>{if($('ntTagIn').value.trim())ntAddTag($('ntTagIn').value)});
+$('ntTags').addEventListener('click',e=>{const x=e.target.closest('[data-ntagx]');if(!x||!ntCur)return;ntCur.tags.splice(+x.dataset.ntagx,1);ntPaintMeta();ntLater()});
+$('ntCli').addEventListener('change',()=>{if(!ntCur)return;ntCur.client=$('ntCli').value||'';ntLater()});
+/* notas ligadas na ficha do cliente */
+function cliNotesHtml(cid){const l=notes().filter(n=>n.client===cid&&!nbLocked(n.nb)).sort((a,b)=>(b.t||0)-(a.t||0));
+  return '<details class="clinotes"'+(l.length?'':'')+'><summary>📝 '+(l.length?plural(l.length,'nota','notas'):'Notas')+'</summary>'+l.slice(0,8).map(n=>{const td=n.todos||[];return '<div class="clinote" data-clinote="'+esc(n.id)+'" style="--ntc:'+esc(n.color||NT_PI[ntHash(n.id)%NT_PI.length])+'"><span>🗒️</span><div><b>'+esc(n.title||'Sem título')+'</b><small>'+esc(ntWhen(n.t))+(td.length?' · '+td.filter(x=>x.d).length+'/'+td.length+' tarefas':'')+'</small></div></div>'}).join('')
+   +'<button type="button" class="ghost" data-cnote="'+esc(cid)+'" style="margin-top:8px;min-height:36px">+ Nova nota para este cliente</button></details>'}
 function renderNotas(){if(!$('v-notas'))return;const all=notes(),nbs=nbooks();try{ntSceneApply()}catch(e){}
   {const vis=all.filter(n=>!nbLocked(n.nb));const words=vis.reduce((a,n)=>a+((n.title||'')+' '+ntText(n.html)+' '+(n.todos||[]).map(t=>t.t).join(' ')).split(/\s+/).filter(Boolean).length,0);const td=vis.reduce((a,n)=>a.concat(n.todos||[]),[]);const first=all.reduce((m,n)=>Math.min(m,n.c||n.t||Date.now()),Date.now());const days=Math.max(1,Math.floor((Date.now()-first)/864e5)+1);
    $('ntStats').innerHTML='<div><b>'+vis.length+'</b><span>📝 Notas</span></div><div><b>'+words.toLocaleString('pt-BR')+'</b><span>✍️ Palavras</span></div><div><b>'+td.filter(x=>x.d).length+'<small>/'+td.length+'</small></b><span>☑ Tarefas feitas</span></div><div><b>'+(all.length?days:0)+'</b><span>📅 Dias usando</span></div>'}if(ntNbSel!=='all'&&ntNbSel!=='none'&&!items.get(ntNbSel))ntNbSel='all';
@@ -3468,10 +3664,10 @@ function renderNotas(){if(!$('v-notas'))return;const all=notes(),nbs=nbooks();tr
   if(cur&&nbLocked(cur.id)){$('ntList').innerHTML='<div class="ntlocked"><div style="font-size:40px">🔒</div><b>Caderno protegido</b><p class="mute">Digite a senha para ver as notas.</p><button type="button" class="pri" data-nbunlock="'+esc(cur.id)+'">Desbloquear</button></div>';return}
   const q=($('ntQ').value||'').trim().toLowerCase();let l=cur?all.filter(n=>n.nb===cur.id):all.filter(n=>!nbLocked(n.nb));
   if(q)l=l.filter(n=>((n.title||'')+' '+ntText(n.html)+' '+(n.todos||[]).map(t=>t.t).join(' ')).toLowerCase().includes(q));
+  l=ntApplyFilt(l);ntRenderFilt(cur?all.filter(n=>n.nb===cur.id):all.filter(n=>!nbLocked(n.nb)));
   l.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.t||0)-(a.t||0));
-  if(!l.length){$('ntList').innerHTML='<div class="ntempty"><div style="font-size:38px">📝</div><b>'+(q?'Nada encontrado':'Nenhuma nota aqui ainda')+'</b><p class="mute">'+(q?'Tente outra palavra.':'Anote ideias, listas de compras, atas de reunião ou rascunhos.')+'</p>'+(q?'':'<button type="button" class="pri" data-ntnew="1">+ Criar nota</button>')+'</div>';return}
-  const pin=l.filter(n=>n.pinned),rest=l.filter(n=>!n.pinned);
-  $('ntList').innerHTML=(pin.length?'<div class="ntsec">📌 Fixadas</div><div class="ntgrid">'+pin.map(ntCard).join('')+'</div>'+(rest.length?'<div class="ntsec">Outras</div>':''):'')+(rest.length?'<div class="ntgrid">'+rest.map(ntCard).join('')+'</div>':'')}
+  if(!l.length){$('ntList').innerHTML='<div class="ntempty"><div style="font-size:38px">📝</div><b>'+(q||ntFilt!=='all'?'Nada encontrado':'Nenhuma nota aqui ainda')+'</b><p class="mute">'+(q||ntFilt!=='all'?'Tente outra palavra ou outro filtro.':'Anote ideias, listas de compras, atas de reunião ou rascunhos.')+'</p>'+(q||ntFilt!=='all'?'':'<button type="button" class="pri" data-ntnew="1">+ Criar nota</button>')+(ntFilt!=='all'?'<button type="button" class="ghost" data-ntfclear="1">Mostrar todas</button>':'')+'</div>';ntPaintView();return}
+  ntRenderList(l)}
 function renderStickies(){const el=$('stickyRow');if(!el)return;const l=notes().filter(n=>n.sticky&&!(n.nb&&items.get(n.nb)&&items.get(n.nb).pin)).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,8);
   el.hidden=!l.length;if(!l.length){el.innerHTML='';return}
   el.innerHTML=l.map((n,i)=>{const txt=ntText(n.html),td=n.todos||[],dn=td.filter(x=>x.d).length;return '<button type="button" class="sticky" data-nt="'+esc(n.id)+'" style="--r:'+((i%2?1:-1)*(0.8+(i%3)*0.6)).toFixed(1)+'deg;--stc:'+esc(n.color||'#fff7c2')+'"><b>'+esc(n.title||'Nota')+'</b>'+(txt?'<span>'+esc(txt.slice(0,90))+(txt.length>90?'…':'')+'</span>':'')+(td.length?'<small>☑ '+dn+'/'+td.length+'</small>':'')+'</button>'}).join('')}
@@ -3480,11 +3676,11 @@ function ntFillNb(sel){$('ntNb').innerHTML='<option value="">Sem caderno</option
 function ntPaint(){const n=ntCur;$('ntOv').querySelector('.ntsheet').style.setProperty('--ntc',n.color||'');$('ntOv').querySelector('.ntsheet').classList.toggle('tinted',!!n.color);
   $('ntCols').innerHTML=NT_COLS.map(([c,l])=>'<button type="button" class="ntcol" data-ntc="'+c+'" style="background:'+(c||'#ffffff')+'" aria-label="Nota '+l+'" aria-pressed="'+((n.color||'')===c)+'"></button>').join('');
   $('ntOv').querySelector('.ntsheet').classList.toggle('islist',n.mode==='lista');$('ntMode').textContent=n.mode==='lista'?'📝 Voltar texto':'☑ Só lista';$('ntPin').setAttribute('aria-pressed',String(!!n.pinned));$('ntStick').setAttribute('aria-pressed',String(!!n.sticky));
-  $('ntDrawImg').hidden=!n.draw;if(n.draw)$('ntDrawImg').src=n.draw;else $('ntDrawImg').removeAttribute('src');$('ntDrawRm').hidden=!n.draw;$('ntDrawBtn').textContent=n.draw?'🎨 Editar desenho':'🎨 Desenhar';ntTodosRender()}
+  $('ntDrawImg').hidden=!n.draw;if(n.draw)$('ntDrawImg').src=n.draw;else $('ntDrawImg').removeAttribute('src');$('ntDrawRm').hidden=!n.draw;$('ntDrawBtn').textContent=n.draw?'🎨 Editar desenho':'🎨 Desenhar';ntTodosRender();try{ntPaintMeta()}catch(e){}}
 function ntTodosRender(){const td=ntCur.todos||[];$('ntTodoN').textContent=td.length?td.filter(x=>x.d).length+' de '+td.length:'';
   $('ntTodos').innerHTML=td.map((x,i)=>'<div class="nttdrow'+(x.d?' dn':'')+'"><input type="checkbox" data-tdc="'+i+'" aria-label="Feito"'+(x.d?' checked':'')+'><input type="text" class="nttdtx" data-tdt="'+i+'" value="'+esc(x.t)+'" maxlength="200" aria-label="Item"><button type="button" class="nttdx" data-tdx="'+i+'" aria-label="Remover item">×</button></div>').join('')}
 function ntOpen(id,nbDef){let n=id&&items.get(id);if(n&&n.nb&&nbLocked(n.nb)){nbAskPin(n.nb,()=>ntOpen(id));return}
-  if(!n){const nb=nbDef!==undefined?nbDef:(ntNbSel!=='all'?ntNbSel:'');ntCur={id:'n-'+uid(),kind:'n',nb,title:'',html:'',todos:[],color:'',pinned:false,sticky:false,t:Date.now(),c:Date.now(),mode:window.__ntMode||'',_new:true};window.__ntMode=''}else ntCur=JSON.parse(JSON.stringify(n));
+  if(!n){const nb=nbDef!==undefined?nbDef:(ntNbSel!=='all'?ntNbSel:'');ntCur={id:'n-'+uid(),kind:'n',nb,title:'',html:'',todos:[],color:'',pinned:false,sticky:false,tags:[],client:'',t:Date.now(),c:Date.now(),mode:window.__ntMode||'',_new:true};window.__ntMode=''}else ntCur=JSON.parse(JSON.stringify(n));
   ntFillNb(ntCur.nb);$('ntTitle').value=ntCur.title||'';$('ntBody').innerHTML=ntClean(ntCur.html||'');$('ntSaved').textContent=ntCur._new?'':'Editada '+ntWhen(ntCur.t).toLowerCase();ntPaint();$('ntOv').hidden=false;
   setTimeout(()=>{if(ntCur._new)$('ntTitle').focus()},40)}
 $('ntTitle').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(ntCur&&ntCur.mode==='lista'?$('ntTodoIn'):$('ntBody')).focus()}});
