@@ -2183,6 +2183,44 @@ html[data-cvsty=fofo] body .nbcov.mood-e-pontilhado:not(.add){animation:fxGhost 
 .scup:hover{border-color:var(--or)}
 .scresmsg.err{background:color-mix(in srgb,#f59e0b 14%,transparent);line-height:1.5}
 </style>
+<style id="fofoAct">
+html[data-cvsty=fofo] body .nbcov.act-hop:not(.add){animation:act_hop 1.8s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_hop{0%,60%,100%{transform:translateY(0) scale(1,1)}70%{transform:translateY(0) scale(1.08,.9)}80%{transform:translateY(-9px) scale(.94,1.08)}90%{transform:translateY(0) scale(1.05,.95)}}
+html[data-cvsty=fofo] body .nbcov.act-laugh:not(.add){animation:act_laugh .42s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_laugh{0%,100%{transform:translateY(0) rotate(-4deg) scale(1.06,.94)}50%{transform:translateY(-5px) rotate(4deg) scale(.96,1.05)}}
+html[data-cvsty=fofo] body .nbcov.act-love:not(.add){animation:act_love 2.2s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_love{0%,100%{transform:rotate(-9deg) scale(1)}25%{transform:rotate(0) scale(1.07)}50%{transform:rotate(9deg) scale(1)}75%{transform:rotate(0) scale(1.07)}}
+html[data-cvsty=fofo] body .nbcov.act-shock:not(.add){animation:act_shock 2.6s ease-out infinite!important;transform-origin:50% 100%}
+@keyframes act_shock{0%,55%,100%{transform:translateY(0) scale(1,1)}60%{transform:translateY(2px) scale(1.08,.9)}66%{transform:translateY(-10px) scale(.88,1.18)}74%{transform:translateY(0) scale(1.06,.95)}80%{transform:translateY(0) scale(.98,1.02)}62%,70%{filter:none}}
+html[data-cvsty=fofo] body .nbcov.act-cool:not(.add){animation:act_cool 1s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_cool{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(2px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(2px) rotate(4deg)}}
+html[data-cvsty=fofo] body .nbcov.act-angry:not(.add){animation:act_angry 2s linear infinite!important;transform-origin:50% 100%}
+@keyframes act_angry{0%,62%,100%{transform:translateX(0) scale(1)}64%,68%,72%,76%,80%{transform:translateX(-2.5px) scale(1.04,.97)}66%,70%,74%,78%{transform:translateX(2.5px) scale(1.04,.97)}}
+html[data-cvsty=fofo] body .nbcov.act-sad:not(.add){animation:act_sad 3.2s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_sad{0%,100%{transform:translateY(0) rotate(-3deg) scale(1,1)}50%{transform:translateY(2px) rotate(3deg) scale(1.03,.95)}}
+html[data-cvsty=fofo] body .nbcov.act-sob:not(.add){animation:act_sob .9s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_sob{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(1px) scale(1.05,.93)}60%{transform:translateY(-2px) scale(.97,1.04)}}
+html[data-cvsty=fofo] body .nbcov.act-sleep:not(.add){animation:act_sleep 4s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_sleep{0%,100%{transform:rotate(-2deg) scale(1,1)}45%,60%{transform:rotate(-12deg) scale(1.02,.96)}70%{transform:rotate(0) scale(.98,1.03)}}
+html[data-cvsty=fofo] body .nbcov.act-silly:not(.add){animation:act_silly 1.3s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_silly{0%,100%{transform:rotate(-11deg) translateY(0)}25%{transform:rotate(0) translateY(-6px)}50%{transform:rotate(11deg) translateY(0)}75%{transform:rotate(0) translateY(-6px)}}
+html[data-cvsty=fofo] body .nbcov.act-dizzy:not(.add){animation:act_dizzy 2s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_dizzy{0%,100%{transform:rotate(0) translateX(0)}20%{transform:rotate(-10deg) translateX(-3px)}40%{transform:rotate(7deg) translateX(3px)}60%{transform:rotate(-6deg) translateX(-2px)}80%{transform:rotate(9deg) translateX(2px)}}
+html[data-cvsty=fofo] body .nbcov.act-think:not(.add){animation:act_think 3.4s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_think{0%,15%,100%{transform:rotate(0)}30%,70%{transform:rotate(-8deg) translateY(-1px)}80%{transform:rotate(3deg)}}
+html[data-cvsty=fofo] body .nbcov.act-shiver:not(.add){animation:act_shiver .14s linear infinite!important;transform-origin:50% 100%}
+@keyframes act_shiver{0%,100%{transform:translateX(-1.6px) scale(.98,1.01)}50%{transform:translateX(1.6px) scale(.98,1.01)}}
+html[data-cvsty=fofo] body .nbcov.act-shy:not(.add){animation:act_shy 2.6s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_shy{0%,100%{transform:rotate(-5deg) scale(.97,1.01)}50%{transform:rotate(5deg) scale(.97,1.01)}}
+html[data-cvsty=fofo] body .nbcov.act-nervous:not(.add){animation:act_nervous 1.6s ease-in-out infinite!important;transform-origin:50% 100%}
+@keyframes act_nervous{0%,100%{transform:translateX(0)}20%{transform:translateX(-2px) rotate(-2deg)}40%{transform:translateX(2px) rotate(2deg)}60%{transform:translateX(-1px)}}
+.ffx .gum{animation:fxGum 2.8s ease-in-out infinite;transform-origin:50% 0%}
+@keyframes fxGum{0%,15%{transform:scale(0);opacity:0}20%{opacity:1}70%{transform:scale(1.45);opacity:1}72%,100%{transform:scale(1.6);opacity:0}}
+.ffx .gumpop{animation:fxGumPop 2.8s ease-out infinite}
+@keyframes fxGumPop{0%,70%{transform:scale(.4);opacity:0}74%{transform:scale(1.1);opacity:1}88%,100%{transform:scale(1.4);opacity:0}}
+.nbcvgrid button:nth-child(2n) .nbcov[class*=" act-"]{animation-delay:-.6s!important}.nbcvgrid button:nth-child(3n) .nbcov[class*=" act-"]{animation-delay:-1.1s!important}
+@media(prefers-reduced-motion:reduce){html[data-cvsty=fofo] body .nbcov[class*=" act-"]{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -4097,9 +4135,10 @@ const FXP={
  blush:()=>'<g class="fxa blushP">'+fS('M16 70L20 63M21 70L25 63M75 70L79 63M80 70L84 63',1.6).replace(/#222/g,'#e11d48')+'</g>',
  wink:()=>fxSpk(78,40,1.1,0,'#facc15'),
  drool:()=>fxD(60,72,'fall',0,'#7dd3fc')+fxD(60,72,'fall',-.8,'#7dd3fc'),
- fade:()=>''
+ fade:()=>'',
+ gum:()=>'<g class="fxa gum"><circle cx="50" cy="75" r="11" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.4"/><ellipse cx="46.5" cy="70.5" rx="3" ry="2" fill="#fff" opacity=".75"/></g><g class="fxa gumpop"><path d="M40 74l-5-3M60 74l5-3M50 64v-5M42 80l-4 3M58 80l4 3" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/></g>'
 };
-const NB_FX={feliz:'notes',bravo:'anger',triste:'tears',surpreso:'excl',apaixonado:'hearts',sono:'zzz',rindo:'haha',piscando:'wink',estiloso:'glint',brincalhao:'haha',chorando:'tears joy',envergonhado:'blush',nerd:'glint',assustado:'shiver sweat',pensativo:'quest',estrela:'sparkle',rico:'money',tonto:'orbit',bigode:'notes',rei:'sparkle',
+const NB_FX={feliz:'notes',bravo:'anger',triste:'tears',surpreso:'excl',apaixonado:'hearts',sono:'zzz',rindo:'haha',piscando:'wink',estiloso:'gum glint',brincalhao:'haha',chorando:'tears joy',envergonhado:'blush',nerd:'glint',assustado:'shiver sweat',pensativo:'quest',estrela:'sparkle',rico:'money',tonto:'orbit',bigode:'notes',rei:'sparkle',
 'e-sorriso':'sparkle','e-alegre':'notes','e-contente':'haha','e-dentes':'sparkle','e-gargalhada':'haha','e-ufa':'sweat','e-rolando':'haha joy','e-lagrimas':'joy haha','e-sorrisinho':'notes','e-invertido':'sparkle','e-derretendo':'drips','e-piscadela':'wink','e-fofinho':'blush','e-anjinho':'sparkle',
 'e-amoroso':'hearts','e-coracao':'hearts','e-deslumbrado':'sparkle','e-beijinho':'kiss','e-biquinho':'kiss','e-beijo-feliz':'kiss','e-assobiando':'notes','e-emocionado':'well',
 'e-gostoso':'sparkle','e-lingua':'haha','e-maluquinho':'haha','e-doidinho':'orbit','e-careta':'haha','e-dinheiro':'money',
@@ -4107,15 +4146,18 @@ const NB_FX={feliz:'notes',bravo:'anger',triste:'tears',surpreso:'excl',apaixona
 'e-ziper':'dots','e-desconfiado':'quest','e-serio':'dots','e-inexpressivo':'dots','e-sem-boca':'dots','e-pontilhado':'fade','e-nuvem':'clouds','e-convencido':'sparkle','e-entediado':'dots','e-revirando':'dots','e-sem-graca':'sweat','e-suspiro':'dots','e-mentiroso':'quest','e-tremendo':'shiver',
 'e-aliviado':'sparkle','e-cabisbaixo':'rain','e-sonolento':'zzz','e-babando':'drool zzz','e-dormindo':'zzz',
 'e-mascara':'dots','e-febre':'heat','e-machucado':'orbit','e-enjoado':'bubbles','e-vomitando':'bubbles','e-espirro':'atchim','e-calor':'heat sweat','e-frio':'snow shiver','e-grogue':'orbit','e-nocaute':'orbit','e-zonzo':'orbit','e-explodindo':'boom',
-'e-cowboy':'sparkle','e-festa':'confetti','e-disfarce':'quest','e-oculos':'glint','e-cdf':'glint','e-monoculo':'glint',
+'e-cowboy':'sparkle','e-festa':'confetti','e-disfarce':'quest','e-oculos':'gum','e-cdf':'glint','e-monoculo':'glint',
 'e-confuso':'quest','e-preocupado':'sweat','e-chateado':'rain','e-tristinho':'rain','e-espantado':'excl','e-calado':'dots','e-pasmo':'excl','e-corado':'blush','e-pidao':'well','e-segurando-choro':'well','e-boquiaberto':'excl','e-angustiado':'sweat','e-medo':'shiver sweat','e-ansioso':'shiver sweat','e-aflito':'sweat','e-choroso':'tears','e-berreiro':'tears joy','e-grito':'shiver excl','e-contrariado':'anger','e-perseverante':'sweat','e-desapontado':'rain','e-suado':'sweat','e-exausto':'sweat zzz','e-cansado':'sweat','e-bocejo':'zzz',
 'e-bufando':'anger','e-furioso':'anger','e-irritado':'anger','e-xingando':'anger','e-diabinho':'flame','e-diabo-bravo':'flame anger','e-palhaco':'confetti',
 'e-gato':'notes','e-gato-feliz':'sparkle','e-gato-rindo':'haha joy','e-gato-apaixonado':'hearts','e-gato-esperto':'sparkle','e-gato-beijo':'kiss','e-gato-assustado':'shiver excl','e-gato-chorando':'tears','e-gato-bravo':'anger'};
+const NB_ACT={feliz:'hop',bravo:'angry',triste:'sad',surpreso:'shock',apaixonado:'love',sono:'sleep',rindo:'laugh',piscando:'silly',estiloso:'cool',brincalhao:'silly',chorando:'sob',envergonhado:'shy',nerd:'hop',assustado:'shiver',pensativo:'think',estrela:'love',rico:'cool',tonto:'dizzy',bigode:'cool',rei:'cool','e-invertido':'silly','e-derretendo':'sad','e-careta':'silly','e-doidinho':'dizzy','e-lingua':'silly','e-maluquinho':'silly','e-tremendo':'shiver','e-berreiro':'sob','e-festa':'silly','e-palhaco':'silly','e-cowboy':'cool','e-oculos':'cool','e-convencido':'cool','e-dinheiro':'cool','e-timido':'shy','e-corado':'shy','e-fofinho':'shy','e-segredo':'shy','e-abraco':'love','e-explodindo':'shock','e-vomitando':'sad','e-enjoado':'dizzy'};
+const NB_FX2ACT={haha:'laugh',joy:'laugh',hearts:'love',kiss:'love',tears:'sob',rain:'sad',well:'sad',zzz:'sleep',anger:'angry',flame:'angry',shiver:'shiver',excl:'shock',quest:'think',orbit:'dizzy',glint:'cool',money:'cool',gum:'cool',sweat:'nervous',confetti:'silly',blush:'shy',wink:'silly',dots:'think',shh:'shy',bubbles:'dizzy',snow:'shiver',heat:'nervous',boom:'shock',atchim:'shock'};
+function nbAct(m){return NB_ACT[m]||NB_FX2ACT[(NB_FX[m]||'').split(' ')[0]]||'hop'}
 function nbFxSvg(m){const l=(NB_FX[m]||'sparkle').split(' ').map(k=>(FXP[k]||FXP.sparkle)()).join('');return l?'<svg class="ffx" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+l+'</svg>':''}
 function nbFaceTop(k){const f=NB_FACES.get(k);return !!(f&&f.x.some(x=>FTOPX[x]))}
 
 function nbMood(nb){if(nb&&(NB_MOODS.some(m=>m[0]===nb.mood)||NB_FACES.has(nb.mood)))return nb.mood;let h=0;for(const c of String((nb&&(nb.id||nb.name))||'x'))h=(h*31+c.charCodeAt(0))>>>0;return NB_MOODS[h%NB_MOODS.length][0]}
-function nbCov(nb,big){const cv=nb.cover||('cor:'+(nb.color||'#f07a1a')),k=nbCoverKind(cv);const md=nbMood(nb),fsv=NB_FACES.has(md);return '<span class="nbcov cv-'+k+(big?' big':'')+' mood-'+md+(fsv?' fsvg'+(nbFaceTop(md)?' ftop':''):'')+'" style="'+esc(nbCoverStyle(cv,nb.color)+';--flat:'+nbFlat(cv,nb.color))+'"><i class="bkside" aria-hidden="true"></i><i class="bk" aria-hidden="true"></i>'+(fsv?nbFaceSvg(md):'')+nbFxSvg(md)+nbCoverText(cv)+(nbIc(nb)?'<em>'+esc(nbIc(nb))+'</em>':'')+(nb.pin?'<i class="nblock">'+(ntUnlocked.has(nb.id)?'🔓':'🔒')+'</i>':'')+'</span>'}
+function nbCov(nb,big){const cv=nb.cover||('cor:'+(nb.color||'#f07a1a')),k=nbCoverKind(cv);const md=nbMood(nb),fsv=NB_FACES.has(md);return '<span class="nbcov cv-'+k+(big?' big':'')+' act-'+nbAct(md)+' mood-'+md+(fsv?' fsvg'+(nbFaceTop(md)?' ftop':''):'')+'" style="'+esc(nbCoverStyle(cv,nb.color)+';--flat:'+nbFlat(cv,nb.color))+'"><i class="bkside" aria-hidden="true"></i><i class="bk" aria-hidden="true"></i>'+(fsv?nbFaceSvg(md):'')+nbFxSvg(md)+nbCoverText(cv)+(nbIc(nb)?'<em>'+esc(nbIc(nb))+'</em>':'')+(nb.pin?'<i class="nblock">'+(ntUnlocked.has(nb.id)?'🔓':'🔒')+'</i>':'')+'</span>'}
 
 const notes=()=>[...items.values()].filter(o=>o&&o.kind==='n');
 const nbooks=()=>[...items.values()].filter(o=>o&&o.kind==='nb').sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name),'pt-BR'));
