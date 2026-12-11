@@ -2245,6 +2245,12 @@ html[data-cvsty=fofo] body .nbcov.act-nervous:not(.add){animation:act_nervous 1.
 .cb .slash{display:none}.cb[aria-pressed=true]{background:#fff;color:#111}.cb[aria-pressed=true] .slash{display:block}
 .cb[hidden]{display:none!important}
 </style>
+<style id="callAudioCss">
+.callunmute{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:99px;border:0;background:#22c55e;color:#fff;font:inherit;font-size:16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;animation:callBtn 1.2s ease-in-out infinite}
+.callunmute[hidden]{display:none!important}
+#callMic{box-shadow:0 0 0 calc(var(--lv,0)*10px) rgba(34,197,94,.55);transition:box-shadow .12s}
+</style>
+<style id="callOff">#callAud,#callVid{display:none!important}</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2716,7 +2722,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
   </div>
 </div>
 <div class="callov" id="callOv" hidden role="dialog" aria-label="Chamada">
-  <video id="callRemote" autoplay playsinline></video>
+  <video id="callRemote" autoplay playsinline muted></video><audio id="callAudio" autoplay></audio><button type="button" class="callunmute" id="callUnmute" hidden>🔊 Toque aqui para ouvir</button>
   <div class="callinfo"><div class="callav" id="callAv">S</div><b id="callName">Contato</b><small id="callKind">Chamada de vídeo</small><span id="callStat"></span></div>
   <video id="callLocal" autoplay playsinline muted></video>
   <div class="callbar" id="callBarIn" hidden><div><button type="button" class="cb red" id="callDec" aria-label="Recusar"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 9c-1.6 0-3.2.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.2a1 1 0 0 1 0-1.4C3.3 8.9 7.5 7.2 12 7.2s8.7 1.7 11.7 4.6a1 1 0 0 1 0 1.4l-2.4 2.4c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.7-1.8-.4-.2-.6-.5-.6-.9V9.8A15 15 0 0 0 12 9z" fill="#fff"/></svg></button><small>Recusar</small></div><div><button type="button" class="cb green pulse" id="callAcc" aria-label="Atender"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></button><small>Atender</small></div></div>
@@ -4693,10 +4699,13 @@ function callToneStop(){const t=window.__callTone;if(t){clearInterval(t.iv);try{
 function callShow(mode){const c=call;$('callOv').hidden=false;$('callOv').classList.toggle('isvid',!!c.video);$('callOv').classList.toggle('ringing',mode==='in');$('callName').textContent=c.peerName||'Contato';$('callAv').textContent=((c.peerName||'?')[0]||'?').toUpperCase();$('callBarIn').hidden=mode!=='in';$('callBarOn').hidden=mode==='in';$('callKind').textContent=c.video?'Chamada de vídeo':'Chamada de voz';$('callCam').hidden=!c.video;$('callFlip').hidden=!c.video||!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);callPaintBtns()}
 function callPaintBtns(){if(!call)return;$('callMic').setAttribute('aria-pressed',String(!!call.muted));$('callCam').setAttribute('aria-pressed',String(!!call.camOff));$('callOv').classList.toggle('camoff',!!call.camOff)}
 async function callMedia(video,facing){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{facingMode:facing||'user',width:{ideal:1280},height:{ideal:720}}:false})}
-function callPc(){const c=call,pc=new RTCPeerConnection(CALL_ICE);c.pc=pc;c.myCands=[];c.added=0;c.pendingCands=[];
+function callPlayAudio(){const au=$('callAudio');if(!au.srcObject)return;const p=au.play();if(p&&p.catch)p.then(()=>{$('callUnmute').hidden=true}).catch(()=>{$('callUnmute').hidden=false})}
+function callMicMeter(c){try{const tr=c.local.getAudioTracks();if(!tr.length){toast('⚠️ Não achei o microfone. Confira se ele está ligado e permitido.');return}const ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(new MediaStream([tr[0]])),an=ac.createAnalyser();an.fftSize=256;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);c.meterAc=ac;
+  c.meter=setInterval(()=>{if(call!==c)return;an.getByteFrequencyData(buf);let m=0;for(const v of buf)m=Math.max(m,v);$('callMic').style.setProperty('--lv',(c.muted?0:Math.min(1,m/160)).toFixed(2))},120)}catch(e){}}
+function callPc(){const c=call,pc=new RTCPeerConnection(CALL_ICE);c.pc=pc;callMicMeter(c);c.myCands=[];c.added=0;c.pendingCands=[];
   c.local.getTracks().forEach(t=>pc.addTrack(t,c.local));
   pc.onicecandidate=e=>{if(!e.candidate||!call||call!==c)return;c.myCands.push(JSON.stringify(e.candidate.toJSON()));clearTimeout(c.candT);c.candT=setTimeout(()=>{fb.F.setDoc(callRef(c.peer,c.id,c.role==='caller'?'a':'b'),{cands:c.myCands.slice()},{merge:true}).catch(()=>{})},150)};
-  pc.ontrack=e=>{const v=$('callRemote');if(v.srcObject!==e.streams[0]){v.srcObject=e.streams[0];v.play().catch(()=>{})}};
+  pc.ontrack=e=>{const st=e.streams[0]||new MediaStream([e.track]);if(e.track.kind==='video'){const v=$('callRemote');v.muted=true;if(v.srcObject!==st){v.srcObject=st;v.play().catch(()=>{})}}else{const au=$('callAudio');au.srcObject=new MediaStream([e.track]);au.muted=false;au.volume=1;callPlayAudio()}};
   pc.onconnectionstatechange=()=>{if(!call||call!==c)return;const s=pc.connectionState;if(s==='connected'){if(!c.t0){c.t0=Date.now();callToneStop();clearTimeout(c.ringT);c.tick=setInterval(()=>callStat(callFmt((Date.now()-c.t0)/1000)),1000);callStat('0:00');$('callOv').classList.add('live')}}else if(s==='disconnected')callStat('Reconectando…');else if(s==='failed'){callStat('A conexão falhou');setTimeout(()=>callHang(),1800)}};return pc}
 async function callAddCands(list){const c=call;if(!c||!c.pc||!list)return;for(;c.added<list.length;c.added++){try{const cd=JSON.parse(list[c.added]);if(c.pc.remoteDescription)await c.pc.addIceCandidate(cd);else c.pendingCands.push(cd)}catch(e){}}}
 async function callFlushCands(){const c=call;if(!c||!c.pc)return;const l=c.pendingCands.splice(0);for(const cd of l){try{await c.pc.addIceCandidate(cd)}catch(e){}}}
@@ -4718,7 +4727,8 @@ async function callStart(video){if(!fb||!fbUser||!chatWith){return}if(call){toas
     if(x.answer&&!pc.currentRemoteDescription){try{await pc.setRemoteDescription(x.answer);await callFlushCands();callStat('Conectando…')}catch(e){}}
     callAddCands(x.cands)},()=>{}));
   c.ringT=setTimeout(()=>{if(call===c&&!c.t0){callStat('Sem resposta');callLog(c,'📞 Chamada perdida');callSignalEnd(c);setTimeout(()=>callCleanup(),1500)}},45000)}
-function callCheck(all){if(!fbUser)return;all.forEach(d=>{const cl=d.call;if(!cl||!cl.id)return;
+const CALL_ON=false;
+function callCheck(all){if(!CALL_ON||!fbUser)return;all.forEach(d=>{const cl=d.call;if(!cl||!cl.id)return;
   if(cl.state==='ring'&&Date.now()-(cl.t||0)<45000&&!callSeen.has(cl.id)){callSeen.add(cl.id);if(call){fb.F.setDoc(callRef(d.id,cl.id,'b'),{from:fbUser.uid,t:Date.now(),text:'',kind:'call',state:'decline',busy:true}).catch(()=>{});return}callIncoming(d.id,cl)}
   if(cl.state==='end'&&call&&call.id===cl.id&&call.role==='callee'&&!call.t0){callStat('Chamada cancelada');callToneStop();setTimeout(()=>callCleanup(),1200)}})}
 function callIncoming(peer,cl){call={id:cl.id,peer,peerName:cl.name||'Contato',video:!!cl.video,role:'callee',unsubs:[],facing:'user'};const c=call;callShow('in');callStat('está te ligando…');callTone('in');try{toast((cl.video?'🎥 ':'📞 ')+(cl.name||'Alguém')+' está te ligando')}catch(e){}
@@ -4738,8 +4748,9 @@ function callSignalEnd(c){try{fb.F.setDoc(callRef(c.peer,c.id,c.role==='caller'?
 function callHang(){const c=call;if(!c)return;if(c.role==='callee'&&!c.pc){callDecline();return}callSignalEnd(c);if(c.role==='caller')callLog(c,c.t0?null:'📞 Chamada cancelada');callStat('Chamada encerrada');callToneStop();setTimeout(()=>callCleanup(),500)}
 function callLog(c,txt){if(!c||c.role!=='caller'||c.logged)return;c.logged=true;const dur=c.t0?(Date.now()-c.t0)/1000:0;txt=txt||((c.video?'🎥 Chamada de vídeo':'📞 Chamada de voz')+' · '+callFmt(dur));const me=fbUser.uid,to=c.peer,t=Date.now();
   fb.F.setDoc(fb.F.doc(fb.fdb,'chats',cidOf(me,to),'msgs','m'+t+uid().slice(0,4)),{from:me,text:txt,t}).then(()=>Promise.all([fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',me,'threads',to),{name:c.peerName,last:txt,lastFrom:me,t,seen:t},{merge:true}),fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',to,'threads',me),{name:myName(),last:txt,lastFrom:me,t},{merge:true})])).catch(()=>{})}
-function callCleanup(){const c=call;callToneStop();if(c){clearTimeout(c.ringT);clearTimeout(c.candT);clearInterval(c.tick);(c.unsubs||[]).forEach(u=>{try{u()}catch(e){}});try{c.local&&c.local.getTracks().forEach(t=>t.stop())}catch(e){}try{c.pc&&c.pc.close()}catch(e){}}call=null;['callRemote','callLocal'].forEach(i=>{try{$(i).srcObject=null}catch(e){}});$('callOv').hidden=true;$('callOv').classList.remove('live','isvid','ringing','camoff')}
+function callCleanup(){const c=call;callToneStop();if(c){clearTimeout(c.ringT);clearTimeout(c.candT);clearInterval(c.tick);(c.unsubs||[]).forEach(u=>{try{u()}catch(e){}});clearInterval(c.meter);try{c.meterAc&&c.meterAc.close()}catch(e){}try{c.local&&c.local.getTracks().forEach(t=>t.stop())}catch(e){}try{c.pc&&c.pc.close()}catch(e){}}call=null;['callRemote','callLocal','callAudio'].forEach(i=>{try{$(i).srcObject=null}catch(e){}});$('callUnmute').hidden=true;$('callOv').hidden=true;$('callOv').classList.remove('live','isvid','ringing','camoff')}
 $('callVid').onclick=()=>callStart(true);$('callAud').onclick=()=>callStart(false);
+$('callUnmute').onclick=callPlayAudio;$('callOv').addEventListener('click',()=>{if(!$('callUnmute').hidden)callPlayAudio()});
 $('callAcc').onclick=callAccept;$('callDec').onclick=callDecline;$('callEnd').onclick=callHang;
 $('callMic').onclick=()=>{if(!call||!call.local)return;call.muted=!call.muted;call.local.getAudioTracks().forEach(t=>t.enabled=!call.muted);callPaintBtns()};
 $('callCam').onclick=()=>{if(!call||!call.local)return;call.camOff=!call.camOff;call.local.getVideoTracks().forEach(t=>t.enabled=!call.camOff);callPaintBtns()};
