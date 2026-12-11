@@ -4308,12 +4308,24 @@ $('scGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');i
 $('scAnim').onchange=()=>$('scPhone').classList.toggle('noanim',!$('scAnim').checked);
 $('scApply').onclick=()=>{if(scSel==='foto'&&!scImg){toast('Escolha uma foto primeiro.');return}let bg=scImg;if(scSel==='foto'&&/^data:/.test(scImg)){try{localStorage.setItem('sprime-ntbg',scImg);bg='local'}catch(e){toast('Foto grande demais para salvar. Tente outra.');return}}saveCfg(scSel==='foto'?{ntScene:'foto',ntBgImg:bg,ntAnim:$('scAnim').checked}:{ntScene:scSel,ntAnim:$('scAnim').checked});$('scOv').hidden=true;setTimeout(ntSceneApply,30);toast(scSel==='nenhum'?'Fundo removido.':scSel==='foto'?'🖼️ Foto aplicada como fundo.':'🖼️ Fundo "'+NT_SCENES[scSel].n+'" aplicado.')};
 let scImg='',scQSeq=0;
+function scTryImg(u){return new Promise(res=>{const im=new Image();let done=false;const end=v=>{if(done)return;done=true;clearTimeout(t);res(v)};const t=setTimeout(()=>end(false),12000);im.onload=()=>end(im.naturalWidth>=50);im.onerror=()=>end(false);im.referrerPolicy='no-referrer';im.src=u})}
+async function scFindImg(page){const tm=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+  try{const r=await fetch('https://api.microlink.io/?url='+encodeURIComponent(page),{signal:tm(15000)});const j=await r.json();const d=j&&j.data;const u=d&&((d.image&&d.image.url)||(d.screenshot&&d.screenshot.url));if(u)return u}catch(e){}
+  try{const r=await fetch('https://api.allorigins.win/get?url='+encodeURIComponent(page),{signal:tm(15000)});const j=await r.json();const doc=new DOMParser().parseFromString(j.contents||'','text/html');
+    const m=doc.querySelector('meta[property="og:image"],meta[property="og:image:url"],meta[name="og:image"],meta[name="twitter:image"],meta[property="twitter:image"],link[rel="image_src"]');let u=m&&(m.getAttribute('content')||m.getAttribute('href'));
+    if(!u){const im=[...doc.images].map(x=>x.getAttribute('src')).find(x=>x&&/\.(jpe?g|png|webp)/i.test(x));u=im}
+    if(u)return new URL(u,(j.status&&j.status.url)||page).href}catch(e){}
+  return ''}
 async function scSearchRun(q){q=String(q||'').trim();const box=$('scRes');if(!q)return;box.hidden=false;
-  if(/^https?:\/\/\S+$/i.test(q)){const my2=++scQSeq,pin=/pin\.it|pinterest\./i.test(q);box.innerHTML='<div class="scresmsg">⏳ Conferindo o link…</div>';
-    const im=new Image();const to=setTimeout(()=>{im.onerror()},12000);
-    im.onload=()=>{clearTimeout(to);if(my2!==scQSeq)return;if(im.naturalWidth<50){im.onerror();return}scImg=q;scSel='foto';box.innerHTML='<div class="scresmsg">✅ Imagem encontrada! Veja a prévia e toque em Aplicar.</div>';scRender()};
-    im.onerror=()=>{clearTimeout(to);im.onload=im.onerror=null;if(my2!==scQSeq)return;box.innerHTML='<div class="scresmsg err">⚠️ Esse link é de uma <b>página</b>'+(pin?' do Pinterest':'')+', não da imagem.<br><br><b>Como pegar o link certo:</b><br>1. Abra o link e deixe a foto aparecendo grande.<br>2. Clique com o <b>botão direito</b> em cima da foto → <b>Copiar endereço da imagem</b> (no celular: segure o dedo na foto → Copiar link da imagem).<br>3. Cole aqui e toque em Buscar.<br><br>Ou baixe a foto e toque em <b>📁</b> para usar a foto do aparelho.</div>'};
-    im.src=q;return}
+  if(/^https?:\/\/\S+$/i.test(q)){const my2=++scQSeq,pin=/pin\.it|pinterest\./i.test(q);
+    const ok=u=>{if(my2!==scQSeq)return;scImg=u;scSel='foto';box.innerHTML='<div class="scresmsg">✅ Imagem encontrada! Veja a prévia e toque em Aplicar.</div>';scRender()};
+    const fail=()=>{if(my2!==scQSeq)return;box.innerHTML='<div class="scresmsg err">⚠️ Não consegui achar a imagem nesse link'+(pin?' do Pinterest':'')+'.<br><br><b>Tente assim:</b><br>1. Abra o link e deixe a foto aparecendo grande.<br>2. Clique com o <b>botão direito</b> em cima da foto → <b>Copiar endereço da imagem</b> (no celular: segure o dedo na foto → Copiar link da imagem).<br>3. Cole aqui e toque em Buscar.<br><br>Ou baixe a foto e toque em <b>📁</b> para usar a foto do aparelho.</div>'};
+    box.innerHTML='<div class="scresmsg">⏳ Conferindo o link…</div>';
+    if(await scTryImg(q)){ok(q);return}
+    if(my2!==scQSeq)return;box.innerHTML='<div class="scresmsg">🔎 Procurando a imagem dentro da página…</div>';
+    const f=await scFindImg(q);if(my2!==scQSeq)return;
+    if(f&&await scTryImg(f)){ok(f);return}
+    fail();return}
   const my=++scQSeq;box.innerHTML='<div class="scresmsg">🔎 Procurando "'+esc(q)+'"…</div>';
   try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1600';
     const r=await fetch(u);const j=await r.json();if(my!==scQSeq)return;
