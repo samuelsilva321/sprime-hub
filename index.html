@@ -2122,6 +2122,46 @@ html[data-cvsty=fofo] body .nbcov.mood-e-pontilhado:not(.add){animation:fxGhost 
 .nbmoods button:not([aria-pressed=true]):not(:hover) .ffx *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.ffx{display:none}}
 </style>
+<style id="moodBtn">
+.nbmoodbtn{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;margin-bottom:12px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.nbmoodbtn:hover{border-color:var(--or)}
+.nbmoodbtn .nbcov{width:46px!important;height:54px!important;flex:none;font-size:16px}
+.nbmoodbtn span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.nbmoodbtn b{font-size:15px}.nbmoodbtn small{font-size:12px;color:var(--mute,#888)}
+.nbmoodbtn>i{font-style:normal;font-size:26px;color:var(--mute,#888)}
+#nbMoodOv{z-index:40!important}#nbMoodOv .sheet{max-width:620px}
+#nbMoodOv #nbMoods{max-height:min(62vh,560px)}
+.nbcard .nbcov.add{display:flex!important;align-items:center;justify-content:center;font-size:26px!important;font-weight:700;color:var(--mute,#888)!important;animation:none!important}
+.nbcard .nbcov.add::before,.nbcard .nbcov.add::after{content:none!important;display:none!important}
+</style>
+<style id="ntPaperCss">
+.ntpgrow{display:flex;align-items:center;gap:10px;min-width:0}.ntpglbl{font-size:13px;font-weight:800;white-space:nowrap;opacity:.8}
+.ntpgs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin;flex:1}
+.ntpgs button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 4px 3px;border-radius:12px;border:1.5px solid transparent;background:none;min-height:0;cursor:pointer;color:inherit}
+.ntpgs button[aria-pressed=true]{border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,transparent)}
+.ntpgs small{font-size:10.5px;font-weight:800}
+.pgsw{display:block;width:40px;height:46px;border-radius:8px;background-color:var(--ntc,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.1);background-position:0 4px}
+.ntsheet[class*=" pg-"] #ntBody{border-radius:14px;padding:10px 14px!important;line-height:28px;background-attachment:local!important;background-position:0 10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.ntsheet.pg-escolar #ntBody{padding-left:42px!important}
+.ntsheet.pg-carta #ntBody{padding-top:14px!important}
+.ntcard[class*=" pg-"]{background-attachment:scroll}
+.ntcard.pg-lousa *,.ntcard.pg-lousa{color:#f1f5f0!important}
+.ntcard.pg-escolar{padding-left:40px!important}
+.ntsheet.pg-lousa #ntBody[data-ph]:empty::before{color:rgba(255,255,255,.55)}
+.ntsheet.pg-pautada #ntBody,.ntcard.pg-pautada,.ntgrid.postit .ntcard.pg-pautada,.pgsw.pg-pautada{background-image:linear-gradient(transparent 27px,rgba(59,90,160,.22) 27px 28px)!important;background-size:100% 28px!important}
+.ntsheet.pg-escolar #ntBody,.ntcard.pg-escolar,.ntgrid.postit .ntcard.pg-escolar,.pgsw.pg-escolar{background-image:linear-gradient(90deg,transparent 30px,rgba(239,68,68,.55) 30px 32px,transparent 32px),linear-gradient(transparent 27px,rgba(59,130,246,.3) 27px 28px)!important;background-size:100% 100%,100% 28px!important}
+.ntsheet.pg-quadriculada #ntBody,.ntcard.pg-quadriculada,.ntgrid.postit .ntcard.pg-quadriculada,.pgsw.pg-quadriculada{background-image:linear-gradient(rgba(59,90,160,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(59,90,160,.16) 1px,transparent 1px)!important;background-size:22px 22px!important}
+.ntsheet.pg-pontilhada #ntBody,.ntcard.pg-pontilhada,.ntgrid.postit .ntcard.pg-pontilhada,.pgsw.pg-pontilhada{background-image:radial-gradient(circle,rgba(30,41,59,.28) 1.3px,transparent 1.8px)!important;background-size:20px 20px!important}
+.ntsheet.pg-milimetrada #ntBody,.ntcard.pg-milimetrada,.ntgrid.postit .ntcard.pg-milimetrada,.pgsw.pg-milimetrada{background-image:linear-gradient(rgba(16,150,120,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(16,150,120,.32) 1px,transparent 1px),linear-gradient(rgba(16,150,120,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(16,150,120,.13) 1px,transparent 1px)!important;background-size:40px 40px,40px 40px,8px 8px,8px 8px!important}
+.ntsheet.pg-kraft #ntBody,.ntcard.pg-kraft,.ntgrid.postit .ntcard.pg-kraft,.pgsw.pg-kraft{background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.07) 1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(circle at 60% 70%,rgba(255,255,255,.18) 1px,transparent 1.6px) 0 0/9px 9px,#d2ae84!important;color:#3b2a18}
+.ntsheet.pg-antiga #ntBody,.ntcard.pg-antiga,.ntgrid.postit .ntcard.pg-antiga,.pgsw.pg-antiga{background:radial-gradient(ellipse at center,transparent 55%,rgba(120,72,20,.22) 100%),radial-gradient(circle at 80% 20%,rgba(160,110,40,.18),transparent 30%),radial-gradient(circle at 15% 85%,rgba(160,110,40,.16),transparent 28%),#f3e2b8!important;color:#3d2a12}
+.ntsheet.pg-lousa #ntBody,.ntcard.pg-lousa,.ntgrid.postit .ntcard.pg-lousa,.pgsw.pg-lousa{background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 50%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px),#22463a!important;color:#f1f5f0!important;caret-color:#fff}
+.ntsheet.pg-aquarela #ntBody,.ntcard.pg-aquarela,.ntgrid.postit .ntcard.pg-aquarela,.pgsw.pg-aquarela{background:radial-gradient(circle at 15% 20%,rgba(255,170,200,.45),transparent 40%),radial-gradient(circle at 85% 30%,rgba(160,200,255,.45),transparent 42%),radial-gradient(circle at 45% 90%,rgba(190,240,190,.45),transparent 45%),#fffdfa!important}
+.ntsheet.pg-bolinhas #ntBody,.ntcard.pg-bolinhas,.ntgrid.postit .ntcard.pg-bolinhas,.pgsw.pg-bolinhas{background-image:radial-gradient(circle,rgba(236,72,153,.22) 3px,transparent 3.6px)!important;background-size:24px 24px!important}
+.ntsheet.pg-carta #ntBody,.ntcard.pg-carta,.ntgrid.postit .ntcard.pg-carta,.pgsw.pg-carta{background:linear-gradient(transparent 27px,rgba(180,83,9,.2) 27px 28px) 0 0/100% 28px,repeating-linear-gradient(135deg,#ef4444 0 10px,#fff 10px 20px,#3b82f6 20px 30px,#fff 30px 40px) top/100% 6px no-repeat,repeating-linear-gradient(135deg,#ef4444 0 10px,#fff 10px 20px,#3b82f6 20px 30px,#fff 30px 40px) bottom/100% 6px no-repeat,#fffaf0!important}
+.ntgrid.postit .ntcard.pg-pautada,.ntgrid.postit .ntcard.pg-escolar,.ntgrid.postit .ntcard.pg-quadriculada,.ntgrid.postit .ntcard.pg-pontilhada,.ntgrid.postit .ntcard.pg-milimetrada,.ntgrid.postit .ntcard.pg-bolinhas{background-color:var(--pc)!important}
+.ntgrid.postit .ntcard.pg-lousa,.ntgrid.postit .ntcard.pg-lousa *{color:#f1f5f0!important}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2312,7 +2352,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
       <span style="flex:1"></span>
       <button type="button" class="pri" id="ntClose">Pronto</button>
     </div>
-    <div class="ntcols" id="ntCols" role="group" aria-label="Cor da nota"></div>
+    <div class="ntcols" id="ntCols" role="group" aria-label="Cor da nota"></div><div class="ntpgrow"><span class="ntpglbl">📄 Página</span><div class="ntpgs" id="ntPgs" role="group" aria-label="Estilo da página"></div></div>
     <input id="ntTitle" class="nttitle" placeholder="Título" maxlength="120" autocomplete="off" aria-label="Título da nota">
     <div class="ntmeta"><div class="nttags" id="ntTags"></div><input id="ntTagIn" class="nttagin" maxlength="20" placeholder="+ etiqueta" list="ntTagList" aria-label="Adicionar etiqueta"><datalist id="ntTagList"></datalist><select id="ntCli" class="ntcli" aria-label="Ligar a um cliente"></select></div>
     <div class="nttool" id="ntTool" role="toolbar" aria-label="Formatação">
@@ -2364,6 +2404,13 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div class="drwrap"><canvas id="drCv" width="1200" height="800" aria-label="Área de desenho"></canvas></div>
   </div>
 </div>
+<div class="overlay" id="nbMoodOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="nbMoodHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="nbMoodHead" style="flex:1;margin:0">Escolher carinha</h2><button type="button" class="ghost" id="nbMoodClose">Fechar</button></div>
+    <input id="nbMoodQ" class="nbmoodq" type="search" placeholder="🔎 Buscar carinha (ex.: bravo, gato, beijo)" autocomplete="off" aria-label="Buscar carinha">
+    <div class="nbmoods" id="nbMoods" role="group" aria-label="Carinha do bichinho"></div>
+  </div>
+</div>
 <div class="overlay" id="nbOv" hidden>
   <div class="sheet" role="dialog" aria-labelledby="nbHead">
     <div style="display:flex;align-items:center;gap:8px"><h2 id="nbHead" style="flex:1;margin:0">Novo caderno</h2><button type="button" class="ghost" id="nbClose">Fechar</button></div>
@@ -2371,7 +2418,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <label for="nbName">Nome do caderno</label><input id="nbName" maxlength="40" placeholder="Ex.: Trabalho" autocomplete="off">
     <div class="ferr" id="nbNameErr" hidden>Dê um nome ao caderno.</div>
     <div class="flabel">Ícone</div><div class="nbemo" id="nbEmo"></div><div class="nbemoin" id="nbEmoBox" hidden><input id="nbEmoIn" maxlength="8" autocomplete="off" placeholder="Digite ou cole um emoji (ex.: 🐶 🎵 🚗)" aria-label="Outro ícone"><button type="button" class="pri" id="nbEmoOk">Usar</button></div>
-    <div class="flabel">Carinha</div><input id="nbMoodQ" class="nbmoodq" type="search" placeholder="🔎 Buscar carinha (ex.: bravo, gato, beijo)" autocomplete="off" aria-label="Buscar carinha"><div class="nbmoods" id="nbMoods" role="group" aria-label="Carinha do bichinho"></div><div class="flabel">Cor do bichinho</div><div class="nbcvtabs" id="nbCvTabs" role="tablist"></div><div class="nbcvgrid" id="nbCvGrid"></div>
+    <div class="flabel">Carinha</div><button type="button" class="nbmoodbtn" id="nbMoodBtn" aria-haspopup="dialog"></button><div class="flabel">Cor do bichinho</div><div class="nbcvtabs" id="nbCvTabs" role="tablist"></div><div class="nbcvgrid" id="nbCvGrid"></div>
     <div class="flabel">Senha <span class="opt">opcional · 4 a 6 números</span></div>
     <input id="nbPin" type="password" inputmode="numeric" maxlength="6" placeholder="Deixe vazio para não usar senha" autocomplete="new-password" aria-label="Senha do caderno">
     <div class="ferr" id="nbPinErr" hidden>Use de 4 a 6 números.</div>
@@ -4069,7 +4116,7 @@ const ntPl=n=>n===1?'1 nota':n+' notas';
 const nbLocked=id=>{const nb=id&&items.get(id);return !!(nb&&nb.kind==='nb'&&nb.pin&&!ntUnlocked.has(nb.id))};
 function ntWhen(t){if(!t)return '';const d=new Date(t),now=new Date();const hm=pad(d.getHours())+':'+pad(d.getMinutes());if(d.toDateString()===now.toDateString())return 'Hoje, '+hm;const y=new Date(now);y.setDate(y.getDate()-1);if(d.toDateString()===y.toDateString())return 'Ontem, '+hm;return d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}
 function ntCard(n){const nb=n.nb&&items.get(n.nb),txt=ntText(n.html),td=n.todos||[],dn=td.filter(x=>x.d).length;
-  return '<article class="ntcard'+(n.color?' tinted':'')+'" data-nt="'+esc(n.id)+'" tabindex="0" role="button" aria-label="Abrir nota '+esc(n.title||'sem título')+'"'+(n.color?' style="--ntc:'+esc(n.color)+'"':'')+'>'
+  return '<article class="ntcard'+(n.color?' tinted':'')+(ntPaper(n)!=='lisa'?' pg-'+ntPaper(n):'')+'" data-nt="'+esc(n.id)+'" tabindex="0" role="button" aria-label="Abrir nota '+esc(n.title||'sem título')+'"'+(n.color?' style="--ntc:'+esc(n.color)+'"':'')+'>'
    +(n.pinned?'<span class="ntpinic" aria-label="Fixada">📌</span>':'')+(n.sticky?'<span class="ntstkic" aria-label="Post-it na Agenda">🗒️</span>':'')
    +(n.title?'<h3>'+esc(n.title)+'</h3>':'')
    +(n.draw?'<img class="ntthumb" src="'+esc(n.draw)+'" alt="Desenho">':'')
@@ -4165,9 +4212,9 @@ function renderNotas(){if(!$('v-notas'))return;const all=notes(),nbs=nbooks();tr
   {const vis=all.filter(n=>!nbLocked(n.nb));const words=vis.reduce((a,n)=>a+((n.title||'')+' '+ntText(n.html)+' '+(n.todos||[]).map(t=>t.t).join(' ')).split(/\s+/).filter(Boolean).length,0);const td=vis.reduce((a,n)=>a.concat(n.todos||[]),[]);const first=all.reduce((m,n)=>Math.min(m,n.c||n.t||Date.now()),Date.now());const days=Math.max(1,Math.floor((Date.now()-first)/864e5)+1);
    $('ntStats').innerHTML='<div><b>'+vis.length+'</b><span>📝 Notas</span></div><div><b>'+words.toLocaleString('pt-BR')+'</b><span>✍️ Palavras</span></div><div><b>'+td.filter(x=>x.d).length+'<small>/'+td.length+'</small></b><span>☑ Tarefas feitas</span></div><div><b>'+(all.length?days:0)+'</b><span>📅 Dias usando</span></div>'}if(ntNbSel!=='all'&&ntNbSel!=='none'&&!items.get(ntNbSel))ntNbSel='all';
   const cnt=id=>all.filter(n=>n.nb===id).length;
-  $('nbRow').innerHTML='<button type="button" class="nbcard" data-nbsel="all" aria-pressed="'+(ntNbSel==='all')+'"><span class="nbcov" style="--nbc:#334155;--flat:color-mix(in srgb,#334155 62%,#fff)">🗂️</span><b>Todas</b><small>'+ntPl(all.filter(n=>!nbLocked(n.nb)).length)+'</small></button>'
+  $('nbRow').innerHTML='<button type="button" class="nbcard" data-nbsel="all" aria-pressed="'+(ntNbSel==='all')+'"><span class="nbcov mood-feliz nball" style="--nbc:#475569;--flat:#64748b"><i class="bk" aria-hidden="true"></i>'+nbFxSvg('feliz')+'<em>🗂️</em></span><b>Todas</b><small>'+ntPl(all.filter(n=>!nbLocked(n.nb)).length)+'</small></button>'
    +nbs.map(nb=>'<button type="button" class="nbcard" data-nbsel="'+esc(nb.id)+'" aria-pressed="'+(ntNbSel===nb.id)+'">'+nbCov(nb)+'<b>'+esc(nb.name)+'</b><small>'+ntPl(cnt(nb.id))+'</small></button>').join('')
-   +'<button type="button" class="nbcard add" id="nbAdd"><span class="nbcov">＋</span><b>Novo caderno</b><small>&nbsp;</small></button>';
+   +'<button type="button" class="nbcard add" id="nbAdd"><span class="nbcov add">＋</span><b>Novo caderno</b><small>&nbsp;</small></button>';
   const cur=ntNbSel!=='all'&&items.get(ntNbSel);$('nbBar').hidden=!cur;
   if(cur)$('nbBar').innerHTML='<span class="nbbarT" style="--nbc:'+esc(cur.color||'#f07a1a')+'">'+esc(nbIc(cur))+' '+esc(cur.name)+'</span><button type="button" class="ntchip" data-nbedit="'+esc(cur.id)+'">✏️ Editar caderno</button>'+(cur.pin&&ntUnlocked.has(cur.id)?'<button type="button" class="ntchip" data-nblock="'+esc(cur.id)+'">🔒 Trancar</button>':'');
   if(cur&&nbLocked(cur.id)){$('ntList').innerHTML='<div class="ntlocked"><div style="font-size:40px">🔒</div><b>Caderno protegido</b><p class="mute">Digite a senha para ver as notas.</p><button type="button" class="pri" data-nbunlock="'+esc(cur.id)+'">Desbloquear</button></div>';return}
@@ -4182,10 +4229,13 @@ function renderStickies(){const el=$('stickyRow');if(!el)return;const l=notes().
   el.innerHTML=l.map((n,i)=>{const txt=ntText(n.html),td=n.todos||[],dn=td.filter(x=>x.d).length;return '<button type="button" class="sticky" data-nt="'+esc(n.id)+'" style="--r:'+((i%2?1:-1)*(0.8+(i%3)*0.6)).toFixed(1)+'deg;--stc:'+esc(n.color||'#fff7c2')+'"><b>'+esc(n.title||'Nota')+'</b>'+(txt?'<span>'+esc(txt.slice(0,90))+(txt.length>90?'…':'')+'</span>':'')+(td.length?'<small>☑ '+dn+'/'+td.length+'</small>':'')+'</button>'}).join('')}
 /* editor */
 function ntFillNb(sel){$('ntNb').innerHTML='<option value="">Sem caderno</option>'+nbooks().map(nb=>'<option value="'+esc(nb.id)+'">'+esc((nbIc(nb))+' '+nb.name)+(nb.pin?' 🔒':'')+'</option>').join('');$('ntNb').value=sel||''}
+const NT_PAPERS=[['lisa','Lisa'],['pautada','Pautada'],['escolar','Escolar'],['quadriculada','Quadriculada'],['pontilhada','Pontilhada'],['milimetrada','Milimetrada'],['kraft','Kraft'],['antiga','Antiga'],['lousa','Lousa'],['aquarela','Aquarela'],['bolinhas','Bolinhas'],['carta','Carta']];
+function ntPaper(n){return NT_PAPERS.some(p=>p[0]===(n&&n.paper))?n.paper:'lisa'}
+function ntPaintPaper(){const n=ntCur,pg=ntPaper(n),sh=$('ntOv').querySelector('.ntsheet');NT_PAPERS.forEach(([k])=>sh.classList.toggle('pg-'+k,k===pg&&k!=='lisa'));$('ntPgs').innerHTML=NT_PAPERS.map(([k,l])=>'<button type="button" data-ntpg="'+k+'" aria-pressed="'+(pg===k)+'" title="'+l+'"><span class="pgsw pg-'+k+'" style="--ntc:'+(n.color||'#ffffff')+'"></span><small>'+l+'</small></button>').join('')}
 function ntPaint(){const n=ntCur;$('ntOv').querySelector('.ntsheet').style.setProperty('--ntc',n.color||'');$('ntOv').querySelector('.ntsheet').classList.toggle('tinted',!!n.color);
   $('ntCols').innerHTML=NT_COLS.map(([c,l])=>'<button type="button" class="ntcol" data-ntc="'+c+'" style="background:'+(c||'#ffffff')+'" aria-label="Nota '+l+'" aria-pressed="'+((n.color||'')===c)+'"></button>').join('');
   $('ntOv').querySelector('.ntsheet').classList.toggle('islist',n.mode==='lista');$('ntMode').textContent=n.mode==='lista'?'📝 Voltar texto':'☑ Só lista';$('ntPin').setAttribute('aria-pressed',String(!!n.pinned));$('ntStick').setAttribute('aria-pressed',String(!!n.sticky));
-  $('ntDrawImg').hidden=!n.draw;if(n.draw)$('ntDrawImg').src=n.draw;else $('ntDrawImg').removeAttribute('src');$('ntDrawRm').hidden=!n.draw;$('ntDrawBtn').textContent=n.draw?'🎨 Editar desenho':'🎨 Desenhar';ntTodosRender();try{ntPaintMeta()}catch(e){}}
+  $('ntDrawImg').hidden=!n.draw;if(n.draw)$('ntDrawImg').src=n.draw;else $('ntDrawImg').removeAttribute('src');$('ntDrawRm').hidden=!n.draw;$('ntDrawBtn').textContent=n.draw?'🎨 Editar desenho':'🎨 Desenhar';ntTodosRender();try{ntPaintMeta()}catch(e){}try{ntPaintPaper()}catch(e){}}
 function ntTodosRender(){const td=ntCur.todos||[];$('ntTodoN').textContent=td.length?td.filter(x=>x.d).length+' de '+td.length:'';
   $('ntTodos').innerHTML=td.map((x,i)=>'<div class="nttdrow'+(x.d?' dn':'')+'"><input type="checkbox" data-tdc="'+i+'" aria-label="Feito"'+(x.d?' checked':'')+'><input type="text" class="nttdtx" data-tdt="'+i+'" value="'+esc(x.t)+'" maxlength="200" aria-label="Item"><button type="button" class="nttdx" data-tdx="'+i+'" aria-label="Remover item">×</button></div>').join('')}
 function ntOpen(id,nbDef){let n=id&&items.get(id);if(n&&n.nb&&nbLocked(n.nb)){nbAskPin(n.nb,()=>ntOpen(id));return}
@@ -4212,6 +4262,7 @@ $('ntTool').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else if(c==='hilite'){if(!document.execCommand('hiliteColor',false,'#fff176'))document.execCommand('backColor',false,'#fff176')}
   else if(c==='color')document.execCommand('foreColor',false,b.dataset.v);
   else document.execCommand(c,false,null);ntLater()});
+$('ntPgs').addEventListener('click',e=>{const b=e.target.closest('[data-ntpg]');if(!b||!ntCur)return;ntCur.paper=b.dataset.ntpg==='lisa'?'':b.dataset.ntpg;ntPaint();ntSave()});
 $('ntCols').addEventListener('click',e=>{const b=e.target.closest('[data-ntc]');if(!b)return;ntCur.color=b.dataset.ntc;ntPaint();ntSave()});
 $('ntMode').onclick=()=>{ntCollect();ntCur.mode=ntCur.mode==='lista'?'':'lista';ntPaint();ntSave();if(ntCur.mode==='lista')setTimeout(()=>$('ntTodoIn').focus(),30)};
 $('ntPin').onclick=()=>{ntCur.pinned=!ntCur.pinned;ntPaint();ntSave()};
@@ -4252,7 +4303,7 @@ function nbFirstEmo(t){t=String(t||'').trim();if(!t)return '';try{const seg=new 
 document.addEventListener('click',e=>{if(e.target.closest('#nbEmoAdd')){const b=$('nbEmoBox');b.hidden=!b.hidden;if(!b.hidden){$('nbEmoIn').value='';setTimeout(()=>$('nbEmoIn').focus(),30)}return}
   if(e.target.closest('#nbEmoOk')){const v=nbFirstEmo($('nbEmoIn').value);if(!v){toast('Digite um emoji primeiro.');return}nbCur.emoji=v;$('nbEmoBox').hidden=true;nbPaint()}});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='nbEmoIn'&&e.key==='Enter'){e.preventDefault();$('nbEmoOk').click()}});
-function nbPaint(){if($('nbMoods')){const cm=nbMood(nbCur);const mb=(k,l)=>'<button type="button" data-nbmood="'+k+'" data-l="'+esc(nbNorm(l+' '+k.replace(/^e-/,'').replace(/-/g,' ')))+'" aria-pressed="'+(cm===k)+'" title="'+esc(l)+'">'+nbCov({cover:nbCur.cover,color:nbCur.color,emoji:'',mood:k})+'<small>'+esc(l)+'</small></button>';$('nbMoods').innerHTML='<div class="nbmsec">Fofinhas</div>'+NB_MOODS.map(([k,l])=>mb(k,l)).join('')+NB_FACE_CATS.map(([c,a])=>'<div class="nbmsec">'+esc(c)+'</div>'+a.map(f=>mb(f.k,f.l)).join('')).join('');nbMoodFilter()}const cus=nbCur.emoji&&!NB_EMO.includes(nbCur.emoji)?[nbCur.emoji]:[];$('nbEmo').innerHTML=cus.concat(NB_EMO).map(x=>'<button type="button" data-nbe="'+esc(x)+'" aria-pressed="'+(nbCur.emoji===x)+'" aria-label="Ícone '+esc(x)+'">'+esc(x)+'</button>').join('')
+function nbPaint(){if($('nbMoodBtn')){const cm=nbMood(nbCur),lb=(NB_MOODS.find(m=>m[0]===cm)||[])[1]||(NB_FACES.get(cm)||{}).l||'';$('nbMoodBtn').innerHTML=nbCov({cover:nbCur.cover,color:nbCur.color,emoji:'',mood:cm})+'<span><b>'+esc(lb)+'</b><small>Toque para escolher outra carinha</small></span><i aria-hidden="true">›</i>'}if($('nbMoods')&&!$('nbMoodOv').hidden){const cm=nbMood(nbCur);const mb=(k,l)=>'<button type="button" data-nbmood="'+k+'" data-l="'+esc(nbNorm(l+' '+k.replace(/^e-/,'').replace(/-/g,' ')))+'" aria-pressed="'+(cm===k)+'" title="'+esc(l)+'">'+nbCov({cover:nbCur.cover,color:nbCur.color,emoji:'',mood:k})+'<small>'+esc(l)+'</small></button>';$('nbMoods').innerHTML='<div class="nbmsec">Fofinhas</div>'+NB_MOODS.map(([k,l])=>mb(k,l)).join('')+NB_FACE_CATS.map(([c,a])=>'<div class="nbmsec">'+esc(c)+'</div>'+a.map(f=>mb(f.k,f.l)).join('')).join('');nbMoodFilter()}const cus=nbCur.emoji&&!NB_EMO.includes(nbCur.emoji)?[nbCur.emoji]:[];$('nbEmo').innerHTML=cus.concat(NB_EMO).map(x=>'<button type="button" data-nbe="'+esc(x)+'" aria-pressed="'+(nbCur.emoji===x)+'" aria-label="Ícone '+esc(x)+'">'+esc(x)+'</button>').join('')
    +'<button type="button" class="nbemoadd" id="nbEmoAdd" aria-label="Escolher outro ícone" title="Outro ícone">＋</button><button type="button" class="nbemono" data-nbe="" aria-pressed="'+(nbCur.emoji==='')+'" aria-label="Sem ícone" title="Sem ícone">🚫</button>';
   const curCv=nbCur.cover||('cor:'+nbCur.color);if(!nbCur._tab)nbCur._tab='fofo';if(!NB_CV_ORG.some(x=>x[0]===nbCur._tab))nbCur._tab=(NB_COVER_TABS.find(([t])=>t!=='top'&&NB_COVERS[t].includes(curCv))||NB_COVER_TABS.find(([t])=>NB_COVERS[t].includes(curCv))||['top'])[0];
   $('nbCvTabs').innerHTML=NB_COVER_TABS.map(([t,l])=>'<button type="button" role="tab" data-cvtab="'+t+'" aria-selected="'+(nbCur._tab===t)+'">'+l+'</button>').join('');
@@ -4270,6 +4321,11 @@ $('nbClose').onclick=()=>{$('nbOv').hidden=true};
 function nbNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function nbMoodFilter(){const box=$('nbMoods'),q=nbNorm(($('nbMoodQ')||{}).value||'').trim();if(!box)return;let sec=null,n=0;const fin=()=>{if(sec)sec.hidden=!!q&&!n};[...box.children].forEach(el=>{if(el.classList.contains('nbmsec')){fin();sec=el;n=0;return}const ok=!q||el.dataset.l.includes(q)||(sec&&nbNorm(sec.textContent).includes(q));el.hidden=!ok;if(ok)n++});fin()}
 if($('nbMoodQ'))$('nbMoodQ').addEventListener('input',nbMoodFilter);
+function nbMoodOpen(){$('nbMoodOv').hidden=false;$('nbMoodQ').value='';nbPaint();const sel=$('nbMoods').querySelector('[aria-pressed=true]');if(sel)sel.scrollIntoView({block:'center'})}
+$('nbMoodBtn').addEventListener('click',nbMoodOpen);
+$('nbMoodClose').addEventListener('click',()=>{$('nbMoodOv').hidden=true});
+$('nbMoodOv').addEventListener('click',e=>{if(e.target.id==='nbMoodOv'){$('nbMoodOv').hidden=true;return}const md=e.target.closest('[data-nbmood]');if(md){nbCur.mood=md.dataset.nbmood;$('nbMoodOv').hidden=true;nbPaint()}});
+
 $('nbOv').addEventListener('click',e=>{if(e.target.id==='nbOv'){$('nbOv').hidden=true;return}const md=e.target.closest('[data-nbmood]');if(md){nbCur.mood=md.dataset.nbmood;nbPaint();return}const em=e.target.closest('[data-nbe]');if(em){nbCur.emoji=em.dataset.nbe;nbPaint()}const tb=e.target.closest('[data-cvtab]');if(tb){nbCur._tab=tb.dataset.cvtab;nbPaint()}const cvb=e.target.closest('[data-cv]');if(cvb){const cv=cvb.dataset.cv,c=cv.split(':')[1];nbCur.cover=cv;nbCur.color=c&&/^#/.test(c)?c:({madeira:'#8b5e34',kraft:'#a07850',marmore:'#94a3b8',mandala:'#9f5a4a',estrelas:'#1e2a6b',aquarela:'#ec4899',oceano:'#2b88c4',neon:'#ec4899','por-do-sol':'#ff7e5f',floresta:'#2f7a4a'}[cv]||nbCur.color);nbPaint()}});
 $('nbName').addEventListener('input',()=>{$('nbNameErr').hidden=true;nbPaint()});
 $('nbPin').addEventListener('input',()=>{$('nbPin').value=$('nbPin').value.replace(/\D/g,'').slice(0,6);$('nbPinErr').hidden=true});
