@@ -2178,6 +2178,11 @@ html[data-cvsty=fofo] body .nbcov.mood-e-pontilhado:not(.add){animation:fxGhost 
 .scscr .ntphoto{z-index:0}.scscr .scui{position:relative;z-index:1}
 @media(max-width:520px){.scresgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="scLink">
+.scup{flex:none;display:flex;align-items:center;justify-content:center;width:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer}
+.scup:hover{border-color:var(--or)}
+.scresmsg.err{background:color-mix(in srgb,#f59e0b 14%,transparent);line-height:1.5}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2445,7 +2450,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
 <div class="overlay" id="scOv" hidden>
   <div class="sheet scsheet" role="dialog" aria-labelledby="scHead">
     <div style="display:flex;align-items:center;gap:8px"><h2 id="scHead" style="flex:1;margin:0">🖼️ Fundo das Notas</h2><button type="button" class="ghost" id="scClose">Fechar</button></div>
-    <div class="scbody"><div class="scphone" id="scPhone"></div><div><form class="scsearch" id="scSearch" autocomplete="off"><input id="scQ" type="search" maxlength="80" placeholder="🔎 Procurar foto na internet (ex.: praia, montanha, cachoeira)" aria-label="Procurar foto na internet"><button type="submit" class="pri">Buscar</button></form><div class="scres" id="scRes" hidden></div><div class="scgrid" id="scGrid"></div><label class="scanim"><input type="checkbox" id="scAnim" checked> ✨ Fundo com movimento <small>(neve, chuva, estrelas…)</small></label><button type="button" class="pri" id="scApply" style="width:100%;margin-top:10px">Aplicar</button></div></div>
+    <div class="scbody"><div class="scphone" id="scPhone"></div><div><form class="scsearch" id="scSearch" autocomplete="off"><input id="scQ" type="search" maxlength="80" placeholder="🔎 Procurar foto na internet (ex.: praia, montanha, cachoeira)" aria-label="Procurar foto na internet"><button type="submit" class="pri">Buscar</button><label class="scup" title="Usar foto do aparelho" aria-label="Usar foto do aparelho">📁<input type="file" id="scFile" accept="image/*" hidden></label></form><div class="scres" id="scRes" hidden></div><div class="scgrid" id="scGrid"></div><label class="scanim"><input type="checkbox" id="scAnim" checked> ✨ Fundo com movimento <small>(neve, chuva, estrelas…)</small></label><button type="button" class="pri" id="scApply" style="width:100%;margin-top:10px">Aplicar</button></div></div>
   </div>
 </div>
 <div class="overlay" id="pinOv" hidden>
@@ -3837,7 +3842,8 @@ Object.assign(NT_SCENES,{
 (function(){let scT=0,scrolling=false;function upd(){const el=document.getElementById('ntScene');if(!el)return;const ov=!!document.querySelector('.overlay:not([hidden]):not(#scOv)');el.classList.toggle('ntpause',document.hidden||scrolling||ov||!document.body.classList.contains('on-notas'))}
 addEventListener('scroll',()=>{scrolling=true;upd();clearTimeout(scT);scT=setTimeout(()=>{scrolling=false;upd()},250)},{passive:true});
 document.addEventListener('visibilitychange',upd);let raf=0;const q=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;upd()})};try{new MutationObserver(q).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']})}catch(e){}setInterval(upd,1500)})();
-function ntSceneApply(){let el=$('ntScene');const k=cfg().ntScene||'campo',sc=NT_SCENES[k];if(k==='foto'&&cfg().ntBgImg){if(!el){el=document.createElement('div');el.id='ntScene';el.setAttribute('aria-hidden','true');document.body.prepend(el)}const u=cfg().ntBgImg;if(el.dataset.k!=='foto:'+u){el.dataset.k='foto:'+u;el.innerHTML='<div class="ntphoto" style="background-image:url('+JSON.stringify(String(u)).replace(/"/g,'&quot;')+')"></div>'}el.classList.add('on');document.body.classList.remove('ntdark');return}if(!el){el=document.createElement('div');el.id='ntScene';el.setAttribute('aria-hidden','true');document.body.prepend(el)}el.classList.toggle('ntlite',NT_LITE);
+function ntBgUrl(){const b=cfg().ntBgImg||'';if(b==='local'){try{return localStorage.getItem('sprime-ntbg')||''}catch(e){return ''}}return b}
+function ntSceneApply(){let el=$('ntScene');const k=cfg().ntScene||'campo',sc=NT_SCENES[k];if(k==='foto'&&ntBgUrl()){if(!el){el=document.createElement('div');el.id='ntScene';el.setAttribute('aria-hidden','true');document.body.prepend(el)}const u=ntBgUrl(),kk='foto:'+(u.length>300?u.length+u.slice(-40):u);if(el.dataset.k!==kk){el.dataset.k=kk;el.innerHTML='<div class="ntphoto" style="background-image:url('+JSON.stringify(String(u)).replace(/"/g,'&quot;')+')"></div>'}el.classList.add('on');document.body.classList.remove('ntdark');return}if(!el){el=document.createElement('div');el.id='ntScene';el.setAttribute('aria-hidden','true');document.body.prepend(el)}el.classList.toggle('ntlite',NT_LITE);
   if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=sc?'<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">'+sc.svg()+'</svg>':''}
   el.classList.toggle('on',!!sc);el.classList.toggle('noanim',cfg().ntAnim===false);document.body.classList.toggle('ntdark',!!(sc&&sc.dark))}
 /* capas */
@@ -4297,13 +4303,17 @@ $('ntPrint').onclick=()=>{ntCollect();const n=ntCur,td=n.todos||[];const fr=docu
 let scSel='campo';
 function scRender(){const keys=Object.keys(NT_SCENES);$('scGrid').innerHTML=keys.map(k=>'<button type="button" data-sc="'+k+'" aria-pressed="'+(scSel===k)+'"><span class="scth"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">'+NT_SCENES[k].svg().replace(/id="(nt[a-z0-9]+)"/g,'id="$1t'+k+'"').replace(/url\(#(nt[a-z0-9]+)\)/g,'url(#$1t'+k+')')+'</svg>'+(NT_SCENES[k].fx?'<i class="scfx">✨</i>':'')+'</span><b>'+NT_SCENES[k].n+'</b></button>').join('')+'<button type="button" data-sc="nenhum" aria-pressed="'+(scSel==='nenhum')+'"><span class="scth none">∅</span><b>Sem fundo</b></button>';
   const sc=NT_SCENES[scSel];$('scPhone').innerHTML='<div class="scscr'+(sc&&sc.dark?' dk':'')+'">'+(scSel==='foto'&&scImg?'<div class="ntphoto" style="background-image:url('+esc(JSON.stringify(scImg))+')"></div>':'')+(sc?'<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">'+sc.svg().replace(/id="(nt[a-z0-9]+)"/g,'id="$1p"').replace(/url\(#(nt[a-z0-9]+)\)/g,'url(#$1p)')+'</svg>':'')+'<div class="scui"><b>Notas</b><i></i><div class="scc"><span></span><span></span><span class="s"></span></div><div class="scc"><span></span><span class="s"></span></div></div></div>'}
-$('ntSceneBtn').onclick=()=>{scSel=cfg().ntScene||'campo';scImg=cfg().ntBgImg||'';$('scAnim').checked=cfg().ntAnim!==false;$('scPhone').classList.toggle('noanim',cfg().ntAnim===false);scRender();$('scOv').hidden=false};
+$('ntSceneBtn').onclick=()=>{scSel=cfg().ntScene||'campo';scImg=ntBgUrl();$('scAnim').checked=cfg().ntAnim!==false;$('scPhone').classList.toggle('noanim',cfg().ntAnim===false);scRender();$('scOv').hidden=false};
 $('scGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){scSel=b.dataset.sc;scRender()}});
 $('scAnim').onchange=()=>$('scPhone').classList.toggle('noanim',!$('scAnim').checked);
-$('scApply').onclick=()=>{if(scSel==='foto'&&!scImg){toast('Escolha uma foto primeiro.');return}saveCfg(scSel==='foto'?{ntScene:'foto',ntBgImg:scImg,ntAnim:$('scAnim').checked}:{ntScene:scSel,ntAnim:$('scAnim').checked});$('scOv').hidden=true;setTimeout(ntSceneApply,30);toast(scSel==='nenhum'?'Fundo removido.':scSel==='foto'?'🖼️ Foto aplicada como fundo.':'🖼️ Fundo "'+NT_SCENES[scSel].n+'" aplicado.')};
+$('scApply').onclick=()=>{if(scSel==='foto'&&!scImg){toast('Escolha uma foto primeiro.');return}let bg=scImg;if(scSel==='foto'&&/^data:/.test(scImg)){try{localStorage.setItem('sprime-ntbg',scImg);bg='local'}catch(e){toast('Foto grande demais para salvar. Tente outra.');return}}saveCfg(scSel==='foto'?{ntScene:'foto',ntBgImg:bg,ntAnim:$('scAnim').checked}:{ntScene:scSel,ntAnim:$('scAnim').checked});$('scOv').hidden=true;setTimeout(ntSceneApply,30);toast(scSel==='nenhum'?'Fundo removido.':scSel==='foto'?'🖼️ Foto aplicada como fundo.':'🖼️ Fundo "'+NT_SCENES[scSel].n+'" aplicado.')};
 let scImg='',scQSeq=0;
 async function scSearchRun(q){q=String(q||'').trim();const box=$('scRes');if(!q)return;box.hidden=false;
-  if(/^https?:\/\/\S+$/i.test(q)){scImg=q;scSel='foto';box.innerHTML='<div class="scresmsg">✅ Link de imagem escolhido. Veja a prévia e toque em Aplicar.</div>';scRender();return}
+  if(/^https?:\/\/\S+$/i.test(q)){const my2=++scQSeq,pin=/pin\.it|pinterest\./i.test(q);box.innerHTML='<div class="scresmsg">⏳ Conferindo o link…</div>';
+    const im=new Image();const to=setTimeout(()=>{im.onerror()},12000);
+    im.onload=()=>{clearTimeout(to);if(my2!==scQSeq)return;if(im.naturalWidth<50){im.onerror();return}scImg=q;scSel='foto';box.innerHTML='<div class="scresmsg">✅ Imagem encontrada! Veja a prévia e toque em Aplicar.</div>';scRender()};
+    im.onerror=()=>{clearTimeout(to);im.onload=im.onerror=null;if(my2!==scQSeq)return;box.innerHTML='<div class="scresmsg err">⚠️ Esse link é de uma <b>página</b>'+(pin?' do Pinterest':'')+', não da imagem.<br><br><b>Como pegar o link certo:</b><br>1. Abra o link e deixe a foto aparecendo grande.<br>2. Clique com o <b>botão direito</b> em cima da foto → <b>Copiar endereço da imagem</b> (no celular: segure o dedo na foto → Copiar link da imagem).<br>3. Cole aqui e toque em Buscar.<br><br>Ou baixe a foto e toque em <b>📁</b> para usar a foto do aparelho.</div>'};
+    im.src=q;return}
   const my=++scQSeq;box.innerHTML='<div class="scresmsg">🔎 Procurando "'+esc(q)+'"…</div>';
   try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1600';
     const r=await fetch(u);const j=await r.json();if(my!==scQSeq)return;
@@ -4311,6 +4321,9 @@ async function scSearchRun(q){q=String(q||'').trim();const box=$('scRes');if(!q)
     if(!l.length){box.innerHTML='<div class="scresmsg">Não achei fotos de "'+esc(q)+'". Tente outra palavra (ex.: em inglês: "beach", "forest").</div>';return}
     box.innerHTML='<div class="scresgrid">'+l.map(i=>{const big=i.thumburl,sm=big.replace(/\/1600px-/,'/360px-');return '<button type="button" data-scimg="'+esc(big)+'" aria-pressed="'+(scSel==='foto'&&scImg===big)+'"><img loading="lazy" alt="" src="'+esc(sm)+'"></button>'}).join('')+'</div><div class="screscred">Fotos da Wikimedia Commons · também dá para colar o link de uma imagem</div>'}
   catch(e){if(my!==scQSeq)return;box.innerHTML='<div class="scresmsg">Não consegui buscar agora. Confira a internet e tente de novo.</div>'}}
+$('scFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const box=$('scRes');box.hidden=false;box.innerHTML='<div class="scresmsg">⏳ Preparando a foto…</div>';const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);let d=c.toDataURL('image/jpeg',.82);if(d.length>1500000)d=c.toDataURL('image/jpeg',.6);scImg=d;scSel='foto';box.innerHTML='<div class="scresmsg">✅ Foto do aparelho escolhida! Veja a prévia e toque em Aplicar.<br><small>Essa foto fica salva só neste aparelho.</small></div>';scRender()};
+  im.onerror=()=>{URL.revokeObjectURL(url);box.innerHTML='<div class="scresmsg err">⚠️ Não consegui abrir essa foto. Tente outra (JPG ou PNG).</div>'};im.src=url});
 $('scSearch').addEventListener('submit',e=>{e.preventDefault();scSearchRun($('scQ').value)});
 $('scRes').addEventListener('click',e=>{const b=e.target.closest('[data-scimg]');if(!b)return;scImg=b.dataset.scimg;scSel='foto';$('scRes').querySelectorAll('[data-scimg]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));scRender()});
 $('scClose').onclick=()=>{$('scOv').hidden=true};$('scOv').addEventListener('click',e=>{if(e.target.id==='scOv')$('scOv').hidden=true});
