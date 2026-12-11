@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-cvsty="fofo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1808,6 +1808,320 @@ html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px!important;overf
 .clinote{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:10px;background:color-mix(in srgb,var(--ntc,#fff3a8) 55%,var(--bg));margin-top:6px;cursor:pointer;font-size:13.5px}
 .clinote b{display:block}.clinote small{color:var(--mute)}
 </style>
+<style id="cvOrg">
+.nbcvtabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:0 -2px 10px!important;position:sticky;top:-1px;z-index:3;background:var(--bg);padding-top:4px}
+.nbcvtabs::-webkit-scrollbar{display:none}
+.nbcvtabs button{flex:none}
+.nbcvsec{grid-column:1/-1;font-size:12.5px;font-weight:800;color:var(--mute);margin:8px 2px -2px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.04em}
+.nbcvsec:first-child{margin-top:0}
+.nbcvsec small{font-size:11px;font-weight:700;background:var(--soft);border-radius:99px;padding:0 7px;letter-spacing:0}
+.nbcvsec::after{content:"";flex:1;height:1px;background:var(--line)}
+</style>
+<style id="cvStyles">
+/* seletor */
+.cvsty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cvsty button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);font-size:12.5px;font-weight:800;color:var(--ink);min-height:0}
+.cvsty button[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 3px var(--orS)}
+.cvm{width:30px;height:40px;display:block}
+.m-desenho{background:#f0997b;border:2.5px solid #222;border-radius:3px 8px 8px 3px;box-shadow:3px 3px 0 #222}
+.m-pastel{background:#fde4dc;border-radius:11px;box-shadow:0 6px 10px -6px rgba(216,90,48,.6)}
+.m-vidro{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.25)),linear-gradient(135deg,#85b7eb,#ed93b1);border:1px solid rgba(255,255,255,.8);border-radius:10px;box-shadow:0 6px 12px -6px rgba(0,0,0,.35)}
+.m-real{background:#7b4a2a;border-radius:2px 7px 7px 2px;box-shadow:inset 4px 0 0 rgba(0,0,0,.3),2px 1px 0 #fbf8f1,3px 2px 0 #d9d2c3,0 6px 8px -4px rgba(0,0,0,.5)}
+/* comum aos 3 estilos novos: sem 3D, sem folhas */
+:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcov:not(.add){transform:none!important;filter:none!important}
+:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcov .bkside{display:none!important}
+:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcvgrid button .nbcov,:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcard .nbcov{filter:none!important}
+:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcard:hover .nbcov,:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcvgrid button:hover .nbcov{transform:translateY(-4px) rotate(-3deg)!important}
+:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbshelf .nbcard[aria-pressed=true] .nbcov,:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcard[aria-pressed=true] .nbcov{transform:rotate(-3deg)!important}
+:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) #nbPrev .nbcov{animation:cvBob 3s ease-in-out infinite!important}
+@keyframes cvBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) .nbcvgrid button[aria-pressed=true] .nbcov{animation:cvPop .45s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes cvPop{0%{transform:scale(.8)}60%{transform:scale(1.1) rotate(-4deg)}100%{transform:none}}
+/* 2. desenho com contorno */
+html[data-cvsty=desenho] .nbcov:not(.add){border:3px solid #222!important;border-radius:6px 14px 14px 6px!important;box-shadow:4px 4px 0 #222!important;filter:saturate(1.25)!important}
+html[data-cvsty=desenho] .nbcov.big:not(.add){border-width:3.5px!important;box-shadow:6px 6px 0 #222!important}
+html[data-cvsty=desenho] .nbcov .bk{background:linear-gradient(90deg,rgba(0,0,0,.22) 0 7px,#222 7px 9px,transparent 9px)!important;box-shadow:none!important}
+html[data-cvsty=desenho] .nbcov .bk::before{display:none}
+html[data-cvsty=desenho] .nbcov.cv-cor .bk::after,html[data-cvsty=desenho] .nbcov.cv-linho .bk::after,html[data-cvsty=desenho] .nbcov.cv-veludo .bk::after{background:#222!important;box-shadow:none!important;width:5px!important}
+html[data-cvsty=desenho] .nbcov em{border:2.5px solid #222!important;border-radius:6px!important;box-shadow:2px 2px 0 #222!important;background:#fff!important}
+html[data-cvsty=desenho] .nbcard:hover .nbcov,html[data-cvsty=desenho] .nbcvgrid button:hover .nbcov{box-shadow:6px 6px 0 #222!important}
+html[data-cvsty=desenho] .nbcov.cv-couro::before{background:linear-gradient(135deg,transparent 50%,#222 50%)!important}
+/* 3. pastel fofo */
+html[data-cvsty=pastel] .nbcov:not(.add){border-radius:18px!important;box-shadow:0 12px 18px -12px rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.05)!important;border:0!important}
+html[data-cvsty=pastel] .nbcov .bk{background:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(255,255,255,.38) 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 0 0 1.5px rgba(255,255,255,.6)!important;border-radius:inherit}
+html[data-cvsty=pastel] .nbcov .bk::before{background:radial-gradient(ellipse at 30% 12%,rgba(255,255,255,.9),transparent 45%)!important;opacity:1!important;animation:none!important}
+html[data-cvsty=pastel] .nbcov .bk::after{display:none!important}
+html[data-cvsty=pastel] .nbcov::after,html[data-cvsty=pastel] .nbcov::before{opacity:.35}
+html[data-cvsty=pastel] .nbcov em{border-radius:12px!important;box-shadow:0 3px 8px -4px rgba(0,0,0,.3)!important;background:#fff!important}
+html[data-cvsty=pastel] .nbcov .cvyr{color:#7a5a3a!important;text-shadow:none!important}
+/* 4. vidro transparente */
+html[data-cvsty=vidro] .nbcov:not(.add){border-radius:16px!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 14px 24px -14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.9)!important;overflow:hidden}
+html[data-cvsty=vidro] .nbcov .bk{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.18) 55%,rgba(255,255,255,.38))!important;backdrop-filter:blur(3px) saturate(1.3);-webkit-backdrop-filter:blur(3px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important;border-radius:inherit}
+html[data-cvsty=vidro] .nbcov .bk::before{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 42%,transparent 54%) -150% 0/250% 100% no-repeat!important;opacity:1!important;animation:cvShine 4s ease-in-out infinite!important}
+html[data-cvsty=vidro] .nbcov .bk::after{display:none!important}
+html[data-cvsty=vidro] .nbcov::after,html[data-cvsty=vidro] .nbcov::before{opacity:.3}
+html[data-cvsty=vidro] .nbcov em{background:rgba(255,255,255,.75)!important;backdrop-filter:blur(6px);border-radius:10px!important;box-shadow:0 2px 8px -3px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.8)!important}
+@media(prefers-reduced-motion:reduce){html[data-cvsty=vidro] .nbcov .bk::before,:is(html[data-cvsty=desenho],html[data-cvsty=pastel],html[data-cvsty=vidro]) #nbPrev .nbcov{animation:none!important}}
+</style>
+<style id="cvNoShine">
+/* sem brilho passando nem pulsando nas capas */
+.nbcov .bk::before{display:none!important;animation:none!important}
+.nbcov.cv-ouro,.nbcov.cv-rosegold,.nbcov.cv-neon,.nbcov.cv-estrelas{animation:none!important;filter:none!important}
+html[data-cvsty=desenho] .nbcov.cv-ouro,html[data-cvsty=desenho] .nbcov.cv-rosegold{filter:saturate(1.25)!important}
+</style>
+<style id="cvFlat">
+/* Desenho: cor chapada, sem textura, contorno preto */
+html[data-cvsty=desenho] .nbcov:not(.add){background:var(--flat,#f0997b)!important;animation:none!important;filter:none!important;border-radius:8px 18px 18px 8px!important}
+html[data-cvsty=desenho] .nbcov .bk{display:none!important}
+html[data-cvsty=desenho] .nbcov::before,html[data-cvsty=desenho] .nbcov::after{display:none!important}
+html[data-cvsty=desenho] .nbcov .cvyr{display:none!important}
+html[data-cvsty=desenho] .nbcov em{border:2.5px solid #222!important;border-radius:7px!important;box-shadow:none!important;background:#fff!important;padding:3px 9px!important}
+html[data-cvsty=desenho] .nbcov:not(.add){box-shadow:5px 5px 0 #222!important}
+html[data-cvsty=desenho] .nbcov.big:not(.add){box-shadow:7px 7px 0 #222!important}
+html[data-cvsty=desenho] .nbcard:hover .nbcov,html[data-cvsty=desenho] .nbcvgrid button:hover .nbcov{box-shadow:7px 7px 0 #222!important}
+html[data-cvsty=desenho] .m-desenho{background:#f0997b}
+</style>
+<style id="cvFofo">
+@media(max-width:520px){.cvsty{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.m-fofo{background:radial-gradient(ellipse 14% 9% at 22% 58%,#ed93b1 95%,transparent),radial-gradient(ellipse 14% 9% at 78% 58%,#ed93b1 95%,transparent),radial-gradient(ellipse 9% 9% at 34% 44%,#222 95%,transparent),radial-gradient(ellipse 9% 9% at 66% 44%,#222 95%,transparent),#f0997b;border-radius:12px;position:relative}
+.m-fofo::after{content:"";position:absolute;left:38%;width:24%;top:56%;height:9%;border:2px solid #222;border-top:0;border-radius:0 0 99px 99px}
+/* Rostinho fofo */
+html[data-cvsty=fofo] .nbcov:not(.add){background:var(--flat,#f0997b)!important;transform:none!important;filter:none!important;animation:none!important;border:0!important;border-radius:30%/24%!important;box-shadow:0 10px 16px -10px rgba(0,0,0,.45),inset 0 -5px 0 rgba(0,0,0,.08)!important;overflow:visible}
+html[data-cvsty=fofo] .nbcov .bkside,html[data-cvsty=fofo] .nbcov .cvyr{display:none!important}
+html[data-cvsty=fofo] .nbcov:not(.add)::before{content:""!important;display:block!important;position:absolute!important;left:24%!important;right:24%!important;top:36%!important;height:15%!important;width:auto!important;border:0!important;border-radius:0!important;transform:none!important;opacity:1!important;z-index:2!important;box-shadow:none!important;
+ background:radial-gradient(ellipse 7% 22% at 16% 30%,#fff 90%,transparent),radial-gradient(ellipse 7% 22% at 81% 30%,#fff 90%,transparent),radial-gradient(ellipse 17% 50% at 18% 50%,#222 92%,transparent 100%),radial-gradient(ellipse 17% 50% at 82% 50%,#222 92%,transparent 100%)!important;transform-origin:center 50%}
+html[data-cvsty=fofo] .nbcov:not(.add)::after{content:""!important;display:block!important;position:absolute!important;inset:auto!important;left:41%!important;width:18%!important;top:55%!important;height:8%!important;border:2.5px solid #222!important;border-top:0!important;border-radius:0 0 99px 99px!important;background:none!important;opacity:1!important;z-index:2!important;transform:none!important;box-shadow:none!important}
+html[data-cvsty=fofo] .nbcov.big:not(.add)::after{border-width:3px!important}
+html[data-cvsty=fofo] .nbcov .bk{display:block!important;background:radial-gradient(ellipse 11% 5.5% at 23% 57%,rgba(237,110,150,.75) 90%,transparent),radial-gradient(ellipse 11% 5.5% at 77% 57%,rgba(237,110,150,.75) 90%,transparent)!important;box-shadow:none!important;backdrop-filter:none!important;z-index:1!important}
+html[data-cvsty=fofo] .nbcov .bk::before,html[data-cvsty=fofo] .nbcov .bk::after{display:none!important}
+html[data-cvsty=fofo] .nbcov em{position:absolute!important;top:5%!important;right:6%!important;font-size:12px!important;padding:2px!important;line-height:1!important;background:#fff!important;border-radius:50%!important;border:0!important;box-shadow:0 2px 4px rgba(0,0,0,.2)!important;z-index:3!important}
+html[data-cvsty=fofo] .nbcov.big em{font-size:16px!important;padding:3px!important}
+html[data-cvsty=fofo] .nbcard:hover .nbcov,html[data-cvsty=fofo] .nbcvgrid button:hover .nbcov{transform:translateY(-4px) rotate(-4deg)!important}
+html[data-cvsty=fofo] .nbcard:hover .nbcov::before,html[data-cvsty=fofo] .nbcvgrid button:hover .nbcov::before,html[data-cvsty=fofo] #nbPrev .nbcov::before{animation:cvBlink 3.2s infinite!important}
+@keyframes cvBlink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+html[data-cvsty=fofo] .nbshelf .nbcard[aria-pressed=true] .nbcov,html[data-cvsty=fofo] .nbcard[aria-pressed=true] .nbcov{transform:rotate(-4deg)!important}
+html[data-cvsty=fofo] #nbPrev .nbcov{animation:cvBob 3s ease-in-out infinite!important}
+html[data-cvsty=fofo] .nbcov .nblock{z-index:4}
+@media(prefers-reduced-motion:reduce){html[data-cvsty=fofo] .nbcov::before,html[data-cvsty=fofo] #nbPrev .nbcov{animation:none!important}}
+</style>
+<style id="onlyFofo">#nbCvTabs{display:none!important}#nbOv .nbcvgrid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))!important}</style>
+<style id="nbEmoCss">
+.nbemo .nbemoadd{font-size:22px;font-weight:800;color:var(--or);border:2px dashed color-mix(in srgb,var(--or) 50%,var(--line))!important;background:var(--orS)!important}
+.nbemo .nbemono{font-size:18px;filter:grayscale(.2)}
+.nbemoin{display:flex;gap:8px;margin:8px 0 2px}.nbemoin[hidden]{display:none!important}.nbemoin input{flex:1;font-size:18px}.nbemoin button{min-height:44px;border-radius:14px;padding:0 16px}
+</style>
+<style id="fofoAnim">
+/* bichinho vivo: respira, olha para os lados, pisca e sorri */
+html[data-cvsty=fofo] body .nbcov:not(.add){animation:fofoBob 2.8s ease-in-out infinite!important;transform-origin:50% 100%}
+html[data-cvsty=fofo] body .nbcov:not(.add)::before{animation:fofoEyes 6s ease-in-out infinite!important}
+html[data-cvsty=fofo] body .nbcov:not(.add)::after{animation:fofoSmile 6s ease-in-out infinite!important;transform-origin:50% 0}
+@keyframes fofoBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3px) scale(.97,1.04)}}
+@keyframes fofoEyes{0%,30%{transform:translateX(0) scaleY(1)}36%,46%{transform:translateX(-9%) scaleY(1)}52%,62%{transform:translateX(9%) scaleY(1)}68%{transform:translateX(0) scaleY(1)}71%{transform:translateX(0) scaleY(.1)}74%,100%{transform:translateX(0) scaleY(1)}}
+@keyframes fofoSmile{0%,30%,74%,100%{transform:scale(1,1)}40%,62%{transform:scale(1.25,1.35)}}
+/* cada um no seu ritmo */
+.nbcvgrid button:nth-child(2n) .nbcov,.nbrow .nbcard:nth-child(2n) .nbcov{animation-delay:-.9s!important}
+.nbcvgrid button:nth-child(3n) .nbcov,.nbrow .nbcard:nth-child(3n) .nbcov{animation-delay:-1.7s!important;animation-duration:3.3s!important}
+.nbcvgrid button:nth-child(5n) .nbcov,.nbrow .nbcard:nth-child(5n) .nbcov{animation-delay:-2.3s!important;animation-duration:2.5s!important}
+.nbcvgrid button:nth-child(2n) .nbcov::before,.nbrow .nbcard:nth-child(2n) .nbcov::before,.nbcvgrid button:nth-child(2n) .nbcov::after,.nbrow .nbcard:nth-child(2n) .nbcov::after{animation-delay:-2s!important}
+.nbcvgrid button:nth-child(3n) .nbcov::before,.nbrow .nbcard:nth-child(3n) .nbcov::before,.nbcvgrid button:nth-child(3n) .nbcov::after,.nbrow .nbcard:nth-child(3n) .nbcov::after{animation-delay:-3.7s!important;animation-duration:7s!important}
+.nbcvgrid button:nth-child(4n) .nbcov::before,.nbrow .nbcard:nth-child(4n) .nbcov::before,.nbcvgrid button:nth-child(4n) .nbcov::after,.nbrow .nbcard:nth-child(4n) .nbcov::after{animation-delay:-5s!important;animation-duration:5.4s!important}
+/* ao passar o mouse ou escolher: pulinho feliz */
+html[data-cvsty=fofo] body .nbcard:hover .nbcov:not(.add),html[data-cvsty=fofo] body .nbcvgrid button:hover .nbcov{animation:fofoJump .6s cubic-bezier(.3,1.6,.5,1) infinite alternate!important;transform:none!important}
+@keyframes fofoJump{from{transform:translateY(0) scale(1.03,.97)}to{transform:translateY(-8px) scale(.96,1.05) rotate(-3deg)}}
+html[data-cvsty=fofo] body .nbcard:hover .nbcov::after,html[data-cvsty=fofo] body .nbcvgrid button:hover .nbcov::after{animation:none!important;transform:scale(1.4,1.6)!important}
+html[data-cvsty=fofo] body .nbshelf .nbcard[aria-pressed=true] .nbcov:not(.add),html[data-cvsty=fofo] body .nbcard[aria-pressed=true] .nbcov:not(.add){transform:none!important}
+html[data-cvsty=fofo] body #nbPrev .nbcov{animation:fofoBob 2.2s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){html[data-cvsty=fofo] body .nbcov,html[data-cvsty=fofo] body .nbcov::before,html[data-cvsty=fofo] body .nbcov::after{animation:none!important}}
+</style>
+<style id="fofoMoods">
+html[data-cvsty=fofo] body .nbcov{container-type:inline-size}
+/* seletor de carinha */
+.nbmoods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.nbmoods button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);min-height:0}
+.nbmoods button[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 3px var(--orS)}
+.nbmoods .nbcov{width:40px!important;height:48px!important;font-size:18px}
+.nbmoods small{font-size:10.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* bravo */
+html[data-cvsty=fofo] body .nbcov.mood-bravo:not(.add) .bk{background:linear-gradient(70deg,transparent 38%,#222 38% 64%,transparent 64%) 22% 28%/24% 10% no-repeat,linear-gradient(-70deg,transparent 38%,#222 38% 64%,transparent 64%) 78% 28%/24% 10% no-repeat,radial-gradient(ellipse 12% 6% at 23% 58%,rgba(225,29,72,.7) 90%,transparent),radial-gradient(ellipse 12% 6% at 77% 58%,rgba(225,29,72,.7) 90%,transparent)!important}
+html[data-cvsty=fofo] body .nbcov.mood-bravo:not(.add)::before{top:39%!important;height:12%!important;background:radial-gradient(ellipse 17% 50% at 18% 50%,#222 92%,transparent 100%),radial-gradient(ellipse 17% 50% at 82% 50%,#222 92%,transparent 100%)!important}
+html[data-cvsty=fofo] body .nbcov.mood-bravo:not(.add)::after{border:2.5px solid #222!important;border-bottom:0!important;border-radius:99px 99px 0 0!important;top:60%!important;height:6%!important;width:20%!important;left:40%!important}
+/* triste */
+html[data-cvsty=fofo] body .nbcov.mood-triste:not(.add) .bk{background:linear-gradient(-70deg,transparent 38%,#222 38% 62%,transparent 62%) 24% 27%/22% 9% no-repeat,linear-gradient(70deg,transparent 38%,#222 38% 62%,transparent 62%) 76% 27%/22% 9% no-repeat,radial-gradient(ellipse 4% 7% at 70% 56%,#60a5fa 92%,transparent),radial-gradient(ellipse 11% 5.5% at 23% 57%,rgba(237,110,150,.75) 90%,transparent),radial-gradient(ellipse 11% 5.5% at 77% 57%,rgba(237,110,150,.75) 90%,transparent)!important}
+html[data-cvsty=fofo] body .nbcov.mood-triste:not(.add)::before{top:39%!important}
+html[data-cvsty=fofo] body .nbcov.mood-triste:not(.add)::after{border:2.5px solid #222!important;border-bottom:0!important;border-radius:99px 99px 0 0!important;top:60%!important;height:6%!important;width:16%!important;left:42%!important}
+/* surpreso */
+html[data-cvsty=fofo] body .nbcov.mood-surpreso:not(.add)::before{top:33%!important;height:17%!important;background:radial-gradient(ellipse 6% 18% at 16% 30%,#fff 90%,transparent),radial-gradient(ellipse 6% 18% at 81% 30%,#fff 90%,transparent),radial-gradient(ellipse 20% 56% at 18% 50%,#222 92%,transparent),radial-gradient(ellipse 20% 56% at 82% 50%,#222 92%,transparent)!important}
+html[data-cvsty=fofo] body .nbcov.mood-surpreso:not(.add)::after{border:2.5px solid #222!important;border-radius:50%!important;width:12%!important;left:44%!important;height:11%!important;top:56%!important;background:#5a1a24!important}
+/* apaixonado */
+html[data-cvsty=fofo] body .nbcov.mood-apaixonado:not(.add)::before{content:"♥ ♥"!important;background:none!important;color:#e11d48;font-size:28cqw;line-height:1;text-align:center;top:27%!important;height:auto!important;left:12%!important;right:12%!important;letter-spacing:4cqw;font-family:Arial,sans-serif}
+html[data-cvsty=fofo] body .nbcov.mood-apaixonado:not(.add)::before{animation:fofoLove 1.4s ease-in-out infinite!important}
+@keyframes fofoLove{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+/* com sono */
+html[data-cvsty=fofo] body .nbcov.mood-sono:not(.add)::before{background:linear-gradient(#222,#222) 6% 60%/34% 16% no-repeat,linear-gradient(#222,#222) 94% 60%/34% 16% no-repeat!important;animation:none!important;border-radius:4px}
+html[data-cvsty=fofo] body .nbcov.mood-sono:not(.add)::after{border:2.5px solid #222!important;border-radius:50%!important;width:9%!important;left:45.5%!important;height:8%!important;top:58%!important}
+html[data-cvsty=fofo] body .nbcov.mood-sono:not(.add) .bk::after{content:"z"!important;display:block!important;position:absolute;right:12%;top:4%;font-size:17cqw;font-weight:900;color:#222;opacity:.7;background:none!important;width:auto!important;height:auto!important;box-shadow:none!important;animation:fofoZ 2.6s ease-in-out infinite}
+@keyframes fofoZ{0%{transform:translate(0,4px) scale(.7);opacity:0}30%{opacity:.75}100%{transform:translate(6px,-8px) scale(1.15);opacity:0}}
+/* rindo */
+html[data-cvsty=fofo] body .nbcov.mood-rindo:not(.add)::before{content:"^  ^"!important;background:none!important;color:#222;font-size:24cqw;font-weight:900;line-height:1;text-align:center;top:33%!important;height:auto!important;left:16%!important;right:16%!important;font-family:Arial,sans-serif;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-rindo:not(.add)::after{background:#5a1a24!important;border:2.5px solid #222!important;border-top-width:2.5px!important;border-radius:4px 4px 99px 99px!important;width:24%!important;left:38%!important;height:12%!important;top:55%!important}
+html[data-cvsty=fofo] body .nbcov.mood-rindo:not(.add){animation:fofoLaugh .5s ease-in-out infinite alternate!important}
+@keyframes fofoLaugh{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2px) rotate(2deg)}}
+/* piscadinha */
+html[data-cvsty=fofo] body .nbcov.mood-piscando:not(.add)::before{background:radial-gradient(ellipse 7% 22% at 16% 30%,#fff 90%,transparent),radial-gradient(ellipse 17% 50% at 18% 50%,#222 92%,transparent),linear-gradient(#222,#222) 92% 55%/32% 16% no-repeat!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-piscando:not(.add)::after{width:20%!important;left:42%!important;transform:rotate(-8deg)!important;animation:none!important}
+/* estiloso (óculos escuros) */
+html[data-cvsty=fofo] body .nbcov.mood-estiloso:not(.add)::before{top:34%!important;height:17%!important;left:16%!important;right:16%!important;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.55) 18% 24%,transparent 24%) 0 0/42% 100% no-repeat,linear-gradient(#111,#111) 0 0/42% 100% no-repeat,linear-gradient(115deg,transparent 18%,rgba(255,255,255,.55) 18% 24%,transparent 24%) 100% 0/42% 100% no-repeat,linear-gradient(#111,#111) 100% 0/42% 100% no-repeat,linear-gradient(#111,#111) 50% 20%/24% 20% no-repeat!important;border-radius:3px 3px 40% 40%!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-estiloso:not(.add)::after{width:16%!important;left:46%!important;transform:rotate(-12deg)!important;animation:none!important;border-radius:0 0 99px 40px!important}
+/* brincalhão (língua) */
+html[data-cvsty=fofo] body .nbcov.mood-brincalhao:not(.add) .bk{background:radial-gradient(ellipse 6% 6% at 52% 66%,#f472b6 92%,transparent),radial-gradient(ellipse 11% 5.5% at 23% 57%,rgba(237,110,150,.75) 90%,transparent),radial-gradient(ellipse 11% 5.5% at 77% 57%,rgba(237,110,150,.75) 90%,transparent)!important}
+html[data-cvsty=fofo] body .nbcov.mood-brincalhao:not(.add)::before{background:linear-gradient(-25deg,transparent 38%,#222 38% 62%,transparent 62%) 4% 50%/34% 60% no-repeat,linear-gradient(25deg,transparent 38%,#222 38% 62%,transparent 62%) 96% 50%/34% 60% no-repeat!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-brincalhao:not(.add)::after{width:22%!important;left:39%!important}
+@media(prefers-reduced-motion:reduce){html[data-cvsty=fofo] body .nbcov::before,html[data-cvsty=fofo] body .nbcov::after,html[data-cvsty=fofo] body .nbcov .bk::after,html[data-cvsty=fofo] body .nbcov{animation:none!important}}
+</style>
+<style id="fofoMoods2">
+/* chorando */
+html[data-cvsty=fofo] body .nbcov.mood-chorando:not(.add)::before{background:linear-gradient(-25deg,transparent 38%,#222 38% 62%,transparent 62%) 4% 50%/34% 60% no-repeat,linear-gradient(25deg,transparent 38%,#222 38% 62%,transparent 62%) 96% 50%/34% 60% no-repeat!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-chorando:not(.add) .bk{background:linear-gradient(#60a5fa,#93c5fd) 30% 70%/7% 34% no-repeat,linear-gradient(#60a5fa,#93c5fd) 70% 70%/7% 34% no-repeat,radial-gradient(ellipse 11% 5.5% at 23% 57%,rgba(237,110,150,.75) 90%,transparent),radial-gradient(ellipse 11% 5.5% at 77% 57%,rgba(237,110,150,.75) 90%,transparent)!important}
+html[data-cvsty=fofo] body .nbcov.mood-chorando:not(.add) .bk{animation:fofoTears 1.2s ease-in-out infinite}
+@keyframes fofoTears{0%,100%{background-size:7% 30%,7% 30%,auto,auto}50%{background-size:7% 38%,7% 38%,auto,auto}}
+html[data-cvsty=fofo] body .nbcov.mood-chorando:not(.add)::after{border:2.5px solid #222!important;border-bottom:0!important;border-radius:99px 99px 0 0!important;top:58%!important;height:9%!important;width:22%!important;left:39%!important;background:#5a1a24!important}
+/* tímido */
+html[data-cvsty=fofo] body .nbcov.mood-envergonhado:not(.add) .bk{background:radial-gradient(ellipse 15% 8% at 22% 58%,rgba(244,63,94,.65) 90%,transparent),radial-gradient(ellipse 15% 8% at 78% 58%,rgba(244,63,94,.65) 90%,transparent)!important}
+html[data-cvsty=fofo] body .nbcov.mood-envergonhado:not(.add)::before{top:42%!important;height:11%!important;background:radial-gradient(ellipse 14% 46% at 20% 60%,#222 92%,transparent),radial-gradient(ellipse 14% 46% at 80% 60%,#222 92%,transparent)!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-envergonhado:not(.add)::after{width:10%!important;left:45%!important;height:4%!important;top:58%!important;border-width:2px!important}
+/* nerd */
+html[data-cvsty=fofo] body .nbcov.mood-nerd:not(.add)::before{top:33%!important;height:18%!important;left:18%!important;right:18%!important;background:radial-gradient(ellipse 10% 26% at 26% 52%,#222 92%,transparent),radial-gradient(ellipse 10% 26% at 74% 52%,#222 92%,transparent),radial-gradient(ellipse 23% 66% at 22% 50%,rgba(255,255,255,.35) 56%,#222 58% 72%,transparent 74%),radial-gradient(ellipse 23% 66% at 78% 50%,rgba(255,255,255,.35) 56%,#222 58% 72%,transparent 74%),linear-gradient(#222,#222) 50% 42%/14% 12% no-repeat!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-nerd:not(.add) .bk{background:linear-gradient(#fff,#fff) 50% 61.5%/7% 5% no-repeat,linear-gradient(#222,#222) 50% 61.8%/9.5% 7% no-repeat,radial-gradient(ellipse 11% 5.5% at 23% 57%,rgba(237,110,150,.75) 90%,transparent),radial-gradient(ellipse 11% 5.5% at 77% 57%,rgba(237,110,150,.75) 90%,transparent)!important}
+/* assustado */
+html[data-cvsty=fofo] body .nbcov.mood-assustado:not(.add)::before{top:32%!important;height:19%!important;background:radial-gradient(ellipse 5% 14% at 18% 50%,#222 92%,transparent),radial-gradient(ellipse 5% 14% at 82% 50%,#222 92%,transparent),radial-gradient(ellipse 19% 54% at 18% 50%,#fff 84%,#222 86% 96%,transparent),radial-gradient(ellipse 19% 54% at 82% 50%,#fff 84%,#222 86% 96%,transparent)!important;animation:fofoShake .25s linear infinite!important}
+@keyframes fofoShake{0%,100%{transform:translateX(0)}50%{transform:translateX(3%)}}
+html[data-cvsty=fofo] body .nbcov.mood-assustado:not(.add)::after{content:"﹏"!important;background:none!important;line-height:1;text-align:center;height:auto!important;font-family:Arial,sans-serif;animation:none!important;border:0!important;color:#222;font-size:22cqw;font-weight:900;width:auto!important;left:0!important;right:0!important;top:52%!important}
+html[data-cvsty=fofo] body .nbcov.mood-assustado:not(.add) .bk{background:radial-gradient(ellipse 5% 8% at 80% 22%,#7dd3fc 92%,transparent),radial-gradient(ellipse 11% 5.5% at 23% 57%,rgba(237,110,150,.75) 90%,transparent),radial-gradient(ellipse 11% 5.5% at 77% 57%,rgba(237,110,150,.75) 90%,transparent)!important}
+/* pensativo */
+html[data-cvsty=fofo] body .nbcov.mood-pensativo:not(.add)::before{background:radial-gradient(ellipse 12% 36% at 22% 30%,#222 92%,transparent),radial-gradient(ellipse 12% 36% at 78% 30%,#222 92%,transparent),radial-gradient(ellipse 20% 56% at 20% 50%,#fff 92%,transparent),radial-gradient(ellipse 20% 56% at 80% 50%,#fff 92%,transparent)!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-pensativo:not(.add)::after{width:14%!important;left:50%!important;height:0!important;border-width:0 0 2.5px 0!important;border-radius:0!important;transform:rotate(-10deg)!important;animation:none!important;top:60%!important}
+html[data-cvsty=fofo] body .nbcov.mood-pensativo:not(.add) .bk::after{content:"?"!important;display:block!important;position:absolute;background:none!important;width:auto!important;height:auto!important;box-shadow:none!important;line-height:1;right:10%;top:-4%;font-size:24cqw;font-weight:900;color:#222;font-family:Arial,sans-serif;animation:fofoQ 2.4s ease-in-out infinite}
+@keyframes fofoQ{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-4px) rotate(-6deg)}}
+/* estrela */
+html[data-cvsty=fofo] body .nbcov.mood-estrela:not(.add)::before{content:"★ ★"!important;background:none!important;line-height:1;text-align:center;height:auto!important;font-family:Arial,sans-serif;animation:none!important;color:#f59e0b;font-size:28cqw;top:27%!important;left:10%!important;right:10%!important;letter-spacing:2cqw;text-shadow:0 0 0 #b45309}
+html[data-cvsty=fofo] body .nbcov.mood-estrela:not(.add)::before{animation:fofoLove 1.6s ease-in-out infinite!important}
+html[data-cvsty=fofo] body .nbcov.mood-estrela:not(.add)::after{width:22%!important;left:39%!important;height:10%!important}
+/* rico */
+html[data-cvsty=fofo] body .nbcov.mood-rico:not(.add)::before{content:"$ $"!important;background:none!important;line-height:1;text-align:center;height:auto!important;font-family:Arial,sans-serif;animation:none!important;color:#15803d;font-size:26cqw;font-weight:900;top:26%!important;left:14%!important;right:14%!important;letter-spacing:3cqw}
+html[data-cvsty=fofo] body .nbcov.mood-rico:not(.add)::after{background:#5a1a24!important;border:2.5px solid #222!important;border-radius:4px 4px 99px 99px!important;width:24%!important;left:38%!important;height:12%!important;top:55%!important}
+/* tonto */
+html[data-cvsty=fofo] body .nbcov.mood-tonto:not(.add)::before{content:"✕ ✕"!important;background:none!important;line-height:1;text-align:center;height:auto!important;font-family:Arial,sans-serif;animation:none!important;color:#222;font-size:22cqw;font-weight:900;top:30%!important;left:14%!important;right:14%!important;letter-spacing:3cqw}
+html[data-cvsty=fofo] body .nbcov.mood-tonto:not(.add)::after{width:18%!important;left:41%!important;transform:rotate(6deg)!important;animation:none!important}
+html[data-cvsty=fofo] body .nbcov.mood-tonto:not(.add) .bk{background:radial-gradient(ellipse 5% 6% at 54% 66%,#f472b6 92%,transparent),radial-gradient(ellipse 11% 5.5% at 23% 57%,rgba(237,110,150,.75) 90%,transparent),radial-gradient(ellipse 11% 5.5% at 77% 57%,rgba(237,110,150,.75) 90%,transparent)!important}
+html[data-cvsty=fofo] body .nbcov.mood-tonto:not(.add) .bk::after{content:"💫"!important;display:block!important;position:absolute;background:none!important;width:auto!important;height:auto!important;box-shadow:none!important;line-height:1;left:8%;top:-10%;font-size:24cqw;animation:fofoSpin 2.5s linear infinite}
+@keyframes fofoSpin{to{transform:rotate(360deg)}}
+/* bigodudo */
+html[data-cvsty=fofo] body .nbcov.mood-bigode:not(.add)::after{border:0!important;border-radius:0!important;width:34%!important;left:33%!important;top:53%!important;height:9%!important;background:radial-gradient(ellipse 28% 80% at 28% 40%,#3b2412 94%,transparent),radial-gradient(ellipse 28% 80% at 72% 40%,#3b2412 94%,transparent),radial-gradient(ellipse 10% 40% at 6% 15%,#3b2412 94%,transparent),radial-gradient(ellipse 10% 40% at 94% 15%,#3b2412 94%,transparent)!important;animation:fofoWiggle 2s ease-in-out infinite!important}
+@keyframes fofoWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
+/* rei */
+html[data-cvsty=fofo] body .nbcov.mood-rei:not(.add) .bk::after{content:"👑"!important;display:block!important;position:absolute;background:none!important;width:auto!important;height:auto!important;box-shadow:none!important;line-height:1;left:50%;top:-22%;font-size:32cqw;transform:translateX(-50%) rotate(-8deg)}
+html[data-cvsty=fofo] body .nbcov.mood-rei:not(.add) em{top:auto!important;bottom:6%!important}
+.nbmoods{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nbmoods .nbcov{overflow:visible}
+</style>
+<style id="emoFaces">
+html[data-cvsty=fofo] body .nbcov.fsvg:not(.add)::before,html[data-cvsty=fofo] body .nbcov.fsvg:not(.add)::after{content:none!important;display:none!important}
+html[data-cvsty=fofo] body .nbcov.fsvg .bk{background:none!important}
+html[data-cvsty=fofo] body .nbcov.fsvg.ftop em{top:auto!important;bottom:6%!important}
+.nbcov .fface{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
+.fface *{transform-box:fill-box;transform-origin:center}
+.fface [transform]{transform-box:view-box!important;transform-origin:0 0!important;animation:none}
+.fface .fe{animation:fBlink 4.6s infinite}
+@keyframes fBlink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.fface .fx-pulse{animation:fPulse 1.4s ease-in-out infinite}
+@keyframes fPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.fface .fx-float{animation:fFloat 2.4s ease-in-out infinite}.fface .fx-d2{animation-delay:-.8s}.fface .fx-d3{animation-delay:-1.6s}
+@keyframes fFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.fface .fx-drip{animation:fDrip 1.8s ease-in infinite}
+@keyframes fDrip{0%{transform:translateY(0);opacity:1}75%{transform:translateY(7px);opacity:1}100%{transform:translateY(9px);opacity:0}}
+.fface .fx-spin{animation:fSpin 2.4s linear infinite}
+@keyframes fSpin{to{transform:rotate(360deg)}}
+.fface .fx-bob{animation:fBob 2.4s ease-in-out infinite}
+@keyframes fBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.fface .fx-stream{animation:fStream 1.2s ease-in-out infinite;transform-origin:top}
+@keyframes fStream{0%,100%{transform:scaleY(.85)}50%{transform:scaleY(1.05)}}
+.fface .fx-grow{animation:fGrow 2.6s ease-in-out infinite}
+@keyframes fGrow{0%,100%{transform:scale(.4)}60%{transform:scale(1.25)}}
+.fface .fx-puff{animation:fPuff 1.6s ease-out infinite}
+@keyframes fPuff{0%{transform:scale(.6);opacity:0}30%{opacity:1}100%{transform:scale(1.15) translateY(4px);opacity:0}}
+.fface .fx-nose{animation:fNose 3s ease-in-out infinite;transform-origin:left}
+@keyframes fNose{0%,100%{transform:scaleX(.85)}50%{transform:scaleX(1)}}
+.fface.f-shake .fmain{animation:fShake .2s linear infinite}
+@keyframes fShake{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
+html[data-cvsty=fofo] body .nbcov.mood-e-pontilhado:not(.add){opacity:.55;outline:2.5px dashed rgba(0,0,0,.45);outline-offset:-3px}
+.nbmoodq{width:100%;margin:0 0 8px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+#nbMoods{max-height:340px;overflow-y:auto;overscroll-behavior:contain;padding:10px 4px 4px;border-radius:16px;background:color-mix(in srgb,var(--line) 25%,transparent)}
+.nbmsec{grid-column:1/-1;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#888);padding:6px 4px 0}
+.nbmsec:first-child{padding-top:0}
+.nbmoods button[hidden],.nbmsec[hidden]{display:none!important}
+.nbmoods button{padding-top:14px!important}
+.nbmoods button:not([aria-pressed=true]):not(:hover) .nbcov,.nbmoods button:not([aria-pressed=true]):not(:hover) .nbcov::before,.nbmoods button:not([aria-pressed=true]):not(:hover) .nbcov::after,.nbmoods button:not([aria-pressed=true]):not(:hover) .fface *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.fface *{animation:none!important}}
+</style>
+<style id="faceFx">
+.nbcov .ffx{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
+.ffx .fxa{transform-box:fill-box;transform-origin:center}
+.ffx .fall{animation:fxFall 1.5s ease-in infinite}
+@keyframes fxFall{0%{transform:translateY(0) scale(.3);opacity:0}12%{transform:translateY(1px) scale(1);opacity:1}85%{opacity:1}100%{transform:translateY(62px) scale(.9);opacity:0}}
+.ffx .fallSlow{animation:fxFallS 2.8s ease-in infinite}
+@keyframes fxFallS{0%,30%{transform:translateY(0) scale(.2);opacity:0}55%{transform:translateY(0) scale(1.1);opacity:1}100%{transform:translateY(50px) scale(1);opacity:0}}
+.ffx .flyL{animation:fxFlyL 1.2s ease-out infinite}.ffx .flyR{animation:fxFlyR 1.2s ease-out infinite}
+@keyframes fxFlyL{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(-22px,26px) scale(1);opacity:0}}
+@keyframes fxFlyR{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(22px,26px) scale(1);opacity:0}}
+.ffx .slide{animation:fxSlide 2s ease-in infinite}
+@keyframes fxSlide{0%{transform:translateY(0) scale(.4);opacity:0}20%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(24px);opacity:0}}
+.ffx .rise{animation:fxRise 2.6s ease-out infinite}
+@keyframes fxRise{0%{transform:translateY(8px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-26px) scale(1.1);opacity:0}}
+.ffx .zrise{animation:fxZ 3s ease-out infinite}
+@keyframes fxZ{0%{transform:translate(0,4px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(14px,-30px) scale(1.4);opacity:0}}
+.ffx .note{animation:fxNote 2.6s ease-out infinite}
+@keyframes fxNote{0%{transform:translate(0,6px) rotate(-10deg);opacity:0}20%{opacity:1}50%{transform:translate(4px,-10px) rotate(10deg)}100%{transform:translate(-2px,-28px) rotate(-8deg);opacity:0}}
+.ffx .kissfly{animation:fxKiss 2s ease-out infinite}
+@keyframes fxKiss{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1}100%{transform:translate(30px,-40px) scale(1.3);opacity:0}}
+.ffx .twk{animation:fxTwk 1.8s ease-in-out infinite}
+@keyframes fxTwk{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+.ffx .glint{animation:fxGlint 3s ease-in-out infinite}
+@keyframes fxGlint{0%,60%,100%{transform:translateX(-6px);opacity:0}75%{opacity:.9}90%{transform:translateX(6px);opacity:0}}
+.ffx .pop{animation:fxPop 1.6s ease-in-out infinite}
+@keyframes fxPop{0%,100%{transform:scale(.6);opacity:.2}30%{transform:scale(1.25);opacity:1}55%{transform:scale(1)}}
+.ffx .popSway{animation:fxSway 2.2s ease-in-out infinite}
+@keyframes fxSway{0%,100%{transform:translateY(0) rotate(-12deg);opacity:.5}50%{transform:translateY(-5px) rotate(12deg);opacity:1}}
+.ffx .shv{animation:fxShv .25s linear infinite}
+@keyframes fxShv{0%,100%{transform:translateX(-1px);opacity:.5}50%{transform:translateX(1px);opacity:1}}
+.ffx .fxorb{transform-box:view-box;transform-origin:50px 2px;animation:fxSpin 2.2s linear infinite}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+.ffx .snow{animation:fxSnow 3.2s linear infinite}
+@keyframes fxSnow{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(5px,60px)}100%{transform:translate(-3px,124px);opacity:0}}
+.ffx .heat{animation:fxHeat 1.6s ease-out infinite}
+@keyframes fxHeat{0%{transform:translateY(6px);opacity:0}40%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.ffx .conf{animation:fxConf 2.6s linear infinite}
+@keyframes fxConf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(6px,126px) rotate(540deg);opacity:0}}
+.ffx .steamUp{animation:fxSteam 1.4s ease-out infinite}
+@keyframes fxSteam{0%{transform:translateY(6px) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-14px) scale(1.2);opacity:0}}
+.ffx .flick{animation:fxFlick .5s ease-in-out infinite alternate}
+@keyframes fxFlick{from{transform:scale(.9,1) translateY(0)}to{transform:scale(1.1,1.2) translateY(-2px)}}
+.ffx .dotsP{animation:fxDots 1.6s steps(1) infinite}
+@keyframes fxDots{0%{opacity:.25}33%{opacity:.6}66%,100%{opacity:1}}
+.ffx .drift{animation:fxDrift 4s ease-in-out infinite}
+@keyframes fxDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(64px)}}
+.ffx .fadeIO{animation:fxFade 2s ease-in-out infinite}
+@keyframes fxFade{0%,100%{opacity:0;transform:translateX(-3px)}50%{opacity:1;transform:translateX(3px)}}
+.ffx .bob2{animation:fxBob2 2.4s ease-in-out infinite}
+@keyframes fxBob2{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+.ffx .rainD{animation:fxRainD .9s linear infinite}
+@keyframes fxRainD{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+.ffx .blushP{animation:fxBlush 1.6s ease-in-out infinite}
+@keyframes fxBlush{0%,100%{opacity:.3}50%{opacity:1}}
+html[data-cvsty=fofo] body .nbcov.mood-e-pontilhado:not(.add){animation:fxGhost 2.6s ease-in-out infinite!important}
+@keyframes fxGhost{0%,100%{opacity:.25}50%{opacity:.7}}
+.nbmoods button:not([aria-pressed=true]):not(:hover) .ffx *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.ffx{display:none}}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2056,8 +2370,8 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div class="nbprev" id="nbPrev"></div>
     <label for="nbName">Nome do caderno</label><input id="nbName" maxlength="40" placeholder="Ex.: Trabalho" autocomplete="off">
     <div class="ferr" id="nbNameErr" hidden>Dê um nome ao caderno.</div>
-    <div class="flabel">Ícone</div><div class="nbemo" id="nbEmo"></div>
-    <div class="flabel">Capa</div><div class="nbcvtabs" id="nbCvTabs" role="tablist"></div><div class="nbcvgrid" id="nbCvGrid"></div>
+    <div class="flabel">Ícone</div><div class="nbemo" id="nbEmo"></div><div class="nbemoin" id="nbEmoBox" hidden><input id="nbEmoIn" maxlength="8" autocomplete="off" placeholder="Digite ou cole um emoji (ex.: 🐶 🎵 🚗)" aria-label="Outro ícone"><button type="button" class="pri" id="nbEmoOk">Usar</button></div>
+    <div class="flabel">Carinha</div><input id="nbMoodQ" class="nbmoodq" type="search" placeholder="🔎 Buscar carinha (ex.: bravo, gato, beijo)" autocomplete="off" aria-label="Buscar carinha"><div class="nbmoods" id="nbMoods" role="group" aria-label="Carinha do bichinho"></div><div class="flabel">Cor do bichinho</div><div class="nbcvtabs" id="nbCvTabs" role="tablist"></div><div class="nbcvgrid" id="nbCvGrid"></div>
     <div class="flabel">Senha <span class="opt">opcional · 4 a 6 números</span></div>
     <input id="nbPin" type="password" inputmode="numeric" maxlength="6" placeholder="Deixe vazio para não usar senha" autocomplete="new-password" aria-label="Senha do caderno">
     <div class="ferr" id="nbPinErr" hidden>Use de 4 a 6 números.</div>
@@ -2965,7 +3279,7 @@ $('cwx').onclick=e=>{if(e)e.stopPropagation();if(wxGeoOn()||cfg().city)loadWx(tr
 let cityT;$('sCity').addEventListener('input',()=>{clearTimeout(cityT);cityT=setTimeout(()=>{wxRemember(false);saveCfg({city:$('sCity').value.trim(),wxGeo:false});setTimeout(()=>loadWx(true),300)},900)});
 setInterval(()=>loadWx(false),10*60e3);
 let lastWs=null;
-function applyCfg(){const c=cfg();{const wk2=(c.wxGeo?'geo':'')+'|'+(c.city||'').trim();if(c.wxGeo)wxRemember(true);if(window.__wxKey!==undefined&&window.__wxKey!==wk2)setTimeout(()=>loadWx(false),50);window.__wxKey=wk2}if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo','lgnoite','lgaurora'].includes(c.theme)?'dark':'light')}
+function applyCfg(){const c=cfg();document.documentElement.dataset.cvsty='fofo';{const wk2=(c.wxGeo?'geo':'')+'|'+(c.city||'').trim();if(c.wxGeo)wxRemember(true);if(window.__wxKey!==undefined&&window.__wxKey!==wk2)setTimeout(()=>loadWx(false),50);window.__wxKey=wk2}if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo','lgnoite','lgaurora'].includes(c.theme)?'dark':'light')}
   $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);try{applyIconCfg(c)}catch(e){}$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos','notas'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
   const mark=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(v)));
   applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);{try{if(c.splash===false)localStorage.setItem('sprime-splash-off','1');else if(c.splash===true)localStorage.removeItem('sprime-splash-off')}catch(e){}const so=!splashOff();mark('sSplash',so);try{if(typeof c.splashName==='string')localStorage.setItem('sprime-splash-name',c.splashName);if(typeof c.splashSub==='string')localStorage.setItem('sprime-splash-sub',c.splashSub)}catch(e){}if(document.activeElement!==$('sSpName'))$('sSpName').value=typeof c.splashName==='string'?c.splashName:'';if(document.activeElement!==$('sSpSub'))$('sSpSub').value=(typeof c.splashSub==='string'&&c.splashSub.trim().toLowerCase()!=='por solis prime')?c.splashSub:'';try{if(c.splashSty)localStorage.setItem('sprime-splash-sty',c.splashSty)}catch(e){}mark('sSplashSty',(()=>{try{return localStorage.getItem('sprime-splash-sty')||'encaixe'}catch(e){return 'encaixe'}})());try{if(c.splash===false)localStorage.setItem('sprime-splash-off','1');else if(c.splash===true)localStorage.removeItem('sprime-splash-off')}catch(e){}}mark('sSty',c.setSty||'classico');r.dataset.sty=c.setSty||'classico';mark('sLunch',c.lunchOn!==false);$('sLunchMore').hidden=c.lunchOn===false;mark('sLunchB',c.lunchB??10);mark('sLunchD',c.lunchD||'uteis');if(document.activeElement!==$('sLunchT'))$('sLunchT').value=c.lunchT||'12:00';mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
@@ -3464,15 +3778,11 @@ function ntSceneApply(){let el=$('ntScene');const k=cfg().ntScene||'campo',sc=NT
   if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=sc?'<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">'+sc.svg()+'</svg>':''}
   el.classList.toggle('on',!!sc);el.classList.toggle('noanim',cfg().ntAnim===false);document.body.classList.toggle('ntdark',!!(sc&&sc.dark))}
 /* capas */
-const NB_COVER_TABS=[['cores','Cores'],['couro','Couro'],['tecido','Tecido'],['padroes','Padrões'],['arte','Arte'],['d3','🧊 3D'],['anim','✨ Animadas']];
-const NB_COVERS={
- cores:NB_COLS.map(c=>'cor:'+c).concat(['cor:#0f766e','cor:#be185d','cor:#f5f0e6','cor:#111111']),
- couro:['couro:#7b4a2a','couro:#a0612e','couro:#3b2a20','couro:#5a1f2b','couro:#8c1c13','couro:#1f3a5f','couro:#2f4f3a','couro:#556b2f','couro:#1c1c1e','couro:#d9c7a7'],
- tecido:['linho:#d8cbb3','linho:#9fb4a2','linho:#c9a9a6','jeans','jeans:#1f2f4d','veludo:#6b1d3a','veludo:#1d3b6b','veludo:#1f4d3a','tweed','juta'],
- padroes:['listras:#3b82f6','listras:#ec4899','marinheiro','bolinhas:#f59e0b','bolinhas:#14b8a6','bolinhas:#111111','xadrez:#ef4444','xadrez:#334155','chevron:#f97316','chevron:#0ea5e9','triangulos','floral','terrazzo','madeira','kraft','marmore','marmore-preto','mandala'],
- arte:['agenda:#1c1c1e','agenda:#5b2a86','agenda:#7b1e2b','estrelas','aquarela','oceano','neon','por-do-sol','floresta','montanha','sakura','cafe'],
- d3:['cubos','cubos-doce','esferas','esferas-ouro','acolchoado:#e11d48','acolchoado:#111827','acolchoado:#f5f0e6','metal','ouro','cromado','rosegold','vidro','papel','papel-por-do-sol','sanfona:#0ea5e9','sanfona:#f97316','relevo:#1f3a5f','relevo:#5b2a86','croco','escamas','favo','tijolo'],
- anim:['holografico','galaxia','aurora','glitter','glitter-prata','nuvens','lava','chuva','vagalume','oceano','neon','fogo']};
+const nbIc=o=>o&&o.emoji===''?'':((o&&o.emoji)||'📒');
+const NB_CV_ORG=[
+ ['fofo','Cores',[['Coloridas',['cor:#ef4444','cor:#f97316','cor:#f59e0b','cor:#eab308','cor:#84cc16','cor:#22c55e','cor:#10b981','cor:#14b8a6','cor:#06b6d4','cor:#3b82f6','cor:#6366f1','cor:#8b5cf6','cor:#a855f7','cor:#d946ef','cor:#ec4899','cor:#f43f5e']],['Mais escuras',['cor:#9a3412','cor:#92400e','cor:#3f6212','cor:#115e59','cor:#1e40af','cor:#5b21b6','cor:#9d174d','cor:#475569','cor:#57534e','cor:#1f2937']]]]];
+const NB_COVER_TABS=NB_CV_ORG.map(([k,l])=>[k,l]);
+const NB_COVERS=Object.fromEntries(NB_CV_ORG.map(([k,,secs])=>[k,[].concat(...secs.map(x=>x[1]))]));
 const NB_CV_NAME={cor:'Lisa',couro:'Couro',linho:'Linho',jeans:'Jeans',veludo:'Veludo',tweed:'Tweed',juta:'Juta',listras:'Listras',marinheiro:'Marinheiro',bolinhas:'Bolinhas',xadrez:'Xadrez',chevron:'Chevron',triangulos:'Triângulos',floral:'Floral',terrazzo:'Terrazzo',madeira:'Madeira',kraft:'Kraft',marmore:'Mármore','marmore-preto':'Mármore preto',mandala:'Mandala',agenda:'Agenda',estrelas:'Estrelas',aquarela:'Aquarela',oceano:'Oceano',neon:'Neon','por-do-sol':'Pôr do sol',floresta:'Floresta',montanha:'Montanha',sakura:'Sakura',cafe:'Café',holografico:'Holográfico',galaxia:'Galáxia',aurora:'Aurora',glitter:'Glitter dourado',cubos:'Cubos 3D','cubos-doce':'Cubos coloridos',esferas:'Bolhas 3D','esferas-ouro':'Pérolas',acolchoado:'Acolchoado',metal:'Metal escovado',ouro:'Folha de ouro',cromado:'Cromado',rosegold:'Rosé gold',vidro:'Vidro',papel:'Papel em camadas','papel-por-do-sol':'Papel pôr do sol',sanfona:'Sanfona',relevo:'Relevo',croco:'Croco',escamas:'Escamas',favo:'Favo de mel',tijolo:'Tijolinho','glitter-prata':'Glitter prata',nuvens:'Nuvens',lava:'Lava',chuva:'Chuva',vagalume:'Vaga-lumes',fogo:'Fogo'};
 function nbCoverStyle(cv,fallback){cv=cv||('cor:'+(fallback||'#f07a1a'));const [k,c]=cv.split(':');const col=c||fallback||'#f07a1a';
   switch(k){
@@ -3537,7 +3847,206 @@ function nbCoverStyle(cv,fallback){cv=cv||('cor:'+(fallback||'#f07a1a'));const [
 const nbCoverText=cv=>/^agenda/.test(cv||'')?'<span class="cvyr">'+new Date().getFullYear()+'</span>':'';
 const nbCoverKind=cv=>(cv||'cor').split(':')[0];
 
-function nbCov(nb,big){const cv=nb.cover||('cor:'+(nb.color||'#f07a1a')),k=nbCoverKind(cv);return '<span class="nbcov cv-'+k+(big?' big':'')+'" style="'+esc(nbCoverStyle(cv,nb.color))+'"><i class="bkside" aria-hidden="true"></i><i class="bk" aria-hidden="true"></i>'+nbCoverText(cv)+'<em>'+esc(nb.emoji||'📒')+'</em>'+(nb.pin?'<i class="nblock">'+(ntUnlocked.has(nb.id)?'🔓':'🔒')+'</i>':'')+'</span>'}
+const NB_FLAT={jeans:'#3d5f93',tweed:'#7a6956',juta:'#b89968',marinheiro:'#1e3a6e',triangulos:'#2a9d8f',floral:'#f48fb1',terrazzo:'#e76f51',madeira:'#8a5a2b',kraft:'#c49a6c',marmore:'#a8a8b4','marmore-preto':'#2b2b33',mandala:'#7c3aed',estrelas:'#1e3a8a',aquarela:'#38bdf8',oceano:'#0284c7',neon:'#c026d3','por-do-sol':'#f97316',floresta:'#15803d',montanha:'#55678c',sakura:'#ec6fa0',cafe:'#a16207',holografico:'#a78bfa',galaxia:'#6d28d9',aurora:'#10b981',glitter:'#d4a017','glitter-prata':'#8a96a3',nuvens:'#4aa8e8',lava:'#e11d48',chuva:'#56657d',vagalume:'#4d7c0f',fogo:'#ea580c',cubos:'#5b6285','cubos-doce':'#06b6d4',esferas:'#1e88e5','esferas-ouro':'#c9971c',metal:'#8a96a3',ouro:'#d4a017',cromado:'#7d8a98',rosegold:'#d07f6a',vidro:'#60a5fa',papel:'#2563eb','papel-por-do-sol':'#f97316',croco:'#3f5e34',escamas:'#14b8a6',favo:'#e0a800',tijolo:'#b5532f'};
+function nbFlat(cv,fb){cv=cv||('cor:'+(fb||'#f07a1a'));const [k,c]=cv.split(':');const base=(c&&/^#[0-9a-f]{6}$/i.test(c))?c:(NB_FLAT[k]||fb||'#f07a1a');
+  const r=parseInt(base.slice(1,3),16),g=parseInt(base.slice(3,5),16),b=parseInt(base.slice(5,7),16),lum=(0.299*r+0.587*g+0.114*b)/255;
+  const w=lum>0.82?0:lum<0.18?45:38;return 'color-mix(in srgb,'+base+' '+(100-w)+'%,#fff)'}
+const NB_MOODS=[['feliz','Feliz'],['bravo','Bravo'],['triste','Triste'],['surpreso','Surpreso'],['apaixonado','Apaixonado'],['sono','Com sono'],['rindo','Rindo'],['piscando','Piscadinha'],['estiloso','Estiloso'],['brincalhao','Brincalhão'],['chorando','Chorando'],['envergonhado','Tímido'],['nerd','Nerd'],['assustado','Assustado'],['pensativo','Pensativo'],['estrela','Estrela'],['rico','Rico'],['tonto','Tonto'],['bigode','Bigodudo'],['rei','Rei']];
+/* ===== Carinhas de emoji (montadas por peças em SVG) ===== */
+const FK='#222',FD='#5a1a24',FT='#f472b6',FH='#fbbf24',FHS='#d97706';
+const fS=(d,w)=>'<path d="'+d+'" fill="none" stroke="#222" stroke-width="'+(w||3.4)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const fP=(d,f,o)=>'<path d="'+d+'" fill="'+f+'"'+(o||'')+'/>';
+const fE=(x,y,rx,ry,f,o)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"'+(o||'')+'/>';
+const fSt=' stroke="#222" stroke-width="2.6" stroke-linejoin="round"';
+const fHd=' stroke="'+FHS+'" stroke-width="1.5"';
+const fStar=(cx,cy,R,r)=>{const p=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1))}return '<polygon points="'+p.join(' ')+'" fill="#f59e0b"/>'};
+const fHeart=(x,y,s,f)=>'<path d="M'+x+' '+(y+7*s)+'C'+(x-11*s)+' '+(y-1*s)+' '+(x-7*s)+' '+(y-9*s)+' '+x+' '+(y-4*s)+'C'+(x+7*s)+' '+(y-9*s)+' '+(x+11*s)+' '+(y-1*s)+' '+x+' '+(y+7*s)+'Z" fill="'+(f||'#e11d48')+'"/>';
+const fDot=(x,y,rx,ry)=>fE(x,y,rx,ry,FK)+'<circle cx="'+(x+rx*.35).toFixed(1)+'" cy="'+(y-ry*.4).toFixed(1)+'" r="'+(rx*.36).toFixed(1)+'" fill="#fff"/>';
+const fWhite=(x,y,r,dx,dy,pr)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" stroke="#222" stroke-width="2.4"/><circle cx="'+(x+dx)+'" cy="'+(y+dy)+'" r="'+pr+'" fill="#222"/>';
+const fSpiral=(x,y)=>'<g class="fx-spin">'+fS('M'+x+' '+y+'a1.5 1.5 0 0 1 3 0a3 3 0 0 1-6 0a4.5 4.5 0 0 1 9 0a6 6 0 0 1-12 0',2.2)+'</g>';
+const FEYES={
+ dot:()=>[fDot(35,52,5,6.2)+fDot(65,52,5,6.2),1],
+ big:()=>[fDot(35,51,6.5,8)+fDot(65,51,6.5,8),1],
+ happy:()=>[fS('M28 55Q35 45 42 55M58 55Q65 45 72 55')],
+ calm:()=>[fS('M28 50Q35 57 42 50M58 50Q65 57 72 50')],
+ line:()=>[fS('M28 52H42M58 52H72')],
+ sadline:()=>[fS('M29 50L41 54M59 54L71 50')],
+ cry:()=>[fS('M28 52Q35 45 42 50M58 50Q65 45 72 52')],
+ squint:()=>[fS('M29 46L40 52L29 58M71 46L60 52L71 58')],
+ wink:()=>[fDot(35,52,5,6.2)+fS('M58 54Q65 46 72 54')],
+ heart:()=>['<g class="fx-pulse">'+fHeart(35,52,1)+'</g><g class="fx-pulse">'+fHeart(65,52,1)+'</g>'],
+ star:()=>['<g class="fx-pulse">'+fStar(35,52,8.5,3.8)+'</g><g class="fx-pulse">'+fStar(65,52,8.5,3.8)+'</g>'],
+ x:()=>[fS('M30 47L40 57M40 47L30 57M60 47L70 57M70 47L60 57')],
+ spiral:()=>[fSpiral(35,52)+fSpiral(65,52)],
+ white:()=>[fWhite(35,51,8,0,0,3.4)+fWhite(65,51,8,0,0,3.4),1],
+ tiny:()=>[fWhite(35,51,8.5,0,0,1.8)+fWhite(65,51,8.5,0,0,1.8)],
+ roll:()=>[fWhite(35,51,8,0,-4,3.2)+fWhite(65,51,8,0,-4,3.2)],
+ half:()=>[fP('M29 51A6 6 0 0 0 41 51Z',FK)+fP('M59 51A6 6 0 0 0 71 51Z',FK)+fS('M27.5 51H42.5M57.5 51H72.5',2.8)],
+ sideHalf:()=>[fP('M33 51A5 5 0 0 0 43 51Z',FK)+fP('M63 51A5 5 0 0 0 73 51Z',FK)+fS('M27.5 51H43M57.5 51H73',2.8)],
+ glossy:()=>[fE(35,51,7.5,9,FK)+fE(65,51,7.5,9,FK)+'<circle cx="37.5" cy="47" r="3.2" fill="#fff"/><circle cx="67.5" cy="47" r="3.2" fill="#fff"/><circle cx="32.5" cy="55.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="55.5" r="1.6" fill="#fff"/>',1],
+ money:()=>['<g class="fx-pulse"><text x="35" y="58.5" text-anchor="middle" font-size="19" font-weight="900" fill="#15803d" font-family="Arial,sans-serif">$</text><text x="65" y="58.5" text-anchor="middle" font-size="19" font-weight="900" fill="#15803d" font-family="Arial,sans-serif">$</text></g>'],
+ shades:()=>[fP('M23 45H47Q46 59 36 59Q24 59 23 45Z','#111')+fP('M53 45H77Q76 59 64 59Q54 59 53 45Z','#111')+fS('M45 47H55',2.6)+fS('M23 46L14 43M77 46L86 43',2.2)+'<path d="M28 48.5L34 48.5M58 48.5L64 48.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>'],
+ nerd:()=>['<circle cx="35" cy="52" r="10" fill="rgba(255,255,255,.35)" stroke="#222" stroke-width="2.6"/><circle cx="65" cy="52" r="10" fill="rgba(255,255,255,.35)" stroke="#222" stroke-width="2.6"/>'+fS('M45 51Q50 47.5 55 51',2.6)+'<g class="fe">'+fDot(35,52,3.8,4.6)+fDot(65,52,3.8,4.6)+'</g>'],
+ mono:()=>['<g class="fe">'+fDot(35,52,5,6.2)+fDot(65,52,4.4,5.4)+'</g><circle cx="65" cy="52" r="10" fill="rgba(255,255,255,.3)" stroke="#b45309" stroke-width="2.4"/><path d="M74 56Q82 76 72 94" fill="none" stroke="#b45309" stroke-width="1.4"/>'],
+ zany:()=>[fWhite(33,50,9.5,1,-1,3.8)+fDot(67,53,3.8,4.6)],
+ woozy:()=>[fS('M28 49Q35 55 42 52')+fS('M58 54Q65 46 72 51')]
+};
+const FMOUTH={
+ smile:()=>fS('M41 66Q50 74 59 66'),
+ slight:()=>fS('M43 67Q50 71 57 67'),
+ big:()=>fP('M38 63H62Q62 78 50 78Q38 78 38 63Z',FD,' stroke="#222" stroke-width="2.8" stroke-linejoin="round"')+fE(50,74.3,6,2.8,FT),
+ grin:()=>'<path d="M37 63H63Q62 76 50 76Q38 76 37 63Z" fill="#fff" stroke="#222" stroke-width="2.8" stroke-linejoin="round"/>'+fS('M38 68H62',1.8),
+ grimace:()=>'<rect x="36" y="62" width="28" height="11" rx="5" fill="#fff" stroke="#222" stroke-width="2.6"/>'+fS('M37 67.5H63M43 62.5V72.5M50 62.5V72.5M57 62.5V72.5',1.5),
+ frown:()=>fS('M42 72Q50 64 58 72'),
+ sfrown:()=>fS('M44 71Q50 67 56 71'),
+ o:()=>fE(50,69,4.5,5.5,FD,fSt),
+ smallo:()=>fE(50,69,2.6,3,FD,' stroke="#222" stroke-width="2.2"'),
+ bigO:()=>fE(50,72,7,10,FD,fSt),
+ flat:()=>fS('M42 68H58'),
+ diag:()=>fS('M42 70Q50 66 58 65'),
+ wavy:()=>fS('M37 69q3.25-4 6.5 0t6.5 0t6.5 0t6.5 0',3),
+ tight:()=>fS('M41 69Q45.5 66 50 69Q54.5 72 59 69'),
+ tongue:()=>fP('M45 68V73Q45 79 50.5 79Q56 79 56 73V68Z',FT,' stroke="#222" stroke-width="2.2"')+fS('M50.5 69.5V74.5',1.4)+fS('M40 66Q50 72 60 66'),
+ tside:()=>fP('M53 68Q54 77 60 75Q63 71 59 67Z',FT,' stroke="#222" stroke-width="2"')+fS('M41 66Q50 73 60 66'),
+ kiss:()=>fS('M47 61.5Q55 63 50 66.5Q55 70 47 71.5',3),
+ smirk:()=>fS('M43 69Q54 70 59 63'),
+ ofrown:()=>fP('M40 75Q40 63 50 63Q60 63 60 75Q50 71 40 75Z',FD,fSt),
+ yawn:()=>fE(50,71,8,10.5,FD,fSt)+fE(50,77.5,5,2.6,FT),
+ zip:()=>fS('M37 68H62',3)+fS('M40 65V71M45 65V71M50 65V71M55 65V71',1.5)+'<rect x="61" y="64" width="6" height="9" rx="1.6" fill="#cbd5e1" stroke="#222" stroke-width="1.5"/>',
+ symbols:()=>'<rect x="33" y="62" width="34" height="12" rx="3" fill="#111"/><text x="50" y="71.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff" font-family="Arial,sans-serif">#$@!</text>',
+ cat:()=>fS('M40 66Q45 71 50 66Q55 71 60 66',3),
+ none:()=>''
+};
+const FBROW={
+ angry:fS('M26 39L42 45M74 39L58 45',3.6),
+ worried:fS('M27 44L42 39M73 44L58 39',3.2),
+ raise:fS('M28 42Q35 39 42 42',3)+fS('M58 38Q65 32 72 37',3),
+ up:fS('M28 39Q35 35 42 39M58 39Q65 35 72 39',3)
+};
+const fHand=(x,y,rx,ry)=>fE(x,y,rx,ry,FH,fHd);
+const FX={
+ blush:fE(22,66,9,5,'rgba(244,63,94,.55)')+fE(78,66,9,5,'rgba(244,63,94,.55)'),
+ sweat:'<path class="fx-drip" d="M81 24Q75 33 78 37Q81 40 84 37Q87 33 81 24Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.2"/>',
+ sweatL:'<path class="fx-drip" d="M19 28Q13 37 16 41Q19 44 22 41Q25 37 19 28Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.2"/>',
+ tear:'<path class="fx-drip" d="M31 59Q26 66 28.5 69.5Q31 72 33.5 69.5Q36 66 31 59Z" fill="#60a5fa"/>',
+ streams:'<g class="fx-stream"><rect x="31" y="55" width="7" height="44" rx="3.5" fill="#60a5fa"/><rect x="62" y="55" width="7" height="44" rx="3.5" fill="#60a5fa"/></g>',
+ joy:'<g class="fx-pulse"><path d="M24 51Q14 45 10 52Q14 59 24 51Z" fill="#60a5fa"/></g><g class="fx-pulse"><path d="M76 51Q86 45 90 52Q86 59 76 51Z" fill="#60a5fa"/></g>',
+ halo:'<ellipse class="fx-bob" cx="50" cy="-7" rx="24" ry="6" fill="none" stroke="#facc15" stroke-width="4"/>',
+ horns:'<path d="M14 16L4-10L32 4Z" fill="#6d28d9"/><path d="M86 16L96-10L68 4Z" fill="#6d28d9"/>',
+ hearts:'<g class="fx-float">'+fHeart(10,24,.7)+'</g><g class="fx-float fx-d2">'+fHeart(90,34,.6)+'</g><g class="fx-float fx-d3">'+fHeart(86,96,.55)+'</g>',
+ kissH:'<g class="fx-float">'+fHeart(68,76,.6)+'</g>',
+ zzz:'<text class="fx-float" x="68" y="26" font-size="14" font-weight="900" fill="#222" font-family="Arial,sans-serif">z<tspan font-size="19" dy="-6">Z</tspan></text>',
+ bubble:'<circle class="fx-grow" cx="57" cy="63" r="6" fill="rgba(147,197,253,.8)" stroke="#3b82f6" stroke-width="1.2"/>',
+ drool:'<path class="fx-drip" d="M58 68Q55 75 57 78Q59 80 61 78Q63 75 58 68Z" fill="#7dd3fc"/>',
+ steam:'<g class="fx-puff"><path d="M30 74q-6-2-8 3q-6 1-4 6q0 5 6 4q4 3 8-1q5-2 2-7Z" fill="#fff" stroke="#d1d5db"/></g><g class="fx-puff"><path d="M70 74q6-2 8 3q6 1 4 6q0 5-6 4q-4 3-8-1q-5-2-2-7Z" fill="#fff" stroke="#d1d5db"/></g>',
+ exhale:'<g class="fx-puff"><path d="M60 64q4-5 10-2q6-3 9 3q6 1 4 7q0 5-7 4q-5 3-9-1q-5 0-5-5q-4-2-2-6Z" fill="#fff" stroke="#d1d5db"/></g>',
+ cowboy:'<path d="M26 16Q26-12 50-10Q74-12 74 16Q50 20 26 16Z" fill="#b45309"/><path d="M28 9Q50 14 72 9" stroke="#78350f" stroke-width="3" fill="none"/><path d="M0 12Q50 28 100 12Q92 23 50 25Q8 23 0 12Z" fill="#92400e"/>',
+ party:'<path d="M34 8L52-26L66 6Z" fill="#a855f7"/><path d="M40 -2L58 -7M45 -12L56 -15" stroke="#fde047" stroke-width="3"/><circle cx="52" cy="-26" r="4.5" fill="#fde047"/><path d="M56 70H84" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/><path d="M84 70l10-6v12Z" fill="#22d3ee"/><circle cx="12" cy="18" r="2.5" fill="#22d3ee"/><circle cx="88" cy="24" r="2.5" fill="#f43f5e"/><circle cx="18" cy="96" r="2.5" fill="#fde047"/>'+fE(50,70,5,4,FD,fSt),
+ disguise:'<circle cx="35" cy="51" r="10" fill="none" stroke="#111" stroke-width="3.6"/><circle cx="65" cy="51" r="10" fill="none" stroke="#111" stroke-width="3.6"/>'+fS('M45 50H55',3.4)+fS('M24 40Q35 34 44 40M56 40Q65 34 76 40',4.5)+fE(50,62,6.5,7,'#fda4af',' stroke="#e11d48" stroke-width="1.2"')+'<path class="fx-wig" d="M34 72Q42 64 50 70Q58 64 66 72Q58 70 50 74Q42 70 34 72Z" fill="#3b2412"/>',
+ mask:fS('M27 60L8 54M73 60L92 54',1.6)+'<path d="M26 58Q50 54 74 58L72 79Q50 89 28 79Z" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M32 66Q50 63 68 66M32 72Q50 69 68 72" stroke="#cbd5e1" stroke-width="1.3" fill="none"/>',
+ thermo:'<g transform="rotate(-28 56 68)"><rect x="54" y="62" width="5" height="26" rx="2.5" fill="#fff" stroke="#9ca3af" stroke-width="1.2"/><rect x="55.3" y="74" width="2.4" height="12" fill="#ef4444"/><circle cx="56.5" cy="88" r="4" fill="#ef4444"/></g>'+fS('M44 68H56',3),
+ bandage:'<path d="M0 22Q50 6 100 22V34Q50 18 0 34Z" fill="#fff" stroke="#e5e7eb"/><path d="M74 14L86 26M86 14L74 26" stroke="#fca5a5" stroke-width="3"/>',
+ tissue:'<path d="M42 57L66 54L68 76L44 79Z" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><path d="M48 62L62 60" stroke="#e5e7eb" stroke-width="1.5"/>',
+ vomit:fE(50,68,7,5,FD,fSt)+'<path class="fx-stream" d="M44 69Q50 67 56 69L64 104Q50 112 36 104Z" fill="#65a30d"/>',
+ handMouth:fHand(50,72,15,10)+fS('M42 67V76M48 66V77M54 66V77',1.2).replace(/#222/,FHS),
+ shush:'<rect x="46" y="55" width="8" height="26" rx="4" fill="'+FH+'"'+fHd+'/>'+fHand(50,86,11,8),
+ thinkHand:fHand(60,88,13,8)+'<rect x="66" y="66" width="7" height="20" rx="3.5" fill="'+FH+'"'+fHd+'/>',
+ salute:'<path d="M58 42L92 26L99 37L65 52Z" fill="'+FH+'"'+fHd+'/>',
+ hug:fHand(13,90,12,9)+fHand(87,90,12,9),
+ peek:'<rect x="18" y="39" width="31" height="25" rx="10" fill="'+FH+'"'+fHd+'/><rect x="52" y="37" width="31" height="11" rx="5.5" fill="'+FH+'"'+fHd+'/><rect x="52" y="57" width="31" height="12" rx="6" fill="'+FH+'"'+fHd+'/>',
+ screamHands:fHand(9,76,10,17)+fHand(91,76,10,17),
+ yawnHand:fHand(50,80,13,8),
+ nose:'<path class="fx-nose" d="M50 59H88Q94 61.5 88 64H50Z" style="fill:var(--flat,#f0997b)" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/>',
+ cloud:'<g opacity=".95"><circle cx="16" cy="78" r="17" fill="#fff"/><circle cx="40" cy="88" r="18" fill="#fff"/><circle cx="66" cy="86" r="18" fill="#fff"/><circle cx="88" cy="74" r="15" fill="#fff"/><circle cx="86" cy="30" r="10" fill="#fff"/><circle cx="12" cy="36" r="9" fill="#fff"/></g>',
+ shake:'<g class="fx-pulse">'+fS('M2 40V70M-5 46V64M98 40V70M105 46V64',2.2)+'</g>',
+ melt:'<path d="M0 98Q8 128 18 106Q28 134 42 108Q54 130 68 106Q80 132 100 100V112Q100 120 90 120H10Q0 120 0 112Z" style="fill:var(--flat,#f0997b)"/>'+'<ellipse cx="50" cy="124" rx="44" ry="6" style="fill:var(--flat,#f0997b)" opacity=".7"/>',
+ explode:'<g class="fx-pulse"><rect x="42" y="-6" width="16" height="18" fill="#fb923c"/><ellipse cx="50" cy="-10" rx="34" ry="13" fill="#fb923c"/><ellipse cx="50" cy="-13" rx="22" ry="8" fill="#fde047"/></g>',
+ dizzy:'<g class="fx-spin"><text x="14" y="16" font-size="14">⭐</text><text x="70" y="12" font-size="12">💫</text></g>',
+ cat:'<path d="M8 22L13-10L38 6Z" style="fill:var(--flat,#f0997b)"/><path d="M14 13L17-1L30 7Z" fill="#f9a8d4"/><path d="M92 22L87-10L62 6Z" style="fill:var(--flat,#f0997b)"/><path d="M86 13L83-1L70 7Z" fill="#f9a8d4"/>'+fS('M4 62L23 64M4 70L23 68M96 62L77 64M96 70L77 68',1.5)+fE(50,61.5,3.2,2.4,'#f472b6'),
+ clown:'<circle cx="4" cy="34" r="10" fill="#f97316"/><circle cx="96" cy="34" r="10" fill="#f97316"/><circle cx="8" cy="22" r="8" fill="#f97316"/><circle cx="92" cy="22" r="8" fill="#f97316"/><circle class="fx-pulse" cx="50" cy="61" r="6.5" fill="#ef4444"/>'+fS('M35 42V36M65 42V36',2.4).replace(/#222/g,'#2563eb'),
+ fear:'<path d="M0 46V29Q0 0 30 0H70Q100 0 100 29V46Z" fill="#3b82f6" opacity=".18"/><path d="M0 34V29Q0 0 30 0H70Q100 0 100 29V34Z" fill="#3b82f6" opacity=".2"/><path d="M8 20Q12 0 30 0H70Q88 0 92 20Z" fill="#3b82f6" opacity=".22"/>',
+ icicles:'<path d="M16 6L21 22L26 4ZM34 2L38 16L43 1ZM58 1L62 18L67 2ZM76 4L80 15L85 6Z" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>'
+};
+const FTOPX={halo:1,horns:1,cowboy:1,party:1,explode:1,cat:1,bandage:1,dizzy:1,icicles:1};
+const FNOCHEEK={mask:1,blush:1,cloud:1,disguise:1,peek:1,handMouth:1,screamHands:1,cat:1};
+const NB_FACE_CATS=[
+ ['Sorrindo','sorriso|Sorrisão|dot|grin;alegre|Alegre|big|big;contente|Contente|happy|big;dentes|Dentinhos|happy|grin;gargalhada|Gargalhada|squint|big;ufa|Ufa!|happy|big||sweat;rolando|Rolando de rir|squint|big||joy||tilt;lagrimas|Chorando de rir|happy|big||joy;sorrisinho|Sorrisinho|dot|smile;invertido|De ponta-cabeça|dot|smile||||upside;derretendo|Derretendo|dot|slight||melt;piscadela|Piscadela|wink|smile;fofinho|Fofinho|happy|smile||blush;anjinho|Anjinho|happy|smile||halo'],
+ ['Carinho','amoroso|Amoroso|happy|smile||hearts blush;coracao|Olhos de coração|heart|big;deslumbrado|Deslumbrado|star|big;beijinho|Mandando beijo|wink|kiss||kissH;biquinho|Biquinho|dot|kiss;beijo-feliz|Beijo carinhoso|happy|kiss||blush;assobiando|Assobiando|happy|kiss;emocionado|Emocionado|happy|smile||tear'],
+ ['Língua','gostoso|Delícia|happy|tside;lingua|Linguinha|dot|tongue;maluquinho|Língua e piscada|wink|tongue;doidinho|Doidinho|zany|tongue;careta|Careta|squint|tongue;dinheiro|Boca de dinheiro|money|tongue'],
+ ['Mãos','abraco|Abraço|happy|smile||hug;risadinha|Risadinha|happy|none||handMouth;ops|Ops!|big|none||handMouth;espiando|Espiando|dot|o||peek;segredo|Segredo|dot|none||shush;hmm|Hmm…|dot|diag|raise|thinkHand;continencia|Continência|dot|slight||salute'],
+ ['Neutro','ziper|Boca de zíper|dot|zip;desconfiado|Desconfiado|dot|flat|raise;serio|Sério|dot|flat;inexpressivo|Inexpressivo|line|flat;sem-boca|Sem boca|dot|none;pontilhado|Sumindo|dot|none;nuvem|Nas nuvens|dot|none||cloud;convencido|Convencido|sideHalf|smirk;entediado|Entediado|sideHalf|sfrown;revirando|Revirando os olhos|roll|flat;sem-graca|Sem graça|dot|grimace;suspiro|Suspiro|line|smallo||exhale;mentiroso|Mentiroso|dot|sfrown||nose;tremendo|Tremendo|white|o||shake'],
+ ['Sono','aliviado|Aliviado|calm|smile||blush;cabisbaixo|Cabisbaixo|sadline|sfrown;sonolento|Sonolento|line|flat||bubble;babando|Babando|line|smile||drool;dormindo|Dormindo|line|smallo||zzz'],
+ ['Doente','mascara|De máscara|dot|none||mask;febre|Com febre|half|none||thermo;machucado|Machucado|dot|sfrown||bandage;enjoado|Enjoado|half|wavy|||#4ade80;vomitando|Vomitando|squint|none||vomit|#4ade80;espirro|Espirrando|line|none||tissue;calor|Com calor|half|tongue||sweat sweatL|#ef4444;frio|Com frio|white|grimace||icicles|#60a5fa;grogue|Grogue|woozy|wavy||blush;nocaute|Nocaute|x|o;zonzo|Zonzo|spiral|wavy||dizzy;explodindo|Cabeça explodindo|white|o||explode'],
+ ['Chapéus e óculos','cowboy|Cowboy|dot|big||cowboy;festa|Festa|happy|none||party;disfarce|Disfarçado|dot|none||disguise;oculos|Óculos escuros|shades|smile;cdf|CDF|nerd|grin;monoculo|Monóculo|mono|flat|raise'],
+ ['Preocupado','confuso|Confuso|dot|diag;preocupado|Preocupado|dot|sfrown|worried;chateado|Chateado|dot|sfrown;tristinho|Tristinho|dot|frown;espantado|Espantado|dot|o;calado|Calado|dot|smallo|up;pasmo|Pasmo|white|bigO;corado|Corado|white|flat||blush;pidao|Pidão|glossy|sfrown|worried;segurando-choro|Segurando o choro|glossy|smile||tear;boquiaberto|Boquiaberto|dot|ofrown;angustiado|Angustiado|dot|ofrown|worried;medo|Com medo|dot|ofrown|worried|fear;ansioso|Ansioso|dot|ofrown|worried|fear sweat;aflito|Aflito|dot|sfrown|worried|sweat;choroso|Choroso|dot|sfrown|worried|tear;berreiro|Berreiro|cry|ofrown||streams;grito|Gritando|tiny|bigO||screamHands fear;contrariado|Contrariado|squint|wavy;perseverante|Perseverante|squint|tight;desapontado|Desapontado|sadline|sfrown;suado|Suado|sadline|sfrown||sweat;exausto|Exausto|cry|ofrown|worried;cansado|Cansado|squint|ofrown;bocejo|Bocejando|line|yawn||yawnHand'],
+ ['Bravo','bufando|Bufando|dot|frown|angry|steam;furioso|Furioso|dot|frown|angry||#ef4444;irritado|Irritado|dot|frown|angry;xingando|Xingando|dot|symbols|angry||#ef4444;diabinho|Diabinho|dot|smile|angry|horns|#8b5cf6;diabo-bravo|Diabo bravo|dot|frown|angry|horns|#8b5cf6;palhaco|Palhaço|dot|smile||clown'],
+ ['Gatinhos','gato|Gatinho|dot|cat||cat;gato-feliz|Gatinho feliz|happy|grin||cat;gato-rindo|Gatinho rindo|happy|big||cat joy;gato-apaixonado|Gatinho apaixonado|heart|cat||cat;gato-esperto|Gatinho esperto|sideHalf|smirk||cat;gato-beijo|Gatinho beijando|line|kiss||cat blush;gato-assustado|Gatinho assustado|white|bigO||cat screamHands;gato-chorando|Gatinho chorando|dot|sfrown|worried|cat tear;gato-bravo|Gatinho bravo|dot|frown|angry|cat']
+].map(([cat,s])=>[cat,s.split(';').map(r=>{const [k,l,e,m,b,x,t,r2]=r.split('|');return {k:'e-'+k,l,e,m,b:b||'',x:(x||'').split(' ').filter(Boolean),t:t||'',r:r2||''}})]);
+const NB_FACES=new Map();NB_FACE_CATS.forEach(([,a])=>a.forEach(f=>NB_FACES.set(f.k,f)));
+function nbFaceSvg(k){const f=NB_FACES.get(k);if(!f)return '';
+ const [eyes,bl]=(FEYES[f.e]||FEYES.dot)();
+ let face=(f.x.some(x=>FNOCHEEK[x])||f.t?'':fE(22,66,8,4.5,'rgba(237,110,150,.7)')+fE(78,66,8,4.5,'rgba(237,110,150,.7)'))+(bl?'<g class="fe">'+eyes+'</g>':eyes)+(FBROW[f.b]||'')+(FMOUTH[f.m]||FMOUTH.smile)();
+ const rot=f.r==='upside'?' transform="rotate(180 50 60)"':f.r==='tilt'?' transform="rotate(-18 50 60)"':'';
+ const back=f.x.filter(x=>x==='melt'||x==='fear').map(x=>FX[x]).join('');
+ const front=f.x.filter(x=>x!=='melt'&&x!=='fear').map(x=>FX[x]||'').join('');
+ return '<svg class="fface'+(f.x.includes('shake')?' f-shake':'')+'" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+(f.t?'<rect width="100" height="120" rx="30" ry="29" fill="'+f.t+'" opacity=".5"/>':'')+back+'<g class="fmain"'+rot+'>'+face+'</g>'+front+'</svg>'}
+/* ===== Efeitos animados por carinha ===== */
+const fxD=(x,y,c,d,f)=>'<path class="fxa '+c+'" style="animation-delay:'+d+'s" d="M'+x+' '+(y-5)+'Q'+(x-4)+' '+(y+1)+' '+x+' '+(y+4)+'Q'+(x+4)+' '+(y+1)+' '+x+' '+(y-5)+'Z" fill="'+(f||'#60a5fa')+'"/>';
+const fxT=(x,y,t,c,d,sz,col,w)=>'<text class="fxa '+c+'" style="animation-delay:'+d+'s" x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+sz+'" font-weight="'+(w||900)+'" fill="'+(col||'#222')+'" font-family="Arial,sans-serif">'+t+'</text>';
+const fxSpk=(x,y,s,d,col)=>'<path class="fxa twk" style="animation-delay:'+d+'s" d="M'+x+' '+(y-5*s)+'L'+(x+1.4*s)+' '+(y-1.4*s)+'L'+(x+5*s)+' '+y+'L'+(x+1.4*s)+' '+(y+1.4*s)+'L'+x+' '+(y+5*s)+'L'+(x-1.4*s)+' '+(y+1.4*s)+'L'+(x-5*s)+' '+y+'L'+(x-1.4*s)+' '+(y-1.4*s)+'Z" fill="'+(col||'#facc15')+'"/>';
+const fxHt=(x,y,s,d)=>'<g class="fxa rise" style="animation-delay:'+d+'s">'+fHeart(x,y,s)+'</g>';
+const FXP={
+ tears:()=>[35,65].map(x=>[0,-.5,-1].map(d=>fxD(x,60,'fall',d+(x>50?-.25:0))).join('')).join(''),
+ joy:()=>[0,-.6].map(d=>fxD(23,52,'flyL',d)+fxD(77,52,'flyR',d-.3)).join(''),
+ well:()=>fxD(31,61,'fallSlow',0)+fxD(69,61,'fallSlow',-1.4),
+ sweat:()=>fxD(83,26,'slide',0,'#7dd3fc')+fxD(17,32,'slide',-1,'#7dd3fc'),
+ hearts:()=>fxHt(14,40,.55,0)+fxHt(86,46,.5,-.8)+fxHt(50,8,.5,-1.6)+fxHt(80,14,.4,-2.1),
+ kiss:()=>'<g class="fxa kissfly">'+fHeart(60,66,.55)+'</g><g class="fxa kissfly" style="animation-delay:-1s">'+fHeart(60,66,.45)+'</g>',
+ sparkle:()=>fxSpk(12,22,1.1,0)+fxSpk(88,30,.9,-.6)+fxSpk(84,100,.8,-1.1)+fxSpk(16,96,.7,-1.6),
+ glint:()=>'<path class="fxa glint" d="M26 58L40 42L44 42L30 58Z" fill="#fff" opacity=".85"/><path class="fxa glint" style="animation-delay:-.15s" d="M56 58L70 42L74 42L60 58Z" fill="#fff" opacity=".85"/>'+fxSpk(84,36,.8,-.4,'#fff'),
+ zzz:()=>[0,-1,-2].map(d=>fxT(72,30,'z','zrise',d,13)).join(''),
+ anger:()=>fxT(84,24,'💢','pop',0,18,'',400)+'<g class="fxa steamUp"><path d="M14 8q-5-2-6 3q-5 1-3 5q1 4 6 2q4 2 6-2q3-4-3-8Z" fill="#fff" stroke="#d1d5db"/></g><g class="fxa steamUp" style="animation-delay:-.7s"><path d="M86 8q5-2 6 3q5 1 3 5q-1 4-6 2q-4 2-6-2q-3-4 3-8Z" fill="#fff" stroke="#d1d5db"/></g>',
+ haha:()=>fxT(10,40,'ha','rise',0,11)+fxT(90,48,'ha','rise',-.7,11)+fxT(86,20,'HA','rise',-1.4,12),
+ shiver:()=>'<g class="fxa shv">'+fS('M-2 38V58M-8 44V54M102 38V58M108 44V54',2.2)+'</g>',
+ excl:()=>fxT(86,22,'!','pop',0,24,'#ef4444')+fxT(14,26,'!','pop',-.4,16,'#ef4444'),
+ quest:()=>fxT(86,22,'?','popSway',0,22)+fxT(14,28,'?','popSway',-.9,14),
+ orbit:()=>'<g class="fxorb">'+'<text x="30" y="0" font-size="11">⭐</text><text x="60" y="-6" font-size="10">✨</text><text x="46" y="16" font-size="9">⭐</text></g>',
+ notes:()=>fxT(86,40,'♪','note',0,16)+fxT(14,36,'♫','note',-.9,15)+fxT(80,14,'♪','note',-1.7,13),
+ snow:()=>[[16,0],[38,-.8],[60,-1.5],[82,-.4],[28,-2.2],[72,-2.6]].map(([x,d])=>fxT(x,-4,'❄','snow',d,11,'#fff',400)).join(''),
+ heat:()=>[20,50,80].map((x,i)=>'<path class="fxa heat" style="animation-delay:'+(-i*.5)+'s" d="M'+x+' 6q-4-5 0-10t0-10" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/>').join(''),
+ confetti:()=>[['#f43f5e',14,0],['#22d3ee',34,-.6],['#fde047',56,-1.2],['#a855f7',76,-.3],['#22c55e',90,-1.6],['#fb923c',24,-2]].map(([c,x,d])=>'<rect class="fxa conf" style="animation-delay:'+d+'s" x="'+x+'" y="-6" width="5" height="3" rx="1" fill="'+c+'"/>').join(''),
+ bubbles:()=>[[30,0],[50,-.7],[70,-1.4]].map(([x,d])=>'<circle class="fxa rise" style="animation-delay:'+d+'s" cx="'+x+'" cy="24" r="3.5" fill="rgba(132,204,22,.75)"/>').join(''),
+ atchim:()=>fxT(86,40,'Atchim!','pop',0,10,'#2563eb')+[0,-.3,-.6].map(d=>fxD(72,64,'flyR',d,'#93c5fd')).join(''),
+ drips:()=>[20,48,76].map((x,i)=>fxD(x,116,'fall',-i*.6,'var(--flat,#f0997b)')).join(''),
+ boom:()=>[[18,6],[82,4],[50,-24],[30,-18],[70,-18]].map(([x,y],i)=>fxSpk(x,y,1,-i*.25,'#fb923c')).join(''),
+ flame:()=>fxT(12,108,'🔥','flick',0,12,'',400)+fxT(88,108,'🔥','flick',-.4,12,'',400),
+ money:()=>[[14,0],[86,-.8],[50,-1.5]].map(([x,d])=>fxT(x,34,'$','rise',d,13,'#16a34a')).join(''),
+ dots:()=>fxT(84,26,'…','dotsP',0,18),
+ clouds:()=>'<g class="fxa drift"><circle cx="8" cy="12" r="6" fill="#fff"/><circle cx="15" cy="10" r="7" fill="#fff"/><circle cx="22" cy="13" r="5" fill="#fff"/></g>',
+ shh:()=>fxT(84,40,'shh','fadeIO',0,11,'#64748b'),
+ rain:()=>'<g class="fxa bob2"><circle cx="40" cy="-14" r="8" fill="#94a3b8"/><circle cx="52" cy="-17" r="10" fill="#94a3b8"/><circle cx="63" cy="-13" r="7" fill="#94a3b8"/><rect x="34" y="-14" width="34" height="8" rx="4" fill="#94a3b8"/></g>'+[[40,0],[50,-.4],[60,-.8]].map(([x,d])=>fxD(x,-2,'rainD',d,'#60a5fa')).join(''),
+ blush:()=>'<g class="fxa blushP">'+fS('M16 70L20 63M21 70L25 63M75 70L79 63M80 70L84 63',1.6).replace(/#222/g,'#e11d48')+'</g>',
+ wink:()=>fxSpk(78,40,1.1,0,'#facc15'),
+ drool:()=>fxD(60,72,'fall',0,'#7dd3fc')+fxD(60,72,'fall',-.8,'#7dd3fc'),
+ fade:()=>''
+};
+const NB_FX={feliz:'notes',bravo:'anger',triste:'tears',surpreso:'excl',apaixonado:'hearts',sono:'zzz',rindo:'haha',piscando:'wink',estiloso:'glint',brincalhao:'haha',chorando:'tears joy',envergonhado:'blush',nerd:'glint',assustado:'shiver sweat',pensativo:'quest',estrela:'sparkle',rico:'money',tonto:'orbit',bigode:'notes',rei:'sparkle',
+'e-sorriso':'sparkle','e-alegre':'notes','e-contente':'haha','e-dentes':'sparkle','e-gargalhada':'haha','e-ufa':'sweat','e-rolando':'haha joy','e-lagrimas':'joy haha','e-sorrisinho':'notes','e-invertido':'sparkle','e-derretendo':'drips','e-piscadela':'wink','e-fofinho':'blush','e-anjinho':'sparkle',
+'e-amoroso':'hearts','e-coracao':'hearts','e-deslumbrado':'sparkle','e-beijinho':'kiss','e-biquinho':'kiss','e-beijo-feliz':'kiss','e-assobiando':'notes','e-emocionado':'well',
+'e-gostoso':'sparkle','e-lingua':'haha','e-maluquinho':'haha','e-doidinho':'orbit','e-careta':'haha','e-dinheiro':'money',
+'e-abraco':'hearts','e-risadinha':'haha','e-ops':'excl','e-espiando':'quest','e-segredo':'shh','e-hmm':'quest','e-continencia':'sparkle',
+'e-ziper':'dots','e-desconfiado':'quest','e-serio':'dots','e-inexpressivo':'dots','e-sem-boca':'dots','e-pontilhado':'fade','e-nuvem':'clouds','e-convencido':'sparkle','e-entediado':'dots','e-revirando':'dots','e-sem-graca':'sweat','e-suspiro':'dots','e-mentiroso':'quest','e-tremendo':'shiver',
+'e-aliviado':'sparkle','e-cabisbaixo':'rain','e-sonolento':'zzz','e-babando':'drool zzz','e-dormindo':'zzz',
+'e-mascara':'dots','e-febre':'heat','e-machucado':'orbit','e-enjoado':'bubbles','e-vomitando':'bubbles','e-espirro':'atchim','e-calor':'heat sweat','e-frio':'snow shiver','e-grogue':'orbit','e-nocaute':'orbit','e-zonzo':'orbit','e-explodindo':'boom',
+'e-cowboy':'sparkle','e-festa':'confetti','e-disfarce':'quest','e-oculos':'glint','e-cdf':'glint','e-monoculo':'glint',
+'e-confuso':'quest','e-preocupado':'sweat','e-chateado':'rain','e-tristinho':'rain','e-espantado':'excl','e-calado':'dots','e-pasmo':'excl','e-corado':'blush','e-pidao':'well','e-segurando-choro':'well','e-boquiaberto':'excl','e-angustiado':'sweat','e-medo':'shiver sweat','e-ansioso':'shiver sweat','e-aflito':'sweat','e-choroso':'tears','e-berreiro':'tears joy','e-grito':'shiver excl','e-contrariado':'anger','e-perseverante':'sweat','e-desapontado':'rain','e-suado':'sweat','e-exausto':'sweat zzz','e-cansado':'sweat','e-bocejo':'zzz',
+'e-bufando':'anger','e-furioso':'anger','e-irritado':'anger','e-xingando':'anger','e-diabinho':'flame','e-diabo-bravo':'flame anger','e-palhaco':'confetti',
+'e-gato':'notes','e-gato-feliz':'sparkle','e-gato-rindo':'haha joy','e-gato-apaixonado':'hearts','e-gato-esperto':'sparkle','e-gato-beijo':'kiss','e-gato-assustado':'shiver excl','e-gato-chorando':'tears','e-gato-bravo':'anger'};
+function nbFxSvg(m){const l=(NB_FX[m]||'sparkle').split(' ').map(k=>(FXP[k]||FXP.sparkle)()).join('');return l?'<svg class="ffx" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+l+'</svg>':''}
+function nbFaceTop(k){const f=NB_FACES.get(k);return !!(f&&f.x.some(x=>FTOPX[x]))}
+
+function nbMood(nb){if(nb&&(NB_MOODS.some(m=>m[0]===nb.mood)||NB_FACES.has(nb.mood)))return nb.mood;let h=0;for(const c of String((nb&&(nb.id||nb.name))||'x'))h=(h*31+c.charCodeAt(0))>>>0;return NB_MOODS[h%NB_MOODS.length][0]}
+function nbCov(nb,big){const cv=nb.cover||('cor:'+(nb.color||'#f07a1a')),k=nbCoverKind(cv);const md=nbMood(nb),fsv=NB_FACES.has(md);return '<span class="nbcov cv-'+k+(big?' big':'')+' mood-'+md+(fsv?' fsvg'+(nbFaceTop(md)?' ftop':''):'')+'" style="'+esc(nbCoverStyle(cv,nb.color)+';--flat:'+nbFlat(cv,nb.color))+'"><i class="bkside" aria-hidden="true"></i><i class="bk" aria-hidden="true"></i>'+(fsv?nbFaceSvg(md):'')+nbFxSvg(md)+nbCoverText(cv)+(nbIc(nb)?'<em>'+esc(nbIc(nb))+'</em>':'')+(nb.pin?'<i class="nblock">'+(ntUnlocked.has(nb.id)?'🔓':'🔒')+'</i>':'')+'</span>'}
 
 const notes=()=>[...items.values()].filter(o=>o&&o.kind==='n');
 const nbooks=()=>[...items.values()].filter(o=>o&&o.kind==='nb').sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name),'pt-BR'));
@@ -3568,7 +4077,7 @@ function ntCard(n){const nb=n.nb&&items.get(n.nb),txt=ntText(n.html),td=n.todos|
    +(td.length?'<div class="nttd">'+td.slice(0,n.mode==='lista'?10:4).map(x=>'<div class="'+(x.d?'dn':'')+'">'+(x.d?'☑':'☐')+' '+esc(x.t)+'</div>').join('')+(td.length>(n.mode==='lista'?10:4)?'<div class="mute">+'+(td.length-(n.mode==='lista'?10:4))+' itens</div>':'')+'<div class="ntbar"><i style="width:'+Math.round(dn/td.length*100)+'%"></i></div><small class="mute">'+dn+' de '+td.length+' feitos</small></div>':'')
    +(!n.title&&!txt&&!td.length&&!n.draw?'<p class="mute">Nota vazia</p>':'')
    +ntChips(n)
-   +'<footer>'+(nb?'<span class="ntnbchip" style="--nbc:'+esc(nb.color||'#f07a1a')+'">'+esc(nb.emoji||'📒')+' '+esc(nb.name)+'</span>':'<span></span>')+'<span>'+ntWhen(n.t)+'</span></footer></article>'}
+   +'<footer>'+(nb?'<span class="ntnbchip" style="--nbc:'+esc(nb.color||'#f07a1a')+'">'+esc(nbIc(nb))+' '+esc(nb.name)+'</span>':'<span></span>')+'<span>'+ntWhen(n.t)+'</span></footer></article>'}
 
 /* ---------- notas: filtros, linha do tempo, post-its, folhear, etiquetas ---------- */
 let ntFilt='all',ntPg=0;
@@ -3605,7 +4114,7 @@ function ntRenderList(l){const v=ntViewMode();ntPaintView();if(v==='book'){ntRen
 function ntPageHtml(n,num,tot){if(!n)return '<div class="ntpage blank"><div class="ntholes"><i></i><i></i><i></i><i></i><i></i></div><div class="pgnum">fim</div></div>';
   const nb=n.nb&&items.get(n.nb),td=n.todos||[];
   return '<div class="ntpage" data-nt="'+esc(n.id)+'" role="button" tabindex="0" aria-label="Abrir nota '+esc(n.title||'sem título')+'"><div class="ntholes"><i></i><i></i><i></i><i></i><i></i></div>'
-   +'<h3>'+(n.pinned?'📌 ':'')+esc(n.title||'Sem título')+'</h3><div class="pgwhen">'+esc(ntWhen(n.t))+(nb?' · '+esc(nb.emoji||'📒')+' '+esc(nb.name):'')+'</div>'
+   +'<h3>'+(n.pinned?'📌 ':'')+esc(n.title||'Sem título')+'</h3><div class="pgwhen">'+esc(ntWhen(n.t))+(nb?' · '+esc(nbIc(nb))+' '+esc(nb.name):'')+'</div>'
    +'<div class="pgchips">'+ntChips(n)+'</div>'
    +(n.draw?'<div class="pgbody"><img src="'+esc(n.draw)+'" alt="Desenho"></div>':'')
    +(n.html?'<div class="pgbody">'+ntClean(n.html)+'</div>':'')
@@ -3656,11 +4165,11 @@ function renderNotas(){if(!$('v-notas'))return;const all=notes(),nbs=nbooks();tr
   {const vis=all.filter(n=>!nbLocked(n.nb));const words=vis.reduce((a,n)=>a+((n.title||'')+' '+ntText(n.html)+' '+(n.todos||[]).map(t=>t.t).join(' ')).split(/\s+/).filter(Boolean).length,0);const td=vis.reduce((a,n)=>a.concat(n.todos||[]),[]);const first=all.reduce((m,n)=>Math.min(m,n.c||n.t||Date.now()),Date.now());const days=Math.max(1,Math.floor((Date.now()-first)/864e5)+1);
    $('ntStats').innerHTML='<div><b>'+vis.length+'</b><span>📝 Notas</span></div><div><b>'+words.toLocaleString('pt-BR')+'</b><span>✍️ Palavras</span></div><div><b>'+td.filter(x=>x.d).length+'<small>/'+td.length+'</small></b><span>☑ Tarefas feitas</span></div><div><b>'+(all.length?days:0)+'</b><span>📅 Dias usando</span></div>'}if(ntNbSel!=='all'&&ntNbSel!=='none'&&!items.get(ntNbSel))ntNbSel='all';
   const cnt=id=>all.filter(n=>n.nb===id).length;
-  $('nbRow').innerHTML='<button type="button" class="nbcard" data-nbsel="all" aria-pressed="'+(ntNbSel==='all')+'"><span class="nbcov" style="--nbc:#334155">🗂️</span><b>Todas</b><small>'+ntPl(all.filter(n=>!nbLocked(n.nb)).length)+'</small></button>'
+  $('nbRow').innerHTML='<button type="button" class="nbcard" data-nbsel="all" aria-pressed="'+(ntNbSel==='all')+'"><span class="nbcov" style="--nbc:#334155;--flat:color-mix(in srgb,#334155 62%,#fff)">🗂️</span><b>Todas</b><small>'+ntPl(all.filter(n=>!nbLocked(n.nb)).length)+'</small></button>'
    +nbs.map(nb=>'<button type="button" class="nbcard" data-nbsel="'+esc(nb.id)+'" aria-pressed="'+(ntNbSel===nb.id)+'">'+nbCov(nb)+'<b>'+esc(nb.name)+'</b><small>'+ntPl(cnt(nb.id))+'</small></button>').join('')
    +'<button type="button" class="nbcard add" id="nbAdd"><span class="nbcov">＋</span><b>Novo caderno</b><small>&nbsp;</small></button>';
   const cur=ntNbSel!=='all'&&items.get(ntNbSel);$('nbBar').hidden=!cur;
-  if(cur)$('nbBar').innerHTML='<span class="nbbarT" style="--nbc:'+esc(cur.color||'#f07a1a')+'">'+esc(cur.emoji||'📒')+' '+esc(cur.name)+'</span><button type="button" class="ntchip" data-nbedit="'+esc(cur.id)+'">✏️ Editar caderno</button>'+(cur.pin&&ntUnlocked.has(cur.id)?'<button type="button" class="ntchip" data-nblock="'+esc(cur.id)+'">🔒 Trancar</button>':'');
+  if(cur)$('nbBar').innerHTML='<span class="nbbarT" style="--nbc:'+esc(cur.color||'#f07a1a')+'">'+esc(nbIc(cur))+' '+esc(cur.name)+'</span><button type="button" class="ntchip" data-nbedit="'+esc(cur.id)+'">✏️ Editar caderno</button>'+(cur.pin&&ntUnlocked.has(cur.id)?'<button type="button" class="ntchip" data-nblock="'+esc(cur.id)+'">🔒 Trancar</button>':'');
   if(cur&&nbLocked(cur.id)){$('ntList').innerHTML='<div class="ntlocked"><div style="font-size:40px">🔒</div><b>Caderno protegido</b><p class="mute">Digite a senha para ver as notas.</p><button type="button" class="pri" data-nbunlock="'+esc(cur.id)+'">Desbloquear</button></div>';return}
   const q=($('ntQ').value||'').trim().toLowerCase();let l=cur?all.filter(n=>n.nb===cur.id):all.filter(n=>!nbLocked(n.nb));
   if(q)l=l.filter(n=>((n.title||'')+' '+ntText(n.html)+' '+(n.todos||[]).map(t=>t.t).join(' ')).toLowerCase().includes(q));
@@ -3672,7 +4181,7 @@ function renderStickies(){const el=$('stickyRow');if(!el)return;const l=notes().
   el.hidden=!l.length;if(!l.length){el.innerHTML='';return}
   el.innerHTML=l.map((n,i)=>{const txt=ntText(n.html),td=n.todos||[],dn=td.filter(x=>x.d).length;return '<button type="button" class="sticky" data-nt="'+esc(n.id)+'" style="--r:'+((i%2?1:-1)*(0.8+(i%3)*0.6)).toFixed(1)+'deg;--stc:'+esc(n.color||'#fff7c2')+'"><b>'+esc(n.title||'Nota')+'</b>'+(txt?'<span>'+esc(txt.slice(0,90))+(txt.length>90?'…':'')+'</span>':'')+(td.length?'<small>☑ '+dn+'/'+td.length+'</small>':'')+'</button>'}).join('')}
 /* editor */
-function ntFillNb(sel){$('ntNb').innerHTML='<option value="">Sem caderno</option>'+nbooks().map(nb=>'<option value="'+esc(nb.id)+'">'+esc((nb.emoji||'📒')+' '+nb.name)+(nb.pin?' 🔒':'')+'</option>').join('');$('ntNb').value=sel||''}
+function ntFillNb(sel){$('ntNb').innerHTML='<option value="">Sem caderno</option>'+nbooks().map(nb=>'<option value="'+esc(nb.id)+'">'+esc((nbIc(nb))+' '+nb.name)+(nb.pin?' 🔒':'')+'</option>').join('');$('ntNb').value=sel||''}
 function ntPaint(){const n=ntCur;$('ntOv').querySelector('.ntsheet').style.setProperty('--ntc',n.color||'');$('ntOv').querySelector('.ntsheet').classList.toggle('tinted',!!n.color);
   $('ntCols').innerHTML=NT_COLS.map(([c,l])=>'<button type="button" class="ntcol" data-ntc="'+c+'" style="background:'+(c||'#ffffff')+'" aria-label="Nota '+l+'" aria-pressed="'+((n.color||'')===c)+'"></button>').join('');
   $('ntOv').querySelector('.ntsheet').classList.toggle('islist',n.mode==='lista');$('ntMode').textContent=n.mode==='lista'?'📝 Voltar texto':'☑ Só lista';$('ntPin').setAttribute('aria-pressed',String(!!n.pinned));$('ntStick').setAttribute('aria-pressed',String(!!n.sticky));
@@ -3738,15 +4247,30 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 /* cadernos */
 let nbCur=null;
 async function nbHash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sprime-nb:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function nbPaint(){$('nbEmo').innerHTML=NB_EMO.map(x=>'<button type="button" data-nbe="'+x+'" aria-pressed="'+(nbCur.emoji===x)+'" aria-label="Ícone '+x+'">'+x+'</button>').join('');
-  const curCv=nbCur.cover||('cor:'+nbCur.color);if(!nbCur._tab)nbCur._tab=(NB_COVER_TABS.find(([t])=>NB_COVERS[t].includes(curCv))||['cores'])[0];
+
+function nbFirstEmo(t){t=String(t||'').trim();if(!t)return '';try{const seg=new Intl.Segmenter('pt',{granularity:'grapheme'});const it=seg.segment(t)[Symbol.iterator]().next();return it.value?it.value.segment:''}catch(e){return [...t].slice(0,2).join('')}}
+document.addEventListener('click',e=>{if(e.target.closest('#nbEmoAdd')){const b=$('nbEmoBox');b.hidden=!b.hidden;if(!b.hidden){$('nbEmoIn').value='';setTimeout(()=>$('nbEmoIn').focus(),30)}return}
+  if(e.target.closest('#nbEmoOk')){const v=nbFirstEmo($('nbEmoIn').value);if(!v){toast('Digite um emoji primeiro.');return}nbCur.emoji=v;$('nbEmoBox').hidden=true;nbPaint()}});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='nbEmoIn'&&e.key==='Enter'){e.preventDefault();$('nbEmoOk').click()}});
+function nbPaint(){if($('nbMoods')){const cm=nbMood(nbCur);const mb=(k,l)=>'<button type="button" data-nbmood="'+k+'" data-l="'+esc(nbNorm(l+' '+k.replace(/^e-/,'').replace(/-/g,' ')))+'" aria-pressed="'+(cm===k)+'" title="'+esc(l)+'">'+nbCov({cover:nbCur.cover,color:nbCur.color,emoji:'',mood:k})+'<small>'+esc(l)+'</small></button>';$('nbMoods').innerHTML='<div class="nbmsec">Fofinhas</div>'+NB_MOODS.map(([k,l])=>mb(k,l)).join('')+NB_FACE_CATS.map(([c,a])=>'<div class="nbmsec">'+esc(c)+'</div>'+a.map(f=>mb(f.k,f.l)).join('')).join('');nbMoodFilter()}const cus=nbCur.emoji&&!NB_EMO.includes(nbCur.emoji)?[nbCur.emoji]:[];$('nbEmo').innerHTML=cus.concat(NB_EMO).map(x=>'<button type="button" data-nbe="'+esc(x)+'" aria-pressed="'+(nbCur.emoji===x)+'" aria-label="Ícone '+esc(x)+'">'+esc(x)+'</button>').join('')
+   +'<button type="button" class="nbemoadd" id="nbEmoAdd" aria-label="Escolher outro ícone" title="Outro ícone">＋</button><button type="button" class="nbemono" data-nbe="" aria-pressed="'+(nbCur.emoji==='')+'" aria-label="Sem ícone" title="Sem ícone">🚫</button>';
+  const curCv=nbCur.cover||('cor:'+nbCur.color);if(!nbCur._tab)nbCur._tab='fofo';if(!NB_CV_ORG.some(x=>x[0]===nbCur._tab))nbCur._tab=(NB_COVER_TABS.find(([t])=>t!=='top'&&NB_COVERS[t].includes(curCv))||NB_COVER_TABS.find(([t])=>NB_COVERS[t].includes(curCv))||['top'])[0];
   $('nbCvTabs').innerHTML=NB_COVER_TABS.map(([t,l])=>'<button type="button" role="tab" data-cvtab="'+t+'" aria-selected="'+(nbCur._tab===t)+'">'+l+'</button>').join('');
-  $('nbCvGrid').innerHTML=NB_COVERS[nbCur._tab].map(cv=>'<button type="button" data-cv="'+cv+'" aria-pressed="'+(curCv===cv)+'" aria-label="Capa '+esc(NB_CV_NAME[nbCoverKind(cv)]||cv)+'" title="'+esc(NB_CV_NAME[nbCoverKind(cv)]||'')+'">'+nbCov({cover:cv,emoji:nbCur.emoji,color:nbCur.color})+'</button>').join('');
+  {const btn=cv=>'<button type="button" data-cv="'+cv+'" aria-pressed="'+(curCv===cv)+'" aria-label="Capa '+esc(NB_CV_NAME[nbCoverKind(cv)]||cv)+'" title="'+esc(NB_CV_NAME[nbCoverKind(cv)]||'')+'">'+nbCov({cover:cv,emoji:nbCur.emoji,color:nbCur.color,mood:nbMood(nbCur)})+'</button>';
+   const tab=NB_CV_ORG.find(x=>x[0]===nbCur._tab)||NB_CV_ORG[0];let secs=tab[2].slice();
+   if(tab[0]==='top'){const used=[...new Set(nbooks().filter(x=>x.id!==nbCur.id).map(x=>x.cover||('cor:'+x.color)))].slice(0,10);if(used.length)secs=[['Usadas nos seus cadernos',used]].concat(secs)}
+   $('nbCvGrid').innerHTML=secs.map(([t,l])=>'<div class="nbcvsec">'+esc(t)+' <small>'+l.length+'</small></div>'+l.map(btn).join('')).join('')}
   $('nbPrev').innerHTML=nbCov({...nbCur,pin:null},true)+'<b>'+esc($('nbName').value.trim()||'Novo caderno')+'</b>'}
-function nbOpen(id){const nb=id&&items.get(id);nbCur=nb?{...nb}:{id:'nb-'+uid(),kind:'nb',name:'',emoji:'📒',color:NB_COLS[nbooks().length%NB_COLS.length],order:Date.now(),_new:true};
+
+function cvStyPaint(){const v=document.documentElement.dataset.cvsty||'fofo';document.querySelectorAll('#cvSty [data-cvsty]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cvsty===v)))}
+if($('cvSty'))$('cvSty').addEventListener('click',e=>{const b=e.target.closest('[data-cvsty]');if(!b)return;document.documentElement.dataset.cvsty=b.dataset.cvsty;saveCfg({cvSty:b.dataset.cvsty});cvStyPaint()});
+function nbOpen(id){if($('nbEmoBox'))$('nbEmoBox').hidden=true;setTimeout(cvStyPaint,0);const nb=id&&items.get(id);nbCur=nb?{...nb}:{id:'nb-'+uid(),kind:'nb',name:'',emoji:'📒',color:NB_COLS[nbooks().length%NB_COLS.length],order:Date.now(),_new:true};
   $('nbHead').textContent=nb?'Editar caderno':'Novo caderno';$('nbName').value=nbCur.name||'';$('nbPin').value='';$('nbNameErr').hidden=true;$('nbPinErr').hidden=true;$('nbPinHint').hidden=!nbCur.pin;$('nbPinRm').hidden=!nbCur.pin;$('nbDel').hidden=!nb;nbPaint();$('nbOv').hidden=false;setTimeout(()=>$('nbName').focus(),40)}
 $('nbClose').onclick=()=>{$('nbOv').hidden=true};
-$('nbOv').addEventListener('click',e=>{if(e.target.id==='nbOv'){$('nbOv').hidden=true;return}const em=e.target.closest('[data-nbe]');if(em){nbCur.emoji=em.dataset.nbe;nbPaint()}const tb=e.target.closest('[data-cvtab]');if(tb){nbCur._tab=tb.dataset.cvtab;nbPaint()}const cvb=e.target.closest('[data-cv]');if(cvb){const cv=cvb.dataset.cv,c=cv.split(':')[1];nbCur.cover=cv;nbCur.color=c&&/^#/.test(c)?c:({madeira:'#8b5e34',kraft:'#a07850',marmore:'#94a3b8',mandala:'#9f5a4a',estrelas:'#1e2a6b',aquarela:'#ec4899',oceano:'#2b88c4',neon:'#ec4899','por-do-sol':'#ff7e5f',floresta:'#2f7a4a'}[cv]||nbCur.color);nbPaint()}});
+function nbNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function nbMoodFilter(){const box=$('nbMoods'),q=nbNorm(($('nbMoodQ')||{}).value||'').trim();if(!box)return;let sec=null,n=0;const fin=()=>{if(sec)sec.hidden=!!q&&!n};[...box.children].forEach(el=>{if(el.classList.contains('nbmsec')){fin();sec=el;n=0;return}const ok=!q||el.dataset.l.includes(q)||(sec&&nbNorm(sec.textContent).includes(q));el.hidden=!ok;if(ok)n++});fin()}
+if($('nbMoodQ'))$('nbMoodQ').addEventListener('input',nbMoodFilter);
+$('nbOv').addEventListener('click',e=>{if(e.target.id==='nbOv'){$('nbOv').hidden=true;return}const md=e.target.closest('[data-nbmood]');if(md){nbCur.mood=md.dataset.nbmood;nbPaint();return}const em=e.target.closest('[data-nbe]');if(em){nbCur.emoji=em.dataset.nbe;nbPaint()}const tb=e.target.closest('[data-cvtab]');if(tb){nbCur._tab=tb.dataset.cvtab;nbPaint()}const cvb=e.target.closest('[data-cv]');if(cvb){const cv=cvb.dataset.cv,c=cv.split(':')[1];nbCur.cover=cv;nbCur.color=c&&/^#/.test(c)?c:({madeira:'#8b5e34',kraft:'#a07850',marmore:'#94a3b8',mandala:'#9f5a4a',estrelas:'#1e2a6b',aquarela:'#ec4899',oceano:'#2b88c4',neon:'#ec4899','por-do-sol':'#ff7e5f',floresta:'#2f7a4a'}[cv]||nbCur.color);nbPaint()}});
 $('nbName').addEventListener('input',()=>{$('nbNameErr').hidden=true;nbPaint()});
 $('nbPin').addEventListener('input',()=>{$('nbPin').value=$('nbPin').value.replace(/\D/g,'').slice(0,6);$('nbPinErr').hidden=true});
 $('nbPinRm').onclick=()=>{delete nbCur.pin;$('nbPinRm').hidden=true;$('nbPinHint').hidden=true;toast('A senha sai quando você tocar em Salvar.')};
