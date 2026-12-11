@@ -1658,6 +1658,8 @@ html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px!important;overf
 @media(prefers-reduced-motion:reduce){.nbcov:not(.add){transform:none}}
 </style>
 <style id="rpCss">
+.rpmail{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);cursor:pointer}.rpmail input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--or);flex:none}.rpmail b{display:block;font-size:14px}.rpmail small{display:block;font-size:12.5px;color:var(--mute)}
+.rpsched{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}.rpsched[hidden]{display:none}.rpsrow{display:flex;align-items:center;gap:10px;margin:4px 0;flex-wrap:wrap}.rpsrow>span{font-size:13px;font-weight:800;min-width:76px}.rpsrow select{min-height:38px;border-radius:12px;padding:0 10px;font-size:14px;font-weight:700;flex:0 0 auto;width:auto}.rpsrow:has(.rpdays){flex-direction:column;align-items:stretch;gap:6px}.rpdays{display:flex;gap:5px;flex-wrap:nowrap}.rpdays button{flex:1 1 0;max-width:44px;height:40px!important;min-height:40px!important;width:auto!important;padding:0!important}.rpdays button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;font-size:12.5px;font-weight:800;border:1.5px solid var(--line);background:transparent;color:var(--mute)}.rpdays button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}.rpquick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rpquick button{min-height:30px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);background:transparent}
 .rpopen{width:100%;margin-top:8px;min-height:46px;border-radius:16px;font-size:14.5px;font-weight:800}
 #rpOv .sheet.rpsheet{width:min(920px,96vw)!important;max-width:none!important}
 .overlay:not(#chatOv)#rpOv .sheet{width:min(920px,96vw)!important}
@@ -2185,8 +2187,8 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div class="cloudcard" id="cloudState"></div>
     <div class="bkbox" id="bkBox">
       <div class="bkhead"><span class="bkic" aria-hidden="true">🛟</span><div><b>Cópia de segurança</b><small>Guarde tudo num arquivo e volte quando precisar.</small></div></div>
-      <div class="bkbtns"><button type="button" class="pri" id="bkDown">⬇ Baixar cópia</button><button type="button" id="bkUp">⬆ Restaurar</button></div><button type="button" id="rpOpen" class="rpopen">📄 Ver relatório</button>
-      <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+      <div class="bkbtns"><button type="button" class="pri" id="bkDown">⬇ Baixar cópia</button><button type="button" id="bkUp">⬆ Restaurar</button></div><button type="button" id="rpOpen" class="rpopen">📄 Ver relatório</button><label class="rpmail"><input type="checkbox" id="rpMail"><span><b>📧 Receber o relatório por e-mail</b><small id="rpMailT">Todo dia às 18:00, no e-mail da sua conta.</small></span></label><div class="rpsched" id="rpSched"><div class="rpsrow"><span>⏰ Horário</span><select id="rpHour" aria-label="Horário do relatório"></select></div><div class="rpsrow"><span>📅 Dias</span><div class="rpdays" id="rpDays" role="group" aria-label="Dias do relatório"></div></div><div class="rpquick"><button type="button" data-rpq="todos">Todos os dias</button><button type="button" data-rpq="uteis">Seg a sex</button><button type="button" data-rpq="fds">Só fim de semana</button></div></div>
+      <input type="file" id="bkFile" accept=".html,.htm,.json,text/html,application/json,text/plain" hidden>
       <div class="bkauto"><div class="bkah"><b>Suas cópias</b><label class="bksw"><input type="checkbox" id="bkAutoOn"> <span>automática toda semana</span></label></div>
       <div id="bkList"></div>
       <p class="mute bknote">Ficam guardadas neste aparelho (as 6 mais recentes). Antes de restaurar, o app faz uma cópia de como está agora.</p></div>
@@ -3868,8 +3870,12 @@ async function bkPutCopy(c){const d=await bkDB();await new Promise((ok,no)=>{con
 function bkSnap(why){const arr=[...items.values()].map(o=>{if(o.id!=='s-config')return o;const {bg,...rest}=o;return rest});return {app:'Sprime Hub',v:1,t:Date.now(),why:why||'manual',who:(fbUser&&fbUser.email)||'',n:arr.filter(o=>o.id!=='s-config').length,items:arr}}
 function bkCount(c){const it=c.items||[],k=x=>it.filter(o=>o.kind===x).length;const parts=[];const cl=k('c')+k('a');if(cl)parts.push(plural(cl,'cliente','clientes'));const ev=k('e');if(ev)parts.push(plural(ev,'compromisso','compromissos'));const nt=k('n');if(nt)parts.push(plural(nt,'nota','notas'));return parts.join(' · ')||plural(c.n||0,'item','itens')}
 function bkWhen(t){const d=new Date(t);return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}).replace(/\./g,'').replace(/ de /g,' ')+' · '+pad(d.getHours())+':'+pad(d.getMinutes())}
-function bkFileName(t){const d=new Date(t);return 'sprimehub-copia-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json'}
-function bkDownload(c){const blob=new Blob([JSON.stringify(c)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=bkFileName(c.t);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function bkFileName(t){const d=new Date(t);return 'sprimehub-copia-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.html'}
+function bkCssText(){const st=document.getElementById('rpCss');return st?st.textContent.replace(/@media print\{[\s\S]*$/,''):''}
+function bkDownload(c){const t=c.t||Date.now(),d=new Date(t);
+  const json=JSON.stringify(c).replace(/</g,'\\u003c');
+  const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cópia Sprime Hub · '+d.toLocaleDateString('pt-BR')+'</title><style>body{margin:0;background:#f2efea;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:960px;margin:0 auto;padding:18px 12px 40px}.bkinfo{background:#fff4ec;border:1.5px solid #f3c7ac;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:14px;color:#5a3a24;line-height:1.45}.bkinfo b{color:#c2410c}.pbtn{display:inline-block;margin-top:8px;background:#e8692c;color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer}'+bkCssText()+'@media print{.bkinfo{display:none}body{background:#fff}.wrap{padding:0}.rpdoc{border:0;padding:0}@page{margin:14mm}}</style></head><body><div class="wrap"><div class="bkinfo">🛟 <b>Esta é a sua cópia de segurança do Sprime Hub.</b> Para voltar os dados: abra o Sprime Hub → ☁ Nuvem → <b>⬆ Restaurar</b> → escolha este arquivo.<br>⚠️ Tem dados dos seus clientes. Guarde em lugar seguro e não mande para ninguém.<br><button class="pbtn" onclick="print()">🖨️ Imprimir / salvar PDF</button></div><div class="rpdoc">'+rpHtml({items:c.items,t:c.t})+'</div></div><scr'+'ipt type="application/json" id="sprime-backup">'+json+'<\/script></body></html>';
+  const blob=new Blob([html],{type:'text/html'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=bkFileName(t);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 async function bkRender(){const L=$('bkList');if(!L)return;$('bkAutoOn').checked=cfg().bkAuto!==false;let all=await bkAll();if(!all.length&&[...items.values()].some(o=>o.id!=='s-config')&&cfg().bkAuto!==false){try{await bkPutCopy(bkSnap('auto'))}catch(e){}all=await bkAll()}
   L.innerHTML=all.length?all.map(c=>'<div class="bkrow"><span aria-hidden="true">'+(c.why==='auto'?'🗓️':c.why==='antes'?'↩️':'💾')+'</span><div class="bkd"><b>'+esc(bkWhen(c.t))+'</b><small>'+esc((c.why==='auto'?'Automática':c.why==='antes'?'Antes de restaurar':'Feita por você')+' · '+bkCount(c))+'</small></div><button type="button" data-bkdl="'+c.t+'" aria-label="Baixar esta cópia">⬇</button><button type="button" class="r" data-bkre="'+c.t+'">Restaurar</button></div>').join(''):'<div class="bkempty">Nenhuma cópia ainda. A primeira é feita sozinha em instantes.</div>'}
 async function bkApply(c){const arr=(c.items||[]).filter(o=>o&&o.id&&o.kind);if(!arr.length){toast('Essa cópia está vazia.');return}
@@ -3878,7 +3884,7 @@ async function bkApply(c){const arr=(c.items||[]).filter(o=>o&&o.id&&o.kind);if(
   for(const id of [...items.keys()]){if(id==='s-config'||keep.has(id))continue;items.delete(id);if(mode==='db'){try{await col.doc(id).delete()}catch(e){}}}
   let n=0;for(const o of arr){if(o.id==='s-config'){const cur=items.get('s-config')||{};await put({...o,bg:cur.bg||o.bg||'',logo:o.logo||cur.logo||''});continue}await put(o);n++}
   if(mode!=='db')saveLocal();render();try{cloudUI()}catch(e){}bkRender();toast('✅ Pronto! '+plural(n,'item restaurado','itens restaurados')+' da cópia de '+bkWhen(c.t)+'.')}
-function bkParse(txt){let c=null;try{c=JSON.parse(txt)}catch(e){}if(c&&Array.isArray(c))c={t:Date.now(),items:c};if(!c||!Array.isArray(c.items)){const arr=unpackData(txt);if(arr)c={t:Date.now(),items:arr}}
+function bkParse(txt){let c=null;{const m=/<script[^>]*id="sprime-backup"[^>]*>([\s\S]*?)<\/script>/i.exec(txt||'');if(m)txt=m[1]}try{c=JSON.parse(txt)}catch(e){}if(c&&Array.isArray(c))c={t:Date.now(),items:c};if(!c||!Array.isArray(c.items)){const arr=unpackData(txt);if(arr)c={t:Date.now(),items:arr}}
   if(!c||!Array.isArray(c.items)||!c.items.some(o=>o&&o.id&&o.kind))return null;c.items=c.items.filter(o=>o&&typeof o.id==='string'&&typeof o.kind==='string');c.t=+c.t||Date.now();return c}
 async function bkAuto(force){if(cfg().bkAuto===false&&!force)return;const n=[...items.values()].filter(o=>o.id!=='s-config').length;if(!n)return;
   const all=await bkAll(),last=all.find(c=>c.why==='auto');if(!force&&last&&Date.now()-last.t<7*864e5)return;try{await bkPutCopy(bkSnap('auto'))}catch(e){}if(!$('cloudOv').hidden)bkRender()}
@@ -3893,8 +3899,9 @@ $('bkAutoOn').onchange=()=>{saveCfg({bkAuto:$('bkAutoOn').checked});if($('bkAuto
 setTimeout(()=>bkAuto(false),9000);
 
 /* ---------- relatório ---------- */
-function rpBuild(){const on=k=>{const x=document.querySelector('#rpOpts [data-rp="'+k+'"]');return !x||x.checked},priv=$('rpPriv').checked;
-  const all=[...items.values()],by=k=>all.filter(o=>o&&o.kind===k),c0=cfg(),now=new Date(),curM=todayIso().slice(0,7);
+function rpBuild(){$('rpDoc').innerHTML=rpHtml({on:k=>{const x=document.querySelector('#rpOpts [data-rp="'+k+'"]');return !x||x.checked},priv:$('rpPriv').checked})}
+function rpHtml(O){O=O||{};const on=O.on||(()=>true),priv=!!O.priv;
+  const all=O.items||[...items.values()],by=k=>all.filter(o=>o&&o.kind===k),c0=Object.assign({},cfg(),O.items?(all.find(o=>o.id==='s-config')||{}):{}),now=new Date(O.t||Date.now()),curM=todayIso().slice(0,7);
   const P=v=>priv&&v?'•••':esc(v||''),dt=d=>{if(!d)return '';const x=new Date(d+'T12:00');return isNaN(x)?esc(d):x.toLocaleDateString('pt-BR')};
   const byName=(a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR');
   const cl=by('c').sort(byName),av=by('a').sort(byName),ev=by('e'),kk=by('k').sort(byName),pp=by('p'),vv=by('v'),nn=by('n'),nbs=by('nb');
@@ -3902,7 +3909,7 @@ function rpBuild(){const on=k=>{const x=document.querySelector('#rpOpts [data-rp
   const monthly=cl.reduce((t,c)=>t+(+c.value||0),0),paidNow=cl.filter(c=>isPaid(c,curM)),toRecv=av.reduce((t,a)=>t+Math.max(0,(+a.total||0)-avPaid(a)),0);
   const today=todayIso(),soon=ev.filter(e=>!e.done&&e.date>=today).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   const late=ev.filter(e=>!e.done&&e.date&&e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
-  const cname=id=>{const c=items.get(id);return c?c.name:''};
+  const cname=id=>{const c=all.find(o=>o.id===id);return c?c.name:''};
   const logo=c0.logo?'<img src="'+esc(c0.logo)+'" alt="">':'S';
   let h='<div class="rph"><div class="rplogo">'+logo+'</div><div style="flex:1"><h1>Relatório · '+esc(c0.name||'Sprime Hub')+'</h1><small>Gerado em '+now.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'})+' às '+pad(now.getHours())+':'+pad(now.getMinutes())+(fbUser&&fbUser.email&&!priv?' · '+esc(fbUser.email):'')+'</small></div></div>';
   h+='<div class="rpsum">'+[[cl.length,'clientes mensais'],[brl(monthly),'por mês (mensais)'],[paidNow.length+' de '+cl.length,'pagaram este mês'],[av.length,'clientes avulsos'],[brl(toRecv),'a receber (avulsos)'],[soon.length,'compromissos pela frente']].map(([b,t])=>'<div><b>'+b+'</b><span>'+t+'</span></div>').join('')+'</div>';
@@ -3918,7 +3925,21 @@ function rpBuild(){const on=k=>{const x=document.querySelector('#rpOpts [data-rp
   if(on('v')&&vv.length){const CAT={iv:'Identidade Visual',soc:'Societário',mkt:'Marketing',pac:'Pacotes'};h+=sec('🛠️','Serviços e preços',plural(vv.length,'serviço','serviços'),tb(['Categoria','Serviço','#Preço'],vv.sort((a,b)=>(a.cat||'').localeCompare(b.cat||'')||(a.name||'').localeCompare(b.name||'')).map(v=>'<tr><td>'+esc(CAT[v.cat]||v.cat||'')+'</td><td><b>'+esc(v.name||'')+'</b>'+(v.desc?'<br><span class="rpmute">'+esc(v.desc)+'</span>':'')+'</td><td class="n">'+brl(v.value)+'</td></tr>')))}
   if(on('n')&&nn.length){const nbN=id=>{const b=nbs.find(x=>x.id===id);return b?(b.pin?'🔒 '+esc(b.name):esc((b.emoji||'')+' '+b.name)):'—'};
     h+=sec('📝','Notas',plural(nn.length,'nota','notas'),tb(['Nota','Caderno','Tarefas','Atualizada'],nn.sort((a,b)=>(b.t||0)-(a.t||0)).map(n=>{const b=nbs.find(x=>x.id===n.nb),locked=b&&b.pin,td=n.todos||[];return '<tr><td><b>'+(locked?'🔒 Nota protegida':esc(n.title||'Sem título'))+'</b></td><td>'+nbN(n.nb)+'</td><td>'+(td.length?td.filter(x=>x.d).length+' de '+td.length:'')+'</td><td>'+(n.t?new Date(n.t).toLocaleDateString('pt-BR'):'')+'</td></tr>'})))}
-  h+='<div class="rpfoot">Sprime Hub · sprimehub.com.br</div>';$('rpDoc').innerHTML=h}
+  h+='<div class="rpfoot">Sprime Hub · sprimehub.com.br</div>';return h}
+
+const RP_DN=['D','S','T','Q','Q','S','S'],RP_DL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function rpDays(){const d=cfg().mailD;return Array.isArray(d)&&d.length?d.map(Number):[0,1,2,3,4,5,6]}
+function rpHourV(){const h=cfg().mailH;return h==null?18:+h}
+function rpSchedTxt(){const d=rpDays().slice().sort(),h=pad(rpHourV())+':00';const k=d.join(',');const when=k==='0,1,2,3,4,5,6'?'Todo dia':k==='1,2,3,4,5'?'De segunda a sexta':k==='0,6'?'Sábado e domingo':(t=>t[0].toUpperCase()+t.slice(1))([1,2,3,4,5,6,0].filter(x=>d.includes(x)).map(x=>RP_DL[x]).join(', ').replace(/, ([^,]*)$/,' e $1'));return when+' às '+h}
+function rpMailUI(){const c=cfg(),em=(fbUser&&fbUser.email)||'';$('rpMail').checked=c.mailRep===true;$('rpMail').disabled=!em;
+  $('rpMailT').textContent=em?rpSchedTxt()+' em '+em+'.':'Entre com sua conta para receber por e-mail.';$('rpSched').hidden=!(c.mailRep===true&&em);
+  const hs=$('rpHour');if(!hs.options.length){for(let h=5;h<=23;h++){const o=document.createElement('option');o.value=h;o.textContent=pad(h)+':00';hs.appendChild(o)}}hs.value=String(rpHourV());
+  const ds=rpDays();$('rpDays').innerHTML=[1,2,3,4,5,6,0].map(i=>'<button type="button" data-rpd="'+i+'" aria-pressed="'+ds.includes(i)+'" aria-label="'+RP_DL[i]+'" title="'+RP_DL[i]+'">'+RP_DN[i]+'</button>').join('')}
+function rpSaveSched(p,msg){let tz='America/Fortaleza';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}saveCfg(Object.assign({mailTz:tz},p));setTimeout(()=>{rpMailUI();if(msg)toast('📧 '+rpSchedTxt()+'.')},30)}
+$('rpMail').onchange=()=>{rpSaveSched({mailRep:$('rpMail').checked});toast($('rpMail').checked?'📧 Pronto! '+rpSchedTxt()+' o relatório chega no seu e-mail.':'Relatório por e-mail desligado.')};
+$('rpHour').onchange=()=>rpSaveSched({mailH:+$('rpHour').value},1);
+$('rpDays').addEventListener('click',e=>{const b=e.target.closest('[data-rpd]');if(!b)return;const i=+b.dataset.rpd;let d=rpDays();d=d.includes(i)?d.filter(x=>x!==i):d.concat(i);if(!d.length){toast('Escolha pelo menos um dia.');return}rpSaveSched({mailD:d},1)});
+$('rpSched').addEventListener('click',e=>{const b=e.target.closest('[data-rpq]');if(!b)return;rpSaveSched({mailD:{todos:[0,1,2,3,4,5,6],uteis:[1,2,3,4,5],fds:[0,6]}[b.dataset.rpq]},1)});
 function rpOpen(){rpBuild();$('rpOv').hidden=false}
 $('rpOpen').onclick=()=>{$('cloudOv').hidden=true;rpOpen()};
 $('rpClose').onclick=()=>{$('rpOv').hidden=true};
@@ -3926,8 +3947,8 @@ $('rpOv').addEventListener('click',e=>{if(e.target.id==='rpOv')$('rpOv').hidden=
 $('rpOpts').addEventListener('change',rpBuild);
 $('rpPrint').onclick=()=>{document.body.classList.add('rpprint');setTimeout(()=>{try{window.print()}catch(e){}},50)};
 addEventListener('afterprint',()=>document.body.classList.remove('rpprint'));
-$('t-nuvem').onclick=()=>{cloudUI();bkRender();$('cloudOv').hidden=false};
-$('sCloudBtn').onclick=()=>{$('setOv').hidden=true;cloudUI();bkRender();$('cloudOv').hidden=false};
+$('t-nuvem').onclick=()=>{cloudUI();bkRender();rpMailUI();$('cloudOv').hidden=false};
+$('sCloudBtn').onclick=()=>{$('setOv').hidden=true;cloudUI();bkRender();rpMailUI();$('cloudOv').hidden=false};
 $('cloudClose').onclick=()=>{$('cloudOv').hidden=true};
 $('cloudOv').addEventListener('click',e=>{if(e.target.id==='cloudOv')$('cloudOv').hidden=true});
 $('cloudSave').onclick=async()=>{if(mode!=='db')return;const b=$('cloudSave'),all=[...items.values()];b.disabled=true;let ok=0,fail=0;
