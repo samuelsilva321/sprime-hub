@@ -1640,7 +1640,7 @@ html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px!important;overf
 .bkah{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.bkah b{font-size:14px}
 .bksw{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}.bksw input{width:18px;height:18px;min-height:0;accent-color:var(--or)}
 .bkrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}.bkrow:last-child{border-bottom:0}
-.bkrow .bkd{flex:1;min-width:0}.bkrow .bkd b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkrow .bkd small{color:var(--mute);font-size:12px}
+.bkrow .bkd{flex:1;min-width:0}.bkrow .bkd b{display:block;font-size:13.5px}.bkrow button[data-bkrp],.bkrow button[data-bkdl]{width:34px;padding:0!important;flex:none}.bkrow button.r{padding:0 10px!important}.bkrow .bkd small{color:var(--mute);font-size:12px}
 .bkrow button{min-height:34px;padding:0 12px;border-radius:99px;font-size:13px;background:var(--bg);border:1px solid var(--line)}
 .bkrow button.r{color:var(--or);border-color:color-mix(in srgb,var(--or) 40%,var(--line))}
 .bknote{font-size:12px!important;margin:8px 2px 0!important}
@@ -1660,6 +1660,8 @@ html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px!important;overf
 <style id="rpCss">
 .rpmail{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);cursor:pointer}.rpmail input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--or);flex:none}.rpmail b{display:block;font-size:14px}.rpmail small{display:block;font-size:12.5px;color:var(--mute)}
 .rpsched{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}.rpsched[hidden]{display:none}.rpsrow{display:flex;align-items:center;gap:10px;margin:4px 0;flex-wrap:wrap}.rpsrow>span{font-size:13px;font-weight:800;min-width:76px}.rpsrow select{min-height:38px;border-radius:12px;padding:0 10px;font-size:14px;font-weight:700;flex:0 0 auto;width:auto}.rpsrow:has(.rpdays){flex-direction:column;align-items:stretch;gap:6px}.rpdays{display:flex;gap:5px;flex-wrap:nowrap}.rpdays button{flex:1 1 0;max-width:44px;height:40px!important;min-height:40px!important;width:auto!important;padding:0!important}.rpdays button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;font-size:12.5px;font-weight:800;border:1.5px solid var(--line);background:transparent;color:var(--mute)}.rpdays button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}.rpquick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rpquick button{min-height:30px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);background:transparent}
+.rpsrc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff4ec;border:1.5px solid #f3c7ac;border-radius:12px;padding:8px 12px;margin-bottom:14px;font-size:13px;color:#5a3a24!important}.rpsrc button{margin-left:auto;min-height:30px;padding:0 12px;border-radius:99px;font-size:12px;font-weight:800;border:1px solid #f3c7ac;background:#fff;color:#c2410c!important}
+.bkrow{gap:6px!important}
 .rpopen{width:100%;margin-top:8px;min-height:46px;border-radius:16px;font-size:14.5px;font-weight:800}
 #rpOv .sheet.rpsheet{width:min(920px,96vw)!important;max-width:none!important}
 .overlay:not(#chatOv)#rpOv .sheet{width:min(920px,96vw)!important}
@@ -1688,7 +1690,7 @@ html:not([data-lay=quadrado]) .overlay>.sheet{border-radius:28px!important;overf
  body.rpprint>*:not(#rpOv){display:none!important}
  body.rpprint #rpOv{position:static!important;display:block!important;background:none!important;backdrop-filter:none!important;padding:0!important;overflow:visible!important}
  body.rpprint #rpOv .sheet{width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;padding:0!important;background:#fff!important;border-radius:0!important;transform:none!important;animation:none!important}
- body.rpprint .rptools,body.rpprint .rpopts{display:none!important}
+ body.rpprint .rptools,body.rpprint .rpopts,body.rpprint .rpsrc button{display:none!important}
  body.rpprint .rpdoc{border:0;padding:0;border-radius:0}
  body.rpprint #ntScene,body.rpprint #splash{display:none!important}
  @page{margin:14mm}
@@ -3877,7 +3879,7 @@ function bkDownload(c){const t=c.t||Date.now(),d=new Date(t);
   const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cópia Sprime Hub · '+d.toLocaleDateString('pt-BR')+'</title><style>body{margin:0;background:#f2efea;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:960px;margin:0 auto;padding:18px 12px 40px}.bkinfo{background:#fff4ec;border:1.5px solid #f3c7ac;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:14px;color:#5a3a24;line-height:1.45}.bkinfo b{color:#c2410c}.pbtn{display:inline-block;margin-top:8px;background:#e8692c;color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer}'+bkCssText()+'@media print{.bkinfo{display:none}body{background:#fff}.wrap{padding:0}.rpdoc{border:0;padding:0}@page{margin:14mm}}</style></head><body><div class="wrap"><div class="bkinfo">🛟 <b>Esta é a sua cópia de segurança do Sprime Hub.</b> Para voltar os dados: abra o Sprime Hub → ☁ Nuvem → <b>⬆ Restaurar</b> → escolha este arquivo.<br>⚠️ Tem dados dos seus clientes. Guarde em lugar seguro e não mande para ninguém.<br><button class="pbtn" onclick="print()">🖨️ Imprimir / salvar PDF</button></div><div class="rpdoc">'+rpHtml({items:c.items,t:c.t})+'</div></div><scr'+'ipt type="application/json" id="sprime-backup">'+json+'<\/script></body></html>';
   const blob=new Blob([html],{type:'text/html'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=bkFileName(t);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 async function bkRender(){const L=$('bkList');if(!L)return;$('bkAutoOn').checked=cfg().bkAuto!==false;let all=await bkAll();if(!all.length&&[...items.values()].some(o=>o.id!=='s-config')&&cfg().bkAuto!==false){try{await bkPutCopy(bkSnap('auto'))}catch(e){}all=await bkAll()}
-  L.innerHTML=all.length?all.map(c=>'<div class="bkrow"><span aria-hidden="true">'+(c.why==='auto'?'🗓️':c.why==='antes'?'↩️':'💾')+'</span><div class="bkd"><b>'+esc(bkWhen(c.t))+'</b><small>'+esc((c.why==='auto'?'Automática':c.why==='antes'?'Antes de restaurar':'Feita por você')+' · '+bkCount(c))+'</small></div><button type="button" data-bkdl="'+c.t+'" aria-label="Baixar esta cópia">⬇</button><button type="button" class="r" data-bkre="'+c.t+'">Restaurar</button></div>').join(''):'<div class="bkempty">Nenhuma cópia ainda. A primeira é feita sozinha em instantes.</div>'}
+  L.innerHTML=all.length?all.map(c=>'<div class="bkrow"><span aria-hidden="true">'+(c.why==='auto'?'🗓️':c.why==='antes'?'↩️':'💾')+'</span><div class="bkd"><b>'+esc(bkWhen(c.t))+'</b><small>'+esc((c.why==='auto'?'Automática':c.why==='antes'?'Antes de restaurar':'Feita por você')+' · '+bkCount(c))+'</small></div><button type="button" data-bkrp="'+c.t+'" aria-label="Ver relatório desta cópia" title="Ver relatório">📄</button><button type="button" data-bkdl="'+c.t+'" aria-label="Baixar esta cópia" title="Baixar">⬇</button><button type="button" class="r" data-bkre="'+c.t+'">Restaurar</button></div>').join(''):'<div class="bkempty">Nenhuma cópia ainda. A primeira é feita sozinha em instantes.</div>'}
 async function bkApply(c){const arr=(c.items||[]).filter(o=>o&&o.id&&o.kind);if(!arr.length){toast('Essa cópia está vazia.');return}
   try{await bkPutCopy(bkSnap('antes'))}catch(e){}
   toast('Restaurando… não feche o app.');const keep=new Set(arr.map(o=>o.id));
@@ -3892,14 +3894,15 @@ $('bkDown').onclick=async()=>{const c=bkSnap('manual');bkDownload(c);try{await b
 $('bkUp').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
 $('bkFile').onchange=async()=>{const f=$('bkFile').files[0];if(!f)return;if(f.size>40e6){toast('Arquivo grande demais.');return}const c=bkParse(await f.text());if(!c){toast('Esse arquivo não é uma cópia do Sprime Hub.');return}
   if(!confirm('Restaurar a cópia de '+bkWhen(c.t)+'?\n\n'+bkCount(c)+'\n\nTudo vai voltar a ficar como estava nessa cópia. Antes, o app guarda uma cópia de como está agora.'))return;bkApply(c)};
-$('bkList').addEventListener('click',async e=>{const d=e.target.closest('[data-bkdl]'),r=e.target.closest('[data-bkre]');if(!d&&!r)return;const t=+(d||r).dataset[d?'bkdl':'bkre'],c=(await bkAll()).find(x=>x.t===t);if(!c)return;
+$('bkList').addEventListener('click',async e=>{const v=e.target.closest('[data-bkrp]');if(v){const c=(await bkAll()).find(x=>x.t===+v.dataset.bkrp);if(c){$('cloudOv').hidden=true;rpOpen(c)}return}const d=e.target.closest('[data-bkdl]'),r=e.target.closest('[data-bkre]');if(!d&&!r)return;const t=+(d||r).dataset[d?'bkdl':'bkre'],c=(await bkAll()).find(x=>x.t===t);if(!c)return;
   if(d){bkDownload(c);return}
   if(!confirm('Restaurar a cópia de '+bkWhen(c.t)+'?\n\n'+bkCount(c)+'\n\nTudo vai voltar a ficar como estava nessa cópia. Antes, o app guarda uma cópia de como está agora.'))return;bkApply(c)});
 $('bkAutoOn').onchange=()=>{saveCfg({bkAuto:$('bkAutoOn').checked});if($('bkAutoOn').checked)bkAuto(false);toast($('bkAutoOn').checked?'🗓️ Cópia automática toda semana ligada.':'Cópia automática desligada.')};
 setTimeout(()=>bkAuto(false),9000);
 
 /* ---------- relatório ---------- */
-function rpBuild(){$('rpDoc').innerHTML=rpHtml({on:k=>{const x=document.querySelector('#rpOpts [data-rp="'+k+'"]');return !x||x.checked},priv:$('rpPriv').checked})}
+let rpSrc=null;
+function rpBuild(){$('rpDoc').innerHTML=(rpSrc?'<div class="rpsrc">📂 Relatório da cópia de <b>'+esc(bkWhen(rpSrc.t))+'</b> · '+esc(bkCount(rpSrc))+'<button type="button" id="rpNow">Ver dados de agora</button></div>':'')+rpHtml({items:rpSrc?rpSrc.items:null,t:rpSrc?rpSrc.t:null,on:k=>{const x=document.querySelector('#rpOpts [data-rp="'+k+'"]');return !x||x.checked},priv:$('rpPriv').checked})}
 function rpHtml(O){O=O||{};const on=O.on||(()=>true),priv=!!O.priv;
   const all=O.items||[...items.values()],by=k=>all.filter(o=>o&&o.kind===k),c0=Object.assign({},cfg(),O.items?(all.find(o=>o.id==='s-config')||{}):{}),now=new Date(O.t||Date.now()),curM=todayIso().slice(0,7);
   const P=v=>priv&&v?'•••':esc(v||''),dt=d=>{if(!d)return '';const x=new Date(d+'T12:00');return isNaN(x)?esc(d):x.toLocaleDateString('pt-BR')};
@@ -3940,8 +3943,9 @@ $('rpMail').onchange=()=>{rpSaveSched({mailRep:$('rpMail').checked});toast($('rp
 $('rpHour').onchange=()=>rpSaveSched({mailH:+$('rpHour').value},1);
 $('rpDays').addEventListener('click',e=>{const b=e.target.closest('[data-rpd]');if(!b)return;const i=+b.dataset.rpd;let d=rpDays();d=d.includes(i)?d.filter(x=>x!==i):d.concat(i);if(!d.length){toast('Escolha pelo menos um dia.');return}rpSaveSched({mailD:d},1)});
 $('rpSched').addEventListener('click',e=>{const b=e.target.closest('[data-rpq]');if(!b)return;rpSaveSched({mailD:{todos:[0,1,2,3,4,5,6],uteis:[1,2,3,4,5],fds:[0,6]}[b.dataset.rpq]},1)});
-function rpOpen(){rpBuild();$('rpOv').hidden=false}
-$('rpOpen').onclick=()=>{$('cloudOv').hidden=true;rpOpen()};
+function rpOpen(src){rpSrc=src||null;rpBuild();$('rpOv').hidden=false}
+$('rpDoc').addEventListener('click',e=>{if(e.target.id==='rpNow'){rpSrc=null;rpBuild()}});
+$('rpOpen').onclick=()=>{$('cloudOv').hidden=true;rpOpen(null)};
 $('rpClose').onclick=()=>{$('rpOv').hidden=true};
 $('rpOv').addEventListener('click',e=>{if(e.target.id==='rpOv')$('rpOv').hidden=true});
 $('rpOpts').addEventListener('change',rpBuild);
