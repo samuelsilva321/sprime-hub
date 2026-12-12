@@ -970,7 +970,7 @@ html[data-lay=obsidiana] .sheet :is(input:not([type=checkbox]),select,textarea){
 
 /* mesmo tamanho compacto em todas as janelas (computador) */
 @media(min-width:701px){
-html .overlay:not(#evOv):not(#chatOv):not(#setOv):not(#layOv):not(#temaOv):not(#clkOv):not(#calOv):not(#ntOv):not(#drOv):not(#scOv):not(#rpOv) .sheet{width:min(380px,100%);padding:14px 16px}
+html .overlay:not(#evOv):not(#chatOv):not(#setOv):not(#layOv):not(#temaOv):not(#clkOv):not(#calOv):not(#ntOv):not(#drOv):not(#scOv):not(#rpOv):not(#ctViewOv):not(#ctTplOv):not(#ctImgOv) .sheet{width:min(380px,100%);padding:14px 16px}
 html .overlay .sheet h2{font-size:16px!important}
 html .overlay .sheet :is(label,.flabel){font-size:12px!important;margin:6px 0 2px!important}
 html .overlay .sheet :is(input:not([type=checkbox]):not([type=file]),select){min-height:32px!important;height:32px;padding:4px 10px!important;font-size:13.5px!important;border-radius:10px!important}
@@ -983,7 +983,7 @@ html #setOv .sheet,html #layOv .sheet,html #temaOv .sheet,html #clkOv .sheet,htm
 
 /* tamanho médio (ajuste final) */
 @media(min-width:701px){
-html .overlay:not(#chatOv):not(#setOv):not(#layOv):not(#temaOv):not(#clkOv):not(#calOv):not(#ntOv):not(#drOv):not(#scOv):not(#rpOv) .sheet{width:min(430px,100%)!important;padding:18px 20px!important}
+html .overlay:not(#chatOv):not(#setOv):not(#layOv):not(#temaOv):not(#clkOv):not(#calOv):not(#ntOv):not(#drOv):not(#scOv):not(#rpOv):not(#ctViewOv):not(#ctTplOv):not(#ctImgOv) .sheet{width:min(430px,100%)!important;padding:18px 20px!important}
 html #setOv .sheet,html #layOv .sheet,html #temaOv .sheet,html #clkOv .sheet,html #calOv .sheet{width:min(440px,100%)!important;padding:18px!important}
 html .overlay .sheet h2{font-size:18px!important}
 html .overlay .sheet :is(label,.flabel){font-size:13px!important;margin:9px 0 4px!important}
@@ -2251,6 +2251,111 @@ html[data-cvsty=fofo] body .nbcov.act-nervous:not(.add){animation:act_nervous 1.
 #callMic{box-shadow:0 0 0 calc(var(--lv,0)*10px) rgba(34,197,94,.55);transition:box-shadow .12s}
 </style>
 <style id="callOff">#callAud,#callVid{display:none!important}</style>
+<style id="ctCss">
+.ctnav{display:flex;gap:8px;margin:6px 0 16px;overflow-x:auto;padding-bottom:4px}
+.ctnav button{flex:none;border-radius:999px;padding:9px 16px;border:1.5px solid var(--line);background:var(--card,var(--bg));color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:0}
+.ctnav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctfilt{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.ctfilt input{flex:1 1 240px}.ctfilt select{flex:0 1 230px}
+.ctitem{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:20px;background:var(--card,var(--soft));border:1px solid var(--line);margin-bottom:10px}
+.ctmain{flex:1 1 260px;min-width:0;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:0}
+.ctmain b{font-size:15.5px}.ctmain small{font-size:12.5px}
+.ctpill{flex:none;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent)}
+.ctbtns{display:flex;gap:6px;flex-wrap:wrap}.ctbtns button{padding:7px 12px;font-size:13px;min-height:0}
+.ctedit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+@media(max-width:900px){.ctedit{grid-template-columns:1fr}}
+.ctcard{background:var(--card,var(--soft));border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.ctlbl{display:block;font-weight:800;font-size:13.5px;margin-bottom:8px}
+.ctrow{display:flex;gap:8px}.ctrow select{flex:1;min-width:0}.ctrow button{flex:none}
+#ctAutoMsg{display:block;margin-top:8px}
+.ctf{margin-bottom:10px}.ctf label{font-size:12.5px;font-weight:700;margin-bottom:4px;display:block}.ctf input,.ctf textarea{width:100%}
+.ctacts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.ctprevw{position:sticky;top:12px}.ctprevbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ctprev{background:#e5e7eb;border-radius:20px;padding:14px;max-height:78vh;overflow:auto}
+#ctViewOv .sheet,#ctTplOv .sheet{max-width:820px!important;width:min(820px,96vw)!important}
+#ctViewOv .ctprev{max-height:none}
+.ctdoc{background:#fff;color:#111;font-family:Georgia,'Times New Roman',serif;font-size:13.5px;line-height:1.6;padding:34px 38px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);max-width:760px;margin:0 auto}
+.ctdoc h2{font-size:17px;text-align:center;margin:6px 0 18px;letter-spacing:.02em;font-family:inherit;color:#111}
+.ctdoc h3{font-size:13.5px;margin:18px 0 6px;font-family:inherit;color:#111}
+.ctdoc p{margin:0 0 10px;text-align:justify}
+.ctdoc .ctv{font-weight:700}.ctdoc mark.ctph{background:#fef3c7;color:#92400e;padding:0 4px;border-radius:4px;font-family:Arial,sans-serif;font-size:12px}
+.cthead{display:flex;flex-direction:column;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:16px}.cthead b{font-size:15px;letter-spacing:.04em;text-transform:uppercase}.cthead small{font-size:11px;color:#555}
+.ctsigs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.ctsig{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-family:Arial,sans-serif}
+.ctsigimg{height:64px;display:flex;align-items:flex-end;justify-content:center}.ctsigimg img{max-height:64px;max-width:100%}.ctsigimg img[src="__SIGCLI__"]{display:none}
+.ctsigl{width:100%;border-top:1px solid #111;margin-bottom:4px}.ctsig b{font-size:12px}.ctsig small{font-size:10.5px;color:#444}.ctsig .ctok{color:#15803d;font-weight:700}
+.ctaudit{margin-top:22px;font-family:Arial,sans-serif;font-size:10.5px;color:#555;border-top:1px dashed #bbb;padding-top:8px}
+@media(max-width:600px){.ctdoc{padding:20px 16px;font-size:12.5px}.ctsigs{gap:14px}}
+.ctvacts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ctgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ctgrid2 .span2{grid-column:1/-1}.ctgrid2 input:not([type=checkbox]){width:100%}
+@media(max-width:600px){.ctgrid2{grid-template-columns:1fr}}
+.sigbox{position:relative;height:170px;border-radius:16px;background:#fff;border:2px dashed #cbd5e1;margin-top:10px;overflow:hidden}
+.sigbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.sigline{position:absolute;left:18px;right:18px;bottom:30px;border-top:1px solid #94a3b8;font-size:11px;color:#94a3b8;padding-top:3px;pointer-events:none;font-family:Arial,sans-serif}
+.signow{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.signow img{height:54px;background:#fff;border-radius:10px;padding:4px 10px;border:1px solid var(--line)}
+.ctagree{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;font-size:14px}
+.ctchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.ctchips button{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:0}
+#ctTplBody{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5}
+.cthelp{margin-top:14px;font-size:13.5px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--line) 35%,transparent)}
+.ctimp{display:inline-flex;align-items:center;cursor:pointer;padding:8px 14px;border-radius:999px;margin-right:8px}
+.ctlinkbox{display:flex;gap:8px}.ctlinkbox input{flex:1;min-width:0}.ctwa{display:inline-flex;align-items:center;text-decoration:none;padding:10px 16px;border-radius:999px;background:#22c55e!important;color:#fff!important}
+.ctrules{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px;margin:8px 0}
+#ctPrintBox{display:none}
+@media print{body.ctprint>*:not(#ctPrintBox){display:none!important}body.ctprint #ctPrintBox{display:block!important}body.ctprint .ctdoc{box-shadow:none;padding:0;max-width:none}body.ctprint{background:#fff!important}
+ body.signing .sghead,body.signing .sgcard{display:none!important}body.signing .ctprev{background:none!important;padding:0!important;max-height:none!important}body.signing .ctdoc{box-shadow:none!important}#signPg{position:static!important;overflow:visible!important}}
+body.signing>*:not(#signPg){display:none!important}
+#signPg{position:fixed;inset:0;z-index:3000;overflow:auto;background:#eef2f7;color:#111}
+#signPg[hidden]{display:none!important}
+.sgwrap{max-width:820px;margin:0 auto;padding:18px 14px 60px;display:flex;flex-direction:column;gap:14px}
+.sghead{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px}.sghead b{font-size:19px}.sghead small{color:#64748b}
+.sgcard{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 18px rgba(15,23,42,.08)}.sgcard h2{margin:0 0 10px;font-size:19px;color:#111}
+.sgcard input:not([type=checkbox]){width:100%;background:#fff;color:#111}.ctagree input{width:20px!important;height:20px;flex:none;margin-top:2px}.sgdone{text-align:center}
+#signPg .ctprev{max-height:none;background:#e2e8f0}
+</style>
+<style id="ctOne">.ctsigs.one{grid-template-columns:minmax(0,340px);justify-content:center}</style>
+<style id="ctDocsCss">
+.ctdocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:520px){.ctdocs{grid-template-columns:1fr 1fr}}
+.ctdslot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 8px;border-radius:16px;border:2px dashed #cbd5e1;background:#fff;color:#111;cursor:pointer;min-height:130px;justify-content:center}
+.ctdslot.ok{border-style:solid;border-color:#22c55e;background:#f0fdf4}.ctdslot.busy{opacity:.6}
+.ctdimg{font-size:30px;line-height:1;width:100%;display:flex;justify-content:center}.ctdimg img{width:100%;height:76px;object-fit:cover;border-radius:10px}
+.ctdslot small{font-size:12px;font-weight:700;line-height:1.25}.ctdslot em{font-style:normal;font-size:11px;color:#64748b}
+.ctdview{background:var(--card,var(--soft));border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.ctdthumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.ctdthumb{display:flex;flex-direction:column;align-items:center;gap:4px;width:120px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:0}
+.ctdthumb img{width:100%;height:80px;object-fit:cover;border-radius:10px}.ctdthumb small{font-size:11px;text-align:center}
+.ctannex{break-before:page;page-break-before:always;margin-top:30px}.ctannex figure{margin:0 0 18px;text-align:center}.ctannex img{max-width:100%;max-height:420px;border:1px solid #ddd;border-radius:4px}.ctannex figcaption{font-family:Arial,sans-serif;font-size:11px;color:#555;margin-top:4px}
+#ctImgOv .sheet{max-width:760px!important;width:min(760px,96vw)!important}
+</style>
+<style id="ctSendCss">
+.ctdocs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ctdslot.req small::after{content:" *";color:#dc2626}
+.ctready{padding:12px 14px;border-radius:14px;background:#f0fdf4;color:#14532d;margin-bottom:12px;font-size:14.5px}
+.ctwa.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;padding:16px;border-radius:18px;font-size:17px;font-weight:800;text-decoration:none;box-sizing:border-box}
+.ctwa.big small{font-size:12.5px;font-weight:600;opacity:.9}
+.ctmail{display:flex;justify-content:center;margin-top:8px;padding:12px;border-radius:14px;text-decoration:none;border:1.5px solid var(--line)}
+</style>
+<style id="ctReportCss">
+.ctreport{break-before:page;page-break-before:always;margin-top:34px;font-family:Arial,Helvetica,sans-serif;color:#222;border-top:1px solid #e5e5e5;padding-top:18px}
+.ctrh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.ctrh b{font-size:15px}.ctrh small{font-size:10.5px;color:#888}
+.ctrhash{font-size:10.5px;color:#555;word-break:break-all;padding:8px 0;border-bottom:1px solid #eee}.ctrhash b{color:#222}
+.ctrrow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #eee}
+.ctrrow>div{display:flex;flex-direction:column;gap:2px}.ctrname{font-size:13.5px;letter-spacing:.02em}.ctrrow small{font-size:11px;color:#666}
+.ctrwhen{text-align:right}.ctrwhen b{font-size:12px;font-weight:600}
+.ctrinfo{font-size:11px;color:#444;line-height:1.7;padding:10px 0}.ctrinfo b{color:#222}.ctrinfo a{color:#c2410c;font-weight:700;text-decoration:none}
+.ctrcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.ctrcard>b{display:block;font-size:11.5px;margin-bottom:6px}
+.ctrimg{position:relative;height:190px;border:1px solid #eee;border-radius:10px;background:#faf9f9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ctrimg img{max-width:92%;max-height:170px;object-fit:contain}
+.ctwm{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-50%);border:1.5px dotted rgba(120,120,120,.55);padding:6px 8px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.ctwm span{font-size:12px;letter-spacing:.06em;color:rgba(130,130,130,.55);font-weight:700;white-space:nowrap}.ctwm span+span{font-size:13px;letter-spacing:0;font-weight:600}
+@media(max-width:600px){.ctrcards{grid-template-columns:1fr}.ctrwhen{text-align:left}}
+</style>
+<style id="ctSolisCss">
+.ctdoc h2.ctanx{break-before:page;page-break-before:always;margin-top:34px;padding-top:20px;border-top:2px solid #111;font-size:15px}
+.ctf.ctempty input,.ctf.ctempty textarea{background:#fffbeb;border-color:#fcd34d}
+.ctfchk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+.ctfchk input{width:20px;height:20px}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2284,6 +2389,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <button type="button" class="tab" data-view="avulsos" id="t-avulsos">Clientes Avulsos</button>
     <button type="button" class="tab" data-view="processos" id="t-societario">Societário</button>
     <button type="button" class="tab" data-view="servicos" id="t-servicos">Serviços</button>
+    <button type="button" class="tab" data-view="contratos" id="t-contratos">Contratos</button>
     <button type="button" class="tab" data-view="notas" id="t-notas">Notas</button>
   </nav>
   <div class="hdr-r"><button class="pri" id="newBtn" type="button">+ Novo</button></div>
@@ -2406,6 +2512,46 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div class="filters scrollx" id="svFilters"></div>
     <input id="svQ" type="search" placeholder="Buscar serviço…" autocomplete="off" style="margin:4px 0 14px">
     <div id="svList"></div>
+  </section>
+
+  <section id="v-contratos" hidden>
+    <div class="kick">Modelos, preenchimento e assinatura</div><h1>Contratos</h1>
+    <div class="ctnav" id="ctNav" role="group" aria-label="Contratos"><button type="button" data-ctv="geral" aria-pressed="true">📊 Visão geral</button><button type="button" data-ctv="novo" aria-pressed="false">＋ Novo contrato</button><button type="button" data-ctv="modelos" aria-pressed="false">📄 Modelos</button><button type="button" data-ctv="empresa" aria-pressed="false">🏢 Minha empresa</button></div>
+    <div id="ctGeral">
+      <div class="kpis" id="ctKpis"></div>
+      <div class="ctfilt"><input id="ctQ" type="search" placeholder="🔎 Buscar cliente, CPF ou CNPJ" autocomplete="off"><select id="ctSt" aria-label="Situação"><option value="">Todas as situações</option><option value="rascunho">Rascunhos</option><option value="aguardando">Aguardando assinatura</option><option value="assinado">Assinados</option><option value="cancelado">Cancelados</option></select></div>
+      <div id="ctList"></div>
+    </div>
+    <div id="ctNovo" hidden>
+      <div class="ctedit">
+        <div class="ctform">
+          <div class="ctcard"><label for="ctTpl" class="ctlbl">Modelo do contrato</label><div class="ctrow"><select id="ctTpl"></select><button type="button" class="ghost" id="ctTplGo">Gerenciar</button></div>
+            <label for="ctCli" class="ctlbl" style="margin-top:12px">Contratante</label><div class="ctrow"><select id="ctCli"></select><button type="button" class="pri" id="ctAuto">⚡ Preencher</button></div><div class="ctrow" style="margin-top:8px"><button type="button" class="ghost" id="ctNA" style="flex:1">➖ Campos vazios = "não se aplica"</button></div><small class="mute" id="ctAutoMsg">Escolha um cliente e toque em Preencher: os dados dele e da sua empresa entram sozinhos.</small></div>
+          <div class="ctcard"><div class="ctlbl">Campos do modelo</div><div id="ctFields"></div></div>
+          <div class="ctacts"><button type="button" class="ghost" id="ctCancelEd">Cancelar</button><button type="button" class="ghost" id="ctDraft">💾 Salvar rascunho</button><button type="button" class="pri" id="ctGen">✅ Gerar contrato</button></div>
+        </div>
+        <div class="ctprevw"><div class="ctprevbar"><b>Prévia</b><button type="button" class="ghost" id="ctPrevPdf">🖨️ PDF</button></div><div class="ctprev" id="ctPrev"></div></div>
+      </div>
+    </div>
+    <div id="ctModelos" hidden>
+      <div class="ctcard"><label class="ctagree" style="margin:0"><input type="checkbox" id="ctAutoOn"> <span><b>Gerar contrato sozinho ao cadastrar cliente novo</b><br><small class="mute">Quando você finaliza o cadastro de um cliente (mensal ou avulso), o contrato já sai pronto, preenchido com os dados dele e da sua empresa.</small></span></label><div class="ctrow" style="margin-top:10px;align-items:center"><span class="mute" style="flex:none;font-size:13px">Modelo usado:</span><select id="ctAutoTpl"></select></div></div>
+      <div class="addbox" style="margin-bottom:14px"><div class="mute" style="font-size:15px;flex:1;text-align:left">Crie um modelo ou importe um arquivo Word (.docx) ou texto (.txt)</div><label class="ghost ctimp" title="Importar arquivo">📥 Importar<input type="file" id="ctImp" accept=".docx,.txt,.md,text/plain" hidden></label><button type="button" id="ctTplNew" class="bigplus" aria-label="Novo modelo">+</button></div>
+      <div id="ctTplList"></div>
+      <div class="cthelp">💡 Nos modelos, escreva os campos que mudam entre chaves duplas, por exemplo <code>{{Nome do contratante}}</code> ou <code>{{Valor total}}</code>. Na hora de criar o contrato, cada campo vira um espaço para preencher.</div>
+    </div>
+    <div id="ctEmpresa" hidden>
+      <div class="ctcard"><div class="ctlbl">Dados da sua empresa (contratada)</div><div class="ctgrid2">
+        <div><label for="coName">Razão social / nome</label><input id="coName" maxlength="120"></div>
+        <div><label for="coCnpj">CNPJ / CPF</label><input id="coCnpj" maxlength="20" inputmode="numeric"></div>
+        <div class="span2"><label for="coAddr">Endereço completo</label><input id="coAddr" maxlength="200"></div>
+        <div><label for="coEmail">E-mail</label><input id="coEmail" type="email" maxlength="120"></div>
+        <div><label for="coPhone">Telefone</label><input id="coPhone" maxlength="30"></div>
+        <div><label for="coRep">Representante (nome e CPF)</label><input id="coRep" maxlength="140" placeholder="Ex.: Victor Lopes — CPF 000.000.000-00"></div>
+        <div class="span2"><label for="coPix">Dados bancários / chave PIX</label><input id="coPix" maxlength="160" placeholder="Ex.: PIX CNPJ 69.717.982/0001-33 · Banco …"></div>
+        <div class="span2"><label for="coRepAddr">Endereço do representante</label><input id="coRepAddr" maxlength="200" placeholder="Rua, número, bairro, cidade/UF, CEP"></div>
+        <div><label for="coCity">Cidade / UF (foro)</label><input id="coCity" maxlength="60" placeholder="Ex.: São Paulo/SP"></div>
+      </div><div class="ctacts"><button type="button" class="pri" id="coSave">Salvar dados</button></div></div>
+    </div>
   </section>
 
   <section id="v-notas" hidden>
@@ -2595,6 +2741,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <label for="cmCpf">CPF</label><input id="cmCpf" class="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
     <label for="cmContact">Contato (com quem converso) <span class="opt">opcional</span></label><input id="cmContact" placeholder="Ex.: Ana Souza">
     <label for="cmEmail">E-mail</label><input id="cmEmail" type="email" placeholder="nome@empresa.com">
+    <label for="cmAddr">Endereço <span class="opt">opcional · vai para o contrato</span></label><input id="cmAddr" maxlength="200" placeholder="Rua, número, bairro, cidade/UF, CEP">
     <label for="cmPhone">Telefone</label><input id="cmPhone" class="tel" maxlength="15" type="tel" placeholder="(85) 99999-9999">
     <label for="cmValue">Valor que paga por mês (R$)</label><input id="cmValue" inputmode="decimal" placeholder="0,00">
     <div class="flabel" id="cmMethodL">Forma de pagamento</div>
@@ -2641,6 +2788,9 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
   <div id="fCa" hidden>
     <label for="caName">Nome do cliente</label><input id="caName" placeholder="Ex.:">
     <label for="caServ">Tipo de serviço contratado</label><input id="caServ" placeholder="Ex.:">
+    <label for="caDoc">CPF / CNPJ <span class="opt">opcional · vai para o contrato</span></label><input id="caDoc" maxlength="20" inputmode="numeric" placeholder="000.000.000-00">
+    <label for="caEmail">E-mail <span class="opt">opcional</span></label><input id="caEmail" type="email" placeholder="nome@empresa.com">
+    <label for="caAddr">Endereço <span class="opt">opcional · vai para o contrato</span></label><input id="caAddr" maxlength="200" placeholder="Rua, número, bairro, cidade/UF, CEP">
     <label for="caTotal">Valor total (R$)</label><input id="caTotal" inputmode="decimal" placeholder="0,00">
     <div class="flabel" id="caNL">Em quantas parcelas?</div>
     <div class="segs" id="caN" aria-labelledby="caNL"><button type="button" data-v="1">1x</button><button type="button" data-v="2">2x</button><button type="button" data-v="3">3x</button><button type="button" data-v="4">4x</button><button type="button" data-v="5">5x</button><button type="button" data-v="6">6x</button><button type="button" data-v="7">7x</button><button type="button" data-v="8">8x</button><button type="button" data-v="9">9x</button><button type="button" data-v="10">10x</button><button type="button" data-v="11">11x</button><button type="button" data-v="12">12x</button><button type="button" data-v="18">18x</button><button type="button" data-v="24">24x</button></div>
@@ -2728,6 +2878,44 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
   <div class="callbar" id="callBarIn" hidden><div><button type="button" class="cb red" id="callDec" aria-label="Recusar"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 9c-1.6 0-3.2.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.2a1 1 0 0 1 0-1.4C3.3 8.9 7.5 7.2 12 7.2s8.7 1.7 11.7 4.6a1 1 0 0 1 0 1.4l-2.4 2.4c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.7-1.8-.4-.2-.6-.5-.6-.9V9.8A15 15 0 0 0 12 9z" fill="#fff"/></svg></button><small>Recusar</small></div><div><button type="button" class="cb green pulse" id="callAcc" aria-label="Atender"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="#fff"/></svg></button><small>Atender</small></div></div>
   <div class="callbar" id="callBarOn" hidden><button type="button" class="cb" id="callMic" aria-label="Desligar microfone" title="Microfone"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z" fill="currentColor"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="cb" id="callCam" aria-label="Desligar câmera" title="Câmera"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 6h11a2 2 0 0 1 2 2v1.5l3.4-2.3c.7-.4 1.6.1 1.6.9v7.8c0 .8-.9 1.3-1.6.9L17 14.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="cb" id="callFlip" aria-label="Trocar câmera" title="Trocar câmera"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 4h6l1.5 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5zM8 13a4 4 0 0 0 7 2.6M16 13a4 4 0 0 0-7-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 16.5l.3-2.4 2.2.9zM9 9.5l-.3 2.4-2.2-.9z" fill="currentColor"/></svg></button><button type="button" class="cb red" id="callEnd" aria-label="Desligar" title="Desligar"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 9c-1.6 0-3.2.3-4.6.8v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.2a1 1 0 0 1 0-1.4C3.3 8.9 7.5 7.2 12 7.2s8.7 1.7 11.7 4.6a1 1 0 0 1 0 1.4l-2.4 2.4c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.7-1.8-.4-.2-.6-.5-.6-.9V9.8A15 15 0 0 0 12 9z" fill="#fff"/></svg></button></div>
 </div>
+<div class="overlay" id="ctTplOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="ctTplHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="ctTplHead" style="flex:1;margin:0">Modelo de contrato</h2><button type="button" class="ghost" data-close>Fechar</button></div>
+    <label for="ctTplName">Nome do modelo</label><input id="ctTplName" maxlength="100" placeholder="Ex.: Prestação de serviços contábeis">
+    <label for="ctTplBody">Texto do contrato</label>
+    <div class="ctchips" id="ctTplChips"></div>
+    <textarea id="ctTplBody" rows="16" spellcheck="true"></textarea>
+    <small class="mute">Campos entre chaves duplas: <code>{{Nome do campo}}</code>. Linhas em MAIÚSCULAS ou que começam com "CLÁUSULA" viram títulos. Use **texto** para negrito.</small>
+    <div class="ctacts"><button type="button" class="ghost danger" id="ctTplDel">Excluir</button><button type="button" class="pri" id="ctTplSave">Salvar modelo</button></div>
+  </div>
+</div>
+<div class="overlay" id="ctViewOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="ctViewHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="ctViewHead" style="flex:1;margin:0;font-size:18px">Contrato</h2><button type="button" class="ghost" data-close>Fechar</button></div>
+    <div class="ctvacts" id="ctViewActs"></div>
+    <div class="ctprev" id="ctViewDoc"></div>
+  </div>
+</div>
+<div class="overlay" id="ctSignOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="ctSignHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="ctSignHead" style="flex:1;margin:0;font-size:18px">Assinatura do contratante</h2><button type="button" class="ghost" data-close>Fechar</button></div>
+    <small class="mute">Entregue o aparelho para o cliente ler e assinar.</small>
+    <div class="ctgrid2"><div><label for="ctsName">Nome completo</label><input id="ctsName" maxlength="120"></div><div><label for="ctsDoc">CPF / CNPJ</label><input id="ctsDoc" maxlength="20" inputmode="numeric"></div></div>
+    <div class="sigbox"><canvas id="ctsPad"></canvas><span class="sigline">Assine aqui</span></div>
+    <div class="ctlbl" style="margin-top:12px">📷 Documentos e selfie do cliente</div><div id="ctsDocs"></div>
+    <label class="ctagree"><input type="checkbox" id="ctsOk"> Li e concordo com todas as cláusulas deste contrato.</label>
+    <div class="ctacts"><button type="button" class="ghost" id="ctsClear">Limpar</button><button type="button" class="pri" id="ctsGo">✍️ Assinar contrato</button></div>
+  </div>
+</div>
+<div class="overlay" id="ctLinkOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="ctLinkHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="ctLinkHead" style="flex:1;margin:0;font-size:18px">Link para o cliente assinar</h2><button type="button" class="ghost" data-close>Fechar</button></div>
+    <div id="ctLinkBody"></div>
+  </div>
+</div>
+<div class="overlay" id="ctImgOv" hidden><div class="sheet" role="dialog" aria-label="Documento"><div style="display:flex;align-items:center;gap:8px"><b id="ctImgT" style="flex:1"></b><a class="ghost" id="ctImgDl" download="documento.jpg">⬇️ Baixar</a><button type="button" class="ghost" data-close>Fechar</button></div><img id="ctImgBig" alt="" style="width:100%;border-radius:14px;margin-top:10px"></div></div>
+<div id="ctPrintBox" aria-hidden="true"></div>
+<div id="signPg" hidden></div>
 <div class="overlay" id="chatOv" hidden>
   <div class="sheet chatwin" role="dialog" aria-labelledby="chatHead">
    <aside id="chatSide" aria-label="Suas conversas"><div class="csHead"><b>Conversas</b></div><input type="search" id="csSearch" placeholder="Buscar conversa" aria-label="Buscar conversa"><div id="csList"></div></aside>
@@ -3097,7 +3285,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.getAttribute&&t.getA
 const daysUntil=s=>Math.round((toD(s)-toD(todayIso()))/864e5);
 
 /* ---------- abas ---------- */
-const views=['agenda','compromissos','clientes','avulsos','processos','socclientes','servicos','notas'];const SOC_VIEWS=['processos','socclientes'];
+const views=['agenda','compromissos','clientes','avulsos','processos','socclientes','servicos','contratos','notas'];const SOC_VIEWS=['processos','socclientes'];
 function show(v){if(!views.includes(v))v='agenda';markMod(['processos','socclientes'].includes(v)?'soc':'brand');
   views.forEach(n=>{$('v-'+n).hidden=n!==v});const tv=SOC_VIEWS.includes(v)?'societario':v;document.querySelectorAll('nav .tab').forEach(t=>{if(t.id==='t-'+tv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   document.body.classList.toggle('on-agenda',v==='agenda');document.body.classList.toggle('on-compromissos',v==='compromissos');document.body.classList.toggle('on-notas',v==='notas');if(v==='notas'){try{ntSceneApply()}catch(e){}}try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo(0,0)}
@@ -3169,9 +3357,9 @@ $('caPrev').addEventListener('change',e=>{const i=e.target.dataset.ci;if(i!=null
 function openForm(m,id,date){resetForm();const o=id&&items.get(id);
   if(m==='ev'){evStepVal=o&&typeof o.step==='number'?o.step:-1;if(o){editEv=id;$('evDate').value=o.date;$('evTitle').value=o.title;$('evType').value=o.type;$('evTime').value=o.time||'';$('evClient').value=cname(o.clientId);$('evNotes').value=o.notes||'';
       setSeg('evAv',o.avulso?'1':'0');const hp=Array.isArray(o.parcels)&&o.parcels.length>1;setSeg('evParc',hp?'1':'0');setSeg('evN',hp?String(o.parcels.length):'2');$('evPFirst').value=hp?o.parcels[0].date:'';setSeg('evPd',(hp?o.parcels[0].paid:o.paid)?'1':'0');$('evValue').value=money(o.value)}else $('evDate').value=date||sel;evUI()}
-  if(m==='cm'&&o){editCl=id;$('cmName').value=o.name;$('cmCpf').value=o.cpf||'';$('cmContact').value=o.contact||'';$('cmEmail').value=o.email||'';$('cmPhone').value=o.phone||'';$('cmValue').value=money(o.value);
+  if(m==='cm'&&o){editCl=id;$('cmName').value=o.name;$('cmCpf').value=o.cpf||'';$('cmContact').value=o.contact||'';$('cmEmail').value=o.email||'';$('cmAddr').value=o.address||'';$('cmPhone').value=o.phone||'';$('cmValue').value=money(o.value);
     setSeg('cmMethod',o.payMethod||'');$('cmDay').value=payDateOf(o);$('cmServ').value=servList(o.services).map((x,i)=>(i+1)+'. '+x).join('\n');$('cmNotes').value=o.notes||''}
-  if(m==='ca'&&o){editAv=id;$('caName').value=o.name;$('caServ').value=o.service||'';$('caTotal').value=money(o.total);setSeg('caN',String((o.parcels||[]).length||1));$('caParc').value=money(o.parcels&&o.parcels[0]&&o.parcels[0].value);caParcTouched=true;
+  if(m==='ca'&&o){editAv=id;$('caName').value=o.name;$('caServ').value=o.service||'';$('caDoc').value=o.cpf||o.cnpj||'';$('caEmail').value=o.email||'';$('caAddr').value=o.address||'';$('caTotal').value=money(o.total);setSeg('caN',String((o.parcels||[]).length||1));$('caParc').value=money(o.parcels&&o.parcels[0]&&o.parcels[0].value);caParcTouched=true;
     setSeg('caMethod',o.method||'');$('caFirst').value=(o.parcels&&o.parcels[0]&&o.parcels[0].date)||todayIso();setSeg('caFp',o.parcels&&o.parcels[0]&&o.parcels[0].paid?'1':'0');caDates=(o.parcels||[]).map(p=>p.date)}
   if(m==='pr'&&o){editPr=id;setSeg('prIsAcc',o.accId?'1':'0');$('prCli').value=o.clientName||(o.clientId?cname(o.clientId):'');$('prAcc').value=o.accId?cname(o.accId):'';$('prCompany').value=o.company||'';setSeg('prType',o.ptype||'');$('prOther').value=o.other||'';$('prValue').value=money(o.value);setSeg('prPd',o.paid?'1':'0');$('prStart').value=o.start||todayIso();prStepVal=o.step||0;$('prNotes').value=o.notes||'';prUI()}
   if(m==='ct'&&o){editCt=id;$('ctName').value=o.name;$('ctCnpj').value=o.cnpj||'';$('ctContact').value=o.contact||'';$('ctPhone').value=o.phone||'';$('ctEmail').value=o.email||'';$('ctNotes').value=o.notes||''}
@@ -3215,12 +3403,12 @@ async function saveCm(){const prev=editCl&&items.get(editCl);const e=[],nm=$('cm
   if(!$('cmDay').value)e.push(['cmDay','Escolha a data do pagamento.']);
   if(!servList($('cmServ').value).length)e.push(['cmServ','Escreva pelo menos um serviço contratado.']);
   if(e.length){showErrs($('evForm'),e);toast('Complete os campos em vermelho para salvar.');return}
-  const pd=$('cmDay').value;const o={...(prev||{}),id:editCl||'c-'+uid(),kind:'c',name:nm,cpf:$('cmCpf').value.trim(),contact:$('cmContact').value.trim(),email:$('cmEmail').value.trim(),phone:$('cmPhone').value.trim(),
+  const pd=$('cmDay').value;const o={...(prev||{}),id:editCl||'c-'+uid(),kind:'c',name:nm,cpf:$('cmCpf').value.trim(),contact:$('cmContact').value.trim(),email:$('cmEmail').value.trim(),address:$('cmAddr').value.trim(),phone:$('cmPhone').value.trim(),
     value:parseMoney($('cmValue').value),payMethod:segVal('cmMethod'),payDate:pd,payDay:toD(pd).getDate(),services:servList($('cmServ').value).map((x,i)=>(i+1)+'. '+x).join('\n'),notes:$('cmNotes').value.trim()};
   if(!Array.isArray(o.paid))o.paid=[];
   await ctrApply(o,prev);
-  if(pendingEv){await put(o);backToEv(o.name,false);return}
-  const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Cliente atualizado.':'Cliente mensal cadastrado.')}
+  if(pendingEv){await put(o);if(!prev)setTimeout(()=>ctAutoFor(o.id,true),400);backToEv(o.name,false);return}
+  const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Cliente atualizado.':'Cliente mensal cadastrado.');if(!was)setTimeout(()=>ctAutoFor(o.id,false),400)}
 async function saveCa(){const prev=editAv&&items.get(editAv);const e=[],nm=$('caName').value.trim(),n=+segVal('caN')||0,pv=parseMoney($('caParc').value);
   if(!nm)e.push(['caName','Escreva o nome do cliente.']);else if(!prev&&findAny(nm))e.push(['caName','Já existe um cliente com esse nome.']);
   if(!$('caServ').value.trim())e.push(['caServ','Escreva o serviço contratado.']);
@@ -3232,10 +3420,10 @@ async function saveCa(){const prev=editAv&&items.get(editAv);const e=[],nm=$('ca
   if(e.length){showErrs($('evForm'),e);toast('Complete os campos em vermelho para salvar.');return}
   if(caDates.length!==n)caBuildDates();
   const parcels=caDates.map((d,i)=>({date:d,value:pv,paid:i===0?segVal('caFp')==='1':!!(prev&&prev.parcels&&prev.parcels[i]&&prev.parcels[i].paid)}));
-  const o={...(prev||{}),id:editAv||'a-'+uid(),kind:'a',name:nm,service:$('caServ').value.trim(),total:parseMoney($('caTotal').value),method:segVal('caMethod'),parcels};
+  const o={...(prev||{}),id:editAv||'a-'+uid(),kind:'a',name:nm,service:$('caServ').value.trim(),cpf:$('caDoc').value.trim(),email:$('caEmail').value.trim(),address:$('caAddr').value.trim(),total:parseMoney($('caTotal').value),method:segVal('caMethod'),parcels};
   await ctrApply(o,prev);
-  if(pendingEv){await put(o);backToEv(o.name,true);return}
-  const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Cliente avulso atualizado.':'Cliente avulso cadastrado com '+plural(n,'parcela','parcelas')+'.')}
+  if(pendingEv){await put(o);if(!prev)setTimeout(()=>ctAutoFor(o.id,true),400);backToEv(o.name,true);return}
+  const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Cliente avulso atualizado.':'Cliente avulso cadastrado com '+plural(n,'parcela','parcelas')+'.');if(!was)setTimeout(()=>ctAutoFor(o.id,false),400)}
 $('evForm').addEventListener('submit',e=>{e.preventDefault();clearErrs($('evForm'));if(fMode==='ev')saveEv();else if(fMode==='cm')saveCm();else if(fMode==='ca')saveCa();else if(fMode==='pr')savePr();else saveCt()});
 const openCl=id=>openForm('cm',id);
 function newByView(){if($('v-notas')&&!$('v-notas').hidden){ntOpen();return}const v=['clientes','avulsos','processos','socclientes'].find(x=>!$('v-'+x).hidden);openForm(v==='clientes'?'cm':v==='avulsos'?'ca':v==='processos'||v==='socclientes'?(v==='socclientes'?'ct':'pr'):'ev',null,sel)}
@@ -4585,7 +4773,7 @@ async function initFirebase(cfg){
   const base='https://www.gstatic.com/firebasejs/'+FBV+'/';
   const [A,U,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const app=A.initializeApp(cfg),auth=U.getAuth(app),fdb=F.getFirestore(app);try{auth.languageCode='pt'}catch(e){}
-  fb={A,U,F,app,auth,fdb};
+  fb={A,U,F,app,auth,fdb};try{const tk=new URLSearchParams(location.search).get('assinar');if(tk)signPage(tk)}catch(e){}
   /* guarda o que já existia neste aparelho para oferecer envio à conta */
   try{const arr=JSON.parse(localStorage.getItem(LS)||'[]');localStash=arr.filter(o=>o&&o.id&&o.kind)}catch(e){localStash=[]}
   U.onAuthStateChanged(auth,u=>{fbUser=u;if(fbUnsub){fbUnsub();fbUnsub=null}
@@ -4756,6 +4944,353 @@ $('callMic').onclick=()=>{if(!call||!call.local)return;call.muted=!call.muted;ca
 $('callCam').onclick=()=>{if(!call||!call.local)return;call.camOff=!call.camOff;call.local.getVideoTracks().forEach(t=>t.enabled=!call.camOff);callPaintBtns()};
 $('callFlip').onclick=async()=>{const c=call;if(!c||!c.local||!c.video)return;c.facing=c.facing==='user'?'environment':'user';try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:c.facing}});const nt=s.getVideoTracks()[0];const snd=c.pc&&c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(snd)await snd.replaceTrack(nt);c.local.getVideoTracks().forEach(t=>{c.local.removeTrack(t);t.stop()});c.local.addTrack(nt);$('callLocal').srcObject=c.local;$('callOv').classList.toggle('back',c.facing!=='user')}catch(e){toast('Não deu para trocar a câmera.')}};
 window.addEventListener('beforeunload',()=>{if(call)callSignalEnd(call)});
+
+/* ===================== CONTRATOS ===================== */
+const CT_TPL0={id:'ctm-padrao',name:'Prestação de Serviços (padrão)',builtin:true,body:`CONTRATO DE PRESTAÇÃO DE SERVIÇOS
+
+CONTRATANTE: {{Nome do contratante}}, inscrito(a) no CPF/CNPJ sob o nº {{CPF/CNPJ do contratante}}, com endereço em {{Endereço do contratante}}, e-mail {{E-mail do contratante}}, doravante denominado(a) CONTRATANTE.
+
+CONTRATADA: {{Razão social da contratada}}, inscrita no CNPJ/CPF sob o nº {{CNPJ da contratada}}, com sede em {{Endereço da contratada}}, e-mail {{E-mail da contratada}}, neste ato representada por {{Representante da contratada}}, residente e domiciliado(a) em {{Endereço do representante da contratada}}, doravante denominada CONTRATADA.
+
+As partes acima identificadas têm, entre si, justo e acertado o presente Contrato de Prestação de Serviços, que se regerá pelas cláusulas e condições a seguir.
+
+CLÁUSULA 1ª — DO OBJETO
+1.1. O presente contrato tem como objeto a prestação, pela CONTRATADA, dos seguintes serviços: {{Serviço}}.
+
+CLÁUSULA 2ª — DO VALOR E DA FORMA DE PAGAMENTO
+2.1. Pelos serviços contratados, a CONTRATANTE pagará à CONTRATADA o valor total de {{Valor total}}, da seguinte forma: {{Forma de pagamento}}.
+2.2. O atraso no pagamento sujeitará a CONTRATANTE à multa de 2% (dois por cento) sobre o valor devido, acrescido de juros de 1% (um por cento) ao mês.
+
+CLÁUSULA 3ª — DO PRAZO
+3.1. Os serviços serão prestados no prazo de {{Prazo}}, contado a partir da assinatura deste contrato.
+
+CLÁUSULA 4ª — DAS OBRIGAÇÕES
+4.1. A CONTRATADA se obriga a executar os serviços com zelo e qualidade técnica, mantendo sigilo sobre todas as informações da CONTRATANTE.
+4.2. A CONTRATANTE se obriga a fornecer as informações e os documentos necessários à execução dos serviços e a efetuar os pagamentos nas datas combinadas.
+
+CLÁUSULA 5ª — DA RESCISÃO
+5.1. Este contrato poderá ser rescindido por qualquer das partes, mediante aviso prévio por escrito de 30 (trinta) dias.
+
+CLÁUSULA 6ª — DO FORO
+6.1. Fica eleito o foro da comarca de {{Cidade}} para dirimir quaisquer dúvidas oriundas deste contrato.
+
+E, por estar de acordo com todas as cláusulas e condições deste contrato, a CONTRATANTE o assina eletronicamente.
+
+{{Cidade}}, {{Data}}.`};
+const CT_TPL_SOLIS={id:'ctm-solis',name:'Design, Marketing e Consultoria (Solis Prime)',builtin:true,body:`CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE DESIGN, MARKETING E CONSULTORIA EMPRESARIAL
+
+CONTRATANTE: {{Nome do contratante}}, CPF/CNPJ nº {{CPF/CNPJ do contratante}}, com domicílio ou sede em {{Endereço do contratante}}, e-mail {{E-mail do contratante}}, neste ato representado(a), se aplicável, por {{Representante do contratante (nome e CPF)}}, doravante denominada CONTRATANTE.
+
+CONTRATADA: {{Razão social da contratada}}, nome fantasia SOLIS PRIME ASSESSORIA EMPRESARIAL, CPF/CNPJ nº {{CNPJ da contratada}}, com domicílio ou sede em {{Endereço da contratada}}, e-mail {{E-mail da contratada}}, representada, se aplicável, por {{Representante da contratada}}, residente e domiciliado(a) em {{Endereço do representante da contratada}}, doravante denominada CONTRATADA.
+
+As partes celebram o presente Contrato de Prestação de Serviços, regido pelas condições a seguir e pelo Anexo I — Proposta Comercial e Detalhamento de Escopo, que integra este instrumento.
+
+CLÁUSULA 1ª — DO OBJETO E ESCOPO DOS SERVIÇOS
+1.1. A CONTRATADA prestará à CONTRATANTE os serviços correspondentes aos módulos assinalados abaixo, conforme entregáveis, cronograma e condições especificados no Anexo I.
+
+[{{Módulo A contratado (X)}}] Módulo A — Identidade Visual e Branding: criação de logotipo, paleta de cores, tipografia, manual de identidade visual e aplicações previstas na proposta.
+
+[{{Módulo B contratado (X)}}] Módulo B — Assessoria em Marketing: planejamento estratégico, posicionamento, acompanhamento de indicadores e consultoria de comunicação.
+
+[{{Módulo C contratado (X)}}] Módulo C — Consultoria Empresarial e Governança Organizacional: diagnóstico empresarial, diretrizes de governança administrativa, definição de responsabilidades e modelagem de negócios.
+
+1.2. Não estão incluídos serviços não descritos no Anexo I, como registro de marca no INPI, investimento em mídia paga, impressão, taxas de cartório ou Junta Comercial e representação judicial. Serviços adicionais dependem de orçamento e aprovação por escrito.
+1.3. Os serviços limitam-se às atividades, quantidades, entregáveis e formatos previstos no Anexo I. Alterações de escopo dependem de orçamento complementar e aprovação por escrito, com revisão dos prazos e valores, quando necessária.
+1.4. A criação de identidade visual não inclui pesquisa de anterioridade marcária ou análise jurídica de registrabilidade, nem garante deferimento de registro perante o INPI, sem afastar a responsabilidade por infrações imputáveis à CONTRATADA.
+
+CLÁUSULA 2ª — DAS OBRIGAÇÕES DA CONTRATADA
+2.1. Executar os serviços com diligência, técnica e observância do cronograma aprovado, comunicando eventuais impedimentos relevantes à CONTRATANTE.
+2.2. Preservar o sigilo das informações recebidas, conforme a Cláusula 7ª.
+2.3. No Módulo C, a atuação tem natureza exclusivamente administrativa, gerencial e estratégica empresarial. Não integram este contrato atos privativos da advocacia ou contabilidade, incluindo consultoria jurídica, elaboração ou revisão jurídica de contratos sociais, acordos de sócios, pareceres e documentos técnicos privativos. Quando necessários, tais serviços deverão ser objeto de contratação independente de profissionais legalmente habilitados, observadas as normas dos respectivos conselhos profissionais.
+2.4. A CONTRATADA assume obrigação de meio quanto aos resultados comerciais, financeiros e mercadológicos, sem prejuízo da obrigação de entregar os materiais e serviços contratados. Não são garantidos aumento de faturamento, captação de clientes, alcance, engajamento ou conversões. A ausência de tais resultados, por si só, não caracteriza inadimplemento.
+2.5. A CONTRATADA poderá utilizar colaboradores e prestadores especializados, permanecendo responsável pela execução dos serviços assumidos e pela observância das obrigações de sigilo e proteção de dados.
+
+CLÁUSULA 3ª — DAS OBRIGAÇÕES DA CONTRATANTE
+3.1. Fornecer, nos prazos acordados, documentos, informações, acessos e briefings necessários à execução dos trabalhos, responsabilizando-se pela exatidão e autorização de uso do material fornecido.
+3.2. Efetuar os pagamentos nas datas e condições previstas na Cláusula 5ª e no Anexo I.
+3.3. Avaliar as entregas e apresentar aprovação ou solicitação consolidada de ajustes em até 5 (cinco) dias úteis após seu recebimento comprovado. A ausência de manifestação, após comunicação expressa do encerramento desse prazo, será considerada aprovação da etapa para continuidade do cronograma, sem afastar direitos legais aplicáveis, inclusive quanto a vícios e desconformidades. Alterações posteriores não decorrentes de falha da CONTRATADA dependerão de orçamento adicional.
+3.4. A CONTRATANTE declara possuir as autorizações necessárias ao uso dos materiais fornecidos e responderá pelos prejuízos comprovadamente decorrentes de irregularidades a ela imputáveis, assegurado o direito de regresso na proporção da responsabilidade de cada parte. A CONTRATADA poderá recusar conteúdos com indícios de ilegalidade ou infração a direitos de terceiros e normas de publicidade aplicáveis.
+
+CLÁUSULA 4ª — DOS PRAZOS, VIGÊNCIA E REVISÕES
+4.1. Os serviços pontuais dos Módulos A e C terão prazo de {{Prazo dos Módulos A e C (dias úteis)}} dias úteis, ou aquele definido para cada módulo no Anexo I, contado da entrega completa dos insumos e do pagamento da primeira parcela.
+4.2. Os serviços contínuos do Módulo B terão vigência de {{Vigência do Módulo B (meses)}} meses. Nos contratos empresariais efetivamente paritários, haverá renovação automática por períodos iguais, desde que expressamente assinalada no Anexo I e comunicada à CONTRATANTE com antecedência mínima de 45 (quarenta e cinco) dias do término, podendo esta opor-se à renovação até 30 (trinta) dias antes do encerramento. Na ausência dessas condições, a prorrogação será por prazo indeterminado, mediante continuidade dos serviços, admitida a resilição com aviso prévio de 30 (trinta) dias. Nas relações de consumo, novo prazo determinado dependerá de concordância expressa.
+4.3. Para identidade visual, estão incluídas rodadas de ajustes significantes da proposta escolhida. Mudanças após aprovação de etapa ou fora do briefing original serão objeto de orçamento adicional, sujeito à aprovação da CONTRATANTE.
+4.3.1. Considera-se rodada de ajustes o conjunto de solicitações encaminhadas em uma única manifestação relativamente à versão apresentada. Correções de erros ou desconformidades imputáveis à CONTRATADA não serão contabilizadas como rodadas de ajustes.
+4.4. Atrasos na entrega de insumos, aprovações ou pagamentos imputáveis à CONTRATANTE suspenderão os prazos afetados, mediante comunicação escrita, com reprogramação proporcional à paralisação e à disponibilidade operacional da CONTRATADA, sem caracterizar mora desta.
+4.5. A ausência de colaboração indispensável à execução por mais de 10 (dez) dias corridos autorizará a suspensão do cronograma, mediante comunicação escrita. Persistindo a omissão por mais de 20 (vinte) dias corridos, a CONTRATADA poderá resolver o contrato após notificação concedendo 5 (cinco) dias úteis para regularização, observada a Cláusula 8ª.
+4.6. A retomada dos serviços suspensos observará a disponibilidade operacional da CONTRATADA e novo cronograma, podendo haver custos de remobilização previamente justificados e aprovados por escrito.
+
+CLÁUSULA 5ª — DO VALOR E FORMA DE PAGAMENTO
+5.1. A CONTRATANTE pagará à CONTRATADA o valor de {{Valor total}} e/ou a mensalidade de {{Valor mensal}}, conforme módulos contratados e condições de vencimento, parcelas e meios de pagamento descritos no Anexo I.
+5.2. Em caso de atraso, incidirão multa moratória de 2% sobre o valor vencido, juros de 1% ao mês, calculados proporcionalmente aos dias de atraso, e correção monetária pelo IPCA, ou índice substituto legal. A CONTRATADA poderá suspender os serviços mediante comunicação à CONTRATANTE, até a regularização, ficando suspensos os prazos de entrega afetados.
+5.3. Persistindo o inadimplemento por mais de 15 (quinze) dias corridos, após notificação concedendo prazo de 5 (cinco) dias úteis para regularização, a CONTRATADA poderá resolver o contrato, sem prejuízo da cobrança dos valores devidos, despesas de cobrança comprovadas e legalmente exigíveis e penalidades cabíveis, observada a Cláusula 8ª.
+5.4. As mensalidades dos serviços continuados serão reajustadas a cada 12 (doze) meses pelo IPCA, ou índice substituto legal, contado da data de início da contratação ou do último reajuste.
+5.5. Salvo condição expressamente diversa no Anexo I, o início dos serviços dependerá da confirmação do pagamento inicial, e as mensalidades do Módulo B serão pagas antecipadamente, antes do início de cada competência. Despesas com mídia, licenças e fornecedores externos deverão ser custeadas previamente pela CONTRATANTE, não se obrigando a CONTRATADA a antecipar recursos próprios.
+5.6. Nos serviços continuados, a ausência de demanda ou de colaboração da CONTRATANTE não afastará a remuneração correspondente às atividades realizadas que à capacidade operacional efetivamente mantida à sua disposição, conforme o escopo contratado, vedada a cobrança por períodos em que não houver prestação ou disponibilidade imputável à CONTRATADA.
+
+CLÁUSULA 6ª — DA PROPRIEDADE INTELECTUAL E PORTFÓLIO
+6.1. Os direitos patrimoniais de autor passíveis de cessão sobre os projetos finais de identidade visual e materiais estratégicos contratados serão cedidos à CONTRATANTE após a quitação integral do respectivo projeto ou, nos serviços continuados, da competência mensal correspondente, conforme os usos, prazo, território e condições descritos no Anexo I, observada a Lei nº 9.610/1998. Direitos morais do autor e licenças de terceiros permanecem resguardados.
+6.2. Propostas, estudos e rascunhos descartados permanecem de propriedade da CONTRATADA, sem autorização de uso pela CONTRATANTE.
+6.3. A CONTRATADA poderá divulgar os trabalhos em seu portfólio, site e redes sociais após o lançamento oficial pela CONTRATANTE, exclusivamente para apresentação institucional, ressalvados os dados confidenciais, dados pessoais sem base legal para divulgação e eventual acordo escrito em contrário, sem implicar endosso comercial.
+6.4. Antes da quitação, os materiais disponibilizados para avaliação não poderão ser utilizados comercialmente, publicados ou registrados pela CONTRATANTE, salvo autorização escrita da CONTRATADA.
+6.5. Permanecem de titularidade da CONTRATADA suas metodologias, ferramentas, modelos preexistentes e elementos não abrangidos pela cessão, respeitados os direitos de terceiros. Arquivos editáveis e arquivos-fonte somente serão fornecidos quando previstos no Anexo I. A CONTRATADA deverá assegurar os direitos necessários à cessão dos materiais produzidos por seus colaboradores.
+6.6. As contas, perfis, domínios e ativos digitais de titularidade da CONTRATANTE permanecerão sob seu controle. Encerrado o contrato, a CONTRATADA devolverá os acessos e materiais de titularidade da CONTRATANTE e cessará o uso das credenciais, independentemente de eventual dívida, sem prejuízo da cobrança pelos meios legais.
+
+CLÁUSULA 7ª — DA CONFIDENCIALIDADE E PROTEÇÃO DE DADOS
+7.1. As partes manterão sigilo sobre dados técnicos, comerciais, financeiros, planos de negócios e informações societárias recebidos em razão deste contrato, utilizando-os apenas para sua execução, sob pena de responsabilidade por perdas e danos. A obrigação subsistirá pelo prazo de 5 (cinco) anos após o término, ressalvadas divulgações legalmente exigidas ou autorizadas.
+7.1.1. Quanto aos segredos comerciais e industriais, o dever de sigilo subsistirá enquanto as informações mantiverem natureza confidencial.
+7.2. As partes observarão a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), tratando dados pessoais somente para finalidades legítimas e necessárias à execução do contrato ou ao cumprimento de obrigações legais, adotando medidas de segurança adequadas e cooperando quanto a direitos dos titulares e incidentes de segurança, conforme suas responsabilidades.
+7.3. Quando tratar dados em nome da CONTRATANTE e segundo suas instruções legítimas, a CONTRATADA atuará como operadora, sem prejuízo das atividades em que cada parte seja controladora independente. A CONTRATANTE deverá assegurar base legal adequada ao compartilhamento de dados, cabendo a cada parte cumprir as obrigações legais pertinentes à sua atuação.
+7.4. A CONTRATADA comunicará à CONTRATANTE, sem demora injustificada e preferencialmente em até 24 (vinte e quatro) horas da ciência, incidente de segurança relacionado aos dados tratados em seu nome, cooperando para sua apuração e mitigação. Encerrado o contrato, os dados serão devolvidos ou eliminados, ressalvadas as hipóteses legais de conservação.
+
+CLÁUSULA 8ª — DA RESCISÃO
+8.1. O contrato poderá ser resilido imotivadamente por qualquer das partes mediante aviso por escrito com antecedência de 30 (trinta) dias, observadas as condições específicas dos módulos, inclusive a indenização por encerramento antecipado, e as hipóteses legais aplicáveis. Nos projetos pontuais, as partes poderão acordar encerramento imediato e apuração das etapas executadas. O aviso prévio não afasta a indenização prevista nas cláusulas 8.2 e 8.3.
+8.2. Na resilição unilateral e imotivada pela CONTRATANTE dos projetos fechados (Módulos A ou C), serão devidos os valores das etapas executadas, inclusive as parcialmente realizadas, conforme comprovação e valores definidos no Anexo I, além das despesas previamente autorizadas e comprovadamente não recuperáveis. Nos contratos empresariais paritários por prazo determinado, será devida indenização compensatória de 50% (cinquenta por cento) da remuneração correspondente aos serviços ainda não executados, inclusive quando aplicável o art. 603 do Código Civil. Nas demais contratações, incidirá multa compensatória de 20% (vinte por cento) sobre o valor dos serviços não executados, quando legalmente admissível. Os pagamentos realizados serão abatidos do montante apurado, vedada a duplicidade indenizatória. Eventual saldo a restituir será devolvido em até 10 (dez) dias úteis após a apuração, ressalvados prazos legais menores.
+8.3. Na resilição unilateral e imotivada pela CONTRATANTE do Módulo B antes do termo final determinado, inclusive de período validamente renovado, serão devidas as remunerações vencidas e, nos contratos empresariais paritários, indenização compensatória de 50% (cinquenta por cento) das remunerações vincendas após o encerramento efetivo, inclusive quando aplicável o art. 603 do Código Civil. Nas demais contratações por prazo determinado, incidirá multa de 20% (vinte por cento) sobre as remunerações vincendas, quando legalmente admissível. Nos contratos por prazo indeterminado, aplica-se o aviso prévio da cláusula 8.1, com remuneração proporcional à prestação ou disponibilidade efetiva durante esse período, sem duplicidade de cobrança.
+8.4. O descumprimento de obrigação relevante autorizará a parte prejudicada a notificar a parte inadimplente para regularização em 10 (dez) dias úteis, ressalvados os prazos específicos deste contrato. Não sanado o descumprimento, poderá ocorrer a resolução contratual. Infrações graves e insanáveis poderão justificar resolução imediata, mediante comunicação fundamentada.
+8.5. Na resolução por inadimplemento relevante imputável à CONTRATANTE, serão devidos os serviços executados, despesas autorizadas e, a título de cláusula penal compensatória, os percentuais previstos nas cláusulas 8.2 e 8.3, conforme o módulo e regime jurídico aplicável, incidentes sobre a remuneração dos serviços não executados, observados os arts. 412 e 413 do Código Civil. A indenização legal e a cláusula penal compensatória não serão cumuladas pelo mesmo fato. Na resilição pela CONTRATADA ou resolução por culpa desta, não incidirá multa contra a CONTRATANTE, devendo ser restituídos os valores relativos aos serviços não prestados, sem prejuízo dos direitos legais de reparação.
+8.6. Nas relações submetidas ao Código de Defesa do Consumidor, serão respeitados os direitos legalmente assegurados à CONTRATANTE, inclusive o direito de arrependimento nas contratações em que aplicável, com restituição dos valores na forma legal e sem penalidade pelo seu exercício regular.
+8.7. A mera alteração de preferência estética, estratégia ou expectativa comercial da CONTRATANTE não constitui justa causa para resolução por culpa da CONTRATADA, quando demonstrada a conformidade dos serviços com o escopo e briefing aprovados, preservados os direitos relativos a vícios e desconformidades.
+
+CLÁUSULA 9ª — DA RESPONSABILIDADE E CONDIÇÕES GERAIS
+9.1. A CONTRATADA responderá pelos danos comprovadamente decorrentes do descumprimento de suas obrigações, observado o nexo de causalidade. Nos contratos empresariais efetivamente paritários, a responsabilidade indenizatória por danos diretos ficará limitada ao valor total do módulo que originou o dano ou, nos serviços continuados, ao equivalente a 3 (três) mensalidades, excluídos lucros cessantes e perdas indiretas na extensão legalmente admitida. A limitação não se aplica a dolo, culpa grave, violação de propriedade intelectual, sigilo ou proteção de dados, nem às hipóteses em que a lei vede a limitação.
+9.2. A CONTRATADA não responderá por prejuízos exclusivamente decorrentes de informações incorretas da CONTRATANTE, decisões empresariais autônomas desta ou fatos de terceiros alheios à sua atuação, desde que não tenha contribuído para o dano.
+9.3. Nenhuma das partes responderá pelo inadimplemento diretamente decorrente de caso fortuito ou força maior, nos termos do art. 393 do Código Civil, devendo comunicar a ocorrência e adotar medidas razoáveis de mitigação. Indisponibilidades, bloqueios e alterações de plataformas de terceiros não serão imputados à CONTRATADA quando não decorrerem de sua conduta.
+9.4. A contratação possui natureza civil ou empresarial, com autonomia técnica e operacional, sem subordinação ou exclusividade, salvo exclusividade expressamente pactuada no Anexo I. A CONTRATADA poderá atender outros clientes, inclusive do mesmo segmento, observadas as obrigações de sigilo e propriedade intelectual.
+9.5. A tolerância quanto ao descumprimento de obrigação não importará novação ou renúncia de direitos. A invalidade de disposição não prejudicará as demais, desde que preservados o objeto e o equilíbrio contratual.
+9.6. A CONTRATANTE permanece responsável pelas decisões empresariais e pela implementação das recomendações estratégicas, bem como pela veracidade de ofertas, preços, informações comerciais e autorizações de divulgação que fornecer, sem prejuízo dos deveres legais e contratuais da CONTRATADA.
+
+CLÁUSULA 10ª — DO FORO E FORMALIZAÇÃO
+10.1. Para dirimir controvérsias decorrentes deste instrumento, as partes elegem o foro da Comarca de {{Cidade}}, desde que guarde pertinência com o domicílio das partes ou o local da obrigação, respeitadas as regras legais de competência e proteção do consumidor, quando aplicáveis.
+10.2. As comunicações e aprovações serão formalizadas por e-mail ou WhatsApp, mediante comprovação de envio e, quando necessário, de recebimento, pelos meios de contato indicados no Anexo I. As partes reconhecem a assinatura eletrônica por meio que permita identificar os signatários e comprovar a integridade do documento, nos termos da legislação aplicável, inclusive do art. 784, III e § 4º, do Código de Processo Civil.
+
+E, por estar de acordo, a CONTRATANTE assina este instrumento, incluindo o Anexo I, por meio eletrônico.
+
+{{Cidade}}, {{Data}}.
+
+ANEXO I — PROPOSTA COMERCIAL E DETALHAMENTO DE ESCOPO
+Este anexo integra o Contrato de Prestação de Serviços e é aprovado pela CONTRATANTE com a assinatura deste instrumento.
+
+MÓDULO A — IDENTIDADE VISUAL E BRANDING
+**Entregáveis:** Logotipo principal e variações; paleta de cores e tipografia; manual de identidade visual; {{Módulo A — outros entregáveis e formatos}}.
+**Prazo:** {{Módulo A — prazo (dias úteis)}} dias úteis.
+**Investimento:** {{Módulo A — investimento}}.
+**Etapas e valores:** {{Módulo A — etapas e valores}}.
+**Arquivos e revisões:** {{Módulo A — arquivos e revisões}}.
+
+MÓDULO B — ASSESSORIA EM MARKETING
+**Entregáveis:** Diagnóstico e posicionamento; reuniões quinzenais de estratégia; acompanhamento de indicadores; {{Módulo B — outros entregáveis}}.
+**Vigência:** {{Vigência do Módulo B (meses)}} meses.
+**Investimento:** {{Módulo B — investimento mensal}} por mês.
+**Renovação empresarial por prazo determinado:** {{Módulo B — renovação (sim/não e período)}}, observada a Cláusula 4.2.
+**Escopo mensal:** {{Módulo B — escopo mensal}}.
+
+MÓDULO C — CONSULTORIA EMPRESARIAL E GOVERNANÇA ORGANIZACIONAL
+**Entregáveis:** Diagnóstico organizacional e mapeamento de papéis; diretrizes administrativas de governança e processos internos; modelagem de negócios; {{Módulo C — outros entregáveis}}.
+**Prazo:** {{Módulo C — prazo (dias úteis)}} dias úteis.
+**Investimento:** {{Módulo C — investimento}}.
+**Etapas e valores:** {{Módulo C — etapas e valores}}.
+
+CONDIÇÕES COMERCIAIS E OPERACIONAIS
+**Módulos contratados:** {{Módulos contratados}}.
+**Pagamento e vencimentos:** {{Pagamento e vencimentos}}.
+**Índice de correção monetária:** IPCA, ou índice substituto legal.
+**Dados bancários / chave PIX:** {{Dados bancários / chave PIX}}.
+**Condições da cessão de direitos:** {{Condições da cessão de direitos}}.
+**Pontos focais e contatos:** CONTRATADA: {{Contato da contratada}}. CONTRATANTE: {{Contato do contratante}}.
+**Observações específicas:** {{Observações específicas}}.
+**Condições adicionais:** {{Condições adicionais}}.
+**Regime contratual:** {{Regime contratual}}, conforme as circunstâncias efetivas da contratação, sem afastamento de normas cogentes.
+**Critérios de apuração:** os valores atribuídos às etapas deverão corresponder ao trabalho previsto e totalizar o preço do módulo; etapas parcialmente executadas serão apuradas proporcionalmente, mediante comprovação, com abatimento dos pagamentos realizados.
+A aprovação deste Anexo I ocorre com a assinatura do contrato.`};
+const CT_ST={rascunho:['Rascunho','#64748b'],aguardando:['Aguardando assinatura','#d97706'],assinado:['Assinado','#16a34a'],cancelado:['Cancelado','#dc2626']};
+const ctBusy=new Set();let ctView='geral',ctCur=null,ctViewId=null,ctSignId=null;const ctWatch=new Map();
+const ctNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ctAll=()=>[...items.values()].filter(o=>o.kind==='ct').sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
+const ctTpls=()=>[CT_TPL_SOLIS,...[...items.values()].filter(o=>o.kind==='ctm').sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt-BR'))];
+const ctTplGet=id=>ctTpls().find(t=>t.id===id)||CT_TPL_SOLIS;
+const ctCo=()=>Object.assign({name:'',cnpj:'',addr:'',email:'',phone:'',rep:'',repAddr:'',pix:'',city:''},cfg().ctCo||{});
+const CT_KEYS={clientname:'Nome do contratante',clientaddress:'Endereço do contratante',clientemail:'E-mail do contratante',clientdoc:'CPF/CNPJ do contratante',clientcpf:'CPF/CNPJ do contratante',providername:'Razão social da contratada',provideraddress:'Endereço da contratada',provideremail:'E-mail da contratada'};
+function ctLabel(k){const n=k.toLowerCase();if(CT_KEYS[n])return CT_KEYS[n];if(/\s/.test(k))return k;return k.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())}
+const CT_RE=/\{\{\s*([^{}]{1,80}?)\s*\}\}|\{([A-Za-z_][A-Za-z0-9_]{1,60})\}/g;
+function ctFields(body){const out=[],seen=new Set();String(body||'').replace(CT_RE,(m,a,b)=>{const k=(a||b).trim();if(!seen.has(k)){seen.add(k);out.push(k)}return m});return out}
+function ctToday(){return new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}
+function ctMods(cl){const t=ctNorm(cl?[cl.service,cl.services,cl.notes].join(' '):'');const m=[];if(/identidade|logo|marca\b|branding|visual|design/.test(t))m.push('A');if(/marketing|redes|social|trafego|conteudo|posicionamento|instagram|anuncio/.test(t))m.push('B');if(/consultoria|governan|diagnostico|modelagem|gestao empresarial|processos internos|plano de negocio/.test(t))m.push('C');return m}
+function ctAutoVal(key,cl,co,fields){const lb=ctLabel(key),n=ctNorm(lb+' '+key);const prov=/contratad|provider|prestador/.test(n);const hasMen=(fields||[]).some(k=>/mensal/.test(ctNorm(ctLabel(k))));
+  {const mm=lb.match(/^M[oó]dulo ([ABC]) contratado \(X\)$/);if(mm)return ctMods(cl).includes(mm[1])?'X':''}
+  if(/modulos contratados/.test(n)){const m=ctMods(cl);return m.length?m.join(', '):''}
+  if(/pix|bancari/.test(n))return co.pix||'';
+  if(/^contato/.test(ctNorm(lb)))return prov?[co.rep,co.phone,co.email].filter(Boolean).join(' · '):cl?[cl.contact||cl.name,cl.phone,cl.email].filter(Boolean).join(' · '):'';
+  if(/^modulo [abc] —/.test(ctNorm(lb))||/^prazo dos|^vigencia do|^regime|^condicoes|^observacoes/.test(ctNorm(lb)))return '';
+  if(/valor mensal|mensalidade/.test(n))return cl?(cl.kind==='c'&&cl.value?brl(cl.value):cl.kind==='a'?'não se aplica':''):'';
+  if(hasMen&&/valor total/.test(n))return cl?(cl.kind==='a'&&cl.total?brl(cl.total):cl.kind==='c'?'não se aplica':''):'';
+  if(/represent/.test(n)&&/endereco|address|domicil|residen/.test(n))return prov?co.repAddr:(cl&&cl.repAddr)||'';
+  if(/represent/.test(n))return prov?co.rep:(cl&&cl.contact)||'';
+  if(/cpf|cnpj|documento|\bdoc\b/.test(n))return prov?co.cnpj:(cl&&(cl.cpf||cl.cnpj))||'';
+  if(/e-?mail/.test(n))return prov?co.email:(cl&&cl.email)||'';
+  if(/endereco|address|sede|domicilio/.test(n))return prov?co.addr:(cl&&cl.address)||'';
+  if(/telefone|phone|celular|whats/.test(n))return prov?co.phone:(cl&&cl.phone)||'';
+  if(/forma|pagamento|parcela/.test(n))return ctPayTxt(cl);
+  if(/nome|razao|name/.test(n))return prov?co.name:(cl&&cl.name)||'';
+  if(/servico|objeto|service/.test(n))return cl?(cl.service||String(cl.services||'').replace(/^\s*\d+\.\s*/gm,'').split('\n').filter(Boolean).join(', ')):'';
+  if(/valor|total|preco|honorario/.test(n))return cl?(cl.total?brl(cl.total):cl.value?brl(cl.value)+' por mês':''):'';
+  if(/^prazo$/i.test(lb))return cl?(cl.kind==='c'?'prazo indeterminado':cl.kind==='a'?'até a conclusão dos serviços contratados':''):'';
+  if(/cidade|foro|comarca/.test(n))return co.city;
+  if(/\bdata\b|date/.test(n))return ctToday();
+  return ''}
+async function ctHash(str){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(str)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+async function ctSignerMeta(){const m={agent:navigator.userAgent.slice(0,160),tz:new Date().getTimezoneOffset(),tzName:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')};
+  const geo=new Promise(res=>{if(!navigator.geolocation)return res(null);const t=setTimeout(()=>res(null),9000);navigator.geolocation.getCurrentPosition(p=>{clearTimeout(t);res({lat:+p.coords.latitude.toFixed(7),lng:+p.coords.longitude.toFixed(7),acc:Math.round(p.coords.accuracy||0)})},()=>{clearTimeout(t);res(null)},{enableHighAccuracy:true,timeout:8500,maximumAge:60000})});
+  const ip=(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),4000);const r=await fetch('https://api.ipify.org?format=json',{signal:c.signal});const j=await r.json();return j.ip||''}catch(e){return ''}})();
+  const [g,i]=await Promise.all([geo,ip]);m.geo=g;m.ip=i;return m}
+function ctFmtSign(ts,tz){if(!ts)return '';const off=typeof tz==='number'?tz:new Date(ts).getTimezoneOffset(),d=new Date(ts-off*60000),M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],h=Math.abs(off),sg=off<=0?'+':'-';return pad(d.getUTCDate())+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())+' GMT'+sg+pad(Math.floor(h/60))+':'+pad(h%60)}
+function ctDevice(a){a=String(a||'');const os=/iPhone|iPad/.test(a)?'iOS':/Android/.test(a)?'Android':/Windows/.test(a)?'Windows':/Mac OS/.test(a)?'macOS':/Linux/.test(a)?'Linux':'';const br=/Edg\//.test(a)?'Edge':/OPR\//.test(a)?'Opera':/Chrome\//.test(a)?'Chrome':/Firefox\//.test(a)?'Firefox':/Safari\//.test(a)?'Safari':'';return [br,os].filter(Boolean).join(' no ')||'Navegador'}
+function ctReportHtml(c){if(!c.signedAt)return '';const m=c.signerMeta||{},docs=c.docs||[],selfie=docs.find(d=>/selfie/i.test(d.label||'')),wm=ctFmtSign(c.signedAt,m.tz).replace(/ GMT.*/,'');
+  const pts=['Assinatura manuscrita'];if(selfie)pts.unshift('Selfie com documento');if(docs.some(d=>/frente|verso|documento com foto/i.test(d.label||'')))pts.push('Documento com foto');if(m.geo)pts.push('Geolocalização');
+  const card=(t,src)=>'<div class="ctrcard"><b>'+t+'</b><div class="ctrimg">'+(src?'<img alt="" src="'+src+'">':'<span class="mute">—</span>')+'<div class="ctwm"><span>REPRODUÇÃO PROIBIDA</span><span>'+esc(wm)+'</span></div></div></div>';
+  return '<div class="ctreport"><div class="ctrh"><b>Relatório de assinatura</b><small>Sprime Hub · assinatura eletrônica</small></div>'+
+    '<div class="ctrhash"><b>Documento original (SHA256):</b> '+esc(c.hash||'—')+'</div>'+
+    '<div class="ctrrow"><div><b class="ctrname">'+esc((c.signerName||'').toUpperCase())+'</b><small>'+esc(c.signerDoc||'')+'</small><small>Contratante</small></div><div class="ctrwhen"><small>Data e hora da assinatura</small><b>'+esc(ctFmtSign(c.signedAt,m.tz))+'</b></div></div>'+
+    '<div class="ctrinfo"><div><b>Pontos de autenticação:</b> '+esc(pts.join(', '))+'.</div>'+(m.ip?'<div><b>IP:</b> '+esc(m.ip)+'</div>':'')+'<div><b>Dispositivo:</b> '+esc(ctDevice(m.agent))+'</div>'+
+    (m.geo?'<div><b>Localização compartilhada:</b> latitude '+m.geo.lat+', longitude '+m.geo.lng+(m.geo.acc?' (precisão de '+m.geo.acc+' m)':'')+' <a href="https://www.google.com/maps?q='+m.geo.lat+','+m.geo.lng+'" target="_blank" rel="noopener">Abrir no Mapa ↗</a></div>':'<div><b>Localização:</b> não compartilhada pelo assinante</div>')+
+    '<div><b>Forma:</b> '+(c.signMode==='link'?'pelo link enviado ao cliente':'presencialmente, no aparelho da empresa')+'</div></div>'+
+    '<div class="ctrcards">'+card('Assinatura manuscrita',c.sigCli)+card('Selfie com documento',selfie?ctDocSrc(selfie):'')+'</div></div>'}
+const CT_DOCL=['Documento com foto (frente)','Documento (verso)','Selfie segurando o documento','Comprovante de endereço (opcional)'];const CT_DOCREQ=[0,2];
+function ctImgCompress(f,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,(max||1100)/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q||.62))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+function ctDocPicker(box){const st=[null,null,null,null];box.innerHTML='<div class="ctdocs">'+CT_DOCL.map((l,i)=>'<label class="ctdslot'+(CT_DOCREQ.includes(i)?' req':'')+'" data-i="'+i+'"><input type="file" accept="image/*"'+(i===2?' capture="user"':'')+' hidden><span class="ctdimg">'+(i===2?'🤳':i===3?'🧾':'🪪')+'</span><small>'+esc(l)+'</small><em>'+(i===2?'Toque para tirar a selfie':'Toque para enviar foto')+'</em></label>').join('')+'</div>';
+  box.querySelectorAll('.ctdslot').forEach(lb=>{const i=+lb.dataset.i,inp=lb.querySelector('input');inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;lb.classList.add('busy');lb.querySelector('em').textContent='Preparando…';try{const d=await ctImgCompress(f);st[i]={label:CT_DOCL[i].replace(' (opcional)',''),data:d};lb.querySelector('.ctdimg').innerHTML='<img alt="" src="'+d+'">';lb.classList.add('ok');lb.querySelector('em').textContent='✓ Foto enviada · toque para trocar'}catch(e){lb.querySelector('em').textContent='Não deu para ler essa foto. Tente outra.'}lb.classList.remove('busy')}});
+  return {get:()=>st.filter(Boolean),hasFront:()=>!!st[0],missing:()=>!st[0]?'Envie a foto do seu documento (frente).':!st[2]?'Tire uma selfie segurando o documento.':''}}
+const ctDocSrc=d=>{if(!d||!d.fid)return '';let b='';for(let i=0;i<(d.n||0);i++){const x=items.get('pf-'+d.fid+'-'+i);if(!x)return '';b+=x.d||''}return 'data:image/jpeg;base64,'+b};
+async function ctDocsSave(list){const out=[];for(const d of list){const b64=String(d.data||'').split(',')[1]||'';if(b64){const r=await savePdf(b64);out.push({label:d.label,...r})}}return out}
+function ctDocsHtml(c){const l=(c.docs||[]);if(!l.length)return '';return '<div class="ctdview"><b>📎 Documentos do cliente</b><div class="ctdthumbs">'+l.map((d,i)=>{const src=ctDocSrc(d);return '<button type="button" class="ctdthumb" data-ctdoc="'+esc(c.id)+'|'+i+'">'+(src?'<img alt="" src="'+src+'">':'<span>⏳</span>')+'<small>'+esc(d.label||'Documento')+'</small></button>'}).join('')+'</div></div>'}
+const ctPayM=m=>/pix/i.test(m||'')?'Pix':/bol/i.test(m||'')?'boleto':String(m||'');
+function ctPayTxt(cl){if(!cl)return '';if(cl.kind==='c'){const m=ctPayM(cl.payMethod);return (m?m+', ':'')+(cl.payDay?'todo dia '+cl.payDay+' de cada mês':'mensalmente')}
+  if(cl.kind==='a'&&Array.isArray(cl.parcels)&&cl.parcels.length){const n=cl.parcels.length,v=cl.parcels[0].value,m=ctPayM(cl.method),d=cl.parcels[0].date;return (n===1?'à vista, ':n+' parcelas de '+brl(v)+', ')+(m?'via '+m+', ':'')+(n===1?'em ':'a primeira em ')+(d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):'data combinada')}return ''}
+function ctAutoFor(id,quiet){const c=cfg();if(c.ctAuto===false)return;const cl=items.get(id);if(!cl)return;const t=ctTplGet(c.ctAutoTpl||c.ctLastTpl||CT_TPL_SOLIS.id),co=ctCo(),vals={};const flds=ctFields(t.body);flds.forEach(k=>{const v=ctAutoVal(k,cl,co,flds);if(v)vals[k]=v});
+  const miss0=flds.filter(k=>!/\(X\)$/.test(k)&&!vals[k]).length,now=Date.now(),o={id:'ct-'+uid(),kind:'ct',tpl:t.id,tplName:t.name,body:t.body,co,vals,clientId:id,status:miss0?'rascunho':'aguardando',createdAt:now,updatedAt:now,auto:true};if(!miss0)o.genAt=now;o.cliName=ctCliNameOf(o)||cl.name;o.cliDoc=ctCliDocOf(o);put(o);
+  if(miss0){if(quiet){toast('📄 Contrato de '+cl.name+' criado com os dados do cadastro. Complete '+miss0+' campo(s) na aba Contratos.');return}setTimeout(()=>{show('contratos');ctCur={...items.get(o.id)};ctSetView('novo');ctEdPaint();$('ctAutoMsg').innerHTML='✅ Dados do cadastro e da empresa preenchidos. <b>Complete os '+miss0+' campo(s) em amarelo</b> (prazos, investimento do Anexo…) e toque em <b>✅ Gerar contrato</b> para enviar ao cliente.';const f=document.querySelector('#ctFields .ctf.ctempty input,#ctFields .ctf.ctempty textarea');if(f)setTimeout(()=>f.scrollIntoView({block:'center'}),200)},250);return}
+  const miss=ctFields(t.body).filter(k=>!vals[k]).length;if(quiet)toast('📄 Contrato de '+cl.name+' gerado'+(miss?' ('+miss+' campo(s) em branco)':'')+'. Envie o link na aba Contratos.');if(!quiet)setTimeout(()=>{ctLinkFresh=true;$('ctLinkHead').textContent='Contrato pronto! Envie para o cliente';ctLink(o.id)},250);else setTimeout(()=>{try{ctLinkSilent(o.id)}catch(e){}},300)}
+function ctBodyHtml(body,vals,live){const lines=String(body||'').replace(/\r/g,'').split('\n');let html='',para=[],first=true;
+  const sub=t=>esc(t).replace(/\{\{\s*([^{}]{1,80}?)\s*\}\}|\{([A-Za-z_][A-Za-z0-9_]{1,60})\}/g,(m,a,b)=>{const k=(a||b).trim(),v=(vals||{})[k];if(/\(X\)$/.test(k))return v&&String(v).trim()?'<b>X</b>':'&nbsp;&nbsp;';return v&&String(v).trim()?'<span class="ctv">'+esc(v)+'</span>':'<mark class="ctph">'+esc(live?ctLabel(k):'________________')+'</mark>'}).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const flush=()=>{if(para.length){html+='<p>'+para.map(sub).join('<br>')+'</p>';para=[]}};
+  for(const raw of lines){const l=raw.trim();if(!l){flush();continue}
+    const letters=l.replace(/\{\{[^}]*\}\}/g,'').replace(/[^A-Za-zÀ-ÿ]/g,'');const caps=letters.length>3&&letters===letters.toUpperCase()&&l.length<140;
+    if(first&&caps){flush();html+='<h2>'+sub(l)+'</h2>';first=false;continue}first=false;
+    if(/^ANEXO\b/.test(l)){flush();html+='<h2 class="ctanx">'+sub(l)+'</h2>';continue}if(caps||/^cl[aá]usula\b/i.test(l)){flush();html+='<h3>'+sub(l)+'</h3>';continue}para.push(l)}
+  flush();return html}
+function ctDocHtml(c,live){const co=c.co||ctCo(),st=c.status||'rascunho';
+  const sigBlk=(img,nm,doc,role,when)=>'<div class="ctsig"><div class="ctsigimg">'+(img?'<img alt="" src="'+esc(img)+'">':'')+'</div><div class="ctsigl"></div><b>'+esc(nm||role)+'</b>'+(doc?'<small>'+esc(doc)+'</small>':'')+'<small>'+esc(role)+'</small>'+(when?'<small class="ctok">✔ Assinado eletronicamente em '+esc(new Date(when).toLocaleString('pt-BR'))+'</small>':'')+'</div>';
+  const cliNm=c.signerName||c.vals&&Object.entries(c.vals).find(([k])=>/contratante|client/.test(ctNorm(ctLabel(k)+k))&&/nome|name|razao/.test(ctNorm(ctLabel(k)+k)))?.[1]||c.cliName||'Contratante';
+  return '<div class="ctdoc">'+(co.name?'<div class="cthead"><b>'+esc(co.name)+'</b><small>'+esc([co.email,co.phone].filter(Boolean).join(' · '))+'</small></div>':'')+ctBodyHtml(c.body,c.vals,live)+
+    '<div class="ctsigs one">'+sigBlk(c.sigCli,cliNm,c.signerDoc||c.cliDoc,'CONTRATANTE',c.signedAt)+'</div>'+
+    ((!live&&(c.docs||[]).some(d=>!/selfie/i.test(d.label||'')))?'<div class="ctannex"><h3>ANEXO — DOCUMENTOS DO CONTRATANTE</h3>'+c.docs.filter(d=>!/selfie/i.test(d.label||'')).map(d=>{const src=ctDocSrc(d);return src?'<figure><img alt="" src="'+src+'"><figcaption>'+esc(d.label||'')+'</figcaption></figure>':''}).join('')+'</div>':'')+(!live&&c.signedAt?ctReportHtml(c):'')+(c.signedAt&&live?'<div class="ctaudit">Registro da assinatura: contratante '+esc(c.signerName||'')+(c.signerDoc?' ('+esc(c.signerDoc)+')':'')+' assinou em '+esc(new Date(c.signedAt).toLocaleString('pt-BR'))+(c.signMode==='link'?' pelo link enviado':' presencialmente')+((c.docs||[]).some(d=>/selfie/i.test(d.label||''))?', com selfie segurando o documento':'')+'. Código do contrato: '+esc(c.id)+'.</div>':'')+'</div>'}
+function ctPrintHtml(html,title){const box=$('ctPrintBox');box.innerHTML=html;document.body.classList.add('ctprint');const t0=document.title;if(title)document.title=title;const done=()=>{document.body.classList.remove('ctprint');document.title=t0;box.innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(document.body.classList.contains('ctprint')&&!matchMedia('print').matches)done()},1500)},60)}
+function ctPdf(c){ctPrintHtml(ctDocHtml(c,false),'Contrato - '+(c.cliName||c.signerName||'cliente'))}
+function ctSetView(v){ctView=v;['geral','novo','modelos','empresa'].forEach(k=>{$('ct'+k[0].toUpperCase()+k.slice(1)).hidden=k!==v});$('ctNav').querySelectorAll('[data-ctv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ctv===v)));if(v==='novo'&&!ctCur)ctNew();if(v==='empresa')ctEmpPaint();renderContratos();window.scrollTo(0,0)}
+function ctNew(tplId,clientId){const t=ctTplGet(tplId||(cfg().ctLastTpl)||CT_TPL_SOLIS.id);ctCur={id:null,tpl:t.id,vals:{},clientId:clientId||'',status:'rascunho'};if(clientId)ctFill(true);ctEdPaint()}
+function ctEdPaint(){if(!ctCur)return;const t=ctTplGet(ctCur.tpl);$('ctTpl').innerHTML=ctTpls().map(x=>'<option value="'+esc(x.id)+'"'+(x.id===t.id?' selected':'')+'>'+esc(x.name)+'</option>').join('');
+  const cl=ntCliList();$('ctCli').innerHTML='<option value="">👤 Escolher cliente…</option>'+cl.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===ctCur.clientId?' selected':'')+'>'+(c.kind==='c'?'🔁 ':c.kind==='a'?'🧾 ':'🏢 ')+esc(c.name)+'</option>').join('');
+  const f=ctFields(t.body);$('ctFields').innerHTML=f.length?f.map((k,i)=>{const lb=ctLabel(k),v=ctCur.vals[k]||'',long=/endere|servi|objeto|forma|represent|etapas|escopo|entregav|condic|observ|arquivos|pagamento/.test(ctNorm(lb));if(/\(X\)$/.test(k))return '<label class="ctf ctfchk"><input type="checkbox" data-ctk="'+esc(k)+'"'+(v?' checked':'')+'> '+esc(lb.replace(/ \(X\)$/,''))+'</label>';return '<div class="ctf'+(v?'':' ctempty')+'"><label for="ctf'+i+'">'+esc(lb)+'</label>'+(long?'<textarea id="ctf'+i+'" data-ctk="'+esc(k)+'" rows="2">'+esc(v)+'</textarea>':'<input id="ctf'+i+'" data-ctk="'+esc(k)+'" value="'+esc(v)+'">')+'</div>'}).join(''):'<div class="mute">Este modelo não tem campos para preencher.</div>';ctPrevPaint()}
+function ctPrevPaint(){if(!ctCur)return;const t=ctTplGet(ctCur.tpl);$('ctPrev').innerHTML=ctDocHtml({...ctCur,body:t.body,co:ctCo()},true)}
+function ctFill(silent){if(!ctCur)return;const cl=items.get(ctCur.clientId),co=ctCo(),t=ctTplGet(ctCur.tpl);let n=0;ctFields(t.body).forEach(k=>{const v=ctAutoVal(k,cl,co,ctFields(t.body));if(v&&!String(ctCur.vals[k]||'').trim()){ctCur.vals[k]=v;n++}});if(!silent){$('ctAutoMsg').textContent=n?'✅ '+n+' campo(s) preenchido(s). Confira e complete o que faltar.':(cl?'Nada novo para preencher. Complete os campos à mão.':'Escolha um cliente ou complete os campos à mão.');if(!co.name)$('ctAutoMsg').textContent+=' Dica: cadastre sua empresa em "Minha empresa".'}return n}
+function ctMissing(){const t=ctTplGet(ctCur.tpl);return ctFields(t.body).filter(k=>!/\(X\)$/.test(k)&&!String(ctCur.vals[k]||'').trim())}
+function ctCliNameOf(c){const t=ctTplGet(c.tpl);let nm='';ctFields(c.body||t.body).forEach(k=>{const n=ctNorm(ctLabel(k)+' '+k);if(!nm&&/contratante|client/.test(n)&&/nome|name|razao/.test(n))nm=c.vals[k]||''});if(!nm&&c.clientId){const cl=items.get(c.clientId);nm=cl&&cl.name||''}return nm}
+function ctCliDocOf(c){const t=ctTplGet(c.tpl);let d='';ctFields(c.body||t.body).forEach(k=>{const n=ctNorm(ctLabel(k)+' '+k);if(!d&&/contratante|client/.test(n)&&/cpf|cnpj|doc/.test(n))d=c.vals[k]||''});return d}
+function ctSave(gen){if(!ctCur)return;const t=ctTplGet(ctCur.tpl),now=Date.now();const o={...(ctCur.id&&items.get(ctCur.id)||{}),...ctCur,id:ctCur.id||'ct-'+uid(),kind:'ct',tplName:t.name,body:t.body,co:ctCo(),updatedAt:now,createdAt:ctCur.createdAt||now};o.cliName=ctCliNameOf(o);o.cliDoc=ctCliDocOf(o);
+  if(gen){const miss=ctMissing();if(miss.length&&!confirm('Faltam '+miss.length+' campo(s): '+miss.slice(0,5).map(ctLabel).join(', ')+(miss.length>5?'…':'')+'.\n\nGerar mesmo assim?'))return;o.status='aguardando';o.genAt=now}
+  put(o);saveCfg({ctLastTpl:t.id});ctCur=null;toast(gen?'✅ Contrato gerado! Agora envie o link ou colha a assinatura.':'💾 Rascunho salvo.');ctSetView('geral');if(gen)setTimeout(()=>{ctLinkFresh=true;$('ctLinkHead').textContent='Contrato pronto! Envie para o cliente';ctLink(o.id)},150)}
+function ctOpenView(id){const c=items.get(id);if(!c)return;if(c.status==='rascunho'){ctCur={...c};ctSetView('novo');ctEdPaint();return}ctViewId=id;$('ctViewHead').textContent=(c.cliName||'Contrato')+' · '+CT_ST[c.status||'rascunho'][0];
+  $('ctViewActs').innerHTML='<button type="button" class="ghost" data-cta="pdf">🖨️ PDF</button>'+(c.status==='aguardando'?'<button type="button" class="pri" data-cta="link">🔗 Link para assinar</button><button type="button" class="ghost" data-cta="sign">✍️ Assinar aqui</button>':'')+'<button type="button" class="ghost" data-cta="dup">📄 Duplicar</button>'+(c.status==='aguardando'?'<button type="button" class="ghost danger" data-cta="cancel">Cancelar contrato</button>':'')+(c.status==='cancelado'?'<button type="button" class="ghost danger" data-cta="del">Excluir</button>':'');
+  $('ctViewDoc').innerHTML=ctDocsHtml(c)+ctDocHtml(c,false);$('ctViewOv').hidden=false}
+function ctAction(id,a){const c=items.get(id);if(!c)return;
+  if(a==='open')return ctOpenView(id);if(a==='pdf')return ctPdf(c);if(a==='link')return ctLink(id);if(a==='sign')return ctSignOpen(id);
+  if(a==='dup'){$('ctViewOv').hidden=true;ctCur={id:null,tpl:c.tpl,vals:{...c.vals},clientId:c.clientId||'',status:'rascunho'};ctSetView('novo');ctEdPaint();toast('Cópia criada. Ajuste e gere de novo.');return}
+  if(a==='cancel'){if(!confirm('Cancelar este contrato? O link de assinatura deixa de funcionar.'))return;put({...c,status:'cancelado',updatedAt:Date.now()});if(c.token)try{fb.F.setDoc(fb.F.doc(fb.fdb,'assin',c.token),{status:'cancelado'},{merge:true}).catch(()=>{})}catch(e){}$('ctViewOv').hidden=true;toast('Contrato cancelado.');return}
+  if(a==='del'){if(!confirm('Excluir este contrato?'))return;$('ctViewOv').hidden=true;try{(c.docs||[]).forEach(delPdf)}catch(e){}del(id,'Contrato excluído.')}}
+function renderContratos(){if(!$('v-contratos'))return;{const c=cfg(),at=c.ctAutoTpl||c.ctLastTpl||CT_TPL_SOLIS.id;$('ctAutoOn').checked=c.ctAuto!==false;if(document.activeElement!==$('ctAutoTpl'))$('ctAutoTpl').innerHTML=ctTpls().map(t=>'<option value="'+esc(t.id)+'"'+(t.id===at?' selected':'')+'>'+esc(t.name)+'</option>').join('')}const all=ctAll(),cnt=s=>all.filter(c=>(c.status||'rascunho')===s).length;
+  $('ctKpis').innerHTML='<div class="kpi or"><span>Total de contratos</span><b class="nw">'+all.length+'</b></div><div class="kpi"><span>Aguardando assinatura</span><b class="nw">'+cnt('aguardando')+'</b></div><div class="kpi"><span>Assinados</span><b class="nw">'+cnt('assinado')+'</b></div><div class="kpi"><span>Rascunhos</span><b class="nw">'+cnt('rascunho')+'</b></div>';
+  const q=ctNorm($('ctQ').value).trim(),st=$('ctSt').value;const l=all.filter(c=>(!st||(c.status||'rascunho')===st)&&(!q||ctNorm((c.cliName||'')+' '+(c.cliDoc||'')+' '+(c.tplName||'')).includes(q)));
+  $('ctList').innerHTML=l.length?l.map(c=>{const [sn,sc]=CT_ST[c.status||'rascunho'];return '<div class="ctitem"><button type="button" class="ctmain" data-ctact="open|'+esc(c.id)+'"><b>'+esc(c.cliName||'Sem contratante')+'</b><small>'+esc([c.cliDoc,c.tplName].filter(Boolean).join(' · '))+'</small><small class="mute">Criado em '+esc(new Date(c.createdAt||0).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}))+(c.signedAt?' · assinado em '+esc(new Date(c.signedAt).toLocaleDateString('pt-BR')):'')+((c.docs||[]).length?' · 📎 '+c.docs.length+' documento(s)':'')+'</small></button><span class="ctpill" style="--pc:'+sc+'">'+sn+'</span><div class="ctbtns">'+(c.status==='rascunho'?'<button type="button" class="ghost" data-ctact="open|'+esc(c.id)+'">✏️ Editar</button>':'<button type="button" class="ghost" data-ctact="pdf|'+esc(c.id)+'">🖨️ PDF</button>')+(c.status==='aguardando'?'<button type="button" class="ghost" data-ctact="link|'+esc(c.id)+'">🔗 Link</button><button type="button" class="ghost" data-ctact="sign|'+esc(c.id)+'">✍️ Assinar</button>':'')+'</div></div>'}).join(''):'<div class="empty">'+(all.length?'Nenhum contrato com esse filtro.':'Nenhum contrato ainda. Toque em <b>＋ Novo contrato</b> para criar o primeiro.')+'</div>';
+  $('ctTplList').innerHTML=ctTpls().map(t=>'<div class="ctitem"><button type="button" class="ctmain" data-ctm="'+esc(t.id)+'"><b>📄 '+esc(t.name)+'</b><small>'+ctFields(t.body).length+' campo(s)'+(t.builtin?' · modelo pronto do Sprime Hub':'')+'</small></button><div class="ctbtns"><button type="button" class="pri" data-ctuse="'+esc(t.id)+'">Usar</button><button type="button" class="ghost" data-ctm="'+esc(t.id)+'">'+(t.builtin?'Ver / copiar':'Editar')+'</button></div></div>').join('');
+  ctSyncSigned()}
+/* sincroniza assinaturas feitas pelo link */
+function ctSyncSigned(){if(!fb||!fbUser)return;const pend=ctAll().filter(c=>c.status==='aguardando'&&c.token);const want=new Set(pend.map(c=>c.token));
+  for(const [tk,u] of ctWatch){if(!want.has(tk)){try{u()}catch(e){}ctWatch.delete(tk)}}
+  pend.forEach(c=>{if(ctWatch.has(c.token))return;try{ctWatch.set(c.token,fb.F.onSnapshot(fb.F.doc(fb.fdb,'assin',c.token),async d=>{const x=d&&d.exists&&d.exists()?d.data():null;if(!x||x.status!=='assinado')return;const o=items.get(c.id);if(!o||o.status==='assinado'||ctBusy.has(c.id))return;ctBusy.add(c.id);try{const docs=await ctDocsSave(x.docs||[]);put({...items.get(c.id),status:'assinado',sigCli:x.sig||'',signerName:x.signerName||'',signerDoc:x.signerDoc||'',signedAt:x.signedAt||Date.now(),signMode:'link',docs,signerMeta:(x.ua&&typeof x.ua==='object')?x.ua:{agent:String(x.ua||'')},hash:items.get(c.id).hash||x.hash||'',updatedAt:Date.now()});if((x.docs||[]).length)fb.F.setDoc(fb.F.doc(fb.fdb,'assin',c.token),{docs:[]},{merge:true}).catch(()=>{});toast('✍️ '+(x.signerName||'O cliente')+' assinou o contrato'+(docs.length?' e enviou '+docs.length+' documento(s)':'')+'!')}finally{ctBusy.delete(c.id)}},()=>{}))}catch(e){}})}
+/* link de assinatura */
+const CT_RULES=`match /assin/{token} {
+  allow read: if true;
+  allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+  allow update: if (request.auth != null && resource.data.owner == request.auth.uid)
+    || (resource.data.status == 'aguardando' && request.resource.data.status == 'assinado'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','sig','signerName','signerDoc','signedAt','ua','docs']));
+  allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+}`;
+let ctLinkFresh=false;
+async function ctLinkSilent(id){const c=items.get(id);if(!c||c.token||!fb||!fbUser)return;const a=new Uint8Array(15);crypto.getRandomValues(a);const tk=[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,22);const html0=ctDocHtml({...c,sigCli:'__SIGCLI__',signedAt:0},false),hash=await ctHash(html0);try{await fb.F.setDoc(fb.F.doc(fb.fdb,'assin',tk),{owner:fbUser.uid,ctId:c.id,title:c.tplName||'Contrato',html:html0,hash,coName:(c.co||ctCo()).name||'',cliName:c.cliName||'',cliDoc:c.cliDoc||'',status:'aguardando',createdAt:Date.now()});put({...items.get(id),token:tk,hash,updatedAt:Date.now()})}catch(e){}}
+async function ctLink(id){const c=items.get(id);if(!c)return;if(!fb||!fbUser){toast('Entre na sua conta para gerar o link.');return}$('ctViewOv').hidden=true;if(!ctLinkFresh)$('ctLinkHead').textContent='Link para o cliente assinar';$('ctLinkBody').innerHTML='<div class="scresmsg">⏳ Gerando o link…</div>';$('ctLinkOv').hidden=false;
+  let tk=c.token;if(!tk){const a=new Uint8Array(15);crypto.getRandomValues(a);tk=[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,22)}
+  const html0=ctDocHtml({...c,sigCli:'__SIGCLI__',signedAt:0},false),hash=c.hash||await ctHash(html0);try{await fb.F.setDoc(fb.F.doc(fb.fdb,'assin',tk),{owner:fbUser.uid,ctId:c.id,title:c.tplName||'Contrato',html:html0,hash,coName:(c.co||ctCo()).name||'',cliName:c.cliName||'',cliDoc:c.cliDoc||'',status:'aguardando',createdAt:Date.now()});
+    if(!c.token||!c.hash)put({...items.get(c.id),token:tk,hash,updatedAt:Date.now()});
+    const url=location.origin+location.pathname+'?assinar='+tk,cl=items.get(c.clientId)||{},co=c.co||ctCo(),fn=c.cliName?c.cliName.split(' ')[0]:'',msg='Olá'+(fn?' '+fn:'')+'! Aqui é da '+(co.name||'nossa empresa')+'. Segue o seu contrato para ler e assinar pelo celular. Na hora de assinar, vai pedir a foto do seu documento e uma selfie segurando ele: '+url,ph=String(cl.phone||'').replace(/\D/g,''),wa=(ph.length>=10?'https://wa.me/55'+ph:'https://wa.me/')+'?text='+encodeURIComponent(msg);
+    $('ctLinkBody').innerHTML=(ctLinkFresh?'<div class="ctready">📄 Contrato de <b>'+esc(c.cliName||'cliente')+'</b> gerado com os dados do cadastro.</div>':'')+'<a class="ctwa big" target="_blank" rel="noopener" href="'+esc(wa)+'">💬 Enviar no WhatsApp'+(ph.length>=10?' de '+esc(fn||'cliente')+'<small>'+esc(cl.phone||'')+'</small>':'')+'</a>'+(cl.email?'<a class="ghost ctmail" href="mailto:'+esc(cl.email)+'?subject='+encodeURIComponent('Contrato para assinatura')+'&body='+encodeURIComponent(msg)+'">✉️ Enviar por e-mail ('+esc(cl.email)+')</a>':'')+'<p class="mute" style="margin:12px 0 6px;font-size:13px">O cliente abre o link, lê, assina com o dedo e manda a foto do documento e uma selfie. Você recebe aqui na hora.</p><div class="ctlinkbox"><input readonly id="ctLinkUrl" value="'+esc(url)+'"><button type="button" class="ghost" id="ctLinkCopy">Copiar link</button></div>';ctLinkFresh=false;
+    $('ctLinkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Link copiado!')}catch(e){$('ctLinkUrl').select();toast('Selecionei o link: copie e mande.')}};ctSyncSigned()}
+  catch(e){$('ctLinkBody').innerHTML=e&&e.code==='permission-denied'?'<div class="scresmsg err">⚠️ Para o link funcionar, falta liberar nas <b>Regras do Firestore</b>. No Firebase, vá em <b>Firestore → Regras</b>, cole este bloco dentro de <code>match /databases/{database}/documents { … }</code> e clique em <b>Publicar</b>:</div><textarea readonly class="ctrules" rows="9">'+esc(CT_RULES)+'</textarea><button type="button" class="ghost" id="ctRulesCopy">Copiar regras</button><p class="mute">Enquanto isso, você pode usar <b>✍️ Assinar aqui</b> para colher a assinatura no próprio aparelho.</p>':'<div class="scresmsg err">Não deu para gerar o link agora. Confira a internet e tente de novo.</div>';
+    const rc=$('ctRulesCopy');if(rc)rc.onclick=async()=>{try{await navigator.clipboard.writeText(CT_RULES);toast('Regras copiadas!')}catch(e){}}}}
+/* bloco de assinatura (canvas) */
+function sigPad(cv){const ctx=cv.getContext('2d');let drawing=false,last=null,dirty=false;
+  const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;const keep=dirty?cv.toDataURL():null;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0f172a';ctx.lineWidth=2.4;if(keep){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=keep}};
+  const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;last=pos(e);ctx.beginPath();ctx.arc(last.x,last.y,1.1,0,7);ctx.fillStyle='#0f172a';ctx.fill();dirty=true});
+  cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);const mx=(last.x+p.x)/2,my=(last.y+p.y)/2;ctx.quadraticCurveTo(last.x,last.y,mx,my);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+  const up=()=>{drawing=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.style.touchAction='none';
+  return {fit,clear(){ctx.clearRect(0,0,cv.width,cv.height);dirty=false},empty:()=>!dirty,
+    data(){const w=cv.width,h=cv.height,id=ctx.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){if(id[(y*w+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1<=x0||y1<=y0)return '';const m=8;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(w,x1+m);y1=Math.min(h,y1+m);const k=Math.min(1,500/(x1-x0)),o=document.createElement('canvas');o.width=Math.round((x1-x0)*k);o.height=Math.round((y1-y0)*k);o.getContext('2d').drawImage(cv,x0,y0,x1-x0,y1-y0,0,0,o.width,o.height);return o.toDataURL('image/png')}}}
+let mySig=null,ctsSig=null,ctsDocs=null;
+function ctEmpPaint(){const co=ctCo();$('coName').value=co.name;$('coCnpj').value=co.cnpj;$('coAddr').value=co.addr;$('coEmail').value=co.email;$('coPhone').value=co.phone;$('coRep').value=co.rep;$('coRepAddr').value=co.repAddr;$('coPix').value=co.pix||'';$('coCity').value=co.city;
+}
+function ctSignOpen(id){const c=items.get(id);if(!c)return;ctSignId=id;$('ctViewOv').hidden=true;$('ctsName').value=c.cliName||'';$('ctsDoc').value=c.cliDoc||'';$('ctsOk').checked=false;$('ctSignOv').hidden=false;ctsDocs=ctDocPicker($('ctsDocs'));if(!ctsSig)ctsSig=sigPad($('ctsPad'));setTimeout(()=>{ctsSig.fit();ctsSig.clear()},40)}
+$('ctNav').addEventListener('click',e=>{const b=e.target.closest('[data-ctv]');if(!b)return;if(b.dataset.ctv==='novo')ctCur=ctCur&&!ctCur.id?ctCur:null;ctSetView(b.dataset.ctv)});
+$('ctAutoOn').addEventListener('change',()=>{saveCfg({ctAuto:$('ctAutoOn').checked});toast($('ctAutoOn').checked?'✅ Contrato automático ligado.':'Contrato automático desligado.')});$('ctAutoTpl').addEventListener('change',()=>saveCfg({ctAutoTpl:$('ctAutoTpl').value}));
+$('ctQ').addEventListener('input',renderContratos);$('ctSt').addEventListener('change',renderContratos);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ctact]');if(b){const [a,id]=b.dataset.ctact.split('|');ctAction(id,a);return}const v=e.target.closest('[data-cta]');if(v&&ctViewId){ctAction(ctViewId,v.dataset.cta);return}const dd=e.target.closest('[data-ctdoc]');if(dd){const [cid,i]=dd.dataset.ctdoc.split('|'),c=items.get(cid),d=c&&(c.docs||[])[+i],src=ctDocSrc(d);if(src){$('ctImgT').textContent=(d.label||'Documento')+' · '+(c.cliName||'');$('ctImgBig').src=src;$('ctImgDl').href=src;$('ctImgDl').download=(c.cliName||'cliente')+' - '+(d.label||'documento')+'.jpg';$('ctImgOv').hidden=false}return}const u=e.target.closest('[data-ctuse]');if(u){ctCur=null;ctSetView('novo');ctNew(u.dataset.ctuse);return}const m=e.target.closest('[data-ctm]');if(m)ctTplOpen(m.dataset.ctm)});
+$('ctTpl').addEventListener('change',()=>{if(!ctCur)return;ctCur.tpl=$('ctTpl').value;ctFill(true);ctEdPaint()});
+$('ctCli').addEventListener('change',()=>{if(!ctCur)return;ctCur.clientId=$('ctCli').value});
+$('ctNA').onclick=()=>{if(!ctCur)return;const m=ctMissing();if(!m.length){toast('Nenhum campo vazio.');return}if(!confirm('Preencher '+m.length+' campo(s) vazio(s) com "não se aplica"?'))return;m.forEach(k=>ctCur.vals[k]='não se aplica');ctEdPaint();toast('✅ '+m.length+' campo(s) marcados como "não se aplica".')};
+$('ctAuto').onclick=()=>{if(!ctCur)return;ctCur.clientId=$('ctCli').value;ctFill(false);ctEdPaint()};
+$('ctFields').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.ctk;if(!k||!ctCur)return;ctCur.vals[k]=e.target.type==='checkbox'?(e.target.checked?'X':''):e.target.value;const w=e.target.closest('.ctf');if(w&&e.target.type!=='checkbox')w.classList.toggle('ctempty',!e.target.value.trim());clearTimeout(window.__ctPv);window.__ctPv=setTimeout(ctPrevPaint,120)});
+$('ctDraft').onclick=()=>ctSave(false);$('ctGen').onclick=()=>ctSave(true);$('ctCancelEd').onclick=()=>{ctCur=null;ctSetView('geral')};
+$('ctPrevPdf').onclick=()=>{if(!ctCur)return;const t=ctTplGet(ctCur.tpl);ctPrintHtml(ctDocHtml({...ctCur,body:t.body,co:ctCo()},false),'Contrato')};
+$('ctTplGo').onclick=()=>ctSetView('modelos');
+$('coSave').onclick=()=>{saveCfg({ctCo:{name:$('coName').value.trim(),cnpj:$('coCnpj').value.trim(),addr:$('coAddr').value.trim(),email:$('coEmail').value.trim(),phone:$('coPhone').value.trim(),rep:$('coRep').value.trim(),repAddr:$('coRepAddr').value.trim(),pix:$('coPix').value.trim(),city:$('coCity').value.trim()}});toast('✅ Dados da empresa salvos.')};
+$('ctsClear').onclick=()=>ctsSig&&ctsSig.clear();
+$('ctsGo').onclick=async()=>{const c=items.get(ctSignId);if(!c)return;const nm=$('ctsName').value.trim();if(!nm){toast('Escreva o nome completo.');return}if(!ctsSig||ctsSig.empty()){toast('Faça a assinatura no quadro.');return}if(!ctsDocs||ctsDocs.missing()){toast(ctsDocs?ctsDocs.missing():'Envie as fotos.');return}if(!$('ctsOk').checked){toast('Marque "Li e concordo" para assinar.');return}
+  $('ctsGo').disabled=true;toast('📍 Registrando a assinatura…');const sg=ctsSig.data(),docs=await ctDocsSave(ctsDocs.get()),meta=await ctSignerMeta(),hash=c.hash||await ctHash(ctDocHtml({...c,sigCli:'__SIGCLI__',signedAt:0},false));$('ctsGo').disabled=false;put({...items.get(c.id),status:'assinado',sigCli:sg,signerName:nm,signerDoc:$('ctsDoc').value.trim(),signedAt:Date.now(),signMode:'presencial',docs,signerMeta:meta,hash,updatedAt:Date.now()});if(c.token)try{fb.F.setDoc(fb.F.doc(fb.fdb,'assin',c.token),{status:'cancelado'},{merge:true}).catch(()=>{})}catch(e){}
+  $('ctSignOv').hidden=true;toast('✅ Contrato assinado!');setTimeout(()=>ctOpenView(c.id),200)};
+window.addEventListener('resize',()=>{try{if(ctsSig&&!$('ctSignOv').hidden)ctsSig.fit()}catch(e){}});
+/* modelos */
+let ctTplEd=null;
+function ctTplOpen(id){const t=id?ctTplGet(id):null;ctTplEd=t&&!t.builtin?t.id:null;$('ctTplName').value=t?(t.builtin?t.name.replace(' (padrão)','')+' (cópia)':t.name):'';$('ctTplBody').value=t?t.body:'';$('ctTplDel').hidden=!ctTplEd;$('ctTplHead').textContent=ctTplEd?'Editar modelo':t?'Copiar modelo pronto':'Novo modelo';
+  $('ctTplChips').innerHTML=['Nome do contratante','CPF/CNPJ do contratante','Endereço do contratante','E-mail do contratante','Razão social da contratada','CNPJ da contratada','Representante da contratada','Endereço do representante da contratada','Serviço','Valor total','Forma de pagamento','Prazo','Cidade','Data'].map(k=>'<button type="button" data-ctchip="'+esc(k)+'">+ '+esc(k)+'</button>').join('');$('ctTplOv').hidden=false}
+$('ctTplChips').addEventListener('click',e=>{const b=e.target.closest('[data-ctchip]');if(!b)return;const ta=$('ctTplBody'),ins='{{'+b.dataset.ctchip+'}}',s=ta.selectionStart||ta.value.length;ta.value=ta.value.slice(0,s)+ins+ta.value.slice(ta.selectionEnd||s);ta.focus();ta.selectionStart=ta.selectionEnd=s+ins.length});
+$('ctTplNew').onclick=()=>ctTplOpen(null);
+$('ctTplSave').onclick=()=>{const name=$('ctTplName').value.trim(),body=$('ctTplBody').value;if(!name){toast('Dê um nome para o modelo.');return}if(!body.trim()){toast('Escreva o texto do contrato.');return}const id=ctTplEd||'ctm-'+uid();put({...(items.get(id)||{}),id,kind:'ctm',name,body,updatedAt:Date.now()});$('ctTplOv').hidden=true;toast('✅ Modelo salvo com '+ctFields(body).length+' campo(s).')};
+$('ctTplDel').onclick=()=>{if(!ctTplEd)return;if(!confirm('Excluir este modelo? Os contratos já feitos com ele continuam guardados.'))return;$('ctTplOv').hidden=true;del(ctTplEd,'Modelo excluído.')};
+async function ctDocxText(file){if(!window.JSZip){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}const z=await JSZip.loadAsync(file);const xml=await z.file('word/document.xml').async('string');const doc=new DOMParser().parseFromString(xml,'application/xml');const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  return [...doc.getElementsByTagNameNS(W,'p')].map(p=>{let t='';p.querySelectorAll('*').forEach(n=>{if(n.localName==='t')t+=n.textContent;else if(n.localName==='tab')t+='\t';else if(n.localName==='br')t+='\n'});return t}).join('\n\n').replace(/\n{3,}/g,'\n\n')}
+$('ctImp').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{const txt=/\.docx$/i.test(f.name)?await ctDocxText(f):await f.text();ctTplOpen(null);$('ctTplName').value=f.name.replace(/\.(docx|txt|md)$/i,'');$('ctTplBody').value=txt.trim();toast('📥 Arquivo importado: '+ctFields(txt).length+' campo(s) encontrados. Confira e salve.')}catch(err){toast('Não consegui ler esse arquivo. Use .docx ou .txt.')}});
+/* página pública de assinatura (?assinar=) */
+function signPage(tk){const pg=$('signPg');pg.hidden=false;document.body.classList.add('signing');pg.innerHTML='<div class="sgwrap"><div class="sgcard"><div class="scresmsg">⏳ Abrindo o contrato…</div></div></div>';let pad=null,shown='';
+  try{fb.F.onSnapshot(fb.F.doc(fb.fdb,'assin',tk),d=>{const x=d&&d.exists&&d.exists()?d.data():null;const st=x?x.status:'none';if(st===shown&&st!=='aguardando')return;if(shown==='aguardando'&&st==='aguardando')return;shown=st;
+    if(!x||st==='cancelado'){pg.innerHTML='<div class="sgwrap"><div class="sgcard"><h2>Link indisponível</h2><p class="mute">Este link de assinatura não existe mais ou foi cancelado. Peça um novo link para quem te enviou.</p></div></div>';return}
+    const head='<div class="sghead"><b>'+esc(x.coName||'Sprime Hub')+'</b><small>Assinatura eletrônica de contrato</small></div>';
+    if(st==='assinado'){const html=String(x.html||'').replace('src="__SIGCLI__"','src="'+esc(x.sig||'')+'"');pg.innerHTML='<div class="sgwrap">'+head+'<div class="sgcard sgdone"><div style="font-size:46px">✅</div><h2>Contrato assinado!</h2><p class="mute">Assinado por '+esc(x.signerName||'')+' em '+esc(new Date(x.signedAt||0).toLocaleString('pt-BR'))+'. Você pode fechar esta página ou salvar uma cópia em PDF.</p><button type="button" class="pri" id="sgPdf">🖨️ Salvar em PDF</button></div><div class="ctprev">'+html+'</div></div>';const b=$('sgPdf');if(b)b.onclick=()=>window.print();return}
+    pg.innerHTML='<div class="sgwrap">'+head+'<div class="ctprev">'+String(x.html||'')+'</div><div class="sgcard"><h2>Assinar contrato</h2><div class="ctgrid2"><div><label for="sgName">Nome completo</label><input id="sgName" maxlength="120" value="'+esc(x.cliName||'')+'"></div><div><label for="sgDoc">CPF / CNPJ</label><input id="sgDoc" maxlength="20" inputmode="numeric" value="'+esc(x.cliDoc||'')+'"></div></div><label class="ctlbl" style="margin-top:10px">Sua assinatura</label><div class="sigbox"><canvas id="sgPad"></canvas><span class="sigline">Assine aqui com o dedo</span></div><label class="ctlbl" style="margin-top:14px">📷 Fotos dos seus documentos</label><small class="mute">Para comprovar que foi você quem assinou, envie a foto do seu documento (RG ou CNH), frente e verso, e uma <b>selfie segurando o documento</b>. O comprovante de endereço é opcional.</small><div id="sgDocs"></div><label class="ctagree"><input type="checkbox" id="sgOk"> Li e concordo com todas as cláusulas deste contrato.</label><div class="ctacts"><button type="button" class="ghost" id="sgClear">Limpar</button><button type="button" class="pri" id="sgGo">✍️ Assinar contrato</button></div><div id="sgMsg"></div></div></div>';
+    pad=sigPad($('sgPad'));const dp=ctDocPicker($('sgDocs'));setTimeout(()=>pad.fit(),40);window.addEventListener('resize',()=>{try{pad.fit()}catch(e){}});$('sgClear').onclick=()=>pad.clear();
+    $('sgGo').onclick=async()=>{const nm=$('sgName').value.trim();if(!nm){$('sgMsg').innerHTML='<div class="scresmsg err">Escreva seu nome completo.</div>';return}if(pad.empty()){$('sgMsg').innerHTML='<div class="scresmsg err">Faça sua assinatura no quadro.</div>';return}if(dp.missing()){$('sgMsg').innerHTML='<div class="scresmsg err">'+dp.missing()+'</div>';return}if(!$('sgOk').checked){$('sgMsg').innerHTML='<div class="scresmsg err">Marque "Li e concordo" para assinar.</div>';return}
+      $('sgGo').disabled=true;$('sgMsg').innerHTML='<div class="scresmsg">📍 Confirmando seus dados de assinatura… Se o celular pedir, permita a localização.</div>';const meta=await ctSignerMeta();$('sgMsg').innerHTML='<div class="scresmsg">⏳ Enviando assinatura…</div>';
+      try{await fb.F.setDoc(fb.F.doc(fb.fdb,'assin',tk),{status:'assinado',sig:pad.data(),signerName:nm,signerDoc:$('sgDoc').value.trim(),signedAt:Date.now(),ua:meta,docs:dp.get()},{merge:true})}catch(e){$('sgGo').disabled=false;$('sgMsg').innerHTML='<div class="scresmsg err">Não deu para enviar agora. Confira a internet e tente de novo.</div>'}}},
+    ()=>{pg.innerHTML='<div class="sgwrap"><div class="sgcard"><h2>Não deu para abrir</h2><p class="mute">Não conseguimos abrir este contrato agora. Peça para quem te enviou conferir o link.</p></div></div>'})}catch(e){}}
 
 function chatWideOpen(){if(!fbUser)return;['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);if(threads.length){chatOpen(threads[0].id);return}
   $('chatOv').hidden=false;chatWith=null;const mn=document.querySelector('#chatOv .chatmain');mn.classList.add('noconv');$('chatHead').textContent='Conversas';$('chatSub').textContent='';csRender();
@@ -5102,7 +5637,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mday],[dat
   if(t.dataset.pgo){show('processos');return}
   if(t.dataset.pedit){openForm('pr',t.dataset.pedit);return}
   if(t.dataset.wday){sel=t.dataset.wday;openForm('ev',null,sel);if(t.dataset.wh)setTimeout(()=>{try{$('evTime').value=t.dataset.wh}catch(x){}},0)}});
-function render(){applyCfg();renderAgenda();renderUp();renderClients();renderAvulsos();renderProcs();renderSocClients();renderNotif();renderGreet();try{renderDash()}catch(e){console.error(e)}if(typeof renderServicos==='function')renderServicos();if(typeof renderNotas==='function'){try{renderNotas();renderStickies()}catch(e){console.error(e)}}if(typeof cloudUI==='function')cloudUI();maybeAlert()}
+function render(){applyCfg();renderAgenda();renderUp();renderClients();renderAvulsos();renderProcs();renderSocClients();renderNotif();renderGreet();try{renderDash()}catch(e){console.error(e)}if(typeof renderServicos==='function')renderServicos();if(typeof renderContratos==='function'){try{renderContratos()}catch(e){console.error(e)}}if(typeof renderNotas==='function'){try{renderNotas();renderStickies()}catch(e){console.error(e)}}if(typeof cloudUI==='function')cloudUI();maybeAlert()}
 $('bkCopy').onclick=async()=>{const txt=JSON.stringify([...items.values()]);$('bkText').value=txt;try{await navigator.clipboard.writeText(txt);toast('Dados copiados. Cole numa nota para guardar.')}catch(e){$('bkText').select();toast('Selecionei o texto: copie e guarde numa nota.')}};
 $('bkRestore').onclick=async()=>{let arr;try{arr=JSON.parse($('bkText').value)}catch(e){toast('Esse texto não é uma cópia válida.');return}
   if(!Array.isArray(arr)){toast('Esse texto não é uma cópia válida.');return}let n=0;
