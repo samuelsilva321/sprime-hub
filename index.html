@@ -2394,6 +2394,19 @@ body.signing>*:not(#signPg){display:none!important}
 .logic{font-size:18px;flex:none;width:26px;text-align:center;line-height:1.4}
 .logtx{min-width:0;flex:1}.logtx b{display:block;font-weight:700;font-size:14.5px;line-height:1.35}
 .logtx small{color:var(--mute);font-size:12px;display:block;margin-top:2px;word-break:break-word}
+.chatmain{position:relative}
+#chatFx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.fxp{position:absolute;will-change:transform,opacity}
+.fxbit{position:absolute;top:-6%;width:8px;height:13px;border-radius:2px;opacity:.95;will-change:transform,opacity}
+@keyframes fxup{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translateY(-78%) scale(1.15);opacity:0}}
+@keyframes fxfall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(300px) rotate(400deg);opacity:0}}
+@keyframes fxpop{0%{transform:scale(0) rotate(-18deg);opacity:0}45%{transform:scale(1.35) rotate(8deg);opacity:1}70%{transform:scale(1) rotate(0)}100%{transform:scale(1.1);opacity:0}}
+@keyframes fxrocket{0%{transform:translate(0,0) rotate(-12deg);opacity:0}15%{opacity:1}100%{transform:translate(90px,-80vh) rotate(-12deg);opacity:0}}
+.emohead{grid-column:1/-1;font-size:11.5px;font-weight:800;color:var(--mute);padding:6px 4px 2px;text-align:left}
+.efxbtn{position:relative}
+.efxbtn::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--or,#f97316)}
+.cmsg.bigemo{background:none!important;font-size:46px;line-height:1.05;padding:2px 6px;box-shadow:none}
+.cmsg.bigemo small{font-size:10px}
 body.touring{overflow:hidden}
 </style>
 </head>
@@ -2965,6 +2978,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div class="chatTop" style="display:flex;align-items:center;gap:8px"><button type="button" class="ghost" id="chatBack" aria-label="Voltar">‹</button><div style="flex:1;min-width:0"><h2 id="chatHead" style="margin:0;font-size:18px">Conversa</h2><small class="mute" id="chatSub"></small></div><button type="button" class="cicall" id="callAud" aria-label="Ligação de voz" title="Ligação de voz"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></button><button type="button" class="cicall" id="callVid" aria-label="Chamada de vídeo" title="Chamada de vídeo"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M4 6h11a2 2 0 0 1 2 2v1.5l3.4-2.3c.7-.4 1.6.1 1.6.9v7.8c0 .8-.9 1.3-1.6.9L17 14.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="currentColor"/></svg></button><button type="button" class="ghost" id="chatClose">Fechar</button></div>
     <div class="chatmsgs" id="chatMsgs" aria-live="polite"></div>
     <div class="emopan" id="emoPan" hidden></div>
+    <div id="chatFx" aria-hidden="true"></div>
     <div class="recbar" id="recBar" hidden><span class="recdot" aria-hidden="true"></span><span id="recT">0:00</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="mute">Gravando…</span><button type="button" class="ghost" id="recCancel">Cancelar</button><button type="button" class="pri" id="recSend">Enviar áudio</button></div>
     <form class="chatform" id="chatForm" autocomplete="off"><button type="button" class="cicon" id="emoBtn" aria-label="Emojis" title="Emojis">😊</button><textarea id="chatIn" rows="1" placeholder="Mensagem" aria-label="Mensagem"></textarea><button type="button" class="cicon" id="micBtn" aria-label="Gravar áudio" title="Gravar áudio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="submit" class="pri" id="chatSendBtn" aria-label="Enviar" title="Enviar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" fill="currentColor"/></svg></button></form>
    </div>
@@ -4928,7 +4942,7 @@ function thrRender(){const n=threads.filter(thrUnread).length;$('chatN').textCon
   $('thrBoss').hidden=isOwner()||threads.some(t=>t.id===OWNER_UID);
   const me=fbUser&&fbUser.uid,ppl=presAdmin?presList.filter(p=>p.id!==me&&!threads.some(t=>t.id===p.id)):[];$('thrNewW').hidden=!ppl.length;
   $('thrNew').innerHTML=ppl.map(p=>{const nm=p.name||(p.email||'').split('@')[0]||'Sem nome';return '<button type="button" class="thr" data-chat="'+esc(p.id)+'"><div class="onav">'+esc((nm[0]||'?').toUpperCase())+'</div><div style="flex:1;min-width:0"><b>'+esc(nm)+'</b><small>'+(presOn(p)?'● On-line':'Visto '+esc(agoTxt(presMs(p))))+'</small></div><span aria-hidden="true">💬</span></button>'}).join('');$('sChatBtn').hidden=!fbUser||isOwner()}
-function chatOpen(uid,name){if(!fb||!fbUser)return;chatWith=uid;const t=threads.find(x=>x.id===uid),p=presList.find(x=>x.id===uid);const nm=name||(t&&t.name)||(p&&p.name)||(uid===OWNER_UID?'Responsável':'Conversa');
+function chatOpen(uid,name){if(!fb||!fbUser)return;chatWith=uid;chatFxSeen=new Set();chatFxReady=false;const t=threads.find(x=>x.id===uid),p=presList.find(x=>x.id===uid);const nm=name||(t&&t.name)||(p&&p.name)||(uid===OWNER_UID?'Responsável':'Conversa');
   $('chatHead').textContent=nm;$('chatSub').dataset.base=p?(presOn(p)?'● On-line':'Visto '+agoTxt(presMs(p))):'';$('chatSub').textContent=$('chatSub').dataset.base;$('chatOv').dataset.name=nm;
   ['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);$('chatOv').hidden=false;$('chatMsgs').innerHTML='<div class="empty">Carregando…</div>';
   if(chatUnsub){chatUnsub();chatUnsub=null}
@@ -4937,13 +4951,38 @@ function chatOpen(uid,name){if(!fb||!fbUser)return;chatWith=uid;const t=threads.
 function chatSeen(){if(!chatWith||!fbUser)return;const t=threads.find(x=>x.id===chatWith);if(t&&thrUnread(t)){const now=Date.now();try{fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',fbUser.uid,'threads',chatWith),{seen:now},{merge:true});fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',chatWith,'threads',fbUser.uid),{peerSeen:now},{merge:true}).catch(()=>{})}catch(e){}}}
 const WA_TK='<svg viewBox="0 0 18 11" width="16" height="10" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8l1 1 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',WA_TK1='<svg viewBox="0 0 18 11" width="12" height="10" aria-hidden="true"><path d="M3 6l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function chatTick(m){const th=threads.find(x=>x.id===chatWith)||{},ps=th.peerSeen||0;if(ps&&m.t<=ps)return '<span class="wtk rd" title="Lida">'+WA_TK+'</span>';const p=presList.find(x=>x.id===chatWith);let ls=0;try{ls=p?presMs(p):0}catch(e){}return ls>=(m.t||0)?'<span class="wtk" title="Entregue">'+WA_TK+'</span>':'<span class="wtk" title="Enviada">'+WA_TK1+'</span>'}
+const EFX={'❤️':'hearts','🧡':'hearts','💛':'hearts','💚':'hearts','💙':'hearts','💜':'hearts','💖':'hearts','😍':'hearts','🥰':'hearts','😘':'hearts','🎉':'party','🎊':'party','🥳':'party','🔥':'fire','💰':'money','💵':'money','💸':'money','🪙':'money','⭐':'stars','✨':'stars','🌟':'stars','👍':'thumb','😂':'laugh','🤣':'laugh','🚀':'rocket'};
+const EFX_LIST=['❤️','🎉','🔥','💰','⭐','👍','😂','🚀','🥳'];
+function efxKind(t){if(!t)return'';const k=String(t).trim();return EFX[k]||''}
+function chatFx(kind){const layer=$('chatFx');if(!layer)return;
+  const SET={hearts:{em:['❤️','💕','💗','💖'],mo:'fxup',n:16},
+    party:{em:['🎉','🎊','🥳','✨'],mo:'fxfall',n:16,conf:true},
+    fire:{em:['🔥'],mo:'fxup',n:14},
+    money:{em:['💰','💵','💸','🪙'],mo:'fxfall',n:16},
+    stars:{em:['⭐','✨','🌟'],mo:'fxup',n:16},
+    thumb:{em:['👍'],mo:'fxpop',n:7,center:true},
+    laugh:{em:['😂','🤣'],mo:'fxpop',n:9,center:true},
+    rocket:{em:['🚀'],mo:'fxrocket',n:6}};
+  const c=SET[kind];if(!c)return;layer.innerHTML='';
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<c.n;i++){const sp=document.createElement('span');sp.className='fxp';sp.textContent=c.em[i%c.em.length];
+    const dur=(1.4+Math.random()*0.9).toFixed(2),dl=(Math.random()*0.5).toFixed(2);
+    sp.style.fontSize=(22+Math.random()*18)+'px';
+    if(c.mo==='fxpop'){sp.style.left=(c.center?(38+Math.random()*24):Math.random()*90)+'%';sp.style.top=(30+Math.random()*30)+'%'}
+    else if(c.mo==='fxfall'){sp.style.left=(Math.random()*92)+'%';sp.style.top='-8%'}
+    else{sp.style.left=(c.center?(40+Math.random()*20):(4+Math.random()*90))+'%';sp.style.bottom='4%'}
+    sp.style.animation=c.mo+' '+dur+'s cubic-bezier(.2,.7,.3,1) '+dl+'s forwards';frag.appendChild(sp)}
+  if(c.conf){const C=['#ff4d8d','#ffc83d','#3b82f6','#22c55e','#a855f7','#f97316'];for(let i=0;i<22;i++){const b=document.createElement('i');b.className='fxbit';b.style.left=(Math.random()*100)+'%';b.style.background=C[i%C.length];b.style.animation='fxfall '+(1.3+Math.random()).toFixed(2)+'s linear '+(Math.random()*.45).toFixed(2)+'s forwards';frag.appendChild(b)}}
+  layer.appendChild(frag);clearTimeout(layer._t);layer._t=setTimeout(()=>{layer.innerHTML=''},2700)}
+let chatFxSeen=new Set(),chatFxReady=false;
 function chatRender(){const me=fbUser.uid;let lastDay='',lastFrom='';const box=$('chatMsgs');
-  box.innerHTML=chatMsgsL.length?chatMsgsL.map(m=>{const d=new Date(m.t||0),day=d.toLocaleDateString('pt-BR');const sep=day!==lastDay?'<div class="chatday">'+(day===new Date().toLocaleDateString('pt-BR')?'Hoje':day)+'</div>':'';lastDay=day;const first=sep||m.from!==lastFrom;lastFrom=m.from;return sep+'<div class="cmsg'+(m.from===me?' me':'')+(first?' tail':'')+(m.audio?' hasaud':'')+'">'+(m.audio?waHtml(m,me):esc(m.text))+'<small>'+pad(d.getHours())+':'+pad(d.getMinutes())+(m.from===me?chatTick(m):'')+'</small></div>'}).join(''):'<div class="empty">Nenhuma mensagem ainda. Diga um oi!</div>';
+  box.innerHTML=chatMsgsL.length?chatMsgsL.map(m=>{const d=new Date(m.t||0),day=d.toLocaleDateString('pt-BR');const sep=day!==lastDay?'<div class="chatday">'+(day===new Date().toLocaleDateString('pt-BR')?'Hoje':day)+'</div>':'';lastDay=day;const first=sep||m.from!==lastFrom;lastFrom=m.from;const _efk=!m.audio&&efxKind(m.text);return sep+'<div class="cmsg'+(m.from===me?' me':'')+(first?' tail':'')+(m.audio?' hasaud':'')+(_efk?' bigemo':'')+'">'+(m.audio?waHtml(m,me):esc(m.text))+'<small>'+pad(d.getHours())+':'+pad(d.getMinutes())+(m.from===me?chatTick(m):'')+'</small></div>'}).join(''):'<div class="empty">Nenhuma mensagem ainda. Diga um oi!</div>';
+  try{chatMsgsL.forEach(m=>{if(chatFxReady&&!chatFxSeen.has(m.id)&&m.from!==me){const k=efxKind(m.text);if(k&&Date.now()-(m.t||0)<60000)chatFx(k)}chatFxSeen.add(m.id)});chatFxReady=true}catch(e){}
   box.insertAdjacentHTML('beforeend','<div class="ctyp" id="chatTyp" hidden><span class="ctypi"></span><span class="ctypd"><i></i><i></i><i></i></span></div>');typShow();box.scrollTop=box.scrollHeight}
 async function chatSend(text,aud){const me=fbUser.uid,to=chatWith,t=Date.now(),nmTo=$('chatOv').dataset.name||'';const prev=aud?'🎤 Áudio ('+Math.floor(aud.dur/60)+':'+pad(aud.dur%60)+')':text;
   try{await fb.F.setDoc(fb.F.doc(fb.fdb,'chats',cidOf(me,to),'msgs','m'+t+uid().slice(0,4)),aud?{from:me,text:'',t,audio:aud.a,mime:aud.mime,dur:aud.dur}:{from:me,text,t});
     await fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',me,'threads',to),{name:nmTo,last:prev.slice(0,120),lastFrom:me,t,seen:t},{merge:true});
-    await fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',to,'threads',me),{name:myName(),last:prev.slice(0,120),lastFrom:me,t},{merge:true})}
+    await fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',to,'threads',me),{name:myName(),last:prev.slice(0,120),lastFrom:me,t},{merge:true});try{if(!aud){const k=efxKind(text);if(k){chatFxSeen.add('m'+t+'local');chatFx(k)}}}catch(e){}}
   catch(e){toast(e&&e.code==='permission-denied'?'Não deu para enviar: falta liberar as conversas nas Regras do Firestore.':'Não deu para enviar. Tente de novo.')}}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatIn').value.trim();if(!v||!chatWith)return;$('chatIn').value='';chatSend(v.slice(0,2000))});
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();$('chatForm').requestSubmit()}});
@@ -5478,9 +5517,9 @@ $('csSearch').addEventListener('input',csRender);
 function chatTopAv(){const top=document.querySelector('#chatOv .chatTop');if(!top)return;let av=top.querySelector('.onav');if(!av){av=document.createElement('div');av.className='onav';av.setAttribute('aria-hidden','true');top.insertBefore(av,top.children[1])}av.textContent=((($('chatHead').textContent||'?').trim()[0])||'?').toUpperCase()}
 /* ---------- emojis e áudio no chat ---------- */
 const EMOS='😀 😁 😂 🤣 😊 😍 😘 😎 🤩 🙂 😉 😅 😇 🙃 🥰 😌 🤔 🤗 🤑 😏 😴 😢 😭 😡 😱 🥳 🫡 👍 👎 👏 🙌 🙏 💪 🤝 👋 ✌️ 👌 🤙 🫶 💯 ❤️ 🧡 💛 💚 💙 💜 🔥 ✨ ⭐ 🎉 🎊 🥂 ✅ ✔️ ☑️ ❌ ⚠️ 🆕 🆗 ➡️ ⏰ ⏳ 📅 🗓️ 📆 📄 📝 📋 📌 🗂️ 📁 🔖 📎 🖊️ ✍️ ✏️ 📒 🧾 💰 💵 💳 💸 🪙 🏦 🏧 💲 📈 📊 🏢 💼 👔 📞 📱 💬 📧 📥 📤 📣 🎨 💡 🎯 🏆 🥇 👑 💎 🔑 🔒 📍 🚀 ☕ 🍕'.split(' ');
-$('emoPan').innerHTML=EMOS.map(e=>'<button type="button" data-emo="'+e+'">'+e+'</button>').join('');
+$('emoPan').innerHTML='<div class="emohead">✨ Com efeito · toque para enviar</div>'+EFX_LIST.map(e=>'<button type="button" class="efxbtn" data-emo="'+e+'">'+e+'</button>').join('')+'<div class="emohead">Todos</div>'+EMOS.map(e=>'<button type="button" data-emo="'+e+'">'+e+'</button>').join('');
 $('emoBtn').onclick=()=>{const o=$('emoPan').hidden;$('emoPan').hidden=!o;$('emoBtn').classList.toggle('on',o)};
-$('emoPan').addEventListener('click',e=>{const b=e.target.closest('[data-emo]');if(!b)return;const t=$('chatIn'),a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+b.dataset.emo+t.value.slice(z);const p=a+b.dataset.emo.length;try{t.setSelectionRange(p,p)}catch(x){}try{micSwap()}catch(x){}});
+$('emoPan').addEventListener('click',e=>{const b=e.target.closest('[data-emo]');if(!b)return;if(b.classList.contains('efxbtn')&&chatWith){$('emoPan').hidden=true;$('emoBtn').classList.remove('on');chatSend(b.dataset.emo);return}const t=$('chatIn'),a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+b.dataset.emo+t.value.slice(z);const p=a+b.dataset.emo.length;try{t.setSelectionRange(p,p)}catch(x){}try{micSwap()}catch(x){}});
 let rec=null,recChunks=[],recT0=0,recTimer=null,recStream=null;const REC_MAX=60;
 function recUI(on){$('recBar').hidden=!on;$('chatForm').style.display=on?'none':'';$('emoPan').hidden=true;$('emoBtn').classList.remove('on')}
 function recStop(send){if(!rec)return;typSend('');rec._send=send;try{rec.stop()}catch(e){}clearInterval(recTimer);recUI(false)}
