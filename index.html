@@ -2491,8 +2491,47 @@ body.signing>*:not(#signPg){display:none!important}
 .cmsg.bigemo small{font-size:10px}
 body.touring{overflow:hidden}
 </style>
+<style id="wxpStyle">
+#wxCard{cursor:pointer}
+.wxp-ov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;justify-content:center;align-items:stretch}
+.wxp-ov[hidden]{display:none}
+.wxp-box{width:min(100%,520px);height:100%;overflow-y:auto;overscroll-behavior:contain;color:#fff;padding:max(env(safe-area-inset-top),14px) 16px max(env(safe-area-inset-bottom),28px);background:linear-gradient(180deg,#3d82dd,#8cc3ff);text-align:center}
+.wxp-box.nt{background:linear-gradient(180deg,#0c1130,#2d3a6e)}
+.wxp-bar{display:flex;justify-content:space-between}
+.wxp-bar button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1}
+.wxp-bar button.spin{animation:wxspin 1s linear infinite}@keyframes wxspin{to{transform:rotate(360deg)}}
+.wxp-loc{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.85;margin-top:4px}
+.wxp-city{font-size:36px;font-weight:600;line-height:1.15}
+.wxp-temp{font-size:96px;font-weight:200;line-height:1;margin:2px 0 4px;padding-left:.2em}
+.wxp-cond{font-size:20px;font-weight:600}.wxp-hl{font-size:18px;font-weight:600;margin-top:2px}
+.wxp-card{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px;padding:12px 16px 14px;margin-top:16px;text-align:left}
+.wxp-card h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.wxp-hrs{display:flex;gap:20px;overflow-x:auto;padding-bottom:4px}
+.wxp-h{flex:none;min-width:34px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wxp-h b{font-size:15px}.wxp-h strong{font-size:17px;font-weight:600}.wxp-h i{font-style:normal;font-size:11px;font-weight:700;color:#9bd3ff;min-height:14px}
+.wxp-box .ic svg{width:28px;height:28px;display:block}
+.wxp-d{display:grid;grid-template-columns:52px 44px 34px 1fr 34px;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.18)}
+.wxp-d:first-of-type{border-top:0}
+.wxp-d b{font-size:17px;font-weight:600}.wxp-d .ic{display:flex;flex-direction:column;align-items:center}
+.wxp-d .ic i{font-style:normal;font-size:11px;font-weight:700;color:#9bd3ff;line-height:1}
+.wxp-d em{font-style:normal;opacity:.7;text-align:right;font-size:17px}.wxp-d strong{font-size:17px;font-weight:600}
+.wxp-d u{display:block;position:relative;height:5px;border-radius:9px;background:rgba(0,0,0,.22);text-decoration:none}
+.wxp-d s{position:absolute;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#7dd3fc,#f5c451,#fb923c);text-decoration:none}
+.wxp-upd{margin-top:14px;font-size:12px;opacity:.75}
+</style>
 </head>
 <body>
+<div class="wxp-ov" id="wxPanel" hidden role="dialog" aria-modal="true" aria-label="Previsão do tempo">
+ <div class="wxp-box" id="wxPBox">
+  <div class="wxp-bar"><button type="button" id="wxPClose" aria-label="Fechar">✕</button><button type="button" id="wxPRef" aria-label="Atualizar clima">↻</button></div>
+  <div class="wxp-loc" id="wxPLoc"></div><div class="wxp-city" id="wxPCity"></div>
+  <div class="wxp-temp" id="wxPTemp"></div><div class="wxp-cond" id="wxPCond"></div><div class="wxp-hl" id="wxPHL"></div>
+  <div class="wxp-card"><h3>Previsão por hora</h3><div class="wxp-hrs" id="wxPHrs"></div></div>
+  <div class="wxp-card"><h3>Previsão de 10 dias</h3><div id="wxPDays"></div></div>
+  <div class="wxp-upd" id="wxPUpd"></div>
+ </div>
+</div>
+
 <div id="splash" hidden aria-hidden="true">
   <div class="spfill"></div>
   <div class="spbox">
@@ -3741,43 +3780,94 @@ const WXI={sun:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
  cloud:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"></path></svg>',
  rain:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14z"></path><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"></path></svg>',
  storm:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14z"></path><path d="M12 15l-2 4h4l-2 4"></path></svg>'};
-const wxDesc=c=>c===0?['sun','Céu limpo']:c<=2?['sun','Poucas nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud','Neblina']:(c<=67||(c>=80&&c<=82))?['rain','Chuva']:c<=77?['cloud','Neve']:['storm','Tempestade'];
+Object.assign(WXI,{
+ moon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg>',
+ pcloud:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3" stroke="#f59e0b"></circle><path d="M8.5 2v1M2.5 8h1M4.3 3.8l.7.7M12.7 3.8l-.7.7" stroke="#f59e0b"></path><path d="M8 20h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.3A3 3 0 0 0 8 20z"></path></svg>',
+ pmoon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5A4.5 4.5 0 1 1 6.5 3a3.7 3.7 0 0 0 5.5 2.5z" stroke="#c7d2fe"></path><path d="M8 20h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.3A3 3 0 0 0 8 20z"></path></svg>',
+ snow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 14z"></path><path d="M8 18v.01M12 20v.01M16 18v.01" stroke-width="3"></path></svg>',
+ fog:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 13h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 13z"></path><path d="M5 17h14M8 21h8"></path></svg>'});
+const wxDesc=(c,day=true)=>{c=Number(c);
+  if(c===0)return [day?'sun':'moon','Limpo'];
+  if(c===1)return [day?'sun':'moon','Predominantemente limpo'];
+  if(c===2)return [day?'pcloud':'pmoon','Parcialmente nublado'];
+  if(c===3)return ['cloud','Nublado'];
+  if(c<=48)return ['fog','Neblina'];
+  if(c<=57)return ['rain','Garoa'];
+  if(c<=67)return ['rain','Chuva'];
+  if(c<=77)return ['snow','Neve'];
+  if(c<=82)return ['rain','Pancadas de chuva'];
+  if(c<=86)return ['snow','Neve'];
+  return ['storm','Tempestade']};
+const WX_TTL=60*60e3;
 let wxBusy=false;
 function wxEmpty(d){$('wxCard').classList.add('empty');$('wxIc').innerHTML=WXI.cloud.replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent='--°';$('wxD').textContent=d||'Clima';$('wxP').textContent=''}
-function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);const wcChg=window.__wxCode!==Number(w.code);window.__wxCode=Number(w.code);try{renderDood();if(wcChg)renderDoodGrid()}catch(e){}$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(String(w.name||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,''));$('wxCard').title=txt+' em '+w.name+' · toque para atualizar';el.hidden=true}
-const wxGeoOn=()=>{const c=cfg();if(c.wxGeo)return true;if(c.city&&c.city.trim())return false;try{return localStorage.getItem('sprime-wxgeo-on')==='1'}catch(e){return false}};
-function wxRemember(on){try{on?localStorage.setItem('sprime-wxgeo-on','1'):localStorage.removeItem('sprime-wxgeo-on')}catch(e){}}
+const wxCity=n=>String(n||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,'');
+function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}window.__wx=w;const day=w.day!==false;const [ic,txt]=wxDesc(w.code,day);const wcChg=window.__wxCode!==Number(w.code);window.__wxCode=Number(w.code);try{renderDood();if(wcChg)renderDoodGrid()}catch(e){}$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(wxCity(w.name));$('wxCard').title=txt+' em '+wxCity(w.name)+' · toque para ver a previsão';el.hidden=true;if(!$('wxPanel').hidden)renderWxPanel()}
+const wxGeoOn=()=>{const c=cfg();if(c.wxGeo)return true;if(c.city&&c.city.trim())return false;try{return localStorage.getItem('sprime-wxgeo-off')!=='1'}catch(e){return true}};
+function wxRemember(on){try{on?localStorage.removeItem('sprime-wxgeo-off'):localStorage.setItem('sprime-wxgeo-off','1')}catch(e){}}
+async function wxGet(lat,lon){const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=10&timezone=auto');if(!r.ok)throw 0;return r.json()}
+function wxBuild(f,name,city){const cu=f.current,dy=f.daily,hr=f.hourly;
+  return {city,name,temp:Number(cu.temperature_2m),code:Number(cu.weather_code),day:cu.is_day!==0,
+    hi:dy&&dy.temperature_2m_max?Number(dy.temperature_2m_max[0]):null,lo:dy&&dy.temperature_2m_min?Number(dy.temperature_2m_min[0]):null,off:Number(f.utc_offset_seconds)||0,
+    hrs:(hr&&hr.time||[]).slice(0,72).map((t,i)=>[t,Math.round(hr.temperature_2m[i]),hr.weather_code[i],hr.is_day[i],hr.precipitation_probability?hr.precipitation_probability[i]:null]),
+    days:(dy&&dy.time||[]).map((t,i)=>[t,Math.round(dy.temperature_2m_min[i]),Math.round(dy.temperature_2m_max[i]),dy.weather_code[i],dy.precipitation_probability_max?dy.precipitation_probability_max[i]:null]),
+    t:Date.now()}}
 async function loadWx(force){if(wxGeoOn())return loadWxGeo(force);const city=cfg().city.trim();const el=$('cwx');$('cwxa').hidden=true;
   if(!city){wxEmpty('Toque para ver');el.innerHTML='<span class="wd2" style="display:inline">+ Ativar</span>';el.title='Escolher cidade para o clima';el.setAttribute('aria-label','Escolher cidade para o clima');el.hidden=false;return}
   let c=null;try{c=JSON.parse(localStorage.getItem('agenda-wx')||'null')}catch(e){}
-  if(c&&c.city===city){showWx(c);if(!force&&Date.now()-c.t<30*60e3)return}
+  if(c&&c.city===city){showWx(c);if(!force&&c.hrs&&Date.now()-c.t<WX_TTL)return}
   if(wxBusy)return;wxBusy=true;
   try{const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name='+encodeURIComponent(city))).json();
     const p=g&&g.results&&g.results[0];if(!p)throw 0;
-    const f=await (await fetch('https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto&latitude='+p.latitude+'&longitude='+p.longitude)).json();
-    const w={city,name:p.name,temp:Number(f.current.temperature_2m),code:Number(f.current.weather_code),hi:f.daily&&f.daily.temperature_2m_max?Number(f.daily.temperature_2m_max[0]):null,lo:f.daily&&f.daily.temperature_2m_min?Number(f.daily.temperature_2m_min[0]):null,t:Date.now()};
+    const f=await wxGet(p.latitude,p.longitude);
+    const w=wxBuild(f,p.name,city);
     if(!isFinite(w.temp))throw 0;try{localStorage.setItem('agenda-wx',JSON.stringify(w))}catch(e){}showWx(w)}
-  catch(e){if(!(c&&c.city===city)){wxEmpty('Sem conexão');$('cwx').hidden=true;const a=$('cwxa');a.href='https://www.google.com/search?q='+encodeURIComponent('clima '+city);a.innerHTML=WXI.cloud+'<span>Ver clima</span>';a.setAttribute('aria-label','Ver o clima de '+city+' no navegador');a.hidden=false}}finally{wxBusy=false}}
+  catch(e){if(!(c&&c.city===city)){wxEmpty('Sem conexão');$('cwx').hidden=true;const a=$('cwxa');a.href='https://www.google.com/search?q='+encodeURIComponent('clima '+city);a.innerHTML=WXI.cloud+'<span>Ver clima</span>';a.setAttribute('aria-label','Ver o clima de '+city+' no navegador');a.hidden=false}}finally{wxBusy=false;wxPStatus()}}
 
-/* clima pela localização do aparelho */
-function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no('nogeo');navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude}),e=>no(e&&e.code===1?'denied':'fail'),{enableHighAccuracy:false,timeout:12000,maximumAge:30*60e3})})}
+/* clima pela localização do aparelho (relê o GPS a cada atualização) */
+function getPos(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no('nogeo');navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude}),e=>no(e&&e.code===1?'denied':'fail'),{enableHighAccuracy:false,timeout:15000,maximumAge:5*60e3})})}
 function wxFallback(msg){wxEmpty('Sem conexão');$('cwx').hidden=true;const a=$('cwxa');a.href='https://www.google.com/search?q='+encodeURIComponent('clima agora');a.innerHTML=WXI.cloud+'<span>Ver clima</span>';a.setAttribute('aria-label',msg||'Ver o clima no navegador');a.hidden=false}
 async function loadWxGeo(force){$('cwxa').hidden=true;let c=null;try{c=JSON.parse(localStorage.getItem('agenda-wxgeo')||'null')}catch(e){}
-  if(c){showWx(c);if(!force&&Date.now()-c.t<30*60e3)return}
+  if(c){showWx(c);if(!force&&c.hrs&&Date.now()-c.t<WX_TTL)return}
   if(wxBusy)return;wxBusy=true;
   try{const pos=await getPos();
-    const f=await (await fetch('https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto&latitude='+pos.lat.toFixed(3)+'&longitude='+pos.lon.toFixed(3))).json();
-    let name='Aqui';try{const g=await (await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt&latitude='+pos.lat+'&longitude='+pos.lon)).json();name=g.city||g.locality||g.principalSubdivision||name}catch(e){}
-    const w={city:'@gps',name,temp:Number(f.current.temperature_2m),code:Number(f.current.weather_code),hi:f.daily&&f.daily.temperature_2m_max?Number(f.daily.temperature_2m_max[0]):null,lo:f.daily&&f.daily.temperature_2m_min?Number(f.daily.temperature_2m_min[0]):null,t:Date.now()};if(!isFinite(w.temp))throw 'fail';
+    const f=await wxGet(pos.lat.toFixed(3),pos.lon.toFixed(3));
+    let name=(c&&c.name)||'Aqui';try{const g=await (await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt&latitude='+pos.lat+'&longitude='+pos.lon)).json();name=g.city||g.locality||g.principalSubdivision||name}catch(e){}
+    const w=wxBuild(f,name,'@gps');if(!isFinite(w.temp))throw 'fail';
     try{localStorage.setItem('agenda-wxgeo',JSON.stringify(w))}catch(e){}showWx(w);$('sGeoS').textContent='Agora em '+name}
-  catch(e){if(!c)wxFallback();if(e==='denied'){$('sGeoS').textContent='Permissão negada. Libere a localização no navegador.';if(force)toast('O navegador bloqueou a localização. Libere nas configurações do Safari.')}else if(e==='nogeo'||e==='fail'){if(force)toast('Não deu para pegar a localização ou o clima agora.')}else if(force)toast('Não deu para carregar o clima agora. Tente de novo em instantes.')}
-  finally{wxBusy=false}}
+  catch(e){if(!c)wxFallback();if(e==='denied'){$('sGeoS').textContent='Permissão negada. Libere a localização no navegador.';if(force&&$('wxPanel').hidden)toast('O navegador bloqueou a localização. Libere nas configurações do Safari.')}else if(e==='nogeo'||e==='fail'){if(force&&$('wxPanel').hidden)toast('Não deu para pegar a localização ou o clima agora.')}else if(force&&$('wxPanel').hidden)toast('Não deu para carregar o clima agora. Tente de novo em instantes.')}
+  finally{wxBusy=false;wxPStatus()}}
 $('sGeo').onclick=()=>{const on=!wxGeoOn();wxRemember(on);saveCfg({wxGeo:on});if(on){$('sCity').value='';toast('Buscando sua localização…');setTimeout(()=>loadWx(true),200)}else setTimeout(()=>loadWx(true),200)};
 function geoUI(){const on=wxGeoOn();$('sGeo').setAttribute('aria-pressed',String(on));$('sGeoT').textContent=on?'✓ Usando minha localização':'Usar minha localização';if(!on)$('sGeoS').textContent='O clima segue onde você estiver';$('sCity').disabled=on;$('sCity').style.opacity=on?.5:1}
-$('wxCard').onclick=e=>{if(e.target.closest('a'))return;$('cwx').onclick(e)};
+/* tela de previsão (hora a hora e 10 dias) */
+const WXDN=['Dom.','Seg.','Ter.','Qua.','Qui.','Sex.','Sáb.'];
+const wxIco=(code,day)=>WXI[wxDesc(code,day)[0]];
+function wxPStatus(){const u=$('wxPUpd');if(!u)return;const w=window.__wx;$('wxPRef').classList.toggle('spin',wxBusy);u.textContent=wxBusy?'Atualizando…':(w&&w.t?'Atualizado às '+new Date(w.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · atualiza sozinho a cada hora':'')}
+function renderWxPanel(){const w=window.__wx;if(!w)return;const day=w.day!==false,[,txt]=wxDesc(w.code,day);
+  $('wxPBox').classList.toggle('nt',!day);
+  $('wxPLoc').textContent=w.city==='@gps'?'➤ MINHA LOCALIZAÇÃO':'📍 CIDADE';
+  $('wxPCity').textContent=wxCity(w.name);$('wxPTemp').textContent=Math.round(w.temp)+'°';$('wxPCond').textContent=txt;
+  $('wxPHL').textContent=w.hi!=null&&isFinite(w.hi)?'Máx.: '+Math.round(w.hi)+'°  Mín.: '+Math.round(w.lo)+'°':'';
+  const now=new Date(Date.now()+(w.off||0)*1000).toISOString(),nh=now.slice(0,13),today=now.slice(0,10);
+  const hrs=(w.hrs||[]).filter(h=>h[0].slice(0,13)>=nh).slice(0,24);
+  $('wxPHrs').innerHTML=hrs.length?hrs.map((h,i)=>{const cur=i===0;const d=cur?day:h[3]!==0,code=cur?w.code:h[2];return '<div class="wxp-h"><b>'+(cur?'Agora':h[0].slice(11,13))+'</b><span class="ic">'+wxIco(code,d)+'</span><i>'+(h[4]>=20?h[4]+'%':'')+'</i><strong>'+(cur?Math.round(w.temp):h[1])+'°</strong></div>'}).join(''):'<small>Previsão por hora indisponível. Toque em ↻ para atualizar.</small>';
+  const ds=w.days||[];const gmin=Math.min(...ds.map(d=>d[1])),gmax=Math.max(...ds.map(d=>d[2])),span=Math.max(1,gmax-gmin);
+  $('wxPDays').innerHTML=ds.length?ds.map(d=>{const left=(d[1]-gmin)/span*100,wd=Math.max(6,(d[2]-d[1])/span*100),dt=new Date(d[0]+'T12:00:00'),isT=d[0]===today;
+    return '<div class="wxp-d"><b>'+(isT?'Hoje':WXDN[dt.getDay()])+'</b><span class="ic">'+wxIco(d[3],true)+(d[4]>=20?'<i>'+d[4]+'%</i>':'')+'</span><em>'+d[1]+'°</em><u><s style="left:'+left+'%;width:'+wd+'%"></s></u><strong>'+d[2]+'°</strong></div>'}).join(''):'<small>Previsão de 10 dias indisponível. Toque em ↻ para atualizar.</small>';
+  wxPStatus()}
+function openWxPanel(){const w=window.__wx;if(!w){loadWx(true);return}renderWxPanel();$('wxPanel').hidden=false;document.body.style.overflow='hidden';$('wxPBox').scrollTop=0;try{$('wxPClose').focus()}catch(e){}if(!w.hrs||Date.now()-w.t>WX_TTL)loadWx(true)}
+function closeWxPanel(){$('wxPanel').hidden=true;document.body.style.overflow=''}
+$('wxPClose').onclick=closeWxPanel;
+$('wxPRef').onclick=()=>{loadWx(true);wxPStatus()};
+$('wxPanel').addEventListener('click',e=>{if(e.target===$('wxPanel'))closeWxPanel()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wxPanel').hidden)closeWxPanel()});
+$('wxCard').onclick=e=>{if(e.target.closest('a'))return;if(!window.__wx&&$('cwx').hidden===false){$('cwx').onclick(e);return}openWxPanel()};
 $('cwx').onclick=e=>{if(e)e.stopPropagation();if(wxGeoOn()||cfg().city)loadWx(true);else{wxRemember(true);saveCfg({wxGeo:true});toast('Buscando sua localização…');setTimeout(()=>loadWx(true),200)}};
-let cityT;$('sCity').addEventListener('input',()=>{clearTimeout(cityT);cityT=setTimeout(()=>{wxRemember(false);saveCfg({city:$('sCity').value.trim(),wxGeo:false});setTimeout(()=>loadWx(true),300)},900)});
-setInterval(()=>loadWx(false),10*60e3);
+let cityT;$('sCity').addEventListener('input',()=>{clearTimeout(cityT);cityT=setTimeout(()=>{const v=$('sCity').value.trim();wxRemember(!v);saveCfg({city:v,wxGeo:false});setTimeout(()=>loadWx(true),300)},900)});
+/* atualiza a cada hora: confere a cada 5 min e ao voltar para o app */
+setInterval(()=>loadWx(false),5*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadWx(false)});
+window.addEventListener('online',()=>loadWx(false));
 let lastWs=null;
 function applyCfg(){const c=cfg();document.documentElement.dataset.cvsty='fofo';{const wk2=(c.wxGeo?'geo':'')+'|'+(c.city||'').trim();if(c.wxGeo)wxRemember(true);if(window.__wxKey!==undefined&&window.__wxKey!==wk2)setTimeout(()=>loadWx(false),50);window.__wxKey=wk2}if(lastWs!==null&&lastWs!==c.weekStart&&typeof sel!=='undefined'){wk=monday(sel)}lastWs=c.weekStart;const r=document.documentElement;if(c.theme==='auto'){r.removeAttribute('data-theme');r.removeAttribute('data-skin')}else if(c.theme==='light'||c.theme==='dark'){r.setAttribute('data-theme',c.theme);r.removeAttribute('data-skin')}else{r.setAttribute('data-skin',c.theme);r.setAttribute('data-theme',['noite','grafite','cafe','floresta','vinho','preto','aurora','ametista','abismo','lgnoite','lgaurora'].includes(c.theme)?'dark':'light')}
   $('brandName').textContent=c.name?c.name:'Sprime Hub';fitBrand();setTimeout(centerNav,0);setLogo($('brandI'),c);setLogo($('logoPrev'),c);try{applyIconCfg(c)}catch(e){}$('logoRm').hidden=!c.logo;$('brandI').classList.toggle('img',!!c.logo);r.setAttribute('data-fs',c.fsize||'n');if(typeof applyLayout==='function')applyLayout(c.layout);if(typeof applyBg==='function')applyBg(c);if(typeof geoUI==='function')geoUI();if(typeof renderSetTop==='function'&&!$('setOv').hidden)renderSetTop();const ht=c.hideTabs||[];['compromissos','clientes','avulsos','societario','servicos','notas'].forEach(v=>{$('t-'+v).hidden=ht.includes(v)});$('sTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!ht.includes(b.dataset.v))));if(document.activeElement!==$('sMe'))$('sMe').value=c.me||'';if(/^#/.test(c.accent||''))$('sColorFree').value=c.accent;
