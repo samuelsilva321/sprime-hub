@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="Sprime Hub">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: limpo e direto, foco no que acontece nesta semana.
    IDEA: a página de semana de uma agenda, com linha do tempo por horário.
@@ -515,6 +515,36 @@ html[data-lay=obsidiana] :is(.round,.wkcard .round,header #gearBtn,header #bellB
 html[data-lay=obsidiana] .sheet{background:rgba(22,23,29,.82);border-color:rgba(255,255,255,.12)}
 html[data-lay=obsidiana] .kpi:nth-child(4n+2){background:rgba(129,140,248,.16)!important}html[data-lay=obsidiana] .kpi:nth-child(4n+3){background:rgba(45,212,191,.14)!important}
 html[data-lay=obsidiana] header .cloudtab{color:#fff!important}
+
+/* ===== VERDE-ÁGUA: verde-água e lima, botões redondos ===== */
+.mini.m-agua{background:linear-gradient(105deg,#def3f4,#eaf1cf);border:1px solid #fff}.mini.m-agua i{background:#258ba0;height:9px}.mini.m-agua b{background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:99px!important;box-shadow:0 4px 8px -3px rgba(55,86,92,.25)}
+html:root[data-lay=agua]{color-scheme:light;--bg:#ffffff;--ink:#18323d;--mute:#647d80;--soft:#f7faf9;--line:#e2eeee;--pill:#edf5f3;--or:#258ba0!important;--orInk:#1f7283!important;--orS:#e3f3f5!important;--li:#a689dc;--liInk:#6f4fae;--liS:#f0eafa}
+html[data-lay=agua] body{background:radial-gradient(circle at 95% 3%,#e2edbb 0,transparent 30%),radial-gradient(circle at 8% 32%,#d3eef5 0,transparent 34%),#f1f6f3;background-attachment:fixed;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+html[data-lay=agua] :is(h1,h2,.greet .gh,.brand span,.kpi b){font-family:Onest,'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.5px}
+html[data-lay=agua] header{border-bottom:0;background:transparent}
+html[data-lay=agua] .brand i{border-radius:12px!important}
+html[data-lay=agua] nav{background:rgba(255,255,255,.62);border:1px solid #fff;border-radius:18px!important;padding:6px;gap:6px;box-shadow:0 8px 30px rgba(89,133,134,.05)}
+html[data-lay=agua] nav .tab{border-radius:13px!important;color:#657b80;font-weight:600;font-size:13px}
+html[data-lay=agua] nav .tab[aria-current=page]{background:#fff;color:#1f7283;box-shadow:0 3px 12px rgba(60,116,132,.1)}
+html[data-lay=agua] header :is(#instTop,#chatBtn,#t-nuvem,#bellBtn,#gearBtn){background:rgba(255,255,255,.72);border:1px solid #fff;color:#315d68;box-shadow:none}
+html[data-lay=agua] .greet{background:linear-gradient(105deg,#def3f4,#eaf1cf);border:1px solid #fff;border-radius:23px;padding:22px 26px;box-shadow:0 10px 32px rgba(84,129,138,.05)}
+html[data-lay=agua] .greet .gh{font-size:26px;font-weight:700}
+html[data-lay=agua] .greet .gs{color:#577277}
+html[data-lay=agua] :is(.wkcard,.wxcard,.clock,.kpi,.box,.mbars,.cc,.prc,.ntf,.addbox,.svtbl){background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:20px;box-shadow:0 8px 28px rgba(55,86,92,.05)}
+html[data-lay=agua] .card{background:#f7faf9;border:0;border-radius:15px;box-shadow:none}
+html[data-lay=agua] .kpi.or{background:var(--or);color:#fff}
+html[data-lay=agua] .wd{background:transparent;border-radius:15px;color:#607a80}
+html[data-lay=agua] .calrow .wd{box-shadow:none}
+html[data-lay=agua] .wd.sel,html[data-lay=agua] .calrow .wd.sel{background:#2589a0;color:#fff;box-shadow:0 8px 18px -8px rgba(37,137,160,.6)}
+html[data-lay=agua] .calrow .wd.today:not(.sel){box-shadow:inset 0 0 0 2px var(--or)}
+html[data-lay=agua] .round,html[data-lay=agua] .wkcard .round{background:rgba(255,255,255,.72);border:1px solid #fff;color:#315d68}
+html[data-lay=agua] .fab{border-radius:50%!important;box-shadow:0 5px 15px rgba(37,139,160,.3)}
+html[data-lay=agua] .sheet{border-radius:26px 26px 0 0;background:#fff}
+html[data-lay=agua] :is(input,textarea,select){border-radius:14px;border-color:#e2eeee;background:#fff}
+/* botão de configuração: sempre um círculo certinho, ícone no centro */
+#gearBtn{display:inline-grid;place-items:center;flex:0 0 auto;aspect-ratio:1/1;padding:0;border-radius:50%}
+#gearBtn svg{display:block;flex:none}
+html[data-lay=agua] #bellBtn{margin-right:0}
 
 /* ===== 15-16. PAINEL VERDE e SEMANA VERDE ===== */
 html:is([data-lay=lima],[data-lay=lsemana]){--or:#6cb41e!important;--orInk:#3f7a0b!important;--orS:#eef7df!important;color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#6b6b6b;--soft:#f4f5f3;--line:#e6e7e3;--pill:#efefec}
@@ -3958,7 +3988,7 @@ function renderGreet(){const c=cfg();if(c.greet===false){$('greet').hidden=true;
   $('greetS').textContent=parts.length?'Hoje você tem '+parts.join(', ').replace(/, ([^,]*)$/,' e $1')+'.':'Nada pendente para hoje. Bom trabalho!';$('greet').hidden=false}
 
 /* ---------- layout ---------- */
-var LAYS=[['padrao','Padrão','O visual de sempre'],['compacto','Compacto','Lista enxuta com faixa de cor'],['bolhas','Bolhas','Fofo, redondo e fundo pastel'],['minimal','Minimalista','Preto e branco, só linhas'],['quadrado','Quadrado','Bordas grossas e sombra dura'],['barra','Aplicativo','Topo colorido e abas embaixo'],['vidro','Vidro','Noite colorida, cartões de vidro'],['elegante','Elegante','Papel creme e letra de revista'],['cristal','Vidro claro','Transparente, fosco e brilhante'],['aurora','Aurora','Vidro claro com cores que andam'],['lima','Painel verde','Topo preto, resumo ao lado e Kanban no Societário'],['lsemana','Semana verde','Topo preto, calendário do mês e semana por horário'],['oceano','Vidro oceano','Azul e turquesa, fresco'],['sunset','Vidro pôr do sol','Laranja, rosa e roxo'],['floresta','Vidro floresta','Verdes suaves e calmos'],['obsidiana','Vidro escuro','Preto fosco com luzes coloridas']];
+var LAYS=[['padrao','Padrão','O visual de sempre'],['compacto','Compacto','Lista enxuta com faixa de cor'],['bolhas','Bolhas','Fofo, redondo e fundo pastel'],['minimal','Minimalista','Preto e branco, só linhas'],['quadrado','Quadrado','Bordas grossas e sombra dura'],['barra','Aplicativo','Topo colorido e abas embaixo'],['vidro','Vidro','Noite colorida, cartões de vidro'],['elegante','Elegante','Papel creme e letra de revista'],['cristal','Vidro claro','Transparente, fosco e brilhante'],['aurora','Aurora','Vidro claro com cores que andam'],['lima','Painel verde','Topo preto, resumo ao lado e Kanban no Societário'],['lsemana','Semana verde','Topo preto, calendário do mês e semana por horário'],['oceano','Vidro oceano','Azul e turquesa, fresco'],['sunset','Vidro pôr do sol','Laranja, rosa e roxo'],['floresta','Vidro floresta','Verdes suaves e calmos'],['obsidiana','Vidro escuro','Preto fosco com luzes coloridas'],['agua','Verde-água','Verde-água e lima, botões redondos']];
 const miniHtml=k=>'<span class="mini m-'+k+'"><i></i><b></b><b></b><b></b></span>';
 $('layGrid').innerHTML=LAYS.map(([k,n,d])=>'<button type="button" class="layOpt" data-v="'+k+'">'+miniHtml(k)+'<span>'+n+'<small>'+d+'</small></span></button>').join('');
 function applyLayout(k){document.documentElement.setAttribute('data-lay',k||'padrao');setTimeout(()=>{try{renderDash()}catch(e){}},0);setTimeout(()=>{try{centerNav()}catch(e){}},50);const L=LAYS.find(x=>x[0]===k)||LAYS[0];$('layName').textContent=L[1];$('layMini').className='mini m-'+L[0];
