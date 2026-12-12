@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprime Hub · Agenda, clientes e societário</title>
-<meta name="description" content="Sprime Hub: agenda de compromissos e entregas, clientes mensais e avulsos, recebimentos e processos societários num só lugar. Societário, identidade visual, assessoria em marketing e suporte à marca.">
+<title>Sprime Hub · Agenda, clientes, contratos e assinatura eletrônica | Solis Prime</title>
+<meta name="description" content="Sprime Hub é o sistema da Solis Prime Assessoria Empresarial: agenda de compromissos, clientes mensais e avulsos, recebimentos, processos societários, notas e contratos com assinatura eletrônica, selfie e documento. Acesse em sprimehub.com.br.">
 <meta name="application-name" content="Sprime Hub">
 <meta name="apple-mobile-web-app-title" content="Sprime Hub">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,10 +14,10 @@
 <link rel="canonical" href="https://sprimehub.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sprime Hub">
-<meta property="og:title" content="Sprime Hub">
-<meta property="og:description" content="Agenda, clientes, recebimentos e societário num só lugar.">
+<meta property="og:title" content="Sprime Hub · Solis Prime Assessoria Empresarial">
+<meta property="og:description" content="Agenda, clientes, recebimentos, societário e contratos com assinatura eletrônica num só lugar.">
 <meta property="og:url" content="https://sprimehub.com.br/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sprime Hub","alternateName":["SprimeHub","sprimehub.com.br"],"url":"https://sprimehub.com.br/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sprimehub.com.br/#site","name":"Sprime Hub","alternateName":["SprimeHub","Sprime","sprimehub.com.br","Sprime Hub Solis Prime"],"url":"https://sprimehub.com.br/","inLanguage":"pt-BR","publisher":{"@id":"https://sprimehub.com.br/#org"}},{"@type":"Organization","@id":"https://sprimehub.com.br/#org","name":"Solis Prime Assessoria Empresarial","alternateName":"Solis Prime","url":"https://sprimehub.com.br/","email":"adm@solisprimeass.com","logo":"https://sprimehub.com.br/icon-512.png"},{"@type":"WebApplication","name":"Sprime Hub","url":"https://sprimehub.com.br/","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS, Windows","inLanguage":"pt-BR","description":"Sistema de gestão da Solis Prime: agenda, clientes mensais e avulsos, recebimentos, processos societários, notas e contratos com assinatura eletrônica.","publisher":{"@id":"https://sprimehub.com.br/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}]}</script>
 <link rel="icon" type="image/png" href="/favicon-64.png?v=2">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#102058">
@@ -2365,6 +2365,29 @@ body.signing>*:not(#signPg){display:none!important}
 .ctfoot{font-family:Arial,sans-serif;font-size:9.5px;color:#777;margin-top:16px;padding-top:6px;border-top:1px solid #eee}
 @media print{html:has(body.ctprint),html:has(body.signing){background:#fff!important}html:has(body.ctprint)::before,html:has(body.ctprint)::after,html:has(body.signing)::before,html:has(body.signing)::after{display:none!important;content:none!important}body.ctprint:before,body.ctprint:after,body.signing:before,body.signing:after{display:none!important;content:none!important}body.ctprint{background:#fff!important}.ctpg thead{display:table-header-group}.ctpg tfoot{display:table-footer-group}}
 </style>
+<style id="tourCss">
+#tourOv{position:fixed;inset:0;z-index:2500}
+#tourOv[hidden]{display:none!important}
+#tourOv::before{content:"";position:absolute;inset:0;background:rgba(10,14,30,.55)}
+#tourOv:has(#tourSpot:not([hidden]))::before{background:transparent}
+#tourSpot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(10,14,30,.6),0 0 0 3px var(--or,#f97316),0 0 24px 6px rgba(249,115,22,.45);transition:all .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;animation:tourPulse 1.8s ease-in-out infinite}
+@keyframes tourPulse{50%{box-shadow:0 0 0 9999px rgba(10,14,30,.6),0 0 0 5px var(--or,#f97316),0 0 30px 10px rgba(249,115,22,.35)}}
+#tourCard{position:fixed;z-index:2;background:var(--card,#fff);color:var(--ink,#111);border-radius:22px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-width:calc(100vw - 24px);transition:top .3s,left .3s}
+#tourCard.center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 32px))!important;text-align:center}
+#tourCard.pop{animation:tourPop .3s cubic-bezier(.2,.9,.3,1.3)}
+#tourCard.center.pop{animation:tourPopC .3s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes tourPop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@keyframes tourPopC{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}}
+#tourCard[data-arrow=up]::before,#tourCard[data-arrow=down]::before{content:"";position:absolute;left:var(--ax,40px);width:16px;height:16px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+#tourCard[data-arrow=up]::before{top:-7px}#tourCard[data-arrow=down]::before{bottom:-7px}
+#tourCard h3{margin:4px 0 6px;font-size:18px;font-weight:800}
+#tourCard p{margin:0 0 12px;font-size:14.5px;line-height:1.55;color:var(--mute,#555)}#tourCard p b{color:var(--ink,#111)}
+.tourdots{display:flex;gap:5px;justify-content:center;margin-bottom:6px}#tourCard:not(.center) .tourdots{justify-content:flex-start}
+.tourdots i{width:7px;height:7px;border-radius:9px;background:var(--line,#ddd);transition:width .2s}.tourdots i.on{width:20px;background:var(--or,#f97316)}
+.touracts{display:flex;align-items:center;gap:6px}.touracts button{min-height:40px;padding:8px 14px}
+.touracts button[hidden]{display:none!important}
+body.touring{overflow:hidden}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2791,6 +2814,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <label for="ctContact">Contador (com quem converso)</label><input id="ctContact" placeholder="Ex.:">
     <label for="ctPhone">Telefone</label><input id="ctPhone" class="tel" maxlength="15" type="tel" placeholder="(85) 99999-9999">
     <label for="ctEmail">E-mail <span class="opt">opcional</span></label><input id="ctEmail" type="email" placeholder="nome@empresa.com">
+    <label for="ktAddr">Endereço <span class="opt">opcional · vai para o contrato</span></label><input id="ktAddr" maxlength="200" placeholder="Rua, número, bairro, cidade/UF, CEP">
     <div class="hint">Contabilidades não têm mensalidade: o valor fica em cada processo.</div>
     <label for="ctNotes">Observações <span class="opt">opcional</span></label><textarea id="ctNotes"></textarea>
   </div>
@@ -2923,6 +2947,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
   </div>
 </div>
 <div class="overlay" id="ctImgOv" hidden><div class="sheet" role="dialog" aria-label="Documento"><div style="display:flex;align-items:center;gap:8px"><b id="ctImgT" style="flex:1"></b><a class="ghost" id="ctImgDl" download="documento.jpg">⬇️ Baixar</a><button type="button" class="ghost" data-close>Fechar</button></div><img id="ctImgBig" alt="" style="width:100%;border-radius:14px;margin-top:10px"></div></div>
+<div id="tourOv" hidden><div id="tourSpot" hidden></div><div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourH"><div class="tourdots" id="tourDots"></div><h3 id="tourH"></h3><p id="tourP"></p><div class="touracts"><button type="button" class="ghost" id="tourSkip">Pular</button><span style="flex:1"></span><button type="button" class="ghost" id="tourBack">← Voltar</button><button type="button" class="pri" id="tourNext">Próximo →</button></div></div></div>
 <div id="ctPrintBox" aria-hidden="true"></div>
 <div id="signPg" hidden></div>
 <div class="overlay" id="chatOv" hidden>
@@ -3049,6 +3074,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
       <button type="button" data-q="clk"><span class="qi" aria-hidden="true">🕒</span><b>Relógio</b><small id="qClk">Moderno</small></button>
       <button type="button" data-q="cal"><span class="qi" aria-hidden="true">📅</span><b>Calendário</b><small id="qCal">Flutuante</small></button>
     </div>
+    <button type="button" class="layBtn" id="tourAgain" style="margin-top:8px"><span style="font-size:26px" aria-hidden="true">🧭</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Ver o tour de novo</span><span class="mute" style="font-size:13px;font-weight:600">Passo a passo de como o Sprime Hub funciona</span></span><span aria-hidden="true">›</span></button>
     <button type="button" class="layBtn" id="cadBtn" style="margin-top:8px"><span style="font-size:26px" aria-hidden="true">📇</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Meus cadastros</span><span class="mute" style="font-size:13px;font-weight:600" id="cadSub">Todos os nomes, separados por tipo</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
     <details class="sgrp"><summary><span class="sic" aria-hidden="true">👤</span><span class="stt"><b>Perfil</b><small>Nome da empresa, logo e como te chamar</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <label for="sName">Seu nome ou da sua empresa</label><input id="sName" placeholder="Ex.: Maria Design" maxlength="40">
@@ -3371,7 +3397,7 @@ function openForm(m,id,date){resetForm();const o=id&&items.get(id);
   if(m==='ca'&&o){editAv=id;$('caName').value=o.name;$('caServ').value=o.service||'';$('caDoc').value=o.cpf||o.cnpj||'';$('caEmail').value=o.email||'';$('caAddr').value=o.address||'';$('caTotal').value=money(o.total);setSeg('caN',String((o.parcels||[]).length||1));$('caParc').value=money(o.parcels&&o.parcels[0]&&o.parcels[0].value);caParcTouched=true;
     setSeg('caMethod',o.method||'');$('caFirst').value=(o.parcels&&o.parcels[0]&&o.parcels[0].date)||todayIso();setSeg('caFp',o.parcels&&o.parcels[0]&&o.parcels[0].paid?'1':'0');caDates=(o.parcels||[]).map(p=>p.date)}
   if(m==='pr'&&o){editPr=id;setSeg('prIsAcc',o.accId?'1':'0');$('prCli').value=o.clientName||(o.clientId?cname(o.clientId):'');$('prAcc').value=o.accId?cname(o.accId):'';$('prCompany').value=o.company||'';setSeg('prType',o.ptype||'');$('prOther').value=o.other||'';$('prValue').value=money(o.value);setSeg('prPd',o.paid?'1':'0');$('prStart').value=o.start||todayIso();prStepVal=o.step||0;$('prNotes').value=o.notes||'';prUI()}
-  if(m==='ct'&&o){editCt=id;$('ctName').value=o.name;$('ctCnpj').value=o.cnpj||'';$('ctContact').value=o.contact||'';$('ctPhone').value=o.phone||'';$('ctEmail').value=o.email||'';$('ctNotes').value=o.notes||''}
+  if(m==='ct'&&o){editCt=id;$('ctName').value=o.name;$('ctCnpj').value=o.cnpj||'';$('ctContact').value=o.contact||'';$('ctPhone').value=o.phone||'';$('ctEmail').value=o.email||'';$('ktAddr').value=o.address||'';$('ctNotes').value=o.notes||''}
   setMode(m);$('repWrap').hidden=!!editEv;if(m==='ca'&&!o){caBuildDates();caPreview()}else if(m==='ca')caPreview();
   $('evOv').hidden=false;setTimeout(()=>{const f={ev:'evTitle',cm:'cmName',ca:'caName',ct:'ctName'}[m];if(f)$(f).focus({preventScroll:true})},60)}
 const openEv=(id,date)=>openForm('ev',id,date);
@@ -3721,9 +3747,9 @@ async function saveCt(){const prev=editCt&&items.get(editCt),e=[],nm=$('ctName')
   if(!telOk($('ctPhone').value))e.push(['ctPhone',$('ctPhone').value.trim()?'Telefone incompleto. Use DDD + número.':'Coloque o telefone.']);
   if($('ctEmail').value.trim()&&!emailOk($('ctEmail').value))e.push(['ctEmail','E-mail inválido.']);
   if(e.length){showErrs($('evForm'),e);return}
-  const o={...(prev||{}),id:editCt||'k-'+uid(),kind:'k',name:nm,cnpj:$('ctCnpj').value.trim(),contact:$('ctContact').value.trim(),phone:$('ctPhone').value.trim(),email:$('ctEmail').value.trim(),notes:$('ctNotes').value.trim()};
-  if(pendingPr){await put(o);pendingPr=false;setMode('pr');$('prAcc').value=o.name;prUI();toast('Contabilidade cadastrada. Agora é só salvar o processo.');setTimeout(()=>$('prCompany').focus(),50);return}
-  const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Contabilidade atualizada.':'Contabilidade cadastrada.')}
+  const o={...(prev||{}),id:editCt||'k-'+uid(),kind:'k',name:nm,cnpj:$('ctCnpj').value.trim(),contact:$('ctContact').value.trim(),phone:$('ctPhone').value.trim(),email:$('ctEmail').value.trim(),address:$('ktAddr').value.trim(),notes:$('ctNotes').value.trim()};
+  if(pendingPr){await put(o);if(!prev)setTimeout(()=>ctAutoFor(o.id,true),400);pendingPr=false;setMode('pr');$('prAcc').value=o.name;prUI();toast('Contabilidade cadastrada. Agora é só salvar o processo.');setTimeout(()=>$('prCompany').focus(),50);return}
+  const was=!!prev;$('evOv').hidden=true;resetForm();await put(o);toast(was?'Contabilidade atualizada.':'Contabilidade cadastrada.');if(!was)setTimeout(()=>ctAutoFor(o.id,false),400)}
 function setStep(id,i){const p=items.get(id);if(!p)return;const sd=Object.assign({},p.stepDates||{});Object.keys(sd).forEach(k=>{if(+k>i)delete sd[k]});for(let k=0;k<=i;k++)if(!sd[k])sd[k]=todayIso();
   putClean({...p,step:i,stepDates:sd},i===6?(!p.accId&&!p.paid?'Finalizado. Será apagado quando for marcado como pago.':'Processo finalizado.'):'Etapa: '+STEPS[i]+'.')}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -4793,7 +4819,7 @@ async function initFirebase(cfg){
     col={doc:id=>({set:b=>F.setDoc(F.doc(cref,id),JSON.parse(JSON.stringify(b))),delete:()=>F.deleteDoc(F.doc(cref,id))})};
     const timer=setTimeout(()=>status('Seus dados ainda não chegaram. Verifique a conexão.'),10000);
     fbUnsub=F.onSnapshot(cref,{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache||snap.docs.length)dataReady=true;items.clear();snap.docs.forEach(d=>items.set(d.id,{id:d.id,...d.data()}));
-      if(!snap.metadata.fromCache){clearTimeout(timer);status('☁ Salvo na nuvem · '+(u.email||'sua conta'))}render()},
+      if(!snap.metadata.fromCache){clearTimeout(timer);status('☁ Salvo na nuvem · '+(u.email||'sua conta'));try{tourMaybe()}catch(e){}}render()},
       err=>{clearTimeout(timer);status(err&&err.code==='permission-denied'?'⚠ O Firebase bloqueou o acesso. Confira as Regras do Firestore.':'A conexão caiu. Recarregue a página.')})})}
 /* ---------- quem está on-line (Firebase). Quem pode ver a lista é definido nas Regras do Firestore. ---------- */
 let presT=null,presUnsub=null,presList=[],presAdmin=false;
@@ -5301,6 +5327,49 @@ function signPage(tk){const pg=$('signPg');pg.hidden=false;document.body.classLi
       $('sgGo').disabled=true;$('sgMsg').innerHTML='<div class="scresmsg">📍 Confirmando seus dados de assinatura… Se o celular pedir, permita a localização.</div>';const meta=await ctSignerMeta();$('sgMsg').innerHTML='<div class="scresmsg">⏳ Enviando assinatura…</div>';
       try{await fb.F.setDoc(fb.F.doc(fb.fdb,'assin',tk),{status:'assinado',sig:pad.data(),signerName:nm,signerDoc:$('sgDoc').value.trim(),signedAt:Date.now(),ua:meta,docs:dp.get()},{merge:true})}catch(e){$('sgGo').disabled=false;$('sgMsg').innerHTML='<div class="scresmsg err">Não deu para enviar agora. Confira a internet e tente de novo.</div>'}}},
     ()=>{pg.innerHTML='<div class="sgwrap"><div class="sgcard"><h2>Não deu para abrir</h2><p class="mute">Não conseguimos abrir este contrato agora. Peça para quem te enviou conferir o link.</p></div></div>'})}catch(e){}}
+
+/* ===================== TOUR DE BOAS-VINDAS ===================== */
+const TOUR=[
+ {t:null,h:n=>'👋 Bem-vindo ao Sprime Hub'+(n?', '+n:'')+'!',p:'Este é o sistema da Solis Prime: agenda, clientes, societário, contratos e notas, tudo num lugar só e salvo na nuvem.<br><br>Vou te mostrar rapidinho como funciona. Leva 1 minuto e você pode pular quando quiser.'},
+ {t:'#openForm,#newBtn,#fab',h:'➕ Botão Novo',p:'É por aqui que tudo começa. Toque nele para <b>agendar um compromisso</b>, cadastrar um <b>cliente mensal</b>, um <b>cliente avulso</b>, um <b>processo societário</b> ou uma <b>contabilidade</b>.'},
+ {t:'#t-agenda',h:'📅 Agenda',p:'Sua semana de um jeito simples: o que tem para hoje, os próximos dias, entregas e lembretes. Toque num dia para ver e marcar o que já foi feito.'},
+ {t:'#t-compromissos',h:'🗓️ Compromissos',p:'Tudo o que vem pela frente numa lista, com filtros. Quando algo atrasa, aparece um número vermelho aqui para você não esquecer.'},
+ {t:'#t-clientes',h:'👥 Clientes Mensais',p:'Cadastro dos clientes fixos: mensalidade, dia de vencimento, forma de pagamento e serviços. Marque como pago e acompanhe quem está em dia.'},
+ {t:'#t-avulsos',h:'🧾 Clientes Avulsos',p:'Serviços pontuais com parcelas. O Sprime Hub mostra o que já foi pago e o que ainda falta receber.'},
+ {t:'#t-societario',h:'🏢 Societário',p:'Processos de abertura e alteração de empresas, com as <b>etapas</b> de cada um, e o cadastro das <b>contabilidades</b> parceiras.'},
+ {t:'#t-servicos',h:'💼 Serviços',p:'Sua tabela de preços. Cadastre os serviços com valor para usar na hora de cadastrar clientes.'},
+ {t:'#t-contratos',h:'✍️ Contratos',p:'Quando você <b>termina o cadastro de um cliente</b>, o contrato já sai preenchido com os dados dele e da Solis Prime.<br><br>Você completa o que faltar, toca em <b>Gerar contrato</b> e envia pelo <b>WhatsApp</b>. O cliente assina pelo celular com <b>selfie e documento</b>, e você recebe o contrato assinado com o relatório de assinatura.'},
+ {t:'#t-notas',h:'📝 Notas',p:'Cadernos com carinhas, post-its, listas de tarefas e desenhos. Dá para mudar o estilo das páginas e o fundo, inclusive com foto.'},
+ {t:'#chatBtn',h:'💬 Conversas',p:'Converse com a equipe por texto, emoji e <b>áudio</b>, sem sair do Sprime Hub.',opt:1},
+ {t:'#t-nuvem',h:'☁️ Nuvem e cópias de segurança',p:'Mostra se seus dados estão salvos. Aqui você também baixa uma <b>cópia de segurança</b> e vê o relatório.'},
+ {t:'#bellBtn',h:'🔔 Avisos',p:'Lembretes de vencimentos, compromissos do dia e contratos assinados aparecem aqui.'},
+ {t:'#gearBtn',h:'⚙️ Configurações',p:'Mude o tema, as cores e o jeito do Sprime Hub. Se quiser rever este passo a passo, ele fica aqui em <b>"Ver o tour de novo"</b>.'},
+ {t:null,h:'🎉 Tudo pronto!',p:'Comece pelo botão <b>＋</b> para cadastrar seu primeiro cliente ou compromisso.<br><br>Dica: em <b>Contratos → Minha empresa</b>, preencha os dados da Solis Prime uma vez para os contratos saírem completos.',last:1}
+];
+let tourI=0,tourList=[];
+function tourVis(sel){if(!sel)return null;const el=[...document.querySelectorAll(sel)].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&!x.closest('[hidden]')});if(!el)return null;const r=el.getBoundingClientRect();return (r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'&&!el.closest('[hidden]'))?el:null}
+function tourStart(force){if(!force&&cfg().tourDone)return;tourList=TOUR.filter(s=>!s.opt||tourVis(s.t));tourI=0;$('tourOv').hidden=false;document.body.classList.add('touring');tourShow()}
+function tourShow(){const st=tourList[tourI];if(!st)return tourEnd();const el=tourVis(st.t),spot=$('tourSpot'),card=$('tourCard');
+  if(st.t&&!el){tourI++;return tourShow()}
+  if(el){el.scrollIntoView({block:'center',inline:'center'})}
+  setTimeout(()=>{const nm=(typeof viewerName==='string'?viewerName:'')||'';
+    $('tourH').innerHTML=typeof st.h==='function'?st.h(esc(nm)):st.h;$('tourP').innerHTML=st.p;
+    $('tourDots').innerHTML=tourList.map((_,i)=>'<i'+(i===tourI?' class="on"':'')+'></i>').join('');
+    $('tourBack').hidden=tourI===0;$('tourNext').textContent=st.last?'Começar 🚀':tourI===0?'Vamos lá →':'Próximo →';$('tourSkip').hidden=!!st.last;
+    if(el){const r=el.getBoundingClientRect(),pd=6;spot.hidden=false;Object.assign(spot.style,{left:(r.left-pd)+'px',top:(r.top-pd)+'px',width:(r.width+pd*2)+'px',height:(r.height+pd*2)+'px'});
+      card.classList.remove('center');const cw=Math.min(360,innerWidth-24),ch=card.offsetHeight,below=r.bottom+14+ch<innerHeight-8||r.top-14-ch<8&&r.top<innerHeight/2;
+      let left=Math.min(Math.max(12,r.left+r.width/2-cw/2),innerWidth-cw-12);card.style.width=cw+'px';card.style.left=left+'px';
+      card.style.top=Math.max(8,Math.min(innerHeight-ch-8,below?r.bottom+14:r.top-14-ch))+'px';card.dataset.arrow=below?'up':'down';card.style.setProperty('--ax',Math.min(Math.max(20,r.left+r.width/2-left),cw-20)+'px')}
+    else{spot.hidden=true;card.classList.add('center');card.style.left=card.style.top=card.style.width='';card.dataset.arrow=''}
+    card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');$('tourNext').focus()},el?220:0)}
+function tourEnd(){$('tourOv').hidden=true;try{scrollTo({top:0,behavior:'smooth'})}catch(e){}document.body.classList.remove('touring');if(!cfg().tourDone)saveCfg({tourDone:Date.now()})}
+$('tourNext').onclick=()=>{if(tourList[tourI]&&tourList[tourI].last)return tourEnd();tourI++;tourShow()};
+$('tourBack').onclick=()=>{if(tourI>0){tourI--;tourShow()}};
+$('tourSkip').onclick=tourEnd;$('tourAgain').onclick=()=>{$('setOv').hidden=true;setTimeout(()=>tourStart(true),250)};
+document.addEventListener('keydown',e=>{if($('tourOv').hidden)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')$('tourNext').click();else if(e.key==='ArrowLeft')$('tourBack').click()});
+window.addEventListener('resize',()=>{if(!$('tourOv').hidden)tourShow()});
+let tourChecked=false;
+function tourMaybe(){if(tourChecked||!fbUser)return;let n=0;const go=()=>{const sp=$('splash');const busy=(sp&&!sp.hidden)||[...document.querySelectorAll('.overlay')].some(o=>!o.hidden)||!$('login').hidden;if(busy&&n++<40)return setTimeout(go,500);tourChecked=true;if(!cfg().tourDone)tourStart(false)};setTimeout(go,900)}
 
 function chatWideOpen(){if(!fbUser)return;['onOv','thrOv','setOv'].forEach(i=>$(i).hidden=true);if(threads.length){chatOpen(threads[0].id);return}
   $('chatOv').hidden=false;chatWith=null;const mn=document.querySelector('#chatOv .chatmain');mn.classList.add('noconv');$('chatHead').textContent='Conversas';$('chatSub').textContent='';csRender();
