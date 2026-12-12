@@ -2386,6 +2386,14 @@ body.signing>*:not(#signPg){display:none!important}
 .tourdots i{width:7px;height:7px;border-radius:9px;background:var(--line,#ddd);transition:width .2s}.tourdots i.on{width:20px;background:var(--or,#f97316)}
 .touracts{display:flex;align-items:center;gap:6px}.touracts button{min-height:40px;padding:8px 14px}
 .touracts button[hidden]{display:none!important}
+.logsel{width:100%;min-height:44px}
+#logOv .sheet{max-width:560px}
+.loglist{max-height:58vh;overflow:auto;margin-top:10px}
+.logday{font-weight:800;font-size:13px;color:var(--mute);margin:14px 0 4px;text-transform:capitalize}
+.logrow{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid var(--line)}
+.logic{font-size:18px;flex:none;width:26px;text-align:center;line-height:1.4}
+.logtx{min-width:0;flex:1}.logtx b{display:block;font-weight:700;font-size:14.5px;line-height:1.35}
+.logtx small{color:var(--mute);font-size:12px;display:block;margin-top:2px;word-break:break-word}
 body.touring{overflow:hidden}
 </style>
 </head>
@@ -3075,6 +3083,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
       <button type="button" data-q="cal"><span class="qi" aria-hidden="true">📅</span><b>Calendário</b><small id="qCal">Flutuante</small></button>
     </div>
     <button type="button" class="layBtn" id="tourAgain" style="margin-top:8px"><span style="font-size:26px" aria-hidden="true">🧭</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Ver o tour de novo</span><span class="mute" style="font-size:13px;font-weight:600">Passo a passo de como o Sprime Hub funciona</span></span><span aria-hidden="true">›</span></button>
+    <button type="button" class="layBtn" id="logBtn" hidden style="margin-top:8px"><span style="font-size:26px" aria-hidden="true">🕵️</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Registro de atividade</span><span class="mute" style="font-size:13px;font-weight:600">Veja tudo o que cada conta faz</span></span><span aria-hidden="true">›</span></button>
     <button type="button" class="layBtn" id="cadBtn" style="margin-top:8px"><span style="font-size:26px" aria-hidden="true">📇</span><span style="flex:1;text-align:left"><span style="display:block;font-weight:800">Meus cadastros</span><span class="mute" style="font-size:13px;font-weight:600" id="cadSub">Todos os nomes, separados por tipo</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>
     <details class="sgrp"><summary><span class="sic" aria-hidden="true">👤</span><span class="stt"><b>Perfil</b><small>Nome da empresa, logo e como te chamar</small></span><span class="sch" aria-hidden="true">›</span></summary><div class="sbody">
     <label for="sName">Seu nome ou da sua empresa</label><input id="sName" placeholder="Ex.: Maria Design" maxlength="40">
@@ -3232,6 +3241,15 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <p class="gsm">Precisa entrar com seu login.</p>
   </div>
 </div>
+<div class="overlay" id="logOv" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="logHead">
+    <div style="display:flex;align-items:center;gap:8px"><h2 id="logHead" style="flex:1;margin:0">🕵️ Registro de atividade</h2><button type="button" class="ghost" id="logClose">Fechar</button></div>
+    <p class="mute" style="font-size:13px;margin:2px 0 10px">Tudo o que cada conta faz no Sprime Hub, com data e hora. Só você vê esta tela.</p>
+    <select id="logWho" class="logsel"><option value="">Todas as contas</option></select>
+    <div id="logList" class="loglist"><div class="empty">Carregando…</div></div>
+    <button type="button" class="ghost" id="logClear" style="margin-top:12px;color:#c0392b">Limpar registros com mais de 30 dias</button>
+  </div>
+</div>
 <div id="toastWrap"></div>
 
 <script>
@@ -3273,11 +3291,28 @@ const saveLocal=()=>{if(mode!=='local')return;const arr=[...items.values()].map(
   try{c.bg?localStorage.setItem(LS+'-bg',c.bg):localStorage.removeItem(LS+'-bg')}catch(e){toast('A foto de fundo é grande demais para guardar aqui. O resto foi salvo.')}
   try{c.logo?localStorage.setItem(LS+'-logo',c.logo):localStorage.removeItem(LS+'-logo')}catch(e){}};
 const status=t=>{$('status').textContent=t};
-async function put(o){items.set(o.id,o);render();
+const actKindTxt=o=>({c:'cliente mensal',a:'cliente avulso',k:'contabilidade',p:'processo societário',ev:'compromisso',ct:'contrato',ctm:'modelo de contrato',n:'nota',s:'serviço'}[o&&o.kind]||'item');
+const actName=o=>String((o&&(o.name||o.title||o.what||o.cliName||o.servico||o.service))||'').trim();
+function actText(act,o){const K=actKindTxt(o),nm=actName(o);const v={'new':'Cadastrou ','edit':'Alterou ','del':'Apagou '}[act]||'Mexeu em ';return v+K+(nm?': '+nm:'')}
+const logGid=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let logLoginDone=false;
+function logAct(act,o,detail){try{
+  if(mode!=='db'||!fb||!fbUser||isOwner())return;
+  if(o&&o.id==='s-config')return;
+  if(act!=='del'&&o&&o.kind==='s'&&o.id==='s-config')return;
+  const rec={uid:fbUser.uid,email:fbUser.email||'',name:String(fbUser.displayName||'').trim(),
+    act:act,kind:(o&&o.kind)||'',itemId:(o&&o.id)||'',title:actName(o).slice(0,120),
+    detail:detail||actText(act,o),t:Date.now(),
+    dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computador'};
+  fb.F.setDoc(fb.F.doc(fb.F.collection(fb.fdb,'activity'),logGid()),rec).catch(()=>{});
+}catch(e){}}
+async function put(o){const _isNew=!items.has(o.id);items.set(o.id,o);render();
+  try{if(o&&o.kind)logAct(_isNew?'new':'edit',o)}catch(e){}
   if(mode==='db'){const {id,...body}=o;try{await col.doc(id).set(body)}catch(e){
     if(id==='s-config'&&(body.bg||body.logo)){try{const b2={...body};if(b2.bg&&b2.bg.length>250000)delete b2.bg;await col.doc(id).set(b2);toast('A foto de fundo é grande demais para salvar na conta. O resto foi salvo.');return}catch(e2){}}
     status(e&&e.code==='quota_exceeded'?'Limite de armazenamento atingido. Apague itens antigos.':'Não foi possível salvar agora. Tente de novo.');toast('⚠ Não salvou. Verifique a internet e tente de novo.')}}else saveLocal()}
 async function del(id,msg){const o=items.get(id);if(!o)return;items.delete(id);render();
+  try{logAct('del',o)}catch(e){}
   if(mode==='db'){try{await col.doc(id).delete()}catch(e){status('Não foi possível apagar agora.')}}else saveLocal();
   toast(msg||(({c:'Cliente',a:'Cliente avulso',k:'Contabilidade',p:'Processo'}[o.kind]||'Item')+' apagado.'),()=>put(o))}
 /* apaga sozinho: cliente avulso entregue e quitado; processo sem contabilidade finalizado e pago */
@@ -3654,7 +3689,7 @@ function applyCfg(){const c=cfg();document.documentElement.dataset.cvsty='fofo';
   applyAccent(c.accent);lockUI();mark('sColor',c.accent);mark('sTheme',c.theme);mark('sWeek',c.weekStart);mark('sSoon',c.soonDays);{try{if(c.splash===false)localStorage.setItem('sprime-splash-off','1');else if(c.splash===true)localStorage.removeItem('sprime-splash-off')}catch(e){}const so=!splashOff();mark('sSplash',so);try{if(typeof c.splashName==='string')localStorage.setItem('sprime-splash-name',c.splashName);if(typeof c.splashSub==='string')localStorage.setItem('sprime-splash-sub',c.splashSub)}catch(e){}if(document.activeElement!==$('sSpName'))$('sSpName').value=typeof c.splashName==='string'?c.splashName:'';if(document.activeElement!==$('sSpSub'))$('sSpSub').value=(typeof c.splashSub==='string'&&c.splashSub.trim().toLowerCase()!=='por solis prime')?c.splashSub:'';try{if(c.splashSty)localStorage.setItem('sprime-splash-sty',c.splashSty)}catch(e){}mark('sSplashSty',(()=>{try{return localStorage.getItem('sprime-splash-sty')||'encaixe'}catch(e){return 'encaixe'}})());try{if(c.splash===false)localStorage.setItem('sprime-splash-off','1');else if(c.splash===true)localStorage.removeItem('sprime-splash-off')}catch(e){}}mark('sSty',c.setSty||'classico');r.dataset.sty=c.setSty||'classico';mark('sLunch',c.lunchOn!==false);$('sLunchMore').hidden=c.lunchOn===false;mark('sLunchB',c.lunchB??10);mark('sLunchD',c.lunchD||'uteis');if(document.activeElement!==$('sLunchT'))$('sLunchT').value=c.lunchT||'12:00';mark('sGreet',c.greet!==false);mark('sMcBtn',c.mcBtn===true);$('mcQuick').hidden=c.mcBtn!==true;if($('sDood').children.length)mark('sDood',c.doodle||'auto');mark('sFsize',c.fsize||'n');r.setAttribute('data-clk',c.clock||'moderno');r.setAttribute('data-cal',c.cal||'padrao');if(typeof markCal==='function'&&typeof CALS!=='undefined'&&CALS)markCal();if(typeof markClk==='function'&&typeof CLKS!=='undefined')markClk();(()=>{const sig=JSON.stringify(c.myMasc||[]);if(sig!==window.__mcSig){window.__mcSig=sig;renderMascList()}else mark('sMasc',mascOk(c.mascot)?c.mascot:'raposa')})();if(document.activeElement!==$('sName'))$('sName').value=c.name;if(document.activeElement!==$('sCity'))$('sCity').value=c.city}
 let nameT;
 function saveCfg(p){const c=Object.assign(cfg(),p);put(Object.assign({id:'s-config',kind:'s'},c))}
-$('gearBtn').onclick=()=>{try{const st=($('status')&&$('status').textContent)||'';$('sAcct').textContent=/nuvem/i.test(st)?st.replace(/^☁\s*/,''):'Seus dados ficam salvos na nuvem, na sua conta.'}catch(e){}applyCfg();renderSetTop();try{renderCads()}catch(e){}$('setOv').hidden=false};
+$('gearBtn').onclick=()=>{try{const st=($('status')&&$('status').textContent)||'';$('sAcct').textContent=/nuvem/i.test(st)?st.replace(/^☁\s*/,''):'Seus dados ficam salvos na nuvem, na sua conta.'}catch(e){}applyCfg();renderSetTop();try{renderCads()}catch(e){}try{$('logBtn').hidden=!isOwner()}catch(e){}$('setOv').hidden=false};
 document.querySelectorAll('.sgrp').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.sgrp').forEach(o=>{if(o!==d)o.open=false})}));
 $('setClose').onclick=()=>{$('setOv').hidden=true};
 $('setOv').addEventListener('click',e=>{if(e.target.id==='setOv')$('setOv').hidden=true});
@@ -4817,6 +4852,7 @@ async function initFirebase(cfg){
   U.onAuthStateChanged(auth,u=>{fbUser=u;if(fbUnsub){fbUnsub();fbUnsub=null}
     if(!u){try{const sp=$('splash');if(sp&&sp.dataset.early){delete sp.dataset.early;sp.hidden=true}localStorage.removeItem('sprime-was-in')}catch(e){}presStop();mode='fb-out';items.clear();render();$('login').hidden=false;status('Entre na sua conta para ver seus dados.');return}
     $('login').hidden=true;mode='db';setTimeout(presStart,0);try{splashOnLogin()}catch(e){}
+    try{if(!logLoginDone){logLoginDone=true;setTimeout(()=>logAct('login',null,'Entrou no Sprime Hub'),2000)}}catch(e){}
     const nm=(u.displayName||u.email||'').trim().split(/[\s@]+/)[0]||'';viewerName=nm?nm[0].toUpperCase()+nm.slice(1):'';try{splashWho();if(!$('splash').hidden)splashText()}catch(e){}
     const cref=F.collection(fdb,'users',u.uid,'items');
     col={doc:id=>({set:b=>F.setDoc(F.doc(cref,id),JSON.parse(JSON.stringify(b))),delete:()=>F.deleteDoc(F.doc(cref,id))})};
@@ -5369,6 +5405,34 @@ function tourEnd(){$('tourOv').hidden=true;try{scrollTo({top:0,behavior:'smooth'
 $('tourNext').onclick=()=>{if(tourList[tourI]&&tourList[tourI].last)return tourEnd();tourI++;tourShow()};
 $('tourBack').onclick=()=>{if(tourI>0){tourI--;tourShow()}};
 $('tourSkip').onclick=tourEnd;$('tourAgain').onclick=()=>{$('setOv').hidden=true;setTimeout(()=>tourStart(true),250)};
+let logUnsub=null,logData=[];
+const logIcon=a=>({login:'🔑','new':'➕',edit:'✏️',del:'🗑️'}[a]||'•');
+function logOpen(){if(!isOwner()){toast('Só o responsável vê o registro.');return}
+  $('setOv').hidden=true;$('logOv').hidden=false;$('logList').innerHTML='<div class="empty">Carregando…</div>';
+  if(logUnsub){logUnsub();logUnsub=null}
+  try{logUnsub=fb.F.onSnapshot(fb.F.collection(fb.fdb,'activity'),snap=>{
+    logData=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));
+    logFillWho();logRender()},
+    err=>{$('logList').innerHTML='<div class="empty">'+(err&&err.code==='permission-denied'?'Falta atualizar as Regras do Firestore para liberar o registro.':'Não deu para carregar o registro.')+'</div>'})}catch(e){}}
+function logClose(){$('logOv').hidden=true;if(logUnsub){logUnsub();logUnsub=null}}
+function logFillWho(){const sel=$('logWho'),cur=sel.value,m={};logData.forEach(r=>{const k=r.email||r.uid;if(k)m[k]=r.name||(r.email||'').split('@')[0]||'Sem nome'});
+  sel.innerHTML='<option value="">Todas as contas</option>'+Object.keys(m).map(k=>'<option value="'+esc(k)+'">'+esc(m[k])+' · '+esc(k)+'</option>').join('');
+  if(cur&&m[cur])sel.value=cur}
+function logRender(){const f=$('logWho').value,rows=logData.filter(r=>!f||(r.email||r.uid)===f);
+  if(!rows.length){$('logList').innerHTML='<div class="empty">Nenhuma atividade registrada ainda.</div>';return}
+  let out='',last='';
+  rows.forEach(r=>{const d=new Date(r.t||0),day=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+    if(day!==last){out+='<div class="logday">'+esc(day)+'</div>';last=day}
+    const hm=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),who=r.name||(r.email||'').split('@')[0]||'Sem nome';
+    out+='<div class="logrow"><span class="logic" aria-hidden="true">'+logIcon(r.act)+'</span><div class="logtx"><b>'+esc(r.detail||'')+'</b><small>'+esc(who)+' · '+esc(r.email||'')+' · '+esc(r.dev||'')+' · '+hm+'</small></div></div>'});
+  $('logList').innerHTML=out}
+function logClear(){const cut=Date.now()-30*864e5,old=logData.filter(r=>(r.t||0)<cut);
+  if(!old.length){toast('Nada antigo para limpar.');return}
+  if(!confirm('Apagar '+old.length+' registro(s) com mais de 30 dias? Não dá para desfazer.'))return;
+  old.forEach(r=>{try{fb.F.deleteDoc(fb.F.doc(fb.F.collection(fb.fdb,'activity'),r.id)).catch(()=>{})}catch(e){}});
+  toast('Limpando '+old.length+' registro(s) antigo(s)…')}
+$('logBtn').onclick=logOpen;$('logClose').onclick=logClose;$('logWho').onchange=logRender;$('logClear').onclick=logClear;
+$('logOv').addEventListener('click',e=>{if(e.target.id==='logOv')logClose()});
 document.addEventListener('keydown',e=>{if($('tourOv').hidden)return;if(e.key==='Escape')tourEnd();else if(e.key==='ArrowRight')$('tourNext').click();else if(e.key==='ArrowLeft')$('tourBack').click()});
 window.addEventListener('resize',()=>{if(!$('tourOv').hidden)tourShow()});
 let tourChecked=false;
