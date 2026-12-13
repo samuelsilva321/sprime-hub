@@ -2519,6 +2519,12 @@ body.touring{overflow:hidden}
 .wxp-d s{position:absolute;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#7dd3fc,#f5c451,#fb923c);text-decoration:none}
 .wxp-upd{margin-top:14px;font-size:12px;opacity:.75}
 </style>
+<style id="greetFix">
+/* Saudação nunca fica quadrada: cantos redondos em todos os temas e layouts (o layout "Quadrado" continua quadrado de propósito) */
+.greet{border-radius:22px}
+:root:is([data-skin=lgclaro],[data-skin=lgceu],[data-skin=lgrose],[data-skin=lgmenta],[data-skin=lgnoite],[data-skin=lgaurora]):not([data-lay=quadrado]) .greet{border-radius:26px!important}
+:root[data-lay=redondo]:is([data-skin=lgclaro],[data-skin=lgceu],[data-skin=lgrose],[data-skin=lgmenta],[data-skin=lgnoite],[data-skin=lgaurora]) #mnHero .greet{border-radius:22px!important;padding:14px 18px!important}
+</style>
 </head>
 <body>
 <div class="wxp-ov" id="wxPanel" hidden role="dialog" aria-modal="true" aria-label="Previsão do tempo">
