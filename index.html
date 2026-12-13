@@ -2525,6 +2525,28 @@ body.touring{overflow:hidden}
 :root:is([data-skin=lgclaro],[data-skin=lgceu],[data-skin=lgrose],[data-skin=lgmenta],[data-skin=lgnoite],[data-skin=lgaurora]):not([data-lay=quadrado]) .greet{border-radius:26px!important}
 :root[data-lay=redondo]:is([data-skin=lgclaro],[data-skin=lgceu],[data-skin=lgrose],[data-skin=lgmenta],[data-skin=lgnoite],[data-skin=lgaurora]) #mnHero .greet{border-radius:22px!important;padding:14px 18px!important}
 </style>
+<style id="pzStyle">
+/* logo quebra-cabeça no lugar do "S" (as peças se encaixam sozinhas; os efeitos do ícone continuam valendo) */
+html:not(.x) .brand i.pz{width:56px;height:33px;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible;color:inherit}
+html:not(.x) .brand i.pz:after{display:none}
+html[data-lay=compacto]:not(.x) .brand i.pz{width:48px;height:28px}
+.brand i.pz svg{width:100%;height:100%;display:block;overflow:visible}
+.pzs{stroke:var(--ink);stroke-width:3.4;stroke-linejoin:round}
+.pzL .pzs{fill:#f4f1e6}.pzR .pzs{fill:#7fdbe4}
+.pzL{animation:pzL 4s cubic-bezier(.5,0,.2,1) infinite}.pzR{animation:pzR 4s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes pzL{0%,50%{transform:translateX(0)}70%{transform:translateX(-7px)}88%,100%{transform:translateX(0)}}
+@keyframes pzR{0%,50%{transform:translateX(0)}70%{transform:translateX(7px)}88%,100%{transform:translateX(0)}}
+.brand i.pz svg{filter:drop-shadow(0 3px 5px rgba(127,219,228,.45));transition:transform .2s}
+html[data-ifx=neon] .brand i.pz svg{animation:pzNeon 2s ease-in-out infinite}
+@keyframes pzNeon{0%,100%{filter:drop-shadow(0 0 2px rgba(127,219,228,.6))}50%{filter:drop-shadow(0 0 7px #7fdbe4) drop-shadow(0 0 14px rgba(127,219,228,.7))}}
+html[data-ifx=brilho] .brand i.pz svg{animation:pzBright 2.6s ease-in-out infinite}
+@keyframes pzBright{0%,60%,100%{filter:brightness(1) drop-shadow(0 3px 5px rgba(127,219,228,.45))}80%{filter:brightness(1.3) drop-shadow(0 3px 5px rgba(127,219,228,.45))}}
+@media(prefers-reduced-motion:reduce){.pzL,.pzR,.brand i.pz svg{animation:none!important}}
+</style>
+<style id="alPos">
+/* aviso "Entregas chegando" mais para a direita no computador (no celular continua embaixo, largura toda) */
+@media(min-width:601px){#alOv{justify-content:flex-end;padding-right:max(24px,6vw)}}
+</style>
 </head>
 <body>
 <div class="wxp-ov" id="wxPanel" hidden role="dialog" aria-modal="true" aria-label="Previsão do tempo">
@@ -2555,7 +2577,7 @@ var n=(localStorage.getItem('sprime-splash-name')||'').trim()||'Sprime Hub',sb=(
 document.getElementById('spNB').textContent=a.toUpperCase();document.getElementById('spNL').textContent=b.toUpperCase();var st=document.getElementById('spSubT');st.textContent=sb;
 setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setTimeout(function(){e.hidden=true},460)}},9000)}catch(x){}})();</script>
 <header>
-  <div class="brand"><i id="brandI">S</i><span id="brandName">Sprime Hub</span></div>
+  <div class="brand"><i id="brandI" class="pz" role="img" aria-label="Sprime Hub"><svg class="pzlogo" viewBox="-10 -10 120 70" aria-hidden="true"><g class="pzL"><path class="pzs" d="M0 0H18A7 7 0 1 1 32 0H50V18A7 7 0 1 1 50 32V50H32A7 7 0 1 1 18 50H0V32A7 7 0 1 1 0 18Z"/></g><g class="pzR"><path class="pzs" d="M50 0H68A7 7 0 1 0 82 0H100V18A7 7 0 1 0 100 32V50H82A7 7 0 1 0 68 50H50V32A7 7 0 1 0 50 18Z"/></g></svg></i><span id="brandName">Sprime Hub</span></div>
   <button type="button" id="onBtn" class="onpill" hidden title="Quem está on-line"><i></i><span id="onN">0</span><span class="onl"> on-line</span></button>
   <button type="button" id="instTop" class="round" hidden aria-label="Baixar aplicativo" title="Baixar aplicativo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button>
   <button type="button" id="chatBtn" class="round" hidden aria-label="Conversas" title="Conversas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="chatlbl">Conversas</span><span id="chatN" hidden>0</span></button>
@@ -4064,7 +4086,8 @@ $('alSee').onclick=()=>{$('alOv').hidden=true;alertTimer();show('compromissos');
 
 
 /* ---------- personalizar ---------- */
-function setLogo(el,c){el.classList.remove('emo');if(c.logo){if(!el.querySelector('img')||el.querySelector('img').getAttribute('src')!==c.logo)el.innerHTML='<img alt="" src="'+c.logo+'">'}else{const ic=c.icon||'';el.textContent=ic||((c.name||'').trim()[0]||'S').toUpperCase();if(ic&&!/^[A-Za-z0-9]{1,2}$/.test(ic))el.classList.add('emo')}}
+function pzSvg(){return '<svg class="pzlogo" viewBox="-10 -10 120 70" aria-hidden="true"><g class="pzL"><path class="pzs" d="M0 0H18A7 7 0 1 1 32 0H50V18A7 7 0 1 1 50 32V50H32A7 7 0 1 1 18 50H0V32A7 7 0 1 1 0 18Z"/></g><g class="pzR"><path class="pzs" d="M50 0H68A7 7 0 1 0 82 0H100V18A7 7 0 1 0 100 32V50H82A7 7 0 1 0 68 50H50V32A7 7 0 1 0 50 18Z"/></g></svg>'}
+function setLogo(el,c){el.classList.remove('emo');if(c.logo){el.classList.remove('pz');if(!el.querySelector('img')||el.querySelector('img').getAttribute('src')!==c.logo)el.innerHTML='<img alt="" src="'+c.logo+'">'}else if(!(c.icon||'')&&el.id==='brandI'){el.classList.add('pz');if(!el.querySelector('svg.pzlogo'))el.innerHTML=pzSvg();el.setAttribute('role','img');el.setAttribute('aria-label','Sprime Hub')}else{const ic=c.icon||'';el.classList.remove('pz');el.removeAttribute('aria-label');el.removeAttribute('role');el.textContent=ic||((c.name||'').trim()[0]||'S').toUpperCase();if(ic&&!/^[A-Za-z0-9]{1,2}$/.test(ic))el.classList.add('emo')}}
 $('logoIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const S=160,cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d');const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);let u;try{u=cv.toDataURL('image/jpeg',.85)}catch(er){toast('Não deu para usar essa imagem.');return}saveCfg({logo:u});toast('Logo atualizada.')};im.onerror=()=>toast('Não deu para abrir essa imagem.');im.src=rd.result};rd.readAsDataURL(f);e.target.value=''});
 /* ícone do topo e efeito */
 const ICONS=['','⭐','🚀','💼','📈','🔥','💎','⚡','🌙','☀️','🌿','🎯','🧠','💡','🦊','🦁','👑','🏛️','🎨','📣','✨','❤️','✅','💰'];
