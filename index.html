@@ -4132,7 +4132,7 @@ setInterval(()=>{if(document.hidden)return;const k=document.documentElement.data
 let avShowDone=false;
 function renderAvulsos(){const t=todayIso(),avAll=avulsos(),ps=allParcels(),avDone=avAll.filter(a=>a.delivered),pendOf=a=>(a.parcels||[]).some(p=>!p.paid),avHid=avDone.filter(a=>!pendOf(a)),av=avShowDone?avAll:avAll.filter(a=>!a.delivered||pendOf(a));
   const rec=ps.filter(x=>x.p.paid).reduce((s,x)=>s+x.p.value,0),pend=ps.filter(x=>!x.p.paid),aRec=pend.reduce((s,x)=>s+x.p.value,0),late=pend.filter(x=>x.p.date<t).reduce((s,x)=>s+x.p.value,0);
-  $('avKpis').innerHTML='<div class="kpi or"><span>Total a receber</span><b class="nw">'+brl(aRec)+'</b></div><div class="kpi"><span>Já recebido</span><b class="nw">'+brl(rec)+'</b></div>'+(late?'<div class="kpi" style="background:light-dark(#fde4e1,#3d1714)"><span style="color:var(--red)">Atrasado</span><b class="nw" style="color:var(--red)">'+brl(late)+'</b></div>':'')+'<div class="kpi"><span>Em andamento</span><b>'+(avAll.length-avDone.length)+'</b></div>'+(avDone.length?'<div class="kpi"><span>Entregues</span><b>'+avDone.length+'</b></div>':'');
+  $('avKpis').innerHTML='<div class="kpi or"><span>Total a receber</span><b class="nw">'+brl(aRec)+'</b></div><div class="kpi"><span>Já recebido</span><b class="nw">'+brl(rec)+'</b></div>'+(late?'<div class="kpi" style="background:light-dark(#fde4e1,#3d1714)"><span style="color:var(--red)">Atrasado</span><b class="nw" style="color:var(--red)">'+brl(late)+'</b></div>':'')+'<div class="kpi ea"><span>Em andamento</span><b>'+(avAll.length-avDone.length)+'</b></div>'+(avDone.length?'<div class="kpi"><span>Entregues</span><b>'+avDone.length+'</b></div>':'');
   const months=[];const f0=firstOfMonth(t);for(let k=0;k<4;k++){const m=ym(addMonths(f0,k));months.push([m,pend.filter(x=>ym(x.p.date)===m&&x.p.date>=t).reduce((s,x)=>s+x.p.value,0)])}
   const mx=Math.max(1,...months.map(x=>x[1]));const MN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   $('avMonths').innerHTML=avAll.length?'<div class="mbars"><h3>A receber nos próximos meses</h3>'+months.map(([m,v])=>{const nm=MN[+m.slice(5)-1];return '<div class="mb"><span class="b">'+nm[0].toUpperCase()+nm.slice(1,3)+'/'+m.slice(2,4)+'</span><span class="tr"><i style="width:'+(v/mx*100).toFixed(1)+'%"></i></span><b>'+brl(v)+'</b></div>'}).join('')+'</div>':'';
@@ -6945,7 +6945,7 @@ body.qx-moving .qxwall,body.qx-moving .qxwall::after{animation-play-state:paused
 </style>
 <style id="noAtraso">#t-atraso{display:none!important}</style>
 <style id="axClean">#axKpi{display:none!important}#axBoard+.qxsb{display:none!important}@media (min-width:1001px){#axBoard{gap:10px!important}#axBoard .qxcol{flex:1 1 0!important;min-width:150px}#axBoard .qxc .qxft{flex-wrap:wrap;gap:6px}#axBoard .qxtg{max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}</style>
-<style id="avNoKpi">#avKpis{display:none!important}#avKpis+*{margin-top:14px}</style>
+<style id="avNoKpi">#avKpis>.kpi:not(.or):not(.ea){display:none!important}#avKpis{display:flex!important;flex-wrap:wrap;gap:10px!important;justify-content:flex-start}#avKpis>.kpi{flex:0 0 auto;min-width:150px;width:auto!important;padding:10px 16px!important}#avKpis>.kpi span{font-size:12px}#avKpis>.kpi b{font-size:18px!important}</style>
 <style id="qxDevCss">
 /* ajustes por aparelho: Windows (telas baixas), iPhone e Android */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
