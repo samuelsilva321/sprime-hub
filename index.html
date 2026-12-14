@@ -6607,7 +6607,7 @@ const CHIP={pago:'g',paga:'g',aguardando:'y',pendente:'y','em andamento':'y',atr
 /* ---- desenhar ---- */
 let W=null;
 function build(){if(W)return;W=document.createElement('div');W.id='xlWin';W.hidden=true;W.setAttribute('role','dialog');W.setAttribute('aria-label','Planilha');
- W.innerHTML='<div class="xw"><div class="xtb"><span class="ic">X</span><input id="xlName" aria-label="Nome da planilha" maxlength="80"><span class="sv" id="xlSv">salvo na nuvem ✓</span><span class="sp"></span><button type="button" id="xlUndo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button><button type="button" id="xlRedo" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷</button><button type="button" class="dl" id="xlDl" title="Baixar para abrir no Excel">⤓<span> Baixar .xlsx</span></button><button type="button" class="x" id="xlClose" aria-label="Fechar">✕</button></div>'
+ W.innerHTML='<div class="xw"><div class="xtb"><span class="ic">X</span><input id="xlName" aria-label="Nome da planilha" maxlength="80"><span class="sv" id="xlSv">salvo na nuvem ✓</span><span class="sp"></span><button type="button" id="xlUndo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button><button type="button" id="xlRedo" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷</button><button type="button" class="dl" id="xlDl" title="Baixar para abrir no Excel">⤓<span> Baixar .xlsx</span></button><button type="button" class="dl xdel" id="xlDel" title="Excluir esta planilha">🗑<span> Excluir</span></button><button type="button" class="x" id="xlClose" aria-label="Fechar">✕</button></div>'
  +'<div class="xmn" role="tablist"><button type="button" data-xtab="ini">Página Inicial</button><button type="button" data-xtab="ins">Inserir</button><button type="button" data-xtab="for">Fórmulas</button><button type="button" data-xtab="dad">Dados</button><button type="button" data-xtab="arq">Arquivo</button></div>'
  +'<div class="xrb" id="xlRb"></div>'
  +'<div class="xfx"><input class="nm" id="xlNm" aria-label="Célula"><span class="f">fx</span><input class="v" id="xlFx" aria-label="Conteúdo ou fórmula da célula" autocomplete="off" spellcheck="false"></div>'
@@ -6752,6 +6752,8 @@ function imp(){const inp=document.createElement('input');inp.type='file';inp.acc
     if(c.f)o.v='='+c.f;else if(c.t==='n')o.v=c.v;else if(c.t==='b')o.v=c.v?'VERDADEIRO':'FALSO';else if(c.t==='d'){const d=new Date(c.v);o.v=toSerial(d.getDate(),d.getMonth()+1,d.getFullYear());o.f='data'}else o.v=String(c.v==null?'':c.v);
     const z=String(c.z||'');if(/R\$|\$/.test(z))o.f='brl';else if(/%/.test(z))o.f='pct';else if(/d.*m|m.*y|yy/i.test(z))o.f='data';
     S.cells[k]=o;if(p.r>=S.nr-1)S.nr=p.r+11;if(p.c>=S.nc-1)S.nc=Math.min(p.c+3,200)}});full();touch();toast('Arquivo aberto em abas novas.')};inp.click()}
+function delBook(){if(!XL.cur)return;const id=XL.cur.id,nm=XL.cur.title||'Planilha';if(!confirm('Excluir a planilha "'+nm+'"?'))return;clearTimeout(XL.saveT);XL.saveT=null;W.hidden=true;document.documentElement.style.overflow='';XL.cur=null;xlKill(id,nm)}
+function xlKill(id,nm){del(id,'Planilha "'+nm+'" excluída')}
 /* ---- abrir / fechar ---- */
 function open(id){build();const o=items.get(id);if(!o)return;XL.cur=JSON.parse(JSON.stringify(o));if(!Array.isArray(XL.cur.sheets)||!XL.cur.sheets.length)XL.cur.sheets=[newSheet('Planilha1')];
  XL.sh=0;XL.a={r:0,c:0};XL.b={r:0,c:0};XL.undo=[];XL.redo=[];XL.tab='ini';XL.ed=null;W.hidden=false;document.documentElement.style.overflow='hidden';full();setTimeout(()=>$('xlGw').focus(),50)}
@@ -6761,7 +6763,7 @@ window.xlOpen=open;
 /* ---- eventos ---- */
 function wire(){
  W.addEventListener('click',e=>{const t=e.target.closest('button,[data-x]');if(!t)return;const d=t.dataset;
-  if(t.id==='xlClose')return close();if(t.id==='xlUndo')return undo();if(t.id==='xlRedo')return redo();if(t.id==='xlDl')return dlXlsx();
+  if(t.id==='xlClose')return close();if(t.id==='xlUndo')return undo();if(t.id==='xlRedo')return redo();if(t.id==='xlDl')return dlXlsx();if(t.id==='xlDel')return delBook();
   if(t.id==='xlAddSh'){snap();addSheet('Planilha'+(XL.cur.sheets.length+1));full();touch();return}
   if(d.xtab){XL.tab=d.xtab;ribbon();return}
   if(d.xsh!=null){if(+d.xsh===XL.sh)return;if(XL.ed)commit();XL.sh=+d.xsh;XL.a={r:0,c:0};XL.b={r:0,c:0};full();return}
@@ -6781,7 +6783,7 @@ function wire(){
   if(a==='pullCli')return pullCli();if(a==='pullAv')return pullAv();
   if(a==='xlsx')return dlXlsx();if(a==='csv')return dlCsv();if(a==='imp')return imp();if(a==='print'){flush();window.print();return}
   if(a==='dup'){flush();const o=JSON.parse(JSON.stringify(XL.cur));o.id='x-'+uid();o.title=(o.title||'Planilha')+' (cópia)';o.t=o.c=Date.now();put(o);open(o.id);toast('Planilha duplicada.');return}
-  if(a==='delBook'){const id=XL.cur.id,nm=XL.cur.title;clearTimeout(XL.saveT);W.hidden=true;document.documentElement.style.overflow='';XL.cur=null;del(id,'Planilha "'+nm+'" apagada');return}
+  if(a==='delBook')return delBook();
  });
  W.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;if(s.dataset.xs==='f')styleSel('f',s.value);if(s.dataset.xs==='fs')styleSel('fs',+s.value===13?'':+s.value)});
  $('xlName').addEventListener('input',e=>{XL.cur.title=e.target.value;touch()});
@@ -6852,8 +6854,8 @@ window.renderXlShelf=function(){const v=$('v-notas');if(!v)return;let sh=$('xlSh
  let L=xls();const q=(($('ntQ')||{}).value||'').trim().toLowerCase();if(q)L=L.filter(x=>String(x.title||'').toLowerCase().includes(q));
  if(!L.length){sh.innerHTML='';sh.hidden=true;return}sh.hidden=false;
  const dt=t=>{const d=new Date(t||Date.now());return pad(d.getDate())+'/'+pad(d.getMonth()+1)};
- sh.innerHTML='<h3><span style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#107c41;color:#fff;font-size:11px;font-weight:800">X</span> Planilhas</h3><div class="xlcards">'+L.map(x=>'<button type="button" class="xlcard" data-xlopen="'+esc(x.id)+'"><span class="xi">X</span><span><b>'+esc(x.title||'Planilha')+'</b><small>'+((x.sheets||[]).length)+' '+((x.sheets||[]).length===1?'aba':'abas')+' · editada '+dt(x.t)+'</small></span></button>').join('')+'</div>'};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-xlopen]');if(b){e.preventDefault();open(b.dataset.xlopen)}if(e.target.closest('#ntNewXl'))xlNew()});
+ sh.innerHTML='<h3><span style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#107c41;color:#fff;font-size:11px;font-weight:800">X</span> Planilhas</h3><div class="xlcards">'+L.map(x=>'<div class="xlcw"><button type="button" class="xlcard" data-xlopen="'+esc(x.id)+'"><span class="xi">X</span><span><b>'+esc(x.title||'Planilha')+'</b><small>'+((x.sheets||[]).length)+' '+((x.sheets||[]).length===1?'aba':'abas')+' · editada '+dt(x.t)+'</small></span></button><button type="button" class="xlcdel" data-xldel="'+esc(x.id)+'" aria-label="Excluir planilha '+esc(x.title||'')+'" title="Excluir planilha">🗑</button></div>').join('')+'</div>'};
+document.addEventListener('click',e=>{const dx=e.target.closest('[data-xldel]');if(dx){e.preventDefault();e.stopPropagation();const o=items.get(dx.dataset.xldel);if(o&&confirm('Excluir a planilha "'+(o.title||'Planilha')+'"?'))xlKill(o.id,o.title||'Planilha');return}const b=e.target.closest('[data-xlopen]');if(b){e.preventDefault();open(b.dataset.xlopen)}if(e.target.closest('#ntNewXl'))xlNew()});
 })();
 
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
@@ -7019,6 +7021,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .xlshelf{margin:4px 0 16px}
 .xlshelf h3{font-size:14px;margin:0 0 8px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:6px}
 .xlcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.xlcw{position:relative}
+.xlcw .xlcard{width:100%;padding-right:44px}
+.xlcdel{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:32px;height:32px;min-height:0;border-radius:9px;border:1px solid transparent;background:transparent;display:grid;place-items:center;font-size:15px;cursor:pointer;opacity:.55;padding:0}
+.xlcdel:hover,.xlcdel:focus-visible{opacity:1;background:#fee2e2;border-color:#fecaca}
+@media (hover:none){.xlcdel{opacity:.8}}
+#xlWin .xtb .xdel:hover{background:#c0392b!important}
 .xlcard{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;min-height:58px}
 .xlcard:hover{border-color:#107c41}
 .xlcard .xi{width:34px;height:34px;border-radius:8px;background:#107c41;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
