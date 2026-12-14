@@ -6449,6 +6449,7 @@ $('bkRestore').onclick=async()=>{let arr;try{arr=JSON.parse($('bkText').value)}c
   for(const o of arr){if(o&&typeof o.id==='string'&&/^[cesakp]-[\w]+$/.test(o.id)&&['c','e','s','a','k','p'].includes(o.kind)){await put(o);n++}}
   $('bkText').value='';toast(n?plural(n,'item restaurado','itens restaurados')+'.':'Nada para restaurar.')};
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
+if(!h0||h0==='agenda')h0='quadro';
 show(h0);render();initDb();setTimeout(()=>loadWx(false),400);
 }
 </script>
