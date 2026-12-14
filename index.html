@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-cvsty="fofo">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sprime Hub · Agenda, clientes, contratos e assinatura eletrônica | Solis Prime</title>
 <meta name="description" content="Sprime Hub é o sistema da Solis Prime Assessoria Empresarial: agenda de compromissos, clientes mensais e avulsos, recebimentos, processos societários, notas e contratos com assinatura eletrônica, selfie e documento. Acesse em sprimehub.com.br.">
 <meta name="application-name" content="Sprime Hub">
@@ -6206,7 +6206,7 @@ function bkFileName(t){const d=new Date(t);return 'sprimehub-copia-'+d.getFullYe
 function bkCssText(){const st=document.getElementById('rpCss');return st?st.textContent.replace(/@media print\{[\s\S]*$/,''):''}
 function bkDownload(c){const t=c.t||Date.now(),d=new Date(t);
   const json=JSON.stringify(c).replace(/</g,'\\u003c');
-  const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cópia Sprime Hub · '+d.toLocaleDateString('pt-BR')+'</title><style>body{margin:0;background:#f2efea;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:960px;margin:0 auto;padding:18px 12px 40px}.bkinfo{background:#fff4ec;border:1.5px solid #f3c7ac;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:14px;color:#5a3a24;line-height:1.45}.bkinfo b{color:#c2410c}.pbtn{display:inline-block;margin-top:8px;background:#e8692c;color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer}'+bkCssText()+'@media print{.bkinfo{display:none}body{background:#fff}.wrap{padding:0}.rpdoc{border:0;padding:0}@page{margin:14mm}}</style></head><body><div class="wrap"><div class="bkinfo">🛟 <b>Esta é a sua cópia de segurança do Sprime Hub.</b> Para voltar os dados: abra o Sprime Hub → ☁ Nuvem → <b>⬆ Restaurar</b> → escolha este arquivo.<br>⚠️ Tem dados dos seus clientes. Guarde em lugar seguro e não mande para ninguém.<br><button class="pbtn" onclick="print()">🖨️ Imprimir / salvar PDF</button></div><div class="rpdoc">'+rpHtml({items:c.items,t:c.t})+'</div></div><scr'+'ipt type="application/json" id="sprime-backup">'+json+'<\/script></body></html>';
+  const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cópia Sprime Hub · '+d.toLocaleDateString('pt-BR')+'</title><style>body{margin:0;background:#f2efea;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:960px;margin:0 auto;padding:18px 12px 40px}.bkinfo{background:#fff4ec;border:1.5px solid #f3c7ac;border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:14px;color:#5a3a24;line-height:1.45}.bkinfo b{color:#c2410c}.pbtn{display:inline-block;margin-top:8px;background:#e8692c;color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer}'+bkCssText()+'@media print{.bkinfo{display:none}body{background:#fff}.wrap{padding:0}.rpdoc{border:0;padding:0}@page{margin:14mm}}</style></head><body><div class="wrap"><div class="bkinfo">🛟 <b>Esta é a sua cópia de segurança do Sprime Hub.</b> Para voltar os dados: abra o Sprime Hub → ☁ Nuvem → <b>⬆ Restaurar</b> → escolha este arquivo.<br>⚠️ Tem dados dos seus clientes. Guarde em lugar seguro e não mande para ninguém.<br><button class="pbtn" onclick="print()">🖨️ Imprimir / salvar PDF</button></div><div class="rpdoc">'+rpHtml({items:c.items,t:c.t})+'</div></div><scr'+'ipt type="application/json" id="sprime-backup">'+json+'<\/script></body></html>';
   const blob=new Blob([html],{type:'text/html'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=bkFileName(t);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 async function bkRender(){const L=$('bkList');if(!L)return;$('bkAutoOn').checked=cfg().bkAuto!==false;let all=await bkAll();if(!all.length&&[...items.values()].some(o=>o.id!=='s-config')&&cfg().bkAuto!==false){try{await bkPutCopy(bkSnap('auto'))}catch(e){}all=await bkAll()}
   L.innerHTML=all.length?all.map(c=>'<div class="bkrow"><span aria-hidden="true">'+(c.why==='auto'?'🗓️':c.why==='antes'?'↩️':'💾')+'</span><div class="bkd"><b>'+esc(bkWhen(c.t))+'</b><small>'+esc((c.why==='auto'?'Automática':c.why==='antes'?'Antes de restaurar':'Feita por você')+' · '+bkCount(c))+'</small></div><button type="button" data-bkrp="'+c.t+'" aria-label="Ver relatório desta cópia" title="Ver relatório">📄</button><button type="button" data-bkdl="'+c.t+'" aria-label="Baixar esta cópia" title="Baixar">⬇</button><button type="button" class="r" data-bkre="'+c.t+'">Restaurar</button></div>').join(''):'<div class="bkempty">Nenhuma cópia ainda. A primeira é feita sozinha em instantes.</div>'}
@@ -6465,7 +6465,6 @@ body.on-qx .qxboard::-webkit-scrollbar{display:none;height:0!important}
 .qxsb.drag i{cursor:grabbing}
 .qxsb[hidden]{display:none}
 body.qx-moving .qxlogo,body.qx-moving .qxlogo *{animation-play-state:paused!important}
-body.qx-moving .qxboard{pointer-events:none}
 .qxcol{contain:layout paint}
 body.on-qx .qxside{display:flex;flex-direction:column}
 body.on-qx .qxside>*{flex:none}
@@ -6481,7 +6480,7 @@ const ease=(b)=>{ // rolagem suave com inércia
  const max=()=>b.scrollWidth-b.clientWidth;
  const step=()=>{const d=st.target-b.scrollLeft;
   if(Math.abs(d)<0.6){b.scrollLeft=st.target;st.raf=0;document.body.classList.remove('qx-moving');return}
-  b.scrollLeft+=d*0.16;st.raf=requestAnimationFrame(step)};
+  const before=b.scrollLeft;b.scrollLeft+=Math.sign(d)*Math.max(1,Math.abs(d)*0.16);if(Math.abs(b.scrollLeft-before)<0.1){st.target=b.scrollLeft;st.raf=0;document.body.classList.remove('qx-moving');return}st.raf=requestAnimationFrame(step)};
  st.go=(x)=>{st.target=Math.max(0,Math.min(max(),x));document.body.classList.add('qx-moving');if(!st.raf)st.raf=requestAnimationFrame(step)};
  b.addEventListener('scroll',()=>{if(!st.raf)st.target=b.scrollLeft;sync(b)},{passive:true});
  return b._qx=st};
@@ -6533,6 +6532,74 @@ setTimeout(all,300);
 [data-theme] .qxwall{mix-blend-mode:normal}
 body.qx-moving .qxwall,body.qx-moving .qxwall::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.qxwall,.qxwall::after{animation:none}}
+</style>
+<style id="qxDevCss">
+/* ajustes por aparelho: Windows (telas baixas), iPhone e Android */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.qxc,.qxb,.qxday,.qxplus,.qxkpi>*{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Windows / notebooks com tela mais baixa */
+@media (min-width:1001px) and (max-height:820px){
+ body.on-qx .qxside{gap:9px}
+ body.on-qx .qxg{padding:10px 14px}
+ body.on-qx .qxgh{font-size:16.5px}
+ body.on-qx .qxgs{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ body.on-qx .qxgm{width:50px;height:50px}
+ body.on-qx .qxgm svg{width:50px;height:50px}
+ body.on-qx .qxcw{gap:9px}
+ body.on-qx .qxclk{padding:8px}
+ body.on-qx .qxclk b{font-size:24px}
+ body.on-qx .qxwx{min-height:74px;padding:6px;gap:2px}
+ body.on-qx .qxwi svg{width:26px;height:26px}
+ body.on-qx .qxwi{min-height:26px}
+ body.on-qx .qxwk{padding-top:8px!important;padding-bottom:8px!important}
+ body.on-qx .qxday{min-height:46px;padding:3px 0}
+ body.on-qx .qxleg{display:none}
+ body.on-qx .qxkpi{margin-bottom:10px;gap:10px}
+ body.on-qx .qxkpi>*{padding:8px 14px}
+ body.on-qx .qxkpi b{font-size:19px}
+ body.on-qx .qxplus{width:52px;height:52px;min-height:52px}
+ body.on-qx .qxplusw{padding-top:10px;padding-bottom:4px}
+ body.on-qx .qxh{padding-top:8px;padding-bottom:8px}
+ body.on-qx .qxd{padding-top:4px;padding-bottom:4px}
+}
+@media (min-width:1001px) and (max-height:660px){
+ body.on-qx .qxkpi>*{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:6px 12px}
+ body.on-qx .qxkpi b{font-size:17px}
+ body.on-qx .qxd{display:none}
+}
+/* iPhone e Android */
+@media (max-width:1000px){
+ body.on-qx .qxwrap{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ body.on-qx .qxside{position:static!important;gap:10px}
+ body.on-qx .qxg{padding:12px 14px}
+ body.on-qx .qxgh{font-size:17px}
+ body.on-qx .qxgs{font-size:13px}
+ body.on-qx .qxgm{width:52px;height:52px}body.on-qx .qxgm svg{width:52px;height:52px}
+ body.on-qx .qxcw{gap:10px}
+ body.on-qx .qxclk{padding:6px}body.on-qx .qxclk b{font-size:22px}
+ body.on-qx .qxwx{min-height:62px;padding:4px;gap:1px}
+ body.on-qx .qxwi{min-height:26px}body.on-qx .qxwi svg{width:26px;height:26px}
+ body.on-qx .qxday{min-height:48px}
+ body.on-qx .qxleg{font-size:11.5px}
+ body.on-qx .qxkpi{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;margin-bottom:12px}
+ body.on-qx .qxkpi>*{padding:8px 12px;border-radius:14px}
+ body.on-qx .qxkpi b{font-size:17px}
+ body.on-qx .qxkpi span{font-size:12px}
+ body.on-qx .qxleg{display:none!important}
+ body.on-qx .qxwk .qxseg{margin-bottom:6px}
+ body.on-qx .qxboard{scroll-snap-type:x mandatory;scroll-padding-left:2px;padding-bottom:8px}
+ body.on-qx .qxcol{flex:0 0 min(82vw,330px)!important;min-height:260px}
+ body.on-qx .qxc .qxb{min-height:40px;padding-left:14px;padding-right:14px}
+ /* botão + flutuando no canto, sem ocupar espaço */
+ body.on-qx .qxplusw{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));padding:0!important;margin:0;z-index:60}
+ body.on-qx .qxplus{width:58px;height:58px;min-height:58px}
+ body.on-qx :is(#v-quadro,#v-atraso){padding-bottom:calc(84px + env(safe-area-inset-bottom));transform:none!important}
+}
+@media (max-width:1000px) and (min-width:640px){
+ body.on-qx .qxside{display:grid!important;grid-template-columns:1fr 1fr;align-items:stretch}
+ body.on-qx .qxside>.qxg{grid-column:1/-1}
+ body.on-qx .qxkpi{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
 </style>
 </body>
 </html>
