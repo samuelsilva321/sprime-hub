@@ -2631,6 +2631,39 @@ html body .addbox.onlyplus .bigplus{width:60px!important;height:60px!important;b
 .cols>section.addsec{display:none!important}
 #plusMenu button[hidden]{display:none!important}
 </style>
+<style id="prBoardCss">
+/* Societário em quadro de etapas */
+.prvsw{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--pill);border:1px solid var(--line);margin:2px 0 14px}
+.prvsw button{min-height:38px;padding:0 16px;border-radius:11px;font-weight:700;font-size:13.5px;background:none;border:0;color:var(--mute)}
+.prvsw button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.pboard{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 18px;align-items:flex-start;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.pboard[hidden]{display:none!important}
+@media (min-width:1100px){#v-processos .pboard{width:min(calc(100vw - 48px),1760px);margin-left:50%;transform:translateX(-50%)}}
+.pbcol{flex:0 0 268px;scroll-snap-align:start;background:color-mix(in srgb,var(--soft) 92%,var(--ink) 3%);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-height:420px;transition:background .15s,box-shadow .15s}
+.pbcol.over{background:color-mix(in srgb,var(--c) 12%,var(--soft));box-shadow:inset 0 0 0 2px var(--c)}
+.pbh{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:16px 16px 12px 12px;border-top:4px solid var(--c);padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.pbh b{flex:1;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbn{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.pbadd{width:28px;height:28px;min-height:28px;border-radius:9px;display:grid;place-items:center;font-size:19px;color:var(--mute);background:none;border:0;padding:0}
+.pbd{font-size:12px;color:var(--mute);text-align:center;padding:10px 12px 2px;line-height:1.35}
+.pbcards{display:flex;flex-direction:column;gap:10px;padding:10px}
+.pbc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:0 1px 3px rgba(16,24,40,.07);cursor:grab;transition:transform .12s,box-shadow .12s}
+.pbc:hover{box-shadow:0 6px 18px rgba(16,24,40,.1);transform:translateY(-1px)}
+.pbc.drag{opacity:.45}
+.pbtop{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:6px}
+.pbc h4{margin:0 0 2px;font-size:15px;font-weight:800;line-height:1.25;overflow-wrap:break-word}
+.pbc p{margin:0;font-size:12.5px;color:var(--mute)}
+.pbv{font-size:15px;font-weight:800;margin-top:6px}
+.pbpay{min-height:26px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:800;border:0;background:color-mix(in srgb,#f59e0b 16%,transparent);color:light-dark(#92400e,#fcd34d)}
+.pbpay.ok{background:color-mix(in srgb,#22c55e 16%,transparent);color:light-dark(#15803d,#86efac)}
+.pbft{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--mute);font-weight:600}
+.pbft span{flex:1}.pbft .pblate{color:light-dark(#b91c1c,#fca5a5);font-weight:800}
+.pbh{min-height:52px}
+.pbadv{min-height:30px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:800;background:none;border:1px solid var(--line);color:var(--ink)}
+.pbadv:hover{border-color:var(--c,var(--or))}
+.pbnew{margin:auto 10px 12px;min-height:40px;border-radius:12px;border:1.5px dashed var(--line);background:none;color:var(--mute);font-weight:700;font-size:13px}
+@media (max-width:700px){.pbcol{flex:0 0 84vw;min-height:360px}}
+</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true">
@@ -2769,6 +2802,8 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div class="subsw" role="group" aria-label="Societário"><button type="button" data-view="processos" aria-pressed="true">Processos</button><button type="button" data-view="socclientes" aria-pressed="false">Clientes</button></div>
     <div class="kpis" id="prKpis"></div>
     <div class="addbox" style="margin-bottom:20px"><div class="mute" style="font-size:15px;flex:1;text-align:left">Novo processo ou cadastrar contabilidade</div><button type="button" id="openProc" class="bigplus" aria-label="Novo processo ou contabilidade"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+    <div class="prvsw" id="prVsw" role="group" aria-label="Forma de ver"><button type="button" data-pv="quadro">▦ Quadro</button><button type="button" data-pv="lista">☰ Lista</button></div>
+    <div id="prBoard" class="pboard" hidden></div>
     <div class="filters scrollx" id="prFilters"></div>
     <div id="prKanban" class="kanban" hidden></div>
     <div id="prList"></div>
@@ -4107,7 +4142,31 @@ function renderProcs(){const ps=procs(),and=ps.filter(p=>p.step<6),fin=ps.filter
     +'<div class="pval">'+brl(p.value)+'<div style="margin-top:4px"><button type="button" class="chip '+(p.paid?'ok':'wait')+'" style="min-height:30px;border:0" data-ppaid="'+esc(p.id)+'">'+(p.paid?'✓ Pago':'A receber')+'</button></div></div></div>'
     +stepper(p.step,i=>'data-pstep="'+esc(p.id)+'|'+i+'"')
     +'<div class="pfoot"><span class="sp"><b style="color:var(--ink)">'+esc(STEPS[p.step])+'</b>'+(since?' · desde '+esc(dlS(since)):'')+(p.notes?' · '+esc(p.notes):'')+'</span>'+(p.step<6?'<button type="button" class="paybtn" data-padv="'+esc(p.id)+'">Avançar ›</button>':'')+'<button class="ghost" data-pedit="'+esc(p.id)+'">Editar</button><button class="del" data-del="'+esc(p.id)+'">Apagar</button></div></article>'}).join('')+'</div>':
-    '<div class="empty">'+(ps.length?'Nenhum processo nesta etapa.':'Nenhum processo ainda. Toque no + para cadastrar o primeiro.')+'</div>'}
+    '<div class="empty">'+(ps.length?'Nenhum processo nesta etapa.':'Nenhum processo ainda. Toque no + para cadastrar o primeiro.')+'</div>';try{renderPrBoard()}catch(e){console.error(e)}}
+const _rp0=()=>{};
+const PB_COL=['#6366f1','#f59e0b','#0ea5e9','#8b5cf6','#ec4899','#14b8a6','#22c55e'];
+const PB_DESC=['Preparando minuta ou contrato','Conferindo dados e documentos','Aguardando as assinaturas','Protocolado, aguardando análise','Inscrição e alvará na prefeitura','Inscrição estadual','Processos concluídos'];
+const prView=()=>(cfg().prView==='lista'?'lista':'quadro');
+function renderPrBoard(){const b=$('prBoard');if(!b)return;const on=prView()==='quadro';
+  $('prVsw').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pv===prView())));
+  b.hidden=!on;$('prFilters').hidden=on;$('prList').hidden=on;if(on){try{$('prKanban').hidden=true}catch(e){}}
+  if(!on)return;const ps=procs(),t=todayIso();
+  b.innerHTML=STEPS.map((nm,i)=>{const L=ps.filter(p=>p.step===i).sort((a,c)=>String(a.start).localeCompare(String(c.start)));
+    return '<div class="pbcol" data-pcol="'+i+'" style="--c:'+PB_COL[i]+'"><div class="pbh"><b>'+esc(nm)+'</b><span class="pbn">'+L.length+'</span>'+(i===0?'<button type="button" class="pbadd" data-pbnew aria-label="Novo processo">+</button>':'')+'</div><div class="pbd">'+esc(PB_DESC[i])+'</div><div class="pbcards">'+
+    L.map(p=>{const since=(p.stepDates&&p.stepDates[p.step])||p.start,dd=since?Math.max(0,Math.round((new Date(t+'T12:00')-new Date(since+'T12:00'))/864e5)):0,late=i<6&&dd>7;
+      return '<article class="pbc" draggable="true" data-pbid="'+esc(p.id)+'" tabindex="0"><div class="pbtop"><span class="ptype">'+esc(ptypeName(p))+'</span><button type="button" class="pbpay '+(p.paid?'ok':'')+'" data-ppaid="'+esc(p.id)+'">'+(p.paid?'✓ Pago':'A receber')+'</button></div>'
+      +'<h4>'+esc(p.company)+'</h4><p>'+esc(p.accId?(cname(p.accId)||'Contabilidade apagada'):'Sem contabilidade')+'</p>'
+      +'<div class="pbv">'+brl(p.value)+'</div>'
+      +'<div class="pbft"><span class="'+(late?'pblate':'')+'">'+(i===6?'Concluído':dd===0?'Entrou hoje':dd===1?'Há 1 dia nesta etapa':'Há '+dd+' dias nesta etapa')+'</span>'+(i<6?'<button type="button" class="pbadv" data-padv="'+esc(p.id)+'">Avançar ›</button>':'')+'</div></article>'}).join('')
+    +'</div>'+(i===0?'<button type="button" class="pbnew" data-pbnew>＋ Novo processo</button>':'')+'</div>'}).join('')}
+$('prVsw').addEventListener('click',e=>{const x=e.target.closest('[data-pv]');if(!x)return;saveCfg({prView:x.dataset.pv});renderPrBoard()});
+$('prBoard').addEventListener('click',e=>{if(e.target.closest('[data-pbnew]')){openForm('pr');return}if(e.target.closest('button'))return;const c=e.target.closest('.pbc');if(c)openForm('pr',c.dataset.pbid)});
+$('prBoard').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.pbc');if(c&&e.target===c)openForm('pr',c.dataset.pbid)}});
+let pbDrag=null;
+$('prBoard').addEventListener('dragstart',e=>{const c=e.target.closest('.pbc');if(!c)return;pbDrag=c.dataset.pbid;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',pbDrag);e.dataTransfer.effectAllowed='move'}catch(x){}});
+$('prBoard').addEventListener('dragend',e=>{const c=e.target.closest('.pbc');if(c)c.classList.remove('drag');$('prBoard').querySelectorAll('.pbcol.over').forEach(x=>x.classList.remove('over'));pbDrag=null});
+$('prBoard').addEventListener('dragover',e=>{const col=e.target.closest('.pbcol');if(!col||!pbDrag)return;e.preventDefault();$('prBoard').querySelectorAll('.pbcol.over').forEach(x=>{if(x!==col)x.classList.remove('over')});col.classList.add('over')});
+$('prBoard').addEventListener('drop',e=>{const col=e.target.closest('.pbcol');if(!col||!pbDrag)return;e.preventDefault();col.classList.remove('over');const p=items.get(pbDrag),i=+col.dataset.pcol;if(p&&p.step!==i)setStep(p.id,i);pbDrag=null});
 function renderSocClients(){const all=[...accs().map(x=>['k',x]),...clients().map(x=>['c',x]),...avulsos().map(x=>['a',x])].filter(([k])=>scF==='all'||scF===k).sort((a,b)=>a[1].name.localeCompare(b[1].name,'pt-BR'));
   const LBL={k:'Contabilidade',c:'Cliente mensal',a:'Cliente avulso'};
   $('scList').innerHTML=all.length?'<div class="ccards">'+all.map(([k,c])=>{const wa=waLink(c.phone);let extra='';
@@ -6223,7 +6282,7 @@ function dashWeek(){const t=todayIso(),ev=events().filter(e=>e.date>=wk&&e.date<
   const untimed=ev.filter(e=>!e.time);if(untimed.length){html+='<div class="hr" style="height:auto">Dia todo</div>';for(let d=0;d<7;d++){const iso=addDays(wk,d);html+='<div class="cell" style="height:auto;min-height:40px" data-wday="'+iso+'">'+untimed.filter(e=>e.date===iso).map(e=>'<button type="button" class="ev" style="background:'+col(e)+'" data-dedit="'+esc(e.id)+'">'+esc(e.title)+'</button>').join('')+'</div>'}}
   for(let h=h0;h<h1;h++){html+='<div class="hr">'+pad(h)+':00</div>';for(let d=0;d<7;d++){const iso=addDays(wk,d),es=timed.filter(e=>e.date===iso&&+e.time.slice(0,2)===h);html+='<div class="cell" data-wday="'+iso+'" data-wh="'+pad(h)+':00">'+es.map(e=>'<button type="button" class="ev" style="background:'+col(e)+'" data-dedit="'+esc(e.id)+'">'+esc(e.title)+'<small>'+esc(e.time)+(cname(e.clientId)?' · '+esc(cname(e.clientId)):'')+'</small></button>').join('')+'</div>'}}
   return html+'</div>'}
-function renderKanban(){const k=$('prKanban');if(!k)return;const on=document.documentElement.getAttribute('data-lay')==='lima';k.hidden=!on;if(!on)return;const ps=procs();
+function renderKanban(){const k=$('prKanban');if(!k)return;const on=document.documentElement.getAttribute('data-lay')==='lima'&&prView()!=='quadro';k.hidden=!on;if(!on)return;const ps=procs();
   const stag=p=>p.step>=6?(p.paid?['FINALIZADO','ok']:['A RECEBER','w']):p.paid?['PAGO','ok']:['EM ANDAMENTO',''];
   k.innerHTML=STEPS.map((n,i)=>{const L=ps.filter(p=>Math.min(p.step,6)===i);return '<div class="kcol"><h3><span>'+L.length+'</span>'+esc(STEPS_M[i])+'</h3>'+L.map(p=>{const st=stag(p);return '<button type="button" class="kcard" data-pedit="'+esc(p.id)+'"><span class="tg">'+esc(PTYPE[p.ptype]||p.ptype||'Processo')+'</span><b>'+esc(p.company||'Sem nome')+'</b><small>'+esc(p.clientName||'')+(p.value?' · '+brl(p.value):'')+'</small><span class="st '+st[1]+'">'+st[0]+'</span></button>'}).join('')+'</div>'}).join('')}
 function renderDash(){renderKanban();const L=$('dashL'),R=$('dashR'),G=$('wkGrid'),lay=document.documentElement.getAttribute('data-lay');
