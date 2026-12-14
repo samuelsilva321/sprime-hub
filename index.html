@@ -6451,5 +6451,72 @@ let h0='';try{h0=location.hash.slice(1)}catch(e){}
 show(h0);render();initDb();setTimeout(()=>loadWx(false),400);
 }
 </script>
+<style id="qxSmoothCss">
+@media (min-width:1001px){
+body.on-qx .qxboard{scrollbar-width:none!important;padding-bottom:4px!important;scroll-snap-type:none!important}
+body.on-qx .qxboard::-webkit-scrollbar{display:none;height:0!important}
+.qxsb{flex:none;height:18px;margin:4px 2px 2px;position:relative;cursor:pointer;touch-action:none;user-select:none}
+.qxsb::before{content:"";position:absolute;left:0;right:0;top:6px;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);transition:height .2s,top .2s}
+.qxsb i{position:absolute;top:4px;height:10px;left:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 32%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.12);transition:background .2s,height .2s,top .2s;cursor:grab}
+.qxsb:hover::before,.qxsb.drag::before{top:5px;height:8px}
+.qxsb:hover i,.qxsb.drag i{top:2px;height:14px;background:color-mix(in srgb,var(--ink) 48%,transparent)}
+.qxsb.drag i{cursor:grabbing}
+.qxsb[hidden]{display:none}
+body.qx-moving .qxlogo,body.qx-moving .qxlogo *{animation-play-state:paused!important}
+body.qx-moving .qxboard{pointer-events:none}
+.qxcol{contain:layout paint}
+body.on-qx .qxside{display:flex;flex-direction:column}
+body.on-qx .qxside>*{flex:none}
+body.on-qx .qxplusw{margin-top:auto;padding-top:16px;padding-bottom:10px}
+}
+@media (max-width:1000px){.qxsb{display:none}}
+</style>
+<script id="qxSmoothJs">
+(function(){
+const ease=(b)=>{ // rolagem suave com inércia
+ if(b._qx)return b._qx;
+ const st={target:b.scrollLeft,raf:0};
+ const max=()=>b.scrollWidth-b.clientWidth;
+ const step=()=>{const d=st.target-b.scrollLeft;
+  if(Math.abs(d)<0.6){b.scrollLeft=st.target;st.raf=0;document.body.classList.remove('qx-moving');return}
+  b.scrollLeft+=d*0.16;st.raf=requestAnimationFrame(step)};
+ st.go=(x)=>{st.target=Math.max(0,Math.min(max(),x));document.body.classList.add('qx-moving');if(!st.raf)st.raf=requestAnimationFrame(step)};
+ b.addEventListener('scroll',()=>{if(!st.raf)st.target=b.scrollLeft;sync(b)},{passive:true});
+ return b._qx=st};
+const bar=(b)=>{let s=b.nextElementSibling;
+ if(!s||!s.classList.contains('qxsb')){s=document.createElement('div');s.className='qxsb';s.innerHTML='<i></i>';b.after(s);wire(b,s)}
+ return s};
+const sync=(b)=>{const s=bar(b),w=b.clientWidth,sw=b.scrollWidth;
+ if(sw<=w+2||innerWidth<1001){if(!s.hidden)s.hidden=true;return}if(s.hidden)s.hidden=false;
+ const tw=s.clientWidth,th=Math.max(60,tw*w/sw),x=(tw-th)*(b.scrollLeft/(sw-w));
+ const t=s.firstChild;t.style.width=th+'px';t.style.transform='translateX('+x+'px)'};
+const wire=(b,s)=>{const e=ease(b),t=s.firstChild;
+ const ratio=()=>{const tw=s.clientWidth,th=t.offsetWidth;return (b.scrollWidth-b.clientWidth)/Math.max(1,tw-th)};
+ s.addEventListener('pointerdown',ev=>{ev.preventDefault();s.setPointerCapture(ev.pointerId);s.classList.add('drag');
+  const r=s.getBoundingClientRect(),th=t.offsetWidth;let off;
+  if(ev.target===t){off=ev.clientX-t.getBoundingClientRect().left}else{off=th/2;e.go((ev.clientX-r.left-off)*ratio())}
+  const mv=m=>e.go((m.clientX-r.left-off)*ratio());
+  const up=()=>{s.classList.remove('drag');s.removeEventListener('pointermove',mv);s.removeEventListener('pointerup',up);s.removeEventListener('pointercancel',up)};
+  s.addEventListener('pointermove',mv);s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up)});
+ // roda do mouse em cima do quadro (fora das colunas que rolam) ou Shift+roda: anda pros lados suave
+ b.addEventListener('wheel',ev=>{if(innerWidth<1001)return;
+  const dx=ev.shiftKey?ev.deltaY:ev.deltaX;
+  const inCol=ev.target.closest('.qxcs');
+  let d=dx;if(!d&&!inCol)d=ev.deltaY;
+  if(!d||Math.abs(ev.deltaX)>Math.abs(ev.deltaY)&&!ev.shiftKey&&inCol&&false)return;
+  if(!d)return;ev.preventDefault();e.go(e.target+d*1.1)},{passive:false});
+ // arrastar o fundo do quadro com o mouse
+ b.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse'||ev.button!==0||ev.target.closest('.qxc,button,a,input,select,textarea,.qxcs'))return;
+  const x0=ev.clientX,s0=b.scrollLeft;b.style.cursor='grabbing';
+  const mv=m=>e.go(s0-(m.clientX-x0)*1.2);
+  const up=()=>{b.style.cursor='';removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+};
+let qq=0;const all=()=>{if(qq)return;qq=1;requestAnimationFrame(()=>{qq=0;document.querySelectorAll('.qxboard').forEach(b=>{bar(b);ease(b);sync(b)})})};
+addEventListener('resize',all);
+new MutationObserver(ms=>{if(ms.every(m=>m.target===document.body&&m.attributeName==='class'))return;all()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+setTimeout(all,300);
+})();
+</script>
 </body>
 </html>
