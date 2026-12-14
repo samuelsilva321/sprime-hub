@@ -2864,7 +2864,7 @@ setTimeout(function(){if(!e.hidden&&e.dataset.early){e.classList.add('out');setT
     <div class="qxwrap"><aside class="qxside" id="qxSide"></aside><div class="qxmain"><div class="qxkpi" id="qxKpi"></div><div class="qxboard" id="qxBoard"></div></div></div>
   </section>
   <section id="v-atraso" hidden>
-    <div class="qxatr"><div class="qxkpi" id="axKpi"></div><div class="qxboard" id="axBoard"></div></div>
+    <div class="qxwrap" id="axWrap"><div class="qxatr"><div class="qxkpi" id="axKpi"></div><div class="qxboard" id="axBoard"></div></div></div>
   </section>
   <section id="v-compromissos" hidden>
     <div class="kick">Tudo o que vem pela frente</div><h1 style="margin-bottom:18px">Compromissos e entregas</h1>
@@ -3722,7 +3722,7 @@ const daysUntil=s=>Math.round((toD(s)-toD(todayIso()))/864e5);
 const views=['agenda','quadro','atraso','compromissos','clientes','avulsos','processos','socclientes','servicos','contratos','notas'];const SOC_VIEWS=['processos','socclientes'];
 function show(v){if(!views.includes(v))v='quadro';markMod(['processos','socclientes'].includes(v)?'soc':'brand');
   views.forEach(n=>{$('v-'+n).hidden=n!==v});const tv=SOC_VIEWS.includes(v)?'societario':v==='agenda'?'quadro':v;document.querySelectorAll('nav .tab').forEach(t=>{if(t.id==='t-'+tv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
-  document.body.classList.toggle('on-agenda',v==='agenda');document.body.classList.toggle('on-qx',v==='quadro'||v==='atraso');setTimeout(qxFit,0);document.body.classList.toggle('on-compromissos',v==='compromissos');document.body.classList.toggle('on-notas',v==='notas');if(v==='notas'){try{ntSceneApply()}catch(e){}}try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo(0,0)}
+  document.body.classList.toggle('on-agenda',v==='agenda');document.body.classList.toggle('on-qx',v==='quadro'||v==='atraso');try{const sd=$('qxSide'),w=v==='atraso'?$('axWrap'):document.querySelector('#v-quadro .qxwrap');if(sd&&w&&sd.parentElement!==w)w.insertBefore(sd,w.firstChild)}catch(e){}setTimeout(qxFit,0);document.body.classList.toggle('on-compromissos',v==='compromissos');document.body.classList.toggle('on-notas',v==='notas');if(v==='notas'){try{ntSceneApply()}catch(e){}}try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo(0,0)}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)show(b.dataset.view)});
 
 /* ---------- modais ---------- */
@@ -4265,7 +4265,7 @@ function renderQuadro(){if(!$('qxBoard'))return;const t=todayIso(),tm=addDays(t,
     const b=bucket(p.date);if(!b)return;if(b==='hoje'){nHoje++;aRec+=+p.value||0}
     cols[b].push(qxCard({k:'par',t:a.name||a.title,s:'Parcela '+(i+1)+' de '+n+' · '+brl(p.value),meta:b==='hoje'?'⏳ vence hoje':qxWD(p.date)+' '+qxDM(p.date),btn:'<button type="button" class="qxb" data-pp="'+esc(a.id)+'|'+i+'">Recebido</button>'}))});
   const L=qxLate(),nLate=L.men.length+L.par.length+L.ent.length+L.com.length;
-  $('qxKpi').innerHTML='<div><b>'+nHoje+'</b><span>Pra hoje</span></div><button type="button" class="kr" data-view="atraso"><b>'+nLate+'</b><span>Atrasados ›</span></button><div><b>'+brl(aRec)+'</b><span>A receber hoje</span></div><div class="kg"><b>'+brl(rec)+'</b><span>Recebido na semana</span></div>';
+  $('qxKpi').innerHTML='<div><b>'+nHoje+'</b><span>Pra hoje</span></div><div class="kr"><b>'+nLate+'</b><span>Atrasados</span></div><div><b>'+brl(aRec)+'</b><span>A receber hoje</span></div><div class="kg"><b>'+brl(rec)+'</b><span>Recebido na semana</span></div>';
   $('qxBoard').innerHTML=qxCol('Hoje · '+qxWD(t)+' '+toD(t).getDate(),'#f59e0b','O que tem pra fazer hoje',cols.hoje)+qxCol('Amanhã · '+qxWD(tm)+' '+toD(tm).getDate(),'#0ea5e9','Prepare-se para amanhã',cols.am)+qxCol('Esta semana','#8b5cf6','Do resto da semana',cols.sem)+qxCol('Próxima semana','#64748b','Para ir se organizando',cols.prox)+qxCol('Feito','#22c55e','Concluído e recebido nesta semana',cols.feito);
   renderQxSide()}
 let qxWk=null,qxMo=null;const qxCalMode=()=>cfg().qxCal==='mes'?'mes':'semana';
@@ -6449,7 +6449,7 @@ $('bkRestore').onclick=async()=>{let arr;try{arr=JSON.parse($('bkText').value)}c
   for(const o of arr){if(o&&typeof o.id==='string'&&/^[cesakp]-[\w]+$/.test(o.id)&&['c','e','s','a','k','p'].includes(o.kind)){await put(o);n++}}
   $('bkText').value='';toast(n?plural(n,'item restaurado','itens restaurados')+'.':'Nada para restaurar.')};
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
-if(!h0||h0==='agenda')h0='quadro';
+if(!h0||h0==='agenda'||h0==='atraso')h0='quadro';
 show(h0);render();initDb();setTimeout(()=>loadWx(false),400);
 }
 </script>
@@ -6533,6 +6533,9 @@ setTimeout(all,300);
 body.qx-moving .qxwall,body.qx-moving .qxwall::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.qxwall,.qxwall::after{animation:none}}
 </style>
+<style id="noAtraso">#t-atraso{display:none!important}</style>
+<style id="axClean">#axKpi{display:none!important}#axBoard+.qxsb{display:none!important}@media (min-width:1001px){#axBoard{gap:10px!important}#axBoard .qxcol{flex:1 1 0!important;min-width:150px}#axBoard .qxc .qxft{flex-wrap:wrap;gap:6px}#axBoard .qxtg{max-width:calc(100% - 34px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}</style>
+<style id="avNoKpi">#avKpis{display:none!important}#avKpis+*{margin-top:14px}</style>
 <style id="qxDevCss">
 /* ajustes por aparelho: Windows (telas baixas), iPhone e Android */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
