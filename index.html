@@ -2632,6 +2632,7 @@ html body .addbox.onlyplus .bigplus{width:60px!important;height:60px!important;b
 #plusMenu button[hidden]{display:none!important}
 </style>
 <style id="qxTabsCss">
+#t-agenda{display:none!important}
 /* abas Quadro e Atraso */
 .qxbadge{background:#ef4444!important;color:#fff!important}
 #v-quadro,#v-atraso{width:min(calc(100vw - 104px),1760px);position:relative;left:50%;transform:translateX(-50%);max-width:none!important}
@@ -2655,7 +2656,15 @@ html body .addbox.onlyplus .bigplus{width:60px!important;height:60px!important;b
 .qxday:hover:not(.on){background:var(--soft)}
 .qxdots{display:flex;gap:2px;height:5px}.qxdots i{width:5px;height:5px;border-radius:50%}
 .qxleg{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin-top:8px;font-size:11.5px;color:var(--mute);font-weight:600}.qxleg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
-.qxplusw{display:flex;justify-content:center;padding:4px 0}
+.qxseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--pill);border:1px solid var(--line);margin-bottom:10px}
+.qxseg button{min-height:34px;border-radius:9px;border:0;background:none;font-weight:700;font-size:13px;color:var(--mute)}
+.qxseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.qxmh,.qxmg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.qxmh span{font-size:10.5px;font-weight:700;color:var(--mute);padding:2px 0 4px;text-transform:capitalize}
+.qxmd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:31px;border-radius:10px;border:0;background:none;color:var(--ink);padding:3px 0}
+.qxmd b{font-size:13.5px}.qxmd.x{visibility:hidden}.qxmd.on{background:var(--or);color:#fff}.qxmd:hover:not(.on):not(.x){background:var(--soft)}
+.qxmd .qxdots i{width:4px;height:4px}
+.qxplusw{display:flex;justify-content:flex-start;padding:22px 0 4px calc(50% - 76px)}
 .qxplus{width:64px;height:64px;min-height:64px;border-radius:50%;border:0;background:var(--or);color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 0 0 6px color-mix(in srgb,var(--or) 16%,transparent),0 10px 24px color-mix(in srgb,var(--or) 45%,transparent)}
 .qxplus svg{transition:transform .2s}.qxplus.pmon svg{transform:rotate(45deg)}
 .qxkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -2683,6 +2692,54 @@ html body .addbox.onlyplus .bigplus{width:60px!important;height:60px!important;b
 .qxb.qxwa{background:color-mix(in srgb,#25d366 14%,transparent);border-color:color-mix(in srgb,#25d366 35%,transparent);color:light-dark(#128c4a,#6ee7a0)}
 @media(max-width:1000px){.qxwrap{grid-template-columns:1fr}.qxside{position:static}}
 @media(max-width:700px){#v-quadro,#v-atraso{width:auto;left:0;transform:none}.qxkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.qxcol{flex:0 0 84vw}}
+</style>
+<style id="qxFixedCss">
+/* tela parada (estilo Pipefy) nas abas Quadro e Atraso, só no computador */
+@media (min-width:1001px){
+html:has(body.on-qx),body.on-qx{overflow:hidden!important;height:100%}
+body.on-qx :is(#v-quadro,#v-atraso){height:calc(100vh - var(--qxTop,170px) - 14px);display:flex!important;flex-direction:column;overflow:hidden}
+body.on-qx #v-quadro[hidden],body.on-qx #v-atraso[hidden]{display:none!important}
+body.on-qx .qxwrap{flex:1;min-height:0;height:100%}
+body.on-qx .qxside{position:static;height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 15%,transparent) transparent;padding-bottom:6px}
+body.on-qx .qxside::-webkit-scrollbar{width:5px}body.on-qx .qxside::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 15%,transparent);border-radius:9px}
+body.on-qx .qxmain,body.on-qx .qxatr{display:flex;flex-direction:column;min-height:0;height:100%}
+body.on-qx .qxkpi{flex:none}
+body.on-qx .qxboard{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;align-items:stretch;padding-bottom:10px;scrollbar-width:auto;scrollbar-color:color-mix(in srgb,var(--ink) 35%,transparent) transparent}
+body.on-qx .qxboard::-webkit-scrollbar{height:12px}
+body.on-qx .qxboard::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 30%,transparent);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+body.on-qx .qxboard::-webkit-scrollbar-track{background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:99px}
+body.on-qx .qxcol{min-height:0;height:100%;display:flex;flex-direction:column}
+body.on-qx .qxh,body.on-qx .qxd{flex:none}
+body.on-qx .qxcs{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent}
+body.on-qx .qxcs::-webkit-scrollbar{width:6px}body.on-qx .qxcs::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:9px}
+body.on-qx footer,body.on-qx #syncLine,body.on-qx .savedline{display:none!important}
+}
+</style>
+<style id="qxColorsCss">
+/* cores dos cartões: amarelo = aguardando, verde = recebido/concluído, vermelho = atrasado */
+.qxc.st-due{--qs:#f59e0b;--qsInk:light-dark(#92400e,#fcd34d)}
+.qxc.st-ok{--qs:#22c55e;--qsInk:light-dark(#15803d,#86efac)}
+.qxc.st-late{--qs:#ef4444;--qsInk:light-dark(#b91c1c,#fca5a5)}
+.qxc:is(.st-due,.st-ok,.st-late){background:color-mix(in srgb,var(--qs) 10%,var(--bg))!important;border-color:color-mix(in srgb,var(--qs) 40%,transparent)!important;box-shadow:inset 4px 0 0 var(--qs),0 1px 3px rgba(16,24,40,.06)!important;opacity:1!important}
+.qxc:is(.st-due,.st-ok,.st-late) .qxtg{background:color-mix(in srgb,var(--qs) 20%,transparent)!important;color:var(--qsInk)!important}
+.qxc:is(.st-due,.st-ok,.st-late) .qxft span{color:var(--qsInk)!important}
+.qxc:is(.st-ok,.st-late) h4{color:var(--qsInk)}
+.qxc:is(.st-due,.st-ok,.st-late) .qxb:not(.qxwa){background:var(--bg)}
+.qxc.st-due .qxb[data-paid],.qxc.st-due .qxb[data-pp]{border-color:color-mix(in srgb,#22c55e 55%,transparent);color:light-dark(#15803d,#86efac)}
+</style>
+<style id="qxLogoCss">
+/* logo da empresa dentro de cada cartão, com brilho e flutuar */
+.qxc{position:relative}
+.qxc h4{padding-right:34px}
+.qxlogo{position:absolute;top:9px;right:9px;width:30px;height:30px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 8px rgba(16,24,40,.12),0 0 0 1px rgba(16,24,40,.06);animation:qxFloat 3.4s ease-in-out infinite;pointer-events:none}
+.qxlogo img,.qxlogo svg{width:24px;height:24px;object-fit:contain;display:block}
+.qxlogo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.9) 48%,transparent 66%);background-size:250% 100%;background-position:150% 0;animation:qxShine 4.2s ease-in-out infinite}
+.qxcs .qxc:nth-child(2n) .qxlogo,.qxcs .qxc:nth-child(2n) .qxlogo::after{animation-delay:-1.3s}
+.qxcs .qxc:nth-child(3n) .qxlogo,.qxcs .qxc:nth-child(3n) .qxlogo::after{animation-delay:-2.4s}
+.qxc:hover .qxlogo{animation-duration:1.6s}
+@keyframes qxFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-4deg)}}
+@keyframes qxShine{0%,55%{background-position:150% 0}85%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.qxlogo,.qxlogo::after{animation:none}}
 </style>
 </head>
 <body>
@@ -3663,9 +3720,9 @@ const daysUntil=s=>Math.round((toD(s)-toD(todayIso()))/864e5);
 
 /* ---------- abas ---------- */
 const views=['agenda','quadro','atraso','compromissos','clientes','avulsos','processos','socclientes','servicos','contratos','notas'];const SOC_VIEWS=['processos','socclientes'];
-function show(v){if(!views.includes(v))v='agenda';markMod(['processos','socclientes'].includes(v)?'soc':'brand');
-  views.forEach(n=>{$('v-'+n).hidden=n!==v});const tv=SOC_VIEWS.includes(v)?'societario':v;document.querySelectorAll('nav .tab').forEach(t=>{if(t.id==='t-'+tv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
-  document.body.classList.toggle('on-agenda',v==='agenda');document.body.classList.toggle('on-compromissos',v==='compromissos');document.body.classList.toggle('on-notas',v==='notas');if(v==='notas'){try{ntSceneApply()}catch(e){}}try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo(0,0)}
+function show(v){if(!views.includes(v))v='quadro';markMod(['processos','socclientes'].includes(v)?'soc':'brand');
+  views.forEach(n=>{$('v-'+n).hidden=n!==v});const tv=SOC_VIEWS.includes(v)?'societario':v==='agenda'?'quadro':v;document.querySelectorAll('nav .tab').forEach(t=>{if(t.id==='t-'+tv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  document.body.classList.toggle('on-agenda',v==='agenda');document.body.classList.toggle('on-qx',v==='quadro'||v==='atraso');setTimeout(qxFit,0);document.body.classList.toggle('on-compromissos',v==='compromissos');document.body.classList.toggle('on-notas',v==='notas');if(v==='notas'){try{ntSceneApply()}catch(e){}}try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo(0,0)}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)show(b.dataset.view)});
 
 /* ---------- modais ---------- */
@@ -4181,7 +4238,8 @@ function qxPays(from,to){const out=[];const a=toD(from),b=toD(to);const months=[
   clients().forEach(c=>{if(!c.payDay)return;months.forEach(([yy,mm])=>{const d=qxDue(c,yy,mm),m=d.slice(0,7);if(d>=from&&d<=to&&payStarted(c,m))out.push({c,d,m,paid:isPaid(c,m)})})});return out}
 function qxParcs(){try{return allParcels()}catch(e){return []}}
 function qxWa(phone,msg){const w=waLink(phone);return w?w+'?text='+encodeURIComponent(msg):''}
-function qxCard(o){const [tg,tc]=QX_T[o.k];return '<article class="qxc'+(o.late?' late':'')+(o.ok?' ok':'')+'"'+(o.open?' data-qxopen="'+esc(o.open)+'" tabindex="0"':'')+'><span class="qxtg '+tc+'">'+tg+'</span><h4>'+esc(o.t)+'</h4>'+(o.s?'<p>'+esc(o.s)+'</p>':'')+'<div class="qxft"><span>'+esc(o.meta||'')+'</span>'+(o.btn||'')+'</div></article>'}
+function qxLogo(){try{const c=cfg();return c.logo?'<img alt="" src="'+c.logo+'">':BRAND_SVG}catch(e){return ''}}
+function qxCard(o){const [tg,tc]=QX_T[o.k],due=!o.late&&!o.ok&&(o.k==='pay'||o.k==='par');return '<article class="qxc'+(o.late?' late st-late':'')+(o.ok?' ok st-ok':'')+(due?' st-due':'')+'"'+(o.open?' data-qxopen="'+esc(o.open)+'" tabindex="0"':'')+'><span class="qxlogo" aria-hidden="true">'+qxLogo()+'</span><span class="qxtg '+tc+'">'+tg+'</span><h4>'+esc(o.t)+'</h4>'+(o.s?'<p>'+esc(o.s)+'</p>':'')+'<div class="qxft"><span>'+esc(o.meta||'')+'</span>'+(o.btn||'')+'</div></article>'}
 function qxCol(n,c,d,cards){return '<div class="qxcol" style="--c:'+c+'"><div class="qxh"><b>'+esc(n)+'</b><span class="qxn">'+cards.length+'</span></div><div class="qxd">'+esc(d)+'</div><div class="qxcs">'+(cards.length?cards.join(''):'<div class="qxempty">Nada aqui 🙂</div>')+'</div></div>'}
 function qxLate(){const t=todayIso(),td=toD(t),R={men:[],par:[],ent:[],com:[],soc:[]};
   const pm=new Date(td.getFullYear(),td.getMonth()-1,1);
@@ -4209,17 +4267,26 @@ function renderQuadro(){if(!$('qxBoard'))return;const t=todayIso(),tm=addDays(t,
   $('qxKpi').innerHTML='<div><b>'+nHoje+'</b><span>Pra hoje</span></div><button type="button" class="kr" data-view="atraso"><b>'+nLate+'</b><span>Atrasados ›</span></button><div><b>'+brl(aRec)+'</b><span>A receber hoje</span></div><div class="kg"><b>'+brl(rec)+'</b><span>Recebido na semana</span></div>';
   $('qxBoard').innerHTML=qxCol('Hoje · '+qxWD(t)+' '+toD(t).getDate(),'#f59e0b','O que tem pra fazer hoje',cols.hoje)+qxCol('Amanhã · '+qxWD(tm)+' '+toD(tm).getDate(),'#0ea5e9','Prepare-se para amanhã',cols.am)+qxCol('Esta semana','#8b5cf6','Do resto da semana',cols.sem)+qxCol('Próxima semana','#64748b','Para ir se organizando',cols.prox)+qxCol('Feito','#22c55e','Concluído e recebido nesta semana',cols.feito);
   renderQxSide()}
-let qxWk=null;
+let qxWk=null,qxMo=null;const qxCalMode=()=>cfg().qxCal==='mes'?'mes':'semana';
 function renderQxSide(){const S=$('qxSide');if(!S)return;const t=todayIso();if(!qxWk)qxWk=monday(t);
   const g=$('greet'),gh=($('greetH')&&$('greetH').textContent)||'Olá!',gs=($('greetS')&&$('greetS').innerHTML)||'',gm=(()=>{const m=$('greetM'),sv=m&&m.querySelector('svg');return sv?sv.outerHTML:''})();
   const wic=($('wxIc')&&$('wxIc').innerHTML)||'',wt=(($('wxT')&&$('wxT').textContent)||'').trim(),wd=(($('wxD')&&$('wxD').textContent)||'').trim(),wp=(($('wxP')&&$('wxP').textContent)||'').trim(),wok=/\d/.test(wt);const wxh='<span class="qxwi">'+wic+'</span><b class="qxwt">'+esc(wok?wt:'--°')+'</b><span class="qxwd">'+esc(wok?(wd+(wp?' · '+wp:'')):'Toque para ver o clima')+'</span>';
-  const evs=events(),days=[...Array(7)].map((_,i)=>addDays(qxWk,i)),pays=qxPays(qxWk,addDays(qxWk,6));
+  if(!qxMo)qxMo=t.slice(0,7)+'-01';const evs=events(),days=[...Array(7)].map((_,i)=>addDays(qxWk,i)),mStart=qxMo,mEnd=addDays(qxMo,dim(toD(qxMo).getFullYear(),toD(qxMo).getMonth())-1),pays=qxCalMode()==='mes'?qxPays(mStart,mEnd):qxPays(qxWk,addDays(qxWk,6));
   const dots=d=>{const e=evs.filter(x=>x.date===d&&!x.done);const nc=e.filter(x=>x.type!=='ent').length,ne=e.length-nc,np=pays.filter(x=>x.d===d&&!x.paid).length;return (nc?'<i style="background:var(--ink)"></i>':'')+(ne?'<i style="background:var(--or)"></i>':'')+(np?'<i style="background:var(--li)"></i>':'')};
   const lab=qxDM(days[0])+' – '+qxDM(days[6]);
   S.innerHTML='<div class="qxg"><div class="qxgt"><div class="qxgh">'+esc(gh)+'</div><div class="qxgs">'+gs+'</div></div><div class="qxgm" aria-hidden="true">'+gm+'</div></div>'
    +'<div class="qxcw"><div class="qxclk"><b id="qxTime">'+pad(new Date().getHours())+':'+pad(new Date().getMinutes())+'</b><span>'+qxWD(t)+', '+toD(t).getDate()+' de '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][toD(t).getMonth()]+'</span></div><button type="button" class="qxwx" id="qxWx" aria-label="Clima">'+wxh+'</button></div>'
-   +'<div class="qxwk"><div class="qxwkb"><button type="button" class="qxr" data-qxw="-7" aria-label="Semana anterior">‹</button><b>'+lab+'</b><button type="button" class="qxr" data-qxw="7" aria-label="Próxima semana">›</button></div><div class="qxdays">'+days.map(d=>'<button type="button" class="qxday'+(d===t?' on':'')+'" data-qxday="'+d+'"><small>'+qxWD(d)+'</small><b>'+toD(d).getDate()+'</b><span class="qxdots">'+dots(d)+'</span></button>').join('')+'</div><div class="qxleg"><span><i style="background:var(--ink)"></i>Compromisso</span><span><i style="background:var(--or)"></i>Entrega</span><span><i style="background:var(--li)"></i>Pagamento</span></div></div>'
+   +'<div class="qxwk"><div class="qxseg" role="group" aria-label="Ver calendário por"><button type="button" data-qxcal="semana" aria-pressed="'+(qxCalMode()==='semana')+'">Semana</button><button type="button" data-qxcal="mes" aria-pressed="'+(qxCalMode()==='mes')+'">Mês</button></div>'+(qxCalMode()==='mes'?qxMonthHtml(t,evs,dots):'<div class="qxwkb"><button type="button" class="qxr" data-qxw="-7" aria-label="Semana anterior">‹</button><b>'+lab+'</b><button type="button" class="qxr" data-qxw="7" aria-label="Próxima semana">›</button></div><div class="qxdays">'+days.map(d=>'<button type="button" class="qxday'+(d===t?' on':'')+'" data-qxday="'+d+'"><small>'+qxWD(d)+'</small><b>'+toD(d).getDate()+'</b><span class="qxdots">'+dots(d)+'</span></button>').join('')+'</div>')+'<div class="qxleg"><span><i style="background:var(--ink)"></i>Compromisso</span><span><i style="background:var(--or)"></i>Entrega</span><span><i style="background:var(--li)"></i>Pagamento</span></div></div>'
    +'<div class="qxplusw"><button type="button" class="qxplus" id="qxPlus" aria-label="Novo: anotar ou cadastrar" aria-haspopup="menu" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'}
+const QX_MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function qxMonthHtml(t,evs,dots){const d0=toD(qxMo),y=d0.getFullYear(),mo=d0.getMonth(),n=dim(y,mo),ws=cfg().weekStart||0,first=(d0.getDay()-ws+7)%7;
+  const wn=['dom','seg','ter','qua','qui','sex','sáb'],hdr=[...Array(7)].map((_,i)=>wn[(i+ws)%7]);let cells='';
+  for(let i=0;i<first;i++)cells+='<span class="qxmd x"></span>';
+  for(let dd=1;dd<=n;dd++){const d=y+'-'+pad(mo+1)+'-'+pad(dd);cells+='<button type="button" class="qxmd'+(d===t?' on':'')+'" data-qxday="'+d+'"><b>'+dd+'</b><span class="qxdots">'+dots(d)+'</span></button>'}
+  return '<div class="qxwkb"><button type="button" class="qxr" data-qxm="-1" aria-label="Mês anterior">‹</button><b>'+QX_MES[mo]+' '+y+'</b><button type="button" class="qxr" data-qxm="1" aria-label="Próximo mês">›</button></div><div class="qxmh">'+hdr.map(h=>'<span>'+h+'</span>').join('')+'</div><div class="qxmg">'+cells+'</div>'}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-qxcal],[data-qxm]');if(!c)return;
+  if(c.dataset.qxcal){saveCfg({qxCal:c.dataset.qxcal});renderQxSide();setTimeout(()=>{try{qxFit()}catch(x){}},0);return}
+  if(c.dataset.qxm){const d=toD(qxMo||todayIso().slice(0,7)+'-01');d.setDate(1);d.setMonth(d.getMonth()+(+c.dataset.qxm));qxMo=iso(d);renderQxSide()}});
 function renderAtraso(){if(!$('axBoard'))return;const t=todayIso(),L=qxLate();
   const men=L.men.map(({c,d,m,days})=>qxCard({k:'pay',t:c.name,s:brl(c.value)+' · venceu '+qxDM(d),meta:'⚠ há '+days+(days===1?' dia':' dias'),late:1,btn:(qxWa(c.phone,'Olá'+(c.contact?' '+c.contact:'')+', tudo bem? Passando para lembrar da mensalidade de '+brl(c.value)+' que venceu em '+qxDM(d)+'. Qualquer dúvida, estou à disposição!')?'<a class="qxb qxwa" target="_blank" rel="noopener" href="'+qxWa(c.phone,'Olá'+(c.contact?' '+c.contact:'')+', tudo bem? Passando para lembrar da mensalidade de '+brl(c.value)+' que venceu em '+qxDM(d)+'. Qualquer dúvida, estou à disposição!')+'">WhatsApp</a>':'')+qxBtnPay(c,m)}));
   const par=L.par.map(({a,i,p,days})=>{const n=(a.parcels||[]).length,ph=a.phone||((items.get(a.clientId)||{}).phone);const w=qxWa(ph,'Olá, tudo bem? Passando para lembrar da parcela '+(i+1)+' de '+n+' no valor de '+brl(p.value)+', com vencimento em '+qxDM(p.date)+'.');
@@ -4240,6 +4307,8 @@ document.addEventListener('click',e=>{const kv=e.target.closest('.qxkpi [data-vi
   if(x.dataset.qxw){qxWk=addDays(qxWk||monday(todayIso()),+x.dataset.qxw);renderQxSide();return}
   if(x.dataset.qxopenB){const [k,id]=x.dataset.qxopenB.split('|');openForm(k,id)}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const c=e.target.closest&&e.target.closest('.qxc[data-qxopen]');if(c&&e.target===c){const [k,id]=c.dataset.qxopen.split('|');openForm(k,id)}});
+function qxFit(){try{if(!document.body.classList.contains('on-qx'))return;const v=$(!$('v-quadro').hidden?'v-quadro':'v-atraso');if(!v)return;const st=window.scrollY;window.scrollTo(0,0);const top=Math.max(0,Math.round(v.getBoundingClientRect().top));document.documentElement.style.setProperty('--qxTop',top+'px')}catch(e){}}
+addEventListener('resize',()=>qxFit());setTimeout(qxFit,600);
 setInterval(()=>{const q=document.getElementById('qxTime');if(q&&!$('v-quadro').hidden)q.textContent=pad(new Date().getHours())+':'+pad(new Date().getMinutes())},15000);
 function renderSocClients(){const all=[...accs().map(x=>['k',x]),...clients().map(x=>['c',x]),...avulsos().map(x=>['a',x])].filter(([k])=>scF==='all'||scF===k).sort((a,b)=>a[1].name.localeCompare(b[1].name,'pt-BR'));
   const LBL={k:'Contabilidade',c:'Cliente mensal',a:'Cliente avulso'};
@@ -4395,7 +4464,7 @@ function renderMnSum(){const el=document.getElementById('mnSum');if(!el)return;c
   const st=(ic,n,l)=>'<div class="mnstat"><i aria-hidden="true">'+ic+'</i><div><strong>'+n+'</strong><span>'+l+'</span></div></div>';
   el.innerHTML='<h2>Seu dia em resumo</h2><p class="sub">Uma visão rápida do que está por vir</p><div class="mnst">'+st('📅',hoje,hoje===1?'Compromisso hoje':'Compromissos hoje')+st('✓',atr,atr===1?'Item atrasado':'Itens atrasados')+st('✦',ent,ent===1?'Entrega nos próximos 7 dias':'Entregas nos próximos 7 dias')+'</div>'}
 function thNoteUpd(){try{const l=document.documentElement.getAttribute('data-lay');$('thNote').hidden=!LAY_COLOR.includes(l)}catch(e){}}
-function applyLayout(k){const _rv=/^redondo-/.test(k||'')?k.slice(8):'';document.documentElement.setAttribute('data-lay',_rv?'redondo':(k||'padrao'));if(_rv)document.documentElement.setAttribute('data-rv',_rv);else document.documentElement.removeAttribute('data-rv');try{mnLayout()}catch(e){console.error(e)}setTimeout(()=>{try{renderDash()}catch(e){}},0);setTimeout(()=>{try{centerNav()}catch(e){}},50);const L=LAYS.find(x=>x[0]===k)||LAYS[0];$('layName').textContent=L[1];$('layMini').className='mini m-'+L[0];
+function applyLayout(k){setTimeout(()=>{try{qxFit()}catch(e){}},120);const _rv=/^redondo-/.test(k||'')?k.slice(8):'';document.documentElement.setAttribute('data-lay',_rv?'redondo':(k||'padrao'));if(_rv)document.documentElement.setAttribute('data-rv',_rv);else document.documentElement.removeAttribute('data-rv');try{mnLayout()}catch(e){console.error(e)}setTimeout(()=>{try{renderDash()}catch(e){}},0);setTimeout(()=>{try{centerNav()}catch(e){}},50);const L=LAYS.find(x=>x[0]===k)||LAYS[0];$('layName').textContent=L[1];$('layMini').className='mini m-'+L[0];
   $('layGrid').querySelectorAll('.layOpt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===L[0])));thNoteUpd()}
 $('layBtn').onclick=()=>{$('setOv').hidden=true;$('layOv').hidden=false};
 $('layClose').onclick=()=>{$('layOv').hidden=true;$('setOv').hidden=false;renderSetTop()};
