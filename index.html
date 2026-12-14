@@ -4239,7 +4239,8 @@ function qxPays(from,to){const out=[];const a=toD(from),b=toD(to);const months=[
 function qxParcs(){try{return allParcels()}catch(e){return []}}
 function qxWa(phone,msg){const w=waLink(phone);return w?w+'?text='+encodeURIComponent(msg):''}
 function qxLogo(){try{const c=cfg();return c.logo?'<img alt="" src="'+c.logo+'">':BRAND_SVG}catch(e){return ''}}
-function qxCard(o){const [tg,tc]=QX_T[o.k],due=!o.late&&!o.ok&&(o.k==='pay'||o.k==='par');return '<article class="qxc'+(o.late?' late st-late':'')+(o.ok?' ok st-ok':'')+(due?' st-due':'')+'"'+(o.open?' data-qxopen="'+esc(o.open)+'" tabindex="0"':'')+'><span class="qxlogo" aria-hidden="true">'+qxLogo()+'</span><span class="qxtg '+tc+'">'+tg+'</span><h4>'+esc(o.t)+'</h4>'+(o.s?'<p>'+esc(o.s)+'</p>':'')+'<div class="qxft"><span>'+esc(o.meta||'')+'</span>'+(o.btn||'')+'</div></article>'}
+let qxWallK='';function qxWallVar(){try{const c=cfg();let u=c.logo||'';if(!u){let sv=BRAND_SVG.slice(0,BRAND_SVG.indexOf('</svg>')+6);if(!/xmlns=/.test(sv))sv=sv.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');u='data:image/svg+xml,'+encodeURIComponent(sv)}if(u===qxWallK)return;qxWallK=u;document.documentElement.style.setProperty('--qxWall','url("'+u.replace(/"/g,'%22')+'")')}catch(e){}}
+function qxCard(o){const [tg,tc]=QX_T[o.k],due=!o.late&&!o.ok&&(o.k==='pay'||o.k==='par'),isPay=o.k==='pay'||o.k==='par';if(isPay)qxWallVar();return '<article class="qxc'+(isPay?' qxpay':'')+(o.late?' late st-late':'')+(o.ok?' ok st-ok':'')+(due?' st-due':'')+'"'+(o.open?' data-qxopen="'+esc(o.open)+'" tabindex="0"':'')+'>'+(isPay?'<span class="qxwall" aria-hidden="true"></span>':'')+'<span class="qxlogo" aria-hidden="true">'+qxLogo()+'</span><span class="qxtg '+tc+'">'+tg+'</span><h4>'+esc(o.t)+'</h4>'+(o.s?'<p>'+esc(o.s)+'</p>':'')+'<div class="qxft"><span>'+esc(o.meta||'')+'</span>'+(o.btn||'')+'</div></article>'}
 function qxCol(n,c,d,cards){return '<div class="qxcol" style="--c:'+c+'"><div class="qxh"><b>'+esc(n)+'</b><span class="qxn">'+cards.length+'</span></div><div class="qxd">'+esc(d)+'</div><div class="qxcs">'+(cards.length?cards.join(''):'<div class="qxempty">Nada aqui 🙂</div>')+'</div></div>'}
 function qxLate(){const t=todayIso(),td=toD(t),R={men:[],par:[],ent:[],com:[],soc:[]};
   const pm=new Date(td.getFullYear(),td.getMonth()-1,1);
@@ -6518,5 +6519,19 @@ new MutationObserver(ms=>{if(ms.every(m=>m.target===document.body&&m.attributeNa
 setTimeout(all,300);
 })();
 </script>
+<style id="qxWallCss">
+/* papel de parede com a logo dentro dos cartões de pagamento */
+.qxc.qxpay{overflow:hidden;isolation:isolate;flex-shrink:0}
+.qxc.qxpay>*:not(.qxwall):not(.qxlogo){position:relative;z-index:1}
+.qxwall{position:absolute;inset:-40%;z-index:0;pointer-events:none;background-image:var(--qxWall);background-size:34px 34px;background-repeat:repeat;background-position:0 0;opacity:.13;transform:rotate(-18deg);animation:qxWallMove 22s linear infinite}
+.qxwall::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:300% 100%;animation:qxWallShine 6s ease-in-out infinite}
+.qxc.qxpay:hover .qxwall{opacity:.24;animation-duration:9s}
+.qxcs .qxc:nth-child(2n) .qxwall{animation-delay:-8s}.qxcs .qxc:nth-child(3n) .qxwall{animation-delay:-15s}
+@keyframes qxWallMove{to{background-position:68px 68px}}
+@keyframes qxWallShine{0%,50%{background-position:120% 0}90%,100%{background-position:-20% 0}}
+[data-theme] .qxwall{mix-blend-mode:normal}
+body.qx-moving .qxwall,body.qx-moving .qxwall::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.qxwall,.qxwall::after{animation:none}}
+</style>
 </body>
 </html>
