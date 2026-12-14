@@ -548,10 +548,15 @@ html[data-lay=redondo] #instTop:after{content:"Baixar";font-size:12px;font-weigh
 html[data-lay=redondo] .chatlbl{display:inline;font-size:12px;font-weight:700}
 @media(max-width:700px){html[data-lay=redondo] header :is(#instTop,#chatBtn,#bellBtn,#t-nuvem,#gearBtn){width:38px;min-width:38px;height:38px;min-height:38px;padding:0}html[data-lay=redondo] #bellBtn:after,html[data-lay=redondo] #instTop:after,html[data-lay=redondo] .chatlbl{display:none}}
 /* corpo: faixa de boas-vindas, resumo, semana à esquerda e compromissos à direita */
-html[data-lay=redondo] #agMain{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);column-gap:18px;row-gap:18px;align-items:start;grid-template-areas:"hero hero" "sum sum" "sticky sticky" "week day" "add add"}
+html[data-lay=redondo] #agMain{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);column-gap:18px;row-gap:18px;align-items:start;grid-template-areas:"hero hero" "sum sum" "sticky sticky" "week week" "day day" "add add"}
 html[data-lay=redondo] #mnHero{grid-area:hero}html[data-lay=redondo] #mnSum{grid-area:sum}html[data-lay=redondo] .stickyrow{grid-area:sticky}
 html[data-lay=redondo] .calrow{display:contents}html[data-lay=redondo] .calrow .wkcard{grid-area:week}
-html[data-lay=redondo] .cols{display:contents}html[data-lay=redondo] .cols>section:nth-child(1){grid-area:day}@media(min-width:900px){html[data-lay=redondo] .calrow .wkcard,html[data-lay=redondo] .cols>section:nth-child(1){align-self:stretch;box-sizing:border-box}}html[data-lay=redondo] .cols>section:nth-child(2){grid-area:add}
+html[data-lay=redondo] .cols{display:contents}html[data-lay=redondo] .cols>section:nth-child(1){grid-area:day}html[data-lay=redondo] #timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;align-items:stretch}
+html[data-lay=redondo] #timeline>p{grid-column:1/-1}
+html[data-lay=redondo] #timeline .tl{flex-direction:column;gap:6px;margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.05);min-width:0}
+html[data-lay=redondo] #timeline .tl .rail{display:none}
+html[data-lay=redondo] #timeline .tl .tm{width:auto;text-align:left;padding:0;font-size:12px;letter-spacing:.3px;color:var(--mute);text-transform:uppercase}
+html[data-lay=redondo] #timeline .tl .card{margin:0;padding:0;border:0;background:transparent;box-shadow:none;flex:1}html[data-lay=redondo] .cols>section:nth-child(2){grid-area:add}
 @media(max-width:899px){html[data-lay=redondo] #agMain{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "sum" "sticky" "week" "add" "day"}}
 html[data-lay=redondo] #mnHero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(105deg,var(--orS),var(--soft));border:1px solid var(--line);border-radius:23px;padding:22px 26px;box-shadow:0 10px 32px rgba(0,0,0,.05)}
 html[data-lay=redondo] #mnHero .greet{flex:1 1 260px;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
@@ -3703,7 +3708,7 @@ function renderAgenda(){
   $('week').innerHTML=h;
   const dv=evs.filter(e=>e.date===sel).reduce((a2,e)=>a2+(Number(e.value)||0),0);$('dayTitle').textContent=fmtLong(sel)+(sel===t?' · hoje':'')+(dv?' · '+brl(dv):'');
   const pays=cls.filter(c=>isPayDay(c,sel)),dayEv=evs.filter(e=>e.date===sel),dpar=parcelsOn(sel);
-  $('timeline').innerHTML=(pays.length||dayEv.length||dpar.length)?pays.map(c=>tlRow('$','pay',payCard(c,sel))).join('')+dpar.map(([a,i])=>tlRow('$','pay',parcCard(a,i))).join('')+dayEv.map(o=>tlRow(o.time||'—',o.type,evCard(o))).join(''):'<p class="mute" style="margin:0 0 8px">Nada marcado para este dia.</p>';
+  $('timeline').innerHTML=(pays.length||dayEv.length||dpar.length)?[...dayEv.map(o=>({k:o.time||'99:99',h:tlRow(o.time||'—',o.type,evCard(o))})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0),...pays.map(c=>({h:tlRow('$','pay',payCard(c,sel))})),...dpar.map(([a,i])=>({h:tlRow('$','pay',parcCard(a,i))}))].map(x=>x.h).join(''):'<p class="mute" style="margin:0 0 8px">Nada marcado para este dia.</p>';
   if(!editEv&&$('evOv').hidden)$('evDate').value=sel;
 }
 
