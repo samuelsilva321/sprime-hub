@@ -2433,6 +2433,17 @@ body.signing>*:not(#signPg){display:none!important}
 #signPg .ctprev{max-height:none;background:#e2e8f0}
 </style>
 <style id="ctOne">.ctsigs.one{grid-template-columns:minmax(0,340px);justify-content:center}</style>
+<style id="tilesAll">
+/* itens do dia em quadradinhos, abaixo do calendário, em todos os layouts */
+.cols{flex-direction:column;gap:20px}.cols>section,.cols>div{flex:none;min-width:0}
+#timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;align-items:stretch}
+#timeline>p{grid-column:1/-1}
+#timeline .tl{flex-direction:column;gap:6px;margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.05);min-width:0}
+#timeline .tl .rail{display:none}
+#timeline .tl .tm{width:auto;text-align:left;padding:0;font-size:12px;letter-spacing:.3px;color:var(--mute);text-transform:uppercase}
+#timeline .tl .card{margin:0;padding:0;border:0;background:transparent;box-shadow:none;flex:1;min-width:0}
+@media(max-width:600px){#timeline .tl .tm{width:auto;font-size:12px}#timeline .tl{padding:12px}}
+</style>
 <style id="ctDocsCss">
 .ctdocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 @media(max-width:520px){.ctdocs{grid-template-columns:1fr 1fr}}
