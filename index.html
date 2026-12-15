@@ -4125,7 +4125,7 @@ $('wipeBtn').onclick=async()=>{if($('wipeTxt').value.trim().toUpperCase()!=='APA
  {let d='',n='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180,big=i%3===0;d+='<circle class="dt'+(big?' big':'')+'" cx="'+(50+38*Math.sin(a)).toFixed(2)+'" cy="'+(50-38*Math.cos(a)).toFixed(2)+'" r="'+(big?3.2:1.8)+'"></circle>';if(big)n+='<text class="nm" x="'+(50+33*Math.sin(a)).toFixed(2)+'" y="'+(50-33*Math.cos(a)+3.6).toFixed(2)+'">'+(i===0?12:i)+'</text>'}$('dots').innerHTML=d;$('nums').innerHTML=n;let ro='';['XII','III','VI','IX'].forEach((t,i)=>{const a=i*90*Math.PI/180;ro+='<text class="rm" x="'+(50+34*Math.sin(a)).toFixed(2)+'" y="'+(50-34*Math.cos(a)+3.4).toFixed(2)+'">'+t+'</text>'});$('roman').innerHTML=ro}
  const rot=(id,deg)=>$(id).setAttribute('transform','rotate('+deg.toFixed(2)+' 50 50)');
 setInterval(()=>{if(document.hidden)return;const k=document.documentElement.dataset.clk||'moderno';if(!['classico','romano','numeros','neon','minimal'].includes(k))return;const d=new Date(),a=(d.getSeconds()+d.getMilliseconds()/1000)*6;try{rot('ss',a);rot('ssw',a)}catch(e){}},100);let lastDay='';
- const tick=()=>{const d=new Date(),h=d.getHours(),m=d.getMinutes(),sec=d.getSeconds();try{clkExtra(document.querySelector('.calrow .clock'),h,m,sec)}catch(e){}rot('hh',(h%12)*30+m*.5);rot('mm',m*6+sec*.1);rot('ss',sec*6);rot('ssw',sec*6);$('sarc').style.strokeDasharray=(sec||60)+' 60';$('harc').style.strokeDasharray=((h%12)+m/60||12).toFixed(2)+' 12';$('marc').style.strokeDasharray=(m+sec/60||60).toFixed(2)+' 60';$('xarc').style.strokeDasharray=(sec||60)+' 60';$('csec').textContent=':'+pad(sec);
+ const tick=()=>{const d=new Date(),h=d.getHours(),m=d.getMinutes(),sec=d.getSeconds();try{const ckr=document.getElementById('ctime');clkExtra(ckr?ckr.closest('.clock'):document.querySelector('.calrow .clock'),h,m,sec)}catch(e){}rot('hh',(h%12)*30+m*.5);rot('mm',m*6+sec*.1);rot('ss',sec*6);rot('ssw',sec*6);$('sarc').style.strokeDasharray=(sec||60)+' 60';$('harc').style.strokeDasharray=((h%12)+m/60||12).toFixed(2)+' 12';$('marc').style.strokeDasharray=(m+sec/60||60).toFixed(2)+' 60';$('xarc').style.strokeDasharray=(sec||60)+' 60';$('csec').textContent=':'+pad(sec);
    $('ctime').innerHTML=(pad(h)+':'+pad(m)).split('').map(ch=>ch===':'?'<i>:</i>':'<b>'+ch+'</b>').join('');const ds=d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');$('cdate').textContent=ds[0].toUpperCase()+ds.slice(1);
    const today=iso(d);if(lastDay&&today!==lastDay)render();lastDay=today};
  tick();setInterval(tick,1000)}
@@ -4423,7 +4423,7 @@ $('sDood').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('sMcBtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({mcBtn:b.dataset.v==='true'})});
 $('sGreet').addEventListener('click',e=>{const b=e.target.closest('button');if(b)saveCfg({greet:b.dataset.v==='true'})});
 var CLKS=[['moderno','Moderno'],['classico','Clássico'],['numeros','Números'],['neon','Neon'],['digital','Digital'],['minimal','Minimalista'],['romano','Romano'],['arcos','Arcos'],['flip','Plaquinhas'],['palavras','Por extenso'],['barras','Barras'],['ceu','Céu do dia'],['bolha','Bolha']];
-function buildClkGrid(){const src=document.querySelector('.calrow .clock');$('clkGrid').innerHTML=CLKS.map(([k,n])=>'<button type="button" class="clkOpt" data-v="'+k+'"><div class="clock pv ck-'+k+'" aria-hidden="true">'+src.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<a [\s\S]*?<\/a>/g,'').replace(/ id="(hh|mm|ss|ssw|ctime|csec|cdate|sarc)"/g,'')+'</div>'+n+'</button>').join('');
+function buildClkGrid(){const src=document.querySelector('.calrow .clock')||(document.getElementById('ctime')&&document.getElementById('ctime').closest('.clock'))||document.querySelector('.clock:not(.pv)');if(!src){toast('Não consegui abrir os relógios agora.');return}$('clkGrid').innerHTML=CLKS.map(([k,n])=>'<button type="button" class="clkOpt" data-v="'+k+'"><div class="clock pv ck-'+k+'" aria-hidden="true">'+src.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<a [\s\S]*?<\/a>/g,'').replace(/ id="(hh|mm|ss|ssw|ctime|csec|cdate|sarc)"/g,'')+'</div>'+n+'</button>').join('');
   $('clkGrid').querySelectorAll('.clock.pv').forEach(c=>{c.querySelectorAll('.hand').forEach(h=>{});const hs=c.querySelectorAll('.hand');const T=[['h',305],['m',60],['s',180]];hs.forEach((h,i)=>h.setAttribute('transform','rotate('+(T[i]?T[i][1]:0)+' 50 50)'));const a=c.querySelector('.sarc');if(a)a.style.strokeDasharray='30 60';const t=c.querySelector('.ctime span');if(t)t.innerHTML='<b>1</b><b>0</b><i>:</i><b>1</b><b>0</b>';const ha=c.querySelector('.harc'),ma=c.querySelector('.marc'),xa=c.querySelector('.xarc');if(ha)ha.style.strokeDasharray='10.2 12';if(ma)ma.style.strokeDasharray='10 60';if(xa)xa.style.strokeDasharray='30 60';const sc=c.querySelector('.csec');if(sc)sc.textContent=':30';clkExtra(c,10,10,30)});markClk()}
 function markClk(){const k=cfg().clock||'moderno';$('clkGrid').querySelectorAll('.clkOpt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)));if($('clkName'))$('clkName').textContent=(CLKS.find(x=>x[0]===k)||CLKS[0])[1]}
 function openClk(fromSet){buildClkGrid();$('clkOv').dataset.back=fromSet?'1':'';if(fromSet)$('setOv').hidden=true;$('clkOv').hidden=false}
@@ -6442,7 +6442,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mday],[dat
   if(t.dataset.pgo){show('processos');return}
   if(t.dataset.pedit){openForm('pr',t.dataset.pedit);return}
   if(t.dataset.wday){sel=t.dataset.wday;openForm('ev',null,sel);if(t.dataset.wh)setTimeout(()=>{try{$('evTime').value=t.dataset.wh}catch(x){}},0)}});
-function render(){applyCfg();renderAgenda();renderUp();renderClients();renderAvulsos();renderProcs();renderSocClients();renderNotif();renderGreet();try{renderDash()}catch(e){console.error(e)}if(typeof renderServicos==='function')renderServicos();if(typeof renderContratos==='function'){try{renderContratos()}catch(e){console.error(e)}}if(typeof renderNotas==='function'){try{renderNotas();renderStickies()}catch(e){console.error(e)}}try{renderMnSum()}catch(e){}try{renderQuadro();renderAtraso()}catch(e){console.error(e)}try{if(window.renderXlShelf)renderXlShelf()}catch(e){console.error(e)}if(typeof cloudUI==='function')cloudUI();maybeAlert()}
+function render(){applyCfg();renderAgenda();renderUp();renderClients();renderAvulsos();renderProcs();renderSocClients();renderNotif();renderGreet();try{renderDash()}catch(e){console.error(e)}if(typeof renderServicos==='function')renderServicos();if(typeof renderContratos==='function'){try{renderContratos()}catch(e){console.error(e)}}if(typeof renderNotas==='function'){try{renderNotas();renderStickies()}catch(e){console.error(e)}}try{renderMnSum()}catch(e){}try{renderQuadro();renderAtraso()}catch(e){console.error(e)}try{qxClockPlace()}catch(e){}try{if(window.renderXlShelf)renderXlShelf()}catch(e){console.error(e)}if(typeof cloudUI==='function')cloudUI();maybeAlert()}
 $('bkCopy').onclick=async()=>{const txt=JSON.stringify([...items.values()]);$('bkText').value=txt;try{await navigator.clipboard.writeText(txt);toast('Dados copiados. Cole numa nota para guardar.')}catch(e){$('bkText').select();toast('Selecionei o texto: copie e guarde numa nota.')}};
 $('bkRestore').onclick=async()=>{let arr;try{arr=JSON.parse($('bkText').value)}catch(e){toast('Esse texto não é uma cópia válida.');return}
   if(!Array.isArray(arr)){toast('Esse texto não é uma cópia válida.');return}let n=0;
@@ -6938,6 +6938,33 @@ MQ.addEventListener?MQ.addEventListener('change',()=>{if(!ov.hidden)mode()}):MQ.
  sh.querySelectorAll('details.sgrp').forEach(d=>d.addEventListener('toggle',()=>{upd();if(d.open&&!sh.classList.contains('snon')){sh.scrollTop=0}}));
  new MutationObserver(()=>{if($('setOv').hidden){sh.querySelectorAll('details.sgrp').forEach(d=>{if(!sh.classList.contains('snon'))d.open=false});upd()}}).observe($('setOv'),{attributes:true,attributeFilter:['hidden']});
 })();
+/* ===== mascote vivo: respira, pisca, olha pro mouse e faz gestos ===== */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const SEL='.qxgm svg,#greetM svg,#spM svg,.mnhero .masc svg';
+ let px=null,py=null,lastMove=0,wx=0,wy=0,raf=0;
+ const live=()=>[...document.querySelectorAll(SEL)].filter(s=>s.getClientRects().length&&s.offsetParent!==null);
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;lastMove=Date.now();if(!raf)raf=requestAnimationFrame(look)},{passive:true});
+ function look(){raf=0;const idle=Date.now()-lastMove>3500;live().forEach(s=>{const r=s.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.45;
+   let dx,dy;if(idle||px==null){dx=wx;dy=wy}else{dx=px-cx;dy=py-cy;const d=Math.hypot(dx,dy)||1;const k=Math.min(1,d/260);dx=dx/d*k;dy=dy/d*k}
+   const t='translate('+(dx*2.6).toFixed(2)+'px,'+(dy*1.9).toFixed(2)+'px)';s.querySelectorAll('.eye').forEach(e=>{e.style.translate=(dx*2.6).toFixed(2)+'px '+(dy*1.9).toFixed(2)+'px'});
+   const near=!idle&&px!=null&&Math.hypot(px-cx,py-cy)<140;s.classList.toggle('xnear',near)})}
+ /* olhar em volta quando o mouse está parado */
+ setInterval(()=>{if(Date.now()-lastMove<3500)return;const o=[[0,0],[-1,0],[1,0],[0,-.6],[-.7,.4],[.7,.4],[0,0]];const p=o[Math.floor(Math.random()*o.length)];wx=p[0];wy=p[1];look()},1900);
+ /* piscar de verdade: tempo aleatório, às vezes duas vezes */
+ function blink(){const L=live();L.forEach(s=>{s.classList.add('xblink');setTimeout(()=>s.classList.remove('xblink'),150);if(Math.random()<.25)setTimeout(()=>{s.classList.add('xblink');setTimeout(()=>s.classList.remove('xblink'),130)},300)});setTimeout(blink,2200+Math.random()*4200)}
+ setTimeout(blink,1500);
+ /* gestos de bicho: inclinar a cabeça, farejar, espreguiçar, sacudir, pulinho */
+ const ACT=[['tilt',1400],['sniff',900],['stretch',1500],['shake',800],['hop',700],['peek',1600],['tilt',1400]];
+ function act(){live().forEach(s=>{if(s.matches(':hover')||s.closest('.pop'))return;const a=ACT[Math.floor(Math.random()*ACT.length)];s.classList.add('xa-'+a[0]);setTimeout(()=>s.classList.remove('xa-'+a[0]),a[1])});setTimeout(act,4500+Math.random()*5500)}
+ setTimeout(act,3000);
+})();
+/* relógio escolhido aparece no Quadro */
+const qxClkPH=document.createComment('clk');let qxClkEl=null;
+function qxClockPlace(){try{if(!qxClkEl){qxClkEl=document.getElementById('ctime')&&document.getElementById('ctime').closest('.clock')||document.querySelector('.calrow .clock');if(qxClkEl&&!qxClkPH.parentNode)qxClkEl.parentNode.insertBefore(qxClkPH,qxClkEl)}
+ if(!qxClkEl)return;const onQ=document.body.classList.contains('on-qx'),slot=document.querySelector('#qxSide .qxclk');
+ if(onQ&&slot){if(qxClkEl.parentNode!==slot){slot.classList.add('hasck');slot.insertBefore(qxClkEl,slot.firstChild)}}
+ else if(qxClkPH.parentNode&&qxClkEl.parentNode!==qxClkPH.parentNode){qxClkPH.parentNode.insertBefore(qxClkEl,qxClkPH.nextSibling)}}catch(e){}}
+new MutationObserver(()=>qxClockPlace()).observe(document.body,{attributes:true,attributeFilter:['class']});
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
 if(!h0||h0==='agenda'||h0==='atraso')h0='quadro';
 show(h0);render();initDb();setTimeout(()=>loadWx(false),400);
@@ -7308,8 +7335,15 @@ body:has(.overlay:not([hidden])) .qxplusw,body:has(#xlWin:not([hidden])) .qxplus
 </style>
 <style id="snDock">
 @media (min-width:900px){
-#setOv.snov{justify-content:flex-end!important;align-items:stretch!important;padding:0!important}
-#setOv .sheet.snon{width:min(1080px,94vw)!important;height:100vh!important;height:100dvh!important;border-radius:24px 0 0 24px!important;margin:0!important;animation:snSlide .28s cubic-bezier(.2,.8,.2,1)}
+#setOv.snov{justify-content:flex-end!important;align-items:center!important;padding:18px!important}
+#setOv .sheet.snon{width:min(900px,92vw)!important;height:min(700px,calc(100vh - 36px))!important;height:min(700px,calc(100dvh - 36px))!important;border-radius:34px!important;margin:0!important;grid-template-columns:220px minmax(0,1fr)!important;animation:snSlide .28s cubic-bezier(.2,.8,.2,1)}
+#setOv .sheet.snon .snmain{padding:18px 22px 24px!important}
+#setOv .sheet.snon .sncols{grid-template-columns:minmax(0,1fr) 230px}
+#setOv .sheet.snon .snprev{height:160px}
+#setOv .sheet.snon .sncard,#setOv .sheet.snon .sncg{border-radius:20px}
+#setOv .sheet.snon .snnav button[data-sn]{border-radius:14px;font-size:14px}
+#setOv .sheet.snon .snlays{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+#setOv .sheet.snon .snlays .mini{height:52px}
 @keyframes snSlide{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
 }
 @media (min-width:900px) and (prefers-reduced-motion:reduce){#setOv .sheet.snon{animation:none}}
@@ -7321,6 +7355,39 @@ body:has(.overlay:not([hidden])) .qxplusw,body:has(#xlWin:not([hidden])) .qxplus
 #setOv .sheet.sfocus details.sgrp[open]>summary{position:sticky;top:-22px;z-index:2;background:var(--bg)}
 #setOv .sheet.sfocus details.sgrp[open]>summary .sch{transform:rotate(180deg)}
 #setOv .sheet.sfocus details.sgrp[open]>summary::after{content:"Tocar para fechar";font-size:12px;color:var(--mute);font-weight:600;margin-left:auto;white-space:nowrap}
+</style>
+<style id="mascLive">
+/* mascote vivo */
+:is(.qxgm,#greetM,#spM,.mnhero .masc) svg{transform-origin:50% 92%;transition:scale .25s}
+:is(.qxgm,#greetM,#spM,.mnhero .masc) .bob{animation:mBreath 3.4s ease-in-out infinite!important;transform-origin:50% 88%}
+:is(.qxgm,#greetM,#spM,.mnhero .masc) .eye{animation:none!important;transform-box:fill-box;transform-origin:center;transition:translate .35s cubic-bezier(.3,.7,.3,1),transform .07s}
+:is(.qxgm,#greetM,#spM,.mnhero .masc) svg.xblink .eye{transform:scaleY(.08)}
+:is(.qxgm,#greetM,#spM,.mnhero .masc) svg.xnear{scale:1.06}
+.qxgm svg{animation:none}
+@keyframes mBreath{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-1.2px) scale(1.018,.988)}55%{transform:translateY(-1.2px) scale(1.018,.988)}}
+svg.xa-tilt{animation:xTilt 1.4s ease-in-out}
+svg.xa-sniff{animation:xSniff .9s ease-in-out}
+svg.xa-stretch{animation:xStretch 1.5s ease-in-out}
+svg.xa-shake{animation:xShake .8s ease-in-out}
+svg.xa-hop{animation:xHop .7s cubic-bezier(.3,1.4,.5,1)}
+svg.xa-peek{animation:xPeek 1.6s ease-in-out}
+@keyframes xTilt{0%,100%{transform:rotate(0)}25%,70%{transform:rotate(-11deg)}}
+@keyframes xSniff{0%,100%{transform:translateY(0)}15%{transform:translateY(-1.5px) scale(1.02)}30%{transform:translateY(0)}45%{transform:translateY(-1.5px) scale(1.02)}60%{transform:translateY(0)}75%{transform:translateY(-1.5px) scale(1.02)}}
+@keyframes xStretch{0%,100%{transform:scale(1,1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.95,1.08) translateY(-2px)}80%{transform:scale(1.02,.98)}}
+@keyframes xShake{0%,100%{transform:rotate(0)}15%{transform:rotate(7deg)}30%{transform:rotate(-7deg)}45%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}}
+@keyframes xHop{0%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-10px) scale(.96,1.05)}75%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes xPeek{0%,100%{transform:translateX(0) rotate(0)}30%,60%{transform:translateX(5px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){:is(.qxgm,#greetM,#spM,.mnhero .masc) :is(svg,.bob,.eye){animation:none!important;transition:none!important}}
+</style>
+<style id="qxClockCss">
+/* relógio escolhido dentro do Quadro */
+#qxSide .qxclk.hasck{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px!important}
+#qxSide .qxclk.hasck>b{display:none}
+#qxSide .qxclk.hasck>.clock{position:static!important;margin:0!important;width:100%!important;max-width:118px;height:auto!important;min-height:0!important;aspect-ratio:auto;transform:none!important;box-shadow:none!important;background:transparent!important;border:0!important;padding:0!important;display:flex;flex-direction:column;align-items:center}
+#qxSide .qxclk.hasck>.clock .face{width:84px!important;height:84px!important}
+#qxSide .qxclk.hasck>.clock :is(button,a){display:none!important}
+#qxSide .qxclk.hasck>span{display:none}
+#qxSide .qxclk.hasck .cwords{font-size:14px!important}
 </style>
 </body>
 </html>
