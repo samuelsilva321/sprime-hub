@@ -7041,6 +7041,13 @@ new MutationObserver(()=>qxClockPlace()).observe(document.body,{attributes:true,
  bub.addEventListener('click',e=>{if(bub.dataset.moved)return;if(e.target.closest('.cbx')){bub.hidden=true;try{chatClose()}catch(x){}return}if(chatWith){ov.hidden=false;bub.hidden=true;try{chatSeen()}catch(x){}const b=$('chatMsgs');b.scrollTop=b.scrollHeight;setTimeout(()=>$('chatIn').focus(),80)}else bub.hidden=true});
  window.__chatBubTick=()=>{if(bub.hidden||!chatMsgsL.length)return;const me=fbUser&&fbUser.uid;let n=0,seen=!lastId;for(const m of chatMsgsL){if(seen&&m.from!==me)n++;if(m.id===lastId)seen=true}if(n>newN){bub.classList.remove('cring');void bub.offsetWidth;bub.classList.add('cring')}newN=n;badge()};
  $('chatClose').addEventListener('click',()=>{bub.hidden=true});
+ /* lista de conversas também flutuante, no mesmo lugar da janela */
+ const tov=$('thrOv'),tsh=tov&&tov.querySelector('.sheet');
+ if(tsh){tov.classList.add('cfloat');const th=tsh.firstElementChild;th.classList.add('thrTop');
+  function tplace(){tsh.style.setProperty('width','min(400px,94vw)','important');const r=tsh.getBoundingClientRect();let p=ld(LS);if(!p)p={x:innerWidth-r.width-24,y:innerHeight-r.height-24};const [x,y]=clamp(p.x,p.y,r.width,r.height);tsh.style.left=x+'px';tsh.style.top=y+'px'}
+  new MutationObserver(()=>{if(!tov.hidden)requestAnimationFrame(tplace)}).observe(tov,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',()=>{if(!tov.hidden)tplace()});
+  drag(tsh,th,q=>sv(LS,{x:q.left,y:q.top}))}
 })();
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
 if(!h0||h0==='agenda'||h0==='atraso')h0='quadro';
@@ -7686,6 +7693,16 @@ svg.xa-peek{animation:xPeek 1.6s ease-in-out}
 @keyframes cbRing{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.1)}40%{transform:rotate(12deg) scale(1.1)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
 @media (max-width:600px){#chatOv.cfloat .sheet.chatwin{width:94vw!important;height:72vh!important}}
 @media (prefers-reduced-motion:reduce){.cbub,#chatOv.cfloat .sheet.chatwin{animation:none!important}}
+</style>
+<style id="thrFloatCss">
+#thrOv.cfloat{background:none!important;backdrop-filter:none!important;pointer-events:none;padding:0!important}
+#thrOv.cfloat .sheet{min-width:0!important;max-width:94vw!important;pointer-events:auto;position:fixed!important;box-sizing:border-box!important;width:min(400px,94vw)!important;height:min(600px,78vh)!important;max-height:none!important;overflow:auto;margin:0!important;border-radius:28px!important;box-shadow:0 26px 70px rgba(30,20,80,.32),0 0 0 1px rgba(0,0,0,.05)!important;animation:cfIn .3s cubic-bezier(.2,1.2,.4,1)!important;transform:none!important;bottom:auto!important;right:auto!important}
+#thrOv.cfloat .thrTop{cursor:grab;touch-action:none;user-select:none}
+#thrOv.cfloat .sheet.cdrag{cursor:grabbing}
+#chatOv.cfloat #chatHead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+#chatOv.cfloat #chatSub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatOv.cfloat .chatTop{gap:8px!important}
+@media (max-width:600px){#thrOv.cfloat .sheet{height:72vh!important}}
 </style>
 </body>
 </html>
