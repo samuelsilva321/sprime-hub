@@ -6867,7 +6867,14 @@ let built=false,cur='look',hov=null,start=null,nav,main,look;
 const grp=t=>[...sh.querySelectorAll('details.sgrp')].find(d=>{const b=d.querySelector('summary b');return b&&b.textContent.trim()===t});
 const ITEMS=[['look','🎨','Aparência','Tema, layout e prévia'],['g:Perfil','👤','Perfil'],['g:Saudação e mascote','🐨','Mascote e saudação'],['g:Agenda e avisos','📅','Agenda e avisos'],['g:Clima','☁️','Clima'],['g:Conta e nuvem','☁','Conta e nuvem'],['g:Segurança','🔒','Segurança'],['g:Meus dados','💾','Meus dados'],['b:cadBtn','📇','Meus cadastros'],['b:tourAgain','🧭','Ver o tour'],['b:logBtn','🕵️','Registro de atividade']];
 const COL={look:'c1','g:Perfil':'c2','g:Saudação e mascote':'c3','g:Agenda e avisos':'c5','g:Clima':'c6','g:Conta e nuvem':'c5','g:Segurança':'c8','g:Meus dados':'c7'};
-function build(){if(built)return;built=true;
+function cardify(body){if(!body||body.dataset.cg)return;body.dataset.cg='1';const kids=[...body.childNodes];let g=null;
+ const mk=t=>{const d=document.createElement('div');d.className='sncg';d.dataset.t=t||'';body.appendChild(d);return d};
+ kids.forEach(n=>{if(n.nodeType===3&&!n.textContent.trim()){n.remove();return}
+  if(n.nodeType===1&&n.id==='resetLook'){mk('reset').appendChild(n);g=null;return}
+  if(n.nodeType===1&&n.classList.contains('flabel')){g=mk(n.textContent.trim());g.appendChild(n);return}
+  if(n.nodeType===1&&n.tagName==='LABEL'&&!n.classList.contains('cpick')&&!n.classList.contains('btnlike')&&g&&g.querySelector('input,.segs')){g=mk(n.textContent.trim());g.appendChild(n);return}
+  if(!g)g=mk('');g.appendChild(n)})}
+function build(){if(built)return;built=true;sh.querySelectorAll('details.sgrp>.sbody').forEach(cardify);
  const hd=sh.firstElementChild;hd.classList.add('snhd');
  const q=document.createElement('input');q.type='search';q.id='snQ';q.placeholder='🔍 Procurar configuração…';q.setAttribute('aria-label','Procurar configuração');q.autocomplete='off';hd.insertBefore(q,hd.querySelector('#setClose'));
  nav=document.createElement('nav');nav.className='snnav';nav.setAttribute('aria-label','Seções das configurações');
@@ -7201,6 +7208,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){.qxgm svg,.qxgm .bob,.qxgm .eye{animation:none!important}}
 </style>
 <style id="snavCss">
+
+/* seções organizadas em cartões (computador) */
+@media (min-width:900px){
+#setOv .sheet.snon .snmain details.sgrp.snon>.sbody{border:0!important;padding:0!important;background:none!important;max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#setOv .sheet.snon .sncg{border:1px solid var(--line);border-radius:16px;padding:12px 16px 14px;background:var(--bg);min-width:0}
+#setOv .sheet.snon .sncg>:is(.flabel,label):first-child{display:block;margin-top:0!important;font-size:14.5px!important;font-weight:800;color:var(--ink);margin-bottom:8px}
+#setOv .sheet.snon .sncg:has(.mascGrid),#setOv .sheet.snon .sncg:has(.dgwrap),#setOv .sheet.snon .sncg:has(.icgrid),#setOv .sheet.snon .sncg:has(.swatches),#setOv .sheet.snon .sncg:has(textarea),#setOv .sheet.snon .sncg[data-t="reset"]{grid-column:1/-1}
+#setOv .sheet.snon .sncg[data-t="reset"]{border:0;padding:0;background:none}
+#setOv .sheet.snon .sncg:empty{display:none}
+#setOv .sheet.snon #snMore{border:0;padding:0;background:none}
+#setOv .sheet.snon #snMore>.sncardh{margin:6px 0 10px}
+#setOv .sheet.snon #snMore>.sbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#setOv .sheet.snon #snMore .sncg[data-t="Animação de entrada"]{grid-column:1/-1}
+#setOv .sheet.snon #snMore .sncg:is([data-t="Estilos"],[data-t="Tema"],[data-t="Layout"],[data-t="Estilo do calendário"],[data-t="Estilo do relógio"]){display:none!important}
+#setOv .sheet.snon .mascGrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important}
+#setOv .sheet.snon .mascGrid button{padding:8px 4px!important}
+#setOv .sheet.snon .mascGrid .masc{width:48px!important;height:48px!important}
+#setOv .sheet.snon .dgwrap .dgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important}
+#setOv .sheet.snon .swatches{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(62px,1fr))!important}
+#setOv .sheet.snon .sncg .segs{flex-wrap:wrap}
+#setOv .sheet.snon .sncg input:not([type=color]):not([type=checkbox]):not([type=radio]),#setOv .sheet.snon .sncg textarea,#setOv .sheet.snon .sncg select{width:100%;max-width:100%}
+}
+#setOv .sheet.snon>.snhd{grid-row:1!important;grid-column:1/-1!important;order:0!important}
+#setOv .sheet.snon>.snnav{grid-row:2!important;grid-column:1!important;order:0!important}
+#setOv .sheet.snon>.snmain{grid-row:2!important;grid-column:2!important;order:0!important}
+html[data-sty=pastel] #setOv .sgrp .segs button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
 #setOv .sheet:not(.snon) .snnav,#setOv .sheet:not(.snon) #snQ{display:none!important}
 body:has(.overlay:not([hidden])) .qxplusw,body:has(#xlWin:not([hidden])) .qxplusw{display:none!important}
 
