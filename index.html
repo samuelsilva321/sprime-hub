@@ -6863,7 +6863,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('.qxgm');if(!m)re
 (function(){
 const ov=$('setOv'),sh=ov&&ov.querySelector('.sheet');if(!sh)return;
 const MQ=matchMedia('(min-width:900px)');
-let built=false,cur='look',hov=null,start=null,nav,main,look;
+let built=false,cur='look',hov=null,start=null,nav,main,look;const fold={lay:true,th:true};
 const grp=t=>[...sh.querySelectorAll('details.sgrp')].find(d=>{const b=d.querySelector('summary b');return b&&b.textContent.trim()===t});
 const ITEMS=[['look','🎨','Aparência','Tema, layout e prévia'],['g:Perfil','👤','Perfil'],['g:Saudação e mascote','🐨','Mascote e saudação'],['g:Agenda e avisos','📅','Agenda e avisos'],['g:Clima','☁️','Clima'],['g:Conta e nuvem','☁','Conta e nuvem'],['g:Segurança','🔒','Segurança'],['g:Meus dados','💾','Meus dados'],['b:cadBtn','📇','Meus cadastros'],['b:tourAgain','🧭','Ver o tour'],['b:logBtn','🕵️','Registro de atividade']];
 const COL={look:'c1','g:Perfil':'c2','g:Saudação e mascote':'c3','g:Agenda e avisos':'c5','g:Clima':'c6','g:Conta e nuvem':'c5','g:Segurança':'c8','g:Meus dados':'c7'};
@@ -6886,7 +6886,7 @@ function build(){if(built)return;built=true;sh.querySelectorAll('details.sgrp>.s
  sh.appendChild(nav);sh.appendChild(main);
  navHtml();if(foot)nav.appendChild(foot);
  nav.addEventListener('click',e=>{const a=e.target.closest('[data-sn]');if(!a)return;const k=a.dataset.sn;
-  if(k.startsWith('b:')){const b=$(k.slice(2));if(b)b.click();return}go(k)});
+  if(k.startsWith('b:')){const b=$(k.slice(2));if(b)b.click();return}if(k===cur&&!main.classList.contains('sncol')){collapse();return}go(k)});
  q.addEventListener('input',()=>search(q.value));
  look.addEventListener('click',lookClick);
  look.addEventListener('pointerover',e=>{const b=e.target.closest('[data-snlay]');if(b&&b.dataset.snlay!==hov){hov=b.dataset.snlay;prev()}});
@@ -6895,7 +6895,8 @@ function build(){if(built)return;built=true;sh.querySelectorAll('details.sgrp>.s
 }
 function navHtml(){const keep=nav.querySelector('.sfoot');nav.innerHTML='<div class="snme"><span class="snav" id="snAv"></span><span><b id="snNm"></b><small id="snHi"></small></span></div>'+ITEMS.filter(([k])=>{if(k.startsWith('g:')){const d=grp(k.slice(2));return d&&!d.hidden&&d.style.display!=='none'}if(k.startsWith('b:')){const b=$(k.slice(2));return b&&!b.hidden}return true}).map(([k,ic,t])=>'<button type="button" data-sn="'+esc(k)+'" aria-pressed="'+(k===cur)+'"><span class="ico '+(COL[k]||'c7')+'" aria-hidden="true">'+ic+'</span><span class="snt">'+esc(t)+'</span>'+(k.startsWith('b:')?'<span class="sna" aria-hidden="true">›</span>':'')+'</button>').join('');if(keep)nav.appendChild(keep);
  try{const c=cfg();setLogo($('snAv'),c);$('snNm').textContent=c.name||'Sprime Hub';const who=c.me||viewerName;$('snHi').textContent='Olá'+(who?', '+who:'')+'!'}catch(e){}}
-function go(k){cur=k;nav.querySelectorAll('[data-sn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sn===k)));
+function collapse(){main.classList.add('sncol');nav.querySelectorAll('[data-sn]').forEach(b=>b.setAttribute('aria-pressed','false'));look.hidden=true;main.querySelectorAll('details.sgrp').forEach(d=>d.classList.remove('snon'))}
+function go(k){cur=k;main.classList.remove('sncol');nav.querySelectorAll('[data-sn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sn===k)));
  look.hidden=k!=='look';main.querySelectorAll('details.sgrp').forEach(d=>{const on=k==='g:'+d.querySelector('summary b').textContent.trim();d.classList.toggle('snon',on);if(on)d.open=true});
  if(k==='look')renderLook();main.scrollTop=0}
 function search(v){v=v.trim().toLowerCase();const items=nav.querySelectorAll('[data-sn]');if(!v){items.forEach(b=>b.hidden=false);return}
@@ -6911,17 +6912,17 @@ function renderLook(){const c=cfg(),lay=curLay(),th=c.theme||'auto';
  const ths=[['claro','☀️ Claros'],['escuro','🌙 Escuros'],['lg','✨ Brilhantes']].map(([g,h])=>'<div class="sng">'+h+'</div><div class="snths">'+THEMES.filter(t=>t[5]===g&&!(typeof TH_OFF!=='undefined'&&TH_OFF.includes(t[0]))).map(([v,l,bg])=>'<button type="button" data-snth="'+v+'" aria-pressed="'+(v===th)+'" title="'+esc((typeof TH_NAME!=='undefined'&&TH_NAME[v])||l)+'"><i style="background:'+bg+'"></i><span>'+esc((typeof TH_NAME!=='undefined'&&TH_NAME[v])||l)+'</span></button>').join('')+'</div>').join('');
  const apar=grp('Aparência');const keepB=look.querySelector('.snmoved');if(keepB)keepB.remove();
  look.innerHTML='<div class="snh"><h3>Aparência</h3><p>Tema, layout e como o Sprime Hub aparece pra você. Passe o mouse num layout pra ver a prévia.</p></div>'
- +'<div class="sncols"><div class="snleft"><div class="sncard"><div class="sncardh"><b>Layout</b><small>Formato das telas</small></div>'+lays+'</div>'
- +'<div class="sncard"><div class="sncardh"><b>Tema</b><small>Cores do app</small><button type="button" class="snlink" data-sna="rmth"'+(th==='auto'?' hidden':'')+'>↺ Remover tema</button></div>'+ths+'</div>'
+ +'<div class="sncols"><div class="snleft"><div class="sncard snfold'+(fold.lay?'':' open')+'" data-fold="lay"><button type="button" class="sncardh snfh" aria-expanded="'+!fold.lay+'"><b>Layout</b><small>Em uso: '+esc((LAY_SHORT[lay]||(LAYS.find(x=>x[0]===lay)||LAYS[0])[1]))+'</small><span class="snchev" aria-hidden="true">⌄</span></button><div class="snfb">'+lays+'</div></div>'
+ +'<div class="sncard snfold'+(fold.th?'':' open')+'" data-fold="th"><button type="button" class="sncardh snfh" aria-expanded="'+!fold.th+'"><b>Tema</b><small>Em uso: '+esc((typeof TH_NAME!=='undefined'&&TH_NAME[th])||((THEMES.find(x=>x[0]===th)||[0,'Automático'])[1]))+'</small><span class="snchev" aria-hidden="true">⌄</span></button><div class="snfb"><button type="button" class="snlink" data-sna="rmth"'+(th==='auto'?' hidden':'')+'>↺ Remover tema</button>'+ths+'</div></div>'
  +'<div class="sncard"><button type="button" class="snrow" data-sna="bg"><span class="ico c6">🖼️</span><span><b>Foto de fundo</b><small>Coloque uma imagem atrás do app</small></span><span class="sna">›</span></button><button type="button" class="snrow" data-sna="clk"><span class="ico c7">🕒</span><span><b>Relógio</b><small id="snClk"></small></span><span class="sna">›</span></button><button type="button" class="snrow" data-sna="cal"><span class="ico c5">📅</span><span><b>Calendário</b><small id="snCal"></small></span><span class="sna">›</span></button></div>'
  +'<div class="sncard" id="snMore"><div class="sncardh"><b>Mais opções</b><small>Cor principal, letra e animação de entrada</small></div></div></div>'
  +'<aside class="snpv"><div class="sncard"><div class="sncardh"><b>Prévia</b><small id="snPvS"></small></div><div class="snprev" id="snPrev"></div><div class="snpvi"><b id="snPvN"></b><small id="snPvT"></small></div><button type="button" class="snundo" id="snUndo" data-sna="undo" hidden>↶ Desfazer mudanças</button></div></aside></div>';
  if(apar){const body=keepB||apar.querySelector('.sbody');if(body){$('snMore').appendChild(body);body.classList.add('snmoved')}apar.hidden=true;apar.dataset.snhide='1'}
  try{$('snClk').textContent=$('qClk').textContent;$('snCal').textContent=$('qCal').textContent}catch(e){}
  prev()}
-function lookClick(e){const l=e.target.closest('[data-snlay]'),t=e.target.closest('[data-snth]'),a=e.target.closest('[data-sna]');
- if(l){const o=$('layGrid').querySelector('.layOpt[data-v="'+l.dataset.snlay+'"]');if(o)o.click();else{applyLayout(l.dataset.snlay);saveCfg({layout:l.dataset.snlay})}hov=null;setTimeout(()=>{look.querySelectorAll('[data-snlay]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.snlay===curLay())));prev()},30);return}
- if(t){const o=$('sTheme').querySelector('button[data-v="'+t.dataset.snth+'"]');if(o)o.click();else saveCfg({theme:t.dataset.snth});setTimeout(()=>{look.querySelectorAll('[data-snth]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.snth===(cfg().theme||'auto'))));const r=look.querySelector('[data-sna=rmth]');if(r)r.hidden=(cfg().theme||'auto')==='auto';prev()},30);return}
+function lookClick(e){const fh=e.target.closest('.snfh');if(fh){const c=fh.closest('[data-fold]'),k=c.dataset.fold;fold[k]=!fold[k];c.classList.toggle('open',!fold[k]);fh.setAttribute('aria-expanded',String(!fold[k]));return}const l=e.target.closest('[data-snlay]'),t=e.target.closest('[data-snth]'),a=e.target.closest('[data-sna]');
+ if(l){const o=$('layGrid').querySelector('.layOpt[data-v="'+l.dataset.snlay+'"]');if(o)o.click();else{applyLayout(l.dataset.snlay);saveCfg({layout:l.dataset.snlay})}hov=null;setTimeout(()=>{look.querySelectorAll('[data-snlay]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.snlay===curLay())));const k2=curLay(),sm=look.querySelector('[data-fold=lay] .snfh small');if(sm)sm.textContent='Em uso: '+(LAY_SHORT[k2]||(LAYS.find(x=>x[0]===k2)||LAYS[0])[1]);prev()},30);return}
+ if(t){const o=$('sTheme').querySelector('button[data-v="'+t.dataset.snth+'"]');if(o)o.click();else saveCfg({theme:t.dataset.snth});setTimeout(()=>{look.querySelectorAll('[data-snth]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.snth===(cfg().theme||'auto'))));const r=look.querySelector('[data-sna=rmth]');if(r)r.hidden=(cfg().theme||'auto')==='auto';const t2=cfg().theme||'auto',sm=look.querySelector('[data-fold=th] .snfh small');if(sm)sm.textContent='Em uso: '+((typeof TH_NAME!=='undefined'&&TH_NAME[t2])||(THEMES.find(x=>x[0]===t2)||[0,'Automático'])[1]);prev()},30);return}
  if(!a)return;const k=a.dataset.sna;
  if(k==='rmth'){$('thRemove').click();setTimeout(renderLook,30)}
  else if(k==='bg')$('layBtn').click();else if(k==='clk')openClk(true);else if(k==='cal')openCal();
@@ -7209,6 +7210,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 <style id="snavCss">
 
+@media (min-width:900px){
+.snmain.sncol::after{content:"Escolha uma opção no menu ao lado";display:block;color:var(--mute);font-size:15px;padding:40px 10px;text-align:center}
+.snfh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:2px 0;margin:0!important;min-height:0}
+.snfh .snchev{margin-left:auto;font-size:20px;color:var(--mute);transition:transform .2s;line-height:1}
+.snfold.open .snfh .snchev{transform:rotate(180deg)}
+.snfold:not(.open) .snfb{display:none}
+.snfold.open .snfb{margin-top:6px}
+.snfold .snfb>.snlink{margin:0 0 4px auto;display:block}
+.snfold:not(.open):hover{border-color:color-mix(in srgb,var(--or) 40%,var(--line))}
+}
+
 /* seções organizadas em cartões (computador) */
 @media (min-width:900px){
 #setOv .sheet.snon .snmain details.sgrp.snon>.sbody{border:0!important;padding:0!important;background:none!important;max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
@@ -7293,6 +7305,14 @@ body:has(.overlay:not([hidden])) .qxplusw,body:has(#xlWin:not([hidden])) .qxplus
 .snundo{width:100%;margin-top:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:9px;cursor:pointer;min-height:0}
 }
 @media (min-width:900px) and (max-width:1150px){.sncols{grid-template-columns:1fr}.snpv{position:static;order:-1}}
+</style>
+<style id="snDock">
+@media (min-width:900px){
+#setOv.snov{justify-content:flex-end!important;align-items:stretch!important;padding:0!important}
+#setOv .sheet.snon{width:min(1080px,94vw)!important;height:100vh!important;height:100dvh!important;border-radius:24px 0 0 24px!important;margin:0!important;animation:snSlide .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes snSlide{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+}
+@media (min-width:900px) and (prefers-reduced-motion:reduce){#setOv .sheet.snon{animation:none}}
 </style>
 <style id="sFocusCss">
 /* celular/tablet: ao abrir uma seção, mostra só ela; tocar de novo fecha */
