@@ -6925,6 +6925,11 @@ function mode(){if(!built&&!MQ.matches)return;build();const on=MQ.matches;sh.cla
 new MutationObserver(()=>{if(!ov.hidden){if(!start)start={layout:curLay(),theme:cfg().theme||'auto'};mode()}else start=null}).observe(ov,{attributes:true,attributeFilter:['hidden']});
 MQ.addEventListener?MQ.addEventListener('change',()=>{if(!ov.hidden)mode()}):MQ.addListener(()=>{if(!ov.hidden)mode()});
 })();
+(function(){const sh=document.querySelector('#setOv .sheet');if(!sh)return;
+ const upd=()=>{const o=[...sh.querySelectorAll('details.sgrp')].some(d=>d.open&&!d.hidden&&d.style.display!=='none');sh.classList.toggle('sfocus',o&&!sh.classList.contains('snon'))};
+ sh.querySelectorAll('details.sgrp').forEach(d=>d.addEventListener('toggle',()=>{upd();if(d.open&&!sh.classList.contains('snon')){sh.scrollTop=0}}));
+ new MutationObserver(()=>{if($('setOv').hidden){sh.querySelectorAll('details.sgrp').forEach(d=>{if(!sh.classList.contains('snon'))d.open=false});upd()}}).observe($('setOv'),{attributes:true,attributeFilter:['hidden']});
+})();
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
 if(!h0||h0==='agenda'||h0==='atraso')h0='quadro';
 show(h0);render();initDb();setTimeout(()=>loadWx(false),400);
@@ -7256,6 +7261,14 @@ body:has(.overlay:not([hidden])) .qxplusw,body:has(#xlWin:not([hidden])) .qxplus
 .snundo{width:100%;margin-top:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:9px;cursor:pointer;min-height:0}
 }
 @media (min-width:900px) and (max-width:1150px){.sncols{grid-template-columns:1fr}.snpv{position:static;order:-1}}
+</style>
+<style id="sFocusCss">
+/* celular/tablet: ao abrir uma seção, mostra só ela; tocar de novo fecha */
+#setOv .sheet.sfocus>:not(:first-child):not(.snmain):not(details.sgrp[open]){display:none!important}
+#setOv .sheet.sfocus .snmain>:not(details.sgrp[open]){display:none!important}
+#setOv .sheet.sfocus details.sgrp[open]>summary{position:sticky;top:-22px;z-index:2;background:var(--bg)}
+#setOv .sheet.sfocus details.sgrp[open]>summary .sch{transform:rotate(180deg)}
+#setOv .sheet.sfocus details.sgrp[open]>summary::after{content:"Tocar para fechar";font-size:12px;color:var(--mute);font-weight:600;margin-left:auto;white-space:nowrap}
 </style>
 </body>
 </html>
