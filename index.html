@@ -7041,6 +7041,13 @@ new MutationObserver(()=>qxClockPlace()).observe(document.body,{attributes:true,
  bub.addEventListener('click',e=>{if(bub.dataset.moved)return;if(e.target.closest('.cbx')){bub.hidden=true;try{chatClose()}catch(x){}return}if(chatWith){ov.hidden=false;bub.hidden=true;try{chatSeen()}catch(x){}const b=$('chatMsgs');b.scrollTop=b.scrollHeight;setTimeout(()=>$('chatIn').focus(),80)}else bub.hidden=true});
  window.__chatBubTick=()=>{if(bub.hidden||!chatMsgsL.length)return;const me=fbUser&&fbUser.uid;let n=0,seen=!lastId;for(const m of chatMsgsL){if(seen&&m.from!==me)n++;if(m.id===lastId)seen=true}if(n>newN){bub.classList.remove('cring');void bub.offsetWidth;bub.classList.add('cring')}newN=n;badge()};
  $('chatClose').addEventListener('click',()=>{bub.hidden=true});
+ /* estilos de vidro: Cristal e Fumê */
+ const CG='sprime-chatglass',CGN={cristal:'Cristal',fume:'Fumê'};let cg='cristal';try{cg=localStorage.getItem(CG)||'cristal'}catch(e){}if(!CGN[cg])cg='cristal';
+ const gb=document.createElement('button');gb.type='button';gb.className='ghost cglass';gb.id='chatGlass';gb.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>';{const cb=$('chatClose');cb.textContent='✕';cb.setAttribute('aria-label','Fechar conversa');cb.title='Fechar';cb.classList.add('cxbtn')}mn.before(gb);
+ function cgApply(){ov.dataset.cg=cg;const t=$('thrOv');if(t)t.dataset.cg=cg;gb.title='Estilo do chat: '+CGN[cg]+' (tocar pra trocar)';gb.setAttribute('aria-label',gb.title)}
+ gb.onclick=()=>{cg=cg==='cristal'?'fume':'cristal';try{localStorage.setItem(CG,cg)}catch(e){}cgApply();try{toast('Chat '+CGN[cg])}catch(e){}};
+ window.__chatGlass=k=>{if(CGN[k]){cg=k;try{localStorage.setItem(CG,cg)}catch(e){}cgApply()}};
+ cgApply();
  /* lista de conversas também flutuante, no mesmo lugar da janela */
  const tov=$('thrOv'),tsh=tov&&tov.querySelector('.sheet');
  if(tsh){tov.classList.add('cfloat');const th=tsh.firstElementChild;th.classList.add('thrTop');
@@ -7703,6 +7710,50 @@ svg.xa-peek{animation:xPeek 1.6s ease-in-out}
 #chatOv.cfloat #chatSub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #chatOv.cfloat .chatTop{gap:8px!important}
 @media (max-width:600px){#thrOv.cfloat .sheet{height:72vh!important}}
+</style>
+<style id="chatGlassCss">
+/* ===== chat transparente: Cristal ===== */
+#chatOv.cfloat[data-cg] .sheet.chatwin{color:var(--ink)}
+#chatOv.cfloat[data-cg=cristal] .sheet.chatwin,#thrOv.cfloat[data-cg=cristal] .sheet{background:rgba(255,255,255,.14)!important;backdrop-filter:blur(9px) saturate(170%)!important;-webkit-backdrop-filter:blur(9px) saturate(170%)!important;border:1.5px solid rgba(255,255,255,.85)!important;box-shadow:0 22px 56px rgba(40,30,90,.22),inset 0 0 34px rgba(255,255,255,.35)!important}
+#chatOv.cfloat[data-cg] .chatmain{background:transparent!important}
+#chatOv.cfloat[data-cg] .chatmain::before{opacity:.05}
+#chatOv.cfloat[data-cg=cristal] .chatmain::after{animation:cwShine 6s ease-in-out infinite!important}
+#chatOv.cfloat[data-cg=cristal] .chatTop{background:rgba(255,255,255,.32)!important;color:var(--ink)!important;box-shadow:0 8px 22px rgba(40,30,90,.10)!important;border:1px solid rgba(255,255,255,.9)!important;backdrop-filter:blur(12px)}
+#chatOv.cfloat[data-cg=cristal] .chatTop h2{color:var(--ink)!important}
+#chatOv.cfloat[data-cg=cristal] .chatTop #chatSub{color:color-mix(in srgb,var(--ink) 65%,transparent)!important}
+#chatOv.cfloat[data-cg=cristal] .chatTop .ghost{background:rgba(255,255,255,.5)!important;color:var(--ink)!important;border:1px solid #fff!important}
+#chatOv.cfloat[data-cg=cristal] .cmsg{background:rgba(255,255,255,.52)!important;border:1px solid rgba(255,255,255,.95)!important;backdrop-filter:blur(12px)!important;box-shadow:0 4px 14px rgba(60,40,140,.08)!important}
+#chatOv.cfloat[data-cg=cristal] .cmsg.me{background:color-mix(in srgb,var(--or) 62%,transparent)!important;border:1px solid rgba(255,255,255,.7)!important}
+#chatOv.cfloat[data-cg=cristal] .chatday,#chatOv.cfloat[data-cg=cristal] .cquick button,#chatOv.cfloat[data-cg=cristal] .ctyp{background:rgba(255,255,255,.45)!important;border:1px solid #fff!important}
+#chatOv.cfloat[data-cg=cristal] .chatform{background:rgba(255,255,255,.42)!important;border:1px solid #fff!important;box-shadow:0 10px 26px rgba(60,40,140,.12)!important}
+#chatOv.cfloat[data-cg] .cmsg.bigemo{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#thrOv.cfloat[data-cg=cristal] .thr:hover{background:rgba(255,255,255,.4)}
+
+/* ===== chat transparente: Fumê ===== */
+#chatOv.cfloat[data-cg=fume] .sheet.chatwin,#thrOv.cfloat[data-cg=fume] .sheet{background:rgba(18,16,32,.58)!important;backdrop-filter:blur(20px) saturate(160%)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 26px 60px rgba(0,0,0,.42)!important;color:#fff!important}
+#thrOv.cfloat[data-cg=fume] .sheet *{color:#fff}
+#thrOv.cfloat[data-cg=fume] .sheet small,#thrOv.cfloat[data-cg=fume] .sheet .mute,#thrOv.cfloat[data-cg=fume] .flabel{color:rgba(255,255,255,.62)!important}
+#thrOv.cfloat[data-cg=fume] .ghost{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.15)!important}
+#thrOv.cfloat[data-cg=fume] .thr{border-color:rgba(255,255,255,.08)!important}
+#thrOv.cfloat[data-cg=fume] .thr:hover{background:rgba(255,255,255,.08)}
+#chatOv.cfloat[data-cg=fume] .chatTop{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:none!important}
+#chatOv.cfloat[data-cg=fume] .chatTop .ghost{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.14)!important}
+#chatOv.cfloat[data-cg=fume] .chatmain::before{opacity:.06;filter:invert(1)}
+#chatOv.cfloat[data-cg=fume] .cmsg{background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:none!important}
+#chatOv.cfloat[data-cg=fume] .cmsg small{color:rgba(255,255,255,.7)!important}
+#chatOv.cfloat[data-cg=fume] .cmsg.me{background:linear-gradient(135deg,rgba(255,122,168,.88),rgba(255,170,95,.88))!important;border:0!important;box-shadow:0 8px 20px rgba(255,122,168,.25)!important}
+#chatOv.cfloat[data-cg=fume] .cmsg.bigemo small{color:rgba(255,255,255,.6)!important}
+#chatOv.cfloat[data-cg=fume] .chatday{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important}
+#chatOv.cfloat[data-cg=fume] .cquick button{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important}
+#chatOv.cfloat[data-cg=fume] .ctyp{background:rgba(255,255,255,.13)!important}
+#chatOv.cfloat[data-cg=fume] .chatform{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important}
+#chatOv.cfloat[data-cg=fume] .chatform textarea{color:#fff!important}
+#chatOv.cfloat[data-cg=fume] .chatform textarea::placeholder{color:rgba(255,255,255,.55)}
+#chatOv.cfloat[data-cg=fume] .chatform .cicon{background:rgba(255,255,255,.1)!important;color:#fff!important}
+#chatOv.cfloat[data-cg=fume] #chatSendBtn{background:linear-gradient(135deg,#ff7aa8,#ffb86b)!important;box-shadow:0 0 18px rgba(255,122,168,.65)!important}
+#chatOv.cfloat[data-cg=fume] #emoPan{background:rgba(30,26,48,.92)!important;color:#fff}
+#chatOv.cfloat[data-cg=fume] .crxbar{background:#2a2540}
+#chatOv.cfloat .chatTop .cglass,#chatOv.cfloat .chatTop .cmin,#chatOv.cfloat .chatTop .cxbtn{width:34px!important;height:34px!important;min-height:0!important;padding:0!important;display:grid!important;place-items:center;flex:none;border-radius:50%!important;font-size:15px;font-weight:800}
 </style>
 </body>
 </html>
