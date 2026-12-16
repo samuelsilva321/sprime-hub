@@ -7779,15 +7779,17 @@ header .brand{flex-wrap:nowrap;min-width:0}
 @media (max-width:370px){.hdwx b{display:none}}
 </style>
 <style id="tabSideCss">
-/* tablet em pé (700–1000px): mesmo jeito do computador, lateral à esquerda e colunas à direita */
-@media (min-width:700px) and (max-width:1000px){
- body.on-qx .qxwrap{grid-template-columns:250px minmax(0,1fr)!important;gap:12px;align-items:start}
+/* tablet (600–1000px): mesmo jeito do computador, lateral à esquerda e colunas à direita */
+@media (min-width:600px) and (max-width:1000px){
+ body.on-qx .qxwrap{grid-template-columns:clamp(220px,31vw,250px) minmax(0,1fr)!important;gap:12px;align-items:start}
  body.on-qx .qxside{display:flex!important;flex-direction:column;gap:10px;position:sticky!important;top:10px}
  body.on-qx .qxside>.qxg{grid-column:auto}
  body.on-qx .qxcw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  body.on-qx .qxkpi{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  body.on-qx .qxday{min-height:44px}
+ body.on-qx .qxside .qxplusw{position:static!important;display:flex!important;justify-content:center;padding:4px 0 0!important;margin:0!important}
 }
+@media (min-width:900px) and (max-width:1000px){body.on-qx .qxkpi{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 </body>
 </html>
