@@ -4029,7 +4029,7 @@ const WXI={sun:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 const wxDesc=c=>c===0?['sun','Céu limpo']:c<=2?['sun','Poucas nuvens']:c===3?['cloud','Nublado']:c<=48?['cloud','Neblina']:(c<=67||(c>=80&&c<=82))?['rain','Chuva']:c<=77?['cloud','Neve']:['storm','Tempestade'];
 let wxBusy=false;
 function wxEmpty(d){$('wxCard').classList.add('empty');$('wxIc').innerHTML=WXI.cloud.replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent='--°';$('wxD').textContent=d||'Clima';$('wxP').textContent=''}
-function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);const wcChg=window.__wxCode!==Number(w.code);window.__wxCode=Number(w.code);try{renderDood();if(wcChg)renderDoodGrid()}catch(e){}$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(String(w.name||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,''));$('wxCard').title=txt+' em '+w.name+' · toque para ver a previsão';el.hidden=true}
+function showWx(w){const el=$('cwx');if(!w){el.hidden=true;wxEmpty();return}const [ic,txt]=wxDesc(w.code);const wcChg=window.__wxCode!==Number(w.code);window.__wxCode=Number(w.code);window.__wxTemp=Math.round(w.temp);try{renderDood();if(wcChg)renderDoodGrid()}catch(e){}$('wxCard').classList.remove('empty');$('wxIc').innerHTML=WXI[ic].replace(/width="16" height="16"/,'width="46" height="46"');$('wxT').textContent=Math.round(w.temp)+'°';$('wxD').textContent=txt;$('wxP').innerHTML=(w.hi!=null&&isFinite(w.hi)?'<span class="wxhl">↑'+Math.round(w.hi)+'° ↓'+Math.round(w.lo)+'°</span><br>':'')+esc(String(w.name||'').replace(/^Regi(ão|on)\s+(Metropolitana|Imediata|Intermediária|Geográfica)\s+(de|da|do)\s+/i,'').replace(/^Microrregião\s+(de|da|do)\s+/i,''));$('wxCard').title=txt+' em '+w.name+' · toque para ver a previsão';el.hidden=true}
 const wxGeoOn=()=>{const c=cfg();if(c.wxGeo)return true;if(c.city&&c.city.trim())return false;try{return localStorage.getItem('sprime-wxgeo-on')==='1'}catch(e){return false}};
 function wxRemember(on){try{on?localStorage.setItem('sprime-wxgeo-on','1'):localStorage.removeItem('sprime-wxgeo-on')}catch(e){}}
 async function loadWx(force){if(wxGeoOn())return loadWxGeo(force);const city=cfg().city.trim();const el=$('cwx');$('cwxa').hidden=true;
@@ -4445,7 +4445,10 @@ function doodWx(h){const c=window.__wxCode;if(c==null||!isFinite(c))return null;
   if(c===0)return day?'sol':'lua';if(c<=2)return day?'solnuvem':'luanuvem';if(c===3)return 'nuvem';if(c===45||c===48)return 'neblina';if(c>=51&&c<=57)return 'garoa';if(c>=95)return 'tempestade';if((c>=61&&c<=67)||(c>=80&&c<=82))return 'chuva';return 'nuvem'}
 window.__dood=k=>doodSvg(k);window.__doods=()=>DOODS.map(x=>x[0]);
 function doodFor(k,h){if(k==='nenhum')return '';if(!k||k==='auto')k=doodWx(h)||'hora';if(k==='hora')k=h>=5&&h<12?'sol':h>=12&&h<18?'planeta':'lua';return doodSvg(k)}
-function renderDood(){const c=cfg(),el=$('greetD');if(!el)return;const h=new Date().getHours(),k=c.doodle||'auto',key=k+(k==='auto'||k==='hora'?h+'|'+(k==='auto'?window.__wxCode:''):'');if(el.dataset.k===key)return;el.dataset.k=key;el.innerHTML=doodFor(k,h)}
+function hdWx(){try{let p=$('hdWx');const bn=$('brandName');if(!bn)return;if(!p){p=document.createElement('button');p.type='button';p.id='hdWx';p.className='hdwx';p.innerHTML='<span class="gdood hdwi"></span><b></b>';bn.after(p);p.onclick=()=>{const w=document.querySelector('#qxSide .qxwx')||$('wxCard');w&&w.click()}}
+ const h=new Date().getHours(),k=(cfg().doodle)||'auto',t=window.__wxTemp,key=k+'|'+h+'|'+window.__wxCode+'|'+t;if(p.dataset.k===key)return;p.dataset.k=key;
+ const svg=k==='nenhum'?'':doodFor(k,h);p.querySelector('.hdwi').innerHTML=svg;p.querySelector('.hdwi').hidden=!svg;const b=p.querySelector('b');b.textContent=t!=null&&isFinite(t)?t+'°':'';b.hidden=!b.textContent;p.hidden=!svg&&!b.textContent;p.title=b.textContent?'Clima agora: '+b.textContent:'Clima';p.setAttribute('aria-label',p.title)}catch(e){}}
+function renderDood(){hdWx();const c=cfg(),el=$('greetD');if(!el)return;const h=new Date().getHours(),k=c.doodle||'auto',key=k+(k==='auto'||k==='hora'?h+'|'+(k==='auto'?window.__wxCode:''):'');if(el.dataset.k===key)return;el.dataset.k=key;el.innerHTML=doodFor(k,h)}
 const DOOD_GRP=[['Automático',['auto','hora','nenhum']],['Clima',['sol','solnuvem','nuvem','chuva','garoa','tempestade','neblina','vento','arcoiris']],['Céu e noite',['lua','luanuvem','estrelas','planeta','cometa','constelacao']]];
 function renderDoodGrid(){const L=Object.fromEntries(DOODS),h=new Date().getHours();$('sDood').innerHTML=DOOD_GRP.map(([t,ks])=>'<div class="dgt">'+t+'</div><div class="dgrid">'+ks.map(v=>'<button type="button" data-v="'+v+'"><span class="dpv gdood" aria-hidden="true">'+(v==='nenhum'?'<span class="dnone">∅</span>':doodFor(v,h))+'</span><span class="dlb">'+String(L[v]).replace(/^🌦️ /,'').replace(' (clima)','')+(v==='auto'?'<small>muda com o clima</small>':v==='hora'?'<small>sol, planeta ou lua</small>':'')+'</span></button>').join('')+'</div>').join('');try{const k=cfg().doodle||'auto';$('sDood').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)))}catch(e){}}
 renderDoodGrid();
@@ -7761,6 +7764,29 @@ svg.xa-peek{animation:xPeek 1.6s ease-in-out}
  html[data-lay] #bellBtn:after,html[data-lay] #instTop:after{content:none!important;display:none!important}
  html[data-lay] header .chatlbl{display:none!important}
 
+}
+</style>
+<style id="hdWxCss">
+/* desenho do clima + temperatura ao lado do nome */
+.hdwx{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px 2px 5px;min-height:0;height:auto;border-radius:99px;background:color-mix(in srgb,var(--card,#fff) 78%,transparent);border:1px solid color-mix(in srgb,var(--or) 25%,transparent);color:var(--ink);font:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;flex:none;vertical-align:middle;box-shadow:none;width:auto}
+.hdwx[hidden],.hdwx [hidden]{display:none!important}
+.hdwx .gdood{opacity:1}
+.hdwx .gdood svg{height:20px!important;width:auto}
+.hdwx b{font-weight:800}
+.hdwx:hover{transform:translateY(-1px)}
+header .brand{flex-wrap:nowrap;min-width:0}
+@media (max-width:600px){.hdwx{margin-left:5px;padding:2px 6px 2px 3px;font-size:12px}.hdwx .gdood svg{height:17px!important}}
+@media (max-width:370px){.hdwx b{display:none}}
+</style>
+<style id="tabSideCss">
+/* tablet em pé (700–1000px): mesmo jeito do computador, lateral à esquerda e colunas à direita */
+@media (min-width:700px) and (max-width:1000px){
+ body.on-qx .qxwrap{grid-template-columns:250px minmax(0,1fr)!important;gap:12px;align-items:start}
+ body.on-qx .qxside{display:flex!important;flex-direction:column;gap:10px;position:sticky!important;top:10px}
+ body.on-qx .qxside>.qxg{grid-column:auto}
+ body.on-qx .qxcw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ body.on-qx .qxkpi{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.on-qx .qxday{min-height:44px}
 }
 </style>
 </body>
