@@ -4278,7 +4278,7 @@ function renderQxSide0(){const S=$('qxSide');if(!S)return;const t=todayIso();if(
   const lab=qxDM(days[0])+' – '+qxDM(days[6]);
   S.innerHTML='<div class="qxg"><div class="qxgt"><div class="qxgh">'+esc(gh)+'</div><div class="qxgs">'+gs+'</div></div><div class="qxgm" aria-hidden="true">'+gm+'</div></div>'
    +'<div class="qxcw"><div class="qxclk"><b id="qxTime">'+pad(new Date().getHours())+':'+pad(new Date().getMinutes())+'</b><span>'+qxWD(t)+', '+toD(t).getDate()+' de '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][toD(t).getMonth()]+'</span></div><button type="button" class="qxwx" id="qxWx" aria-label="Clima">'+wxh+'</button></div>'
-   +'<div class="qxwk qxcal-'+qxCalMode()+'"><div class="qxseg" role="group" aria-label="Ver calendário por"><button type="button" data-qxcal="semana" aria-pressed="'+(qxCalMode()==='semana')+'">Semana</button><button type="button" data-qxcal="mes" aria-pressed="'+(qxCalMode()==='mes')+'">Mês</button><button type="button" data-qxcal="pil" aria-pressed="'+(qxCalMode()==='pil')+'">Pílulas</button><button type="button" data-qxcal="calor" aria-pressed="'+(qxCalMode()==='calor')+'">Calor</button></div>'+(qxCalMode()==='mes'?qxMonthHtml(t,evs,dots):qxCalMode()==='pil'?qxPilHtml(t,evs,pays,days,lab):qxCalMode()==='calor'?qxHeatHtml(t,evs,pays):qxWeekHtml(t,days,lab,evs,pays))+'<div class="qxleg"><span><i style="background:var(--ink)"></i>Compromisso</span><span><i style="background:var(--or)"></i>Entrega</span><span><i style="background:var(--li)"></i>Pagamento</span></div></div>'
+   +'<div class="qxwk qxcal-'+qxCalMode()+'"><div class="qxseg" role="group" aria-label="Ver calendário por"><button type="button" data-qxcal="semana" aria-pressed="'+(qxCalMode()==='semana')+'">Semana</button><button type="button" data-qxcal="mes" aria-pressed="'+(qxCalMode()==='mes')+'">Mês</button><button type="button" data-qxcal="pil" aria-pressed="'+(qxCalMode()==='pil')+'">Pílulas</button><button type="button" data-qxcal="calor" aria-pressed="'+(qxCalMode()==='calor')+'">Calor</button></div>'+((window.__qxEP={evs:evs,pays:pays}),'')+(qxCalMode()==='mes'?qxMonthHtml(t,evs,dots):qxCalMode()==='pil'?qxPilHtml(t,evs,pays,days,lab):qxCalMode()==='calor'?qxHeatHtml(t,evs,pays):qxWeekHtml(t,days,lab,evs,pays))+'<div class="qxleg"><span><i style="background:var(--ink)"></i>Compromisso</span><span><i style="background:var(--or)"></i>Entrega</span><span><i style="background:var(--li)"></i>Pagamento</span></div></div>'
    +'<div class="qxplusw"><button type="button" class="qxplus" id="qxPlus" aria-label="Novo: anotar ou cadastrar" aria-haspopup="menu" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'}
 let qxPilSel=null;
 function qxDayItems(d,evs,pays){const L=[];evs.filter(x=>x.date===d).sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99'))).forEach(x=>L.push({c:x.type==='ent'?'var(--or)':'var(--ink)',t:x.title||(x.type==='ent'?'Entrega':'Compromisso'),h:x.time||'dia todo',done:!!x.done}));
@@ -4290,7 +4290,7 @@ function qxPilHtml(t,evs,pays,days,lab){if(!qxPilSel||qxPilSel<days[0]||qxPilSel
  const it=qxDayItems(qxPilSel,evs,pays);
  return '<div class="qxwkb"><button type="button" class="qxr" data-qxw="-7" aria-label="Semana anterior">‹</button><b>'+lab+'</b><button type="button" class="qxr" data-qxw="7" aria-label="Próxima semana">›</button></div>'
   +'<div class="qxpil">'+days.map(d=>{const n=cnt(d);return '<button type="button" class="qxpd'+(d===qxPilSel?' on':'')+(d===t?' hj':'')+'" data-qxpil="'+d+'" aria-pressed="'+(d===qxPilSel)+'"><small>'+qxWD(d)+'</small><b>'+toD(d).getDate()+'</b><span class="qxpdots">'+'<i></i>'.repeat(Math.min(n,3))+'</span></button>'}).join('')+'</div>'
-  +'<div class="qxplist">'+(it.length?it.slice(0,4).map(x=>'<div class="qxpit'+(x.done?' ok':'')+'"><i style="background:'+x.c+'"></i><span>'+esc(x.t)+'</span><em>'+esc(x.h)+'</em></div>').join('')+(it.length>4?'<div class="qxpmore">+'+(it.length-4)+' mais</div>':''):'<div class="qxpit vazio">Nada marcado nesse dia 🙂</div>')+'<button type="button" class="qxpopen" data-qxday="'+qxPilSel+'">Abrir o dia ›</button></div>'}
+  +'<div class="qxplist">'+(it.length?it.slice(0,4).map(x=>'<div class="qxpit'+(x.done?' ok':'')+'"><i style="background:'+x.c+'"></i><span>'+esc(x.t)+'</span><em>'+esc(x.h)+'</em></div>').join('')+(it.length>4?'<div class="qxpmore">+'+(it.length-4)+' mais</div>':''):'<div class="qxpit vazio">Nada marcado nesse dia 🙂</div>')+'</div>'}
 function qxHeatHtml(t,evs,pays){const d0=toD(qxMo),y=d0.getFullYear(),mo=d0.getMonth(),n=dim(y,mo),ws=cfg().weekStart||0,first=(d0.getDay()-ws+7)%7;
  const wn=['D','S','T','Q','Q','S','S'],hdr=[...Array(7)].map((_,i)=>wn[(i+ws)%7]);let cells='';for(let i=0;i<first;i++)cells+='<span class="qxhd x"></span>';
  for(let dd=1;dd<=n;dd++){const d=y+'-'+pad(mo+1)+'-'+pad(dd),k=qxDayItems(d,evs,pays).filter(x=>!x.done).length,lv=k>=4?4:k;cells+='<button type="button" class="qxhd l'+lv+(d===t?' hj':'')+'" data-qxday="'+d+'" title="'+k+(k===1?' item':' itens')+'" style="animation-delay:'+(dd*.012).toFixed(3)+'s">'+dd+'</button>'}
@@ -4306,7 +4306,7 @@ function qxWeekHtml(t,days,lab,evs,pays){const col={c:'var(--ink)',e:'var(--or)'
 let qxMSel=null;
 function qxMonthSum(d,evs,pays){const it=qxDayItems(d,evs,pays).filter(x=>!x.done);const k={c:0,e:0,p:0};it.forEach(x=>{if(x.c==='var(--li)')k.p++;else if(x.c==='var(--or)')k.e++;else k.c++});
  const parts=[['c','compromisso','var(--ink)'],['e','entrega','var(--or)'],['p','pagamento','var(--li)']].filter(x=>k[x[0]]).map(x=>'<i style="background:'+x[2]+'"></i>'+k[x[0]]+' '+x[1]+(k[x[0]]>1?'s':''));
- return '<div class="qxmsum"><b>'+toD(d).getDate()+'/'+(toD(d).getMonth()+1)+'</b><span class="qxmsl">'+(parts.length?parts.join(' '):'Dia livre 🙂')+'</span><button type="button" class="qxpopen" data-qxday="'+d+'">Abrir ›</button></div>'}
+ return '<div class="qxmsum"><b>'+toD(d).getDate()+'/'+(toD(d).getMonth()+1)+'</b><span class="qxmsl">'+(parts.length?parts.join(' '):'Dia livre 🙂')+'</span></div>'}
 function qxMonthHtml(t,evs,dots){const d0=toD(qxMo),y=d0.getFullYear(),mo=d0.getMonth(),n=dim(y,mo),ws=cfg().weekStart||0,first=(d0.getDay()-ws+7)%7;
   const wn=['dom','seg','ter','qua','qui','sex','sáb'],hdr=[...Array(7)].map((_,i)=>wn[(i+ws)%7]);let cells='';
   for(let i=0;i<first;i++)cells+='<span class="qxmd x"></span>';
@@ -4314,7 +4314,7 @@ function qxMonthHtml(t,evs,dots){const d0=toD(qxMo),y=d0.getFullYear(),mo=d0.get
   for(let dd=1;dd<=n;dd++){const d=y+'-'+pad(mo+1)+'-'+pad(dd),wd=toD(d).getDay();cells+='<button type="button" class="qxmd'+(d===t?' on':d<t?' past':'')+(wd===0||wd===6?' we':'')+(d===qxMSel&&d!==t?' sel':'')+'" data-qxmsel="'+d+'" aria-pressed="'+(d===qxMSel)+'"><b>'+dd+'</b><span class="qxdots">'+dots(d)+'</span></button>'}
   let pays=[];try{pays=qxPays(qxMo,addDays(qxMo,n-1))}catch(e){}
   return '<div class="qxwkb"><button type="button" class="qxr" data-qxm="-1" aria-label="Mês anterior">‹</button><b>'+QX_MES[mo]+' '+y+'</b><button type="button" class="qxr" data-qxm="1" aria-label="Próximo mês">›</button></div><div class="qxmh">'+hdr.map((h,i)=>'<span class="'+(((i+ws)%7===0||(i+ws)%7===6)?'we':'')+'">'+h+'</span>').join('')+'</div><div class="qxmg qxslide">'+cells+'</div>'+qxMonthSum(qxMSel,evs,pays)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-qxmsel]');if(!b)return;const d=b.dataset.qxmsel;if(d===qxMSel){sel=d;show('agenda');return}qxMSel=d;renderQxSide()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qxmsel]');if(!b)return;const d=b.dataset.qxmsel;if(d===qxMSel){return}qxMSel=d;renderQxSide()});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-qxcal],[data-qxm]');if(!c)return;
   if(c.dataset.qxcal){saveCfg({qxCal:c.dataset.qxcal});renderQxSide();setTimeout(()=>{try{qxFit()}catch(x){}},0);return}
   if(c.dataset.qxm){const d=toD(qxMo||todayIso().slice(0,7)+'-01');d.setDate(1);d.setMonth(d.getMonth()+(+c.dataset.qxm));qxMo=iso(d);renderQxSide()}});
@@ -4334,7 +4334,7 @@ document.addEventListener('click',e=>{const kv=e.target.closest('.qxkpi [data-vi
   if(x.id==='qxPlus'){e.stopPropagation();pmToggle(x);return}
   if(x.id==='qxWx'){const w=$('wxCard');if(w){const b=w.querySelector('button:not([hidden]),a:not([hidden])');(b||w).click()}return}
   if(x.dataset.qxdone){const o=items.get(x.dataset.qxdone);if(o){const old=o;put({...o,done:true});toast('Marcado como concluído.',()=>put(old))}return}
-  if(x.dataset.qxday){sel=x.dataset.qxday;wk=monday(sel);show('agenda');render();return}
+  if(x.dataset.qxday){return}
   if(x.dataset.qxw){qxWk=addDays(qxWk||monday(todayIso()),+x.dataset.qxw);renderQxSide();return}
   if(x.dataset.qxopenB){const [k,id]=x.dataset.qxopenB.split('|');openForm(k,id)}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const c=e.target.closest&&e.target.closest('.qxc[data-qxopen]');if(c&&e.target===c){const [k,id]=c.dataset.qxopen.split('|');openForm(k,id)}});
@@ -7059,6 +7059,17 @@ new MutationObserver(()=>qxClockPlace()).observe(document.body,{attributes:true,
   addEventListener('resize',()=>{if(!tov.hidden)tplace()});
   drag(tsh,th,q=>sv(LS,{x:q.left,y:q.top}))}
 })();
+/* ===== dia do calendário do Quadro: abre numa janelinha, sem sair do Quadro ===== */
+function qxDaySheet(d){try{let ov=$('qxDayOv');if(!ov){ov=document.createElement('div');ov.className='overlay';ov.id='qxDayOv';ov.hidden=true;ov.innerHTML='<div class="sheet qxds" role="dialog" aria-modal="true" aria-labelledby="qxdsT"><div class="qxdsh"><div><small id="qxdsS"></small><h2 id="qxdsT"></h2></div><button type="button" class="ghost" id="qxdsX">Fechar</button></div><div id="qxdsL"></div><div class="qxdsf"><button type="button" class="primary" id="qxdsAdd">+ Anotar neste dia</button><button type="button" class="ghost" id="qxdsAg">Ver na Agenda</button></div></div>';document.body.appendChild(ov);
+   $('qxdsX').onclick=()=>{ov.hidden=true};
+   $('qxdsAdd').onclick=()=>{const dd=ov.dataset.d;ov.hidden=true;try{openEv(null,dd)}catch(e){}};
+   $('qxdsAg').onclick=()=>{const dd=ov.dataset.d;ov.hidden=true;sel=dd;wk=monday(dd);show('agenda');render()}}
+  ov.dataset.d=d;const D=toD(d),hj=d===todayIso();
+  const WD=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'],MS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  $('qxdsS').textContent=hj?'Hoje':WD[D.getDay()];$('qxdsT').textContent=(hj?WD[D.getDay()]+', ':'')+D.getDate()+' de '+MS[D.getMonth()];
+  const ep=window.__qxEP||{evs:events(),pays:[]};const it=qxDayItems(d,ep.evs||[],ep.pays||[]);
+  $('qxdsL').innerHTML=it.length?it.map(x=>'<div class="qxpit'+(x.done?' ok':'')+'"><i style="background:'+x.c+'"></i><span>'+esc(x.t)+'</span><em>'+esc(x.h)+'</em></div>').join(''):'<div class="qxpit vazio">Nada marcado nesse dia 🙂</div>';
+  ov.hidden=false;setTimeout(()=>{try{$('qxdsX').focus()}catch(e){}},50)}catch(e){console.warn(e)}}
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
 if(!h0||h0==='agenda'||h0==='atraso')h0='quadro';
 show(h0);render();initDb();setTimeout(()=>loadWx(false),400);
@@ -7790,6 +7801,23 @@ header .brand{flex-wrap:nowrap;min-width:0}
  body.on-qx .qxside .qxplusw{position:static!important;display:flex!important;justify-content:center;padding:4px 0 0!important;margin:0!important}
 }
 @media (min-width:900px) and (max-width:1000px){body.on-qx .qxkpi{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
+<style id="qxDayCss">
+#qxDayOv .qxds{width:min(420px,92vw)!important;max-height:min(560px,84vh);overflow:auto;border-radius:26px!important;padding:18px 18px 16px!important}
+.qxdsh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.qxdsh small{font-size:12px;font-weight:800;color:var(--or);text-transform:uppercase;letter-spacing:.04em}
+.qxdsh h2{font-size:20px;margin:2px 0 0}
+#qxdsL{display:flex;flex-direction:column;gap:6px}
+#qxdsL .qxpit{padding:10px 12px;font-size:14px}
+.qxdsf{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.qxdsf button{flex:1 1 auto}
+</style>
+<style id="agTidyCss">
+/* Agenda: calendário e relógio lado a lado, lista do dia organizada */
+@media (min-width:1001px){
+ #agMain>.calrow>.wkcard{grid-column:1!important;min-width:0}
+ #agMain>.calrow>.clock{grid-column:2!important;align-self:stretch;margin:0!important;min-height:0}
+}
+#timeline{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))!important}
 </style>
 </body>
 </html>
