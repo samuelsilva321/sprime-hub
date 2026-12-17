@@ -5597,7 +5597,7 @@ const chatClose=()=>{typSend('');recStop(false);$('emoPan').hidden=true;$('emoBt
 $('chatClose').onclick=chatClose;$('chatBack').onclick=()=>{chatClose();thrRender();$('thrOv').hidden=false};
 $('chatBtn').onclick=()=>{thrRender();if(chatWideOn())chatWideOpen();else $('thrOv').hidden=false};
 /* ===== Chamadas de voz e vídeo (WebRTC + Firestore) ===== */
-const CALL_ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+const CALL_ICE={iceServers:[{urls:['stun:stun.relay.metered.ca:80','stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],username:'5bfdd71084c4256dbc790425',credential:'wJA7nzut5t/Nephl'}]};
 let call=null;const callSeen=new Set();
 const callRef=(peer,id,side)=>fb.F.doc(fb.fdb,'chats',cidOf(fbUser.uid,peer),'msgs','zc_'+id+'_'+side);
 function callFmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+pad(s%60)}
@@ -5610,14 +5610,22 @@ async function callMedia(video,facing){return navigator.mediaDevices.getUserMedi
 function callPlayAudio(){const au=$('callAudio');if(!au.srcObject)return;const p=au.play();if(p&&p.catch)p.then(()=>{$('callUnmute').hidden=true}).catch(()=>{$('callUnmute').hidden=false})}
 function callMicMeter(c){try{const tr=c.local.getAudioTracks();if(!tr.length){toast('⚠️ Não achei o microfone. Confira se ele está ligado e permitido.');return}const ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(new MediaStream([tr[0]])),an=ac.createAnalyser();an.fftSize=256;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount);c.meterAc=ac;
   c.meter=setInterval(()=>{if(call!==c)return;an.getByteFrequencyData(buf);let m=0;for(const v of buf)m=Math.max(m,v);$('callMic').style.setProperty('--lv',(c.muted?0:Math.min(1,m/160)).toFixed(2))},120)}catch(e){}}
-function callPc(){const c=call,pc=new RTCPeerConnection(CALL_ICE);c.pc=pc;callMicMeter(c);c.myCands=[];c.added=0;c.pendingCands=[];
+/* servidor de apoio (TURN) da Metered: preencha app e chave pra ligação funcionar em qualquer rede */
+const CALL_TURN_APP='',CALL_TURN_KEY='';
+let callIceCache=null;
+async function callIcePrep(){if(!CALL_TURN_APP||!CALL_TURN_KEY)return;if(callIceCache&&Date.now()-callIceCache.t<3e6)return;try{const r=await fetch('https://'+CALL_TURN_APP+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(CALL_TURN_KEY));if(r.ok){const l=await r.json();if(Array.isArray(l)&&l.length)callIceCache={t:Date.now(),ice:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}].concat(l)}}}}catch(e){}}
+function callIceCfg(){return callIceCache?callIceCache.ice:CALL_ICE}
+function callDiag(c){clearInterval(c.diagT);let n=0;c.diagT=setInterval(async()=>{if(call!==c||!c.pc){clearInterval(c.diagT);return}n++;const pc=c.pc,st=pc.iceConnectionState;
+  if(!c.t0&&(st==='checking'||st==='new')&&n===8)callStat('Conectando… a internet está demorando');
+  if(c.t0&&n%3===0){try{const rep=await pc.getStats();let inA=0,inV=0;rep.forEach(r=>{if(r.type==='inbound-rtp'){if(r.kind==='audio')inA=r.bytesReceived||0;if(r.kind==='video')inV=r.bytesReceived||0}});const prev=c.lastIn||{a:0,v:0};c.lastIn={a:inA,v:inV};if(inA===prev.a&&Date.now()-c.t0>6000){$('callOv').classList.add('nomedia')}else $('callOv').classList.remove('nomedia')}catch(e){}}},1000)}
+function callPc(){const c=call,pc=new RTCPeerConnection(callIceCfg());callDiag(c);c.pc=pc;callMicMeter(c);c.myCands=[];c.added=0;c.pendingCands=[];
   c.local.getTracks().forEach(t=>pc.addTrack(t,c.local));
   pc.onicecandidate=e=>{if(!e.candidate||!call||call!==c)return;c.myCands.push(JSON.stringify(e.candidate.toJSON()));clearTimeout(c.candT);c.candT=setTimeout(()=>{fb.F.setDoc(callRef(c.peer,c.id,c.role==='caller'?'a':'b'),{cands:c.myCands.slice()},{merge:true}).catch(()=>{})},150)};
   pc.ontrack=e=>{const st=e.streams[0]||new MediaStream([e.track]);if(e.track.kind==='video'){const v=$('callRemote');v.muted=true;if(v.srcObject!==st){v.srcObject=st;v.play().catch(()=>{})}}else{const au=$('callAudio');au.srcObject=new MediaStream([e.track]);au.muted=false;au.volume=1;callPlayAudio()}};
-  pc.onconnectionstatechange=()=>{if(!call||call!==c)return;const s=pc.connectionState;if(s==='connected'){if(!c.t0){c.t0=Date.now();callToneStop();clearTimeout(c.ringT);c.tick=setInterval(()=>callStat(callFmt((Date.now()-c.t0)/1000)),1000);callStat('0:00');$('callOv').classList.add('live')}}else if(s==='disconnected')callStat('Reconectando…');else if(s==='failed'){callStat('A conexão falhou');setTimeout(()=>callHang(),1800)}};return pc}
+  pc.onconnectionstatechange=()=>{if(!call||call!==c)return;const s=pc.connectionState;if(s==='connected'){if(!c.t0){c.t0=Date.now();callToneStop();clearTimeout(c.ringT);c.tick=setInterval(()=>callStat(callFmt((Date.now()-c.t0)/1000)),1000);callStat('0:00');$('callOv').classList.add('live')}}else if(s==='disconnected')callStat('Reconectando…');else if(s==='failed'){callStat('Não conectou: a rede bloqueou a ligação');toast('A ligação não conectou. Essa rede precisa do servidor de apoio de ligação.');setTimeout(()=>callHang(),2600)}};return pc}
 async function callAddCands(list){const c=call;if(!c||!c.pc||!list)return;for(;c.added<list.length;c.added++){try{const cd=JSON.parse(list[c.added]);if(c.pc.remoteDescription)await c.pc.addIceCandidate(cd);else c.pendingCands.push(cd)}catch(e){}}}
 async function callFlushCands(){const c=call;if(!c||!c.pc)return;const l=c.pendingCands.splice(0);for(const cd of l){try{await c.pc.addIceCandidate(cd)}catch(e){}}}
-async function callStart(video){if(!fb||!fbUser||!chatWith){return}if(call){toast('Você já está em uma chamada.');return}
+async function callStart(video){if(!fb||!fbUser||!chatWith){return}await callIcePrep();if(call){toast('Você já está em uma chamada.');return}
   if(!window.RTCPeerConnection||!navigator.mediaDevices){toast('Este navegador não faz chamadas. Tente o Chrome ou o Edge atualizados.');return}
   const peer=chatWith,peerName=$('chatOv').dataset.name||'Contato',id=Date.now().toString(36)+uid().slice(0,4);
   call={id,peer,peerName,video:!!video,role:'caller',unsubs:[],facing:'user'};callShow('out');callStat('Abrindo '+(video?'câmera':'microfone')+'…');
@@ -5642,7 +5650,7 @@ function callCheck(all){if(!CALL_ON||!fbUser)return;all.forEach(d=>{const cl=d.c
 function callIncoming(peer,cl){call={id:cl.id,peer,peerName:cl.name||'Contato',video:!!cl.video,role:'callee',unsubs:[],facing:'user'};const c=call;callShow('in');callStat('está te ligando…');callTone('in');try{toast((cl.video?'🎥 ':'📞 ')+(cl.name||'Alguém')+' está te ligando')}catch(e){}
   c.unsubs.push(fb.F.onSnapshot(callRef(peer,cl.id,'a'),d=>{if(!call||call!==c)return;const x=d&&d.exists&&d.exists()?d.data():null;if(!x)return;c.offerDoc=x;if(x.state==='end'){if(c.t0){callStat('Chamada encerrada');setTimeout(()=>callCleanup(),900)}else{callStat('Chamada cancelada');callToneStop();setTimeout(()=>callCleanup(),1200)}return}if(c.pc)callAddCands(x.cands)},()=>{}));
   c.ringT=setTimeout(()=>{if(call===c&&!c.pc){callStat('Chamada perdida');callToneStop();setTimeout(()=>callCleanup(),1200)}},45000)}
-async function callAccept(){const c=call;if(!c||c.role!=='callee'||c.pc)return;callToneStop();$('callBarIn').hidden=true;$('callBarOn').hidden=false;$('callOv').classList.remove('ringing');callStat('Conectando…');
+async function callAccept(){const c=call;if(!c||c.role!=='callee'||c.pc)return;await callIcePrep();callToneStop();$('callBarIn').hidden=true;$('callBarOn').hidden=false;$('callOv').classList.remove('ringing');callStat('Conectando…');
   try{c.local=await callMedia(c.video)}catch(e){toast('Permita o acesso à câmera e ao microfone para atender.');callDecline();return}
   if(call!==c){c.local.getTracks().forEach(t=>t.stop());return}
   $('callLocal').srcObject=c.local;$('callLocal').play().catch(()=>{});const pc=callPc();
@@ -5656,7 +5664,7 @@ function callSignalEnd(c){try{fb.F.setDoc(callRef(c.peer,c.id,c.role==='caller'?
 function callHang(){const c=call;if(!c)return;if(c.role==='callee'&&!c.pc){callDecline();return}callSignalEnd(c);if(c.role==='caller')callLog(c,c.t0?null:'📞 Chamada cancelada');callStat('Chamada encerrada');callToneStop();setTimeout(()=>callCleanup(),500)}
 function callLog(c,txt){if(!c||c.role!=='caller'||c.logged)return;c.logged=true;const dur=c.t0?(Date.now()-c.t0)/1000:0;txt=txt||((c.video?'🎥 Chamada de vídeo':'📞 Chamada de voz')+' · '+callFmt(dur));const me=fbUser.uid,to=c.peer,t=Date.now();
   fb.F.setDoc(fb.F.doc(fb.fdb,'chats',cidOf(me,to),'msgs','m'+t+uid().slice(0,4)),{from:me,text:txt,t}).then(()=>Promise.all([fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',me,'threads',to),{name:c.peerName,last:txt,lastFrom:me,t,seen:t},{merge:true}),fb.F.setDoc(fb.F.doc(fb.fdb,'inbox',to,'threads',me),{name:myName(),last:txt,lastFrom:me,t},{merge:true})])).catch(()=>{})}
-function callCleanup(){const c=call;callToneStop();if(c){clearTimeout(c.ringT);clearTimeout(c.candT);clearInterval(c.tick);(c.unsubs||[]).forEach(u=>{try{u()}catch(e){}});clearInterval(c.meter);try{c.meterAc&&c.meterAc.close()}catch(e){}try{c.local&&c.local.getTracks().forEach(t=>t.stop())}catch(e){}try{c.pc&&c.pc.close()}catch(e){}}call=null;['callRemote','callLocal','callAudio'].forEach(i=>{try{$(i).srcObject=null}catch(e){}});$('callUnmute').hidden=true;$('callOv').hidden=true;$('callOv').classList.remove('live','isvid','ringing','camoff')}
+function callCleanup(){const c=call;callToneStop();try{$('callOv').classList.remove('nomedia')}catch(e){}if(c){clearInterval(c.diagT);clearTimeout(c.ringT);clearTimeout(c.candT);clearInterval(c.tick);(c.unsubs||[]).forEach(u=>{try{u()}catch(e){}});clearInterval(c.meter);try{c.meterAc&&c.meterAc.close()}catch(e){}try{c.local&&c.local.getTracks().forEach(t=>t.stop())}catch(e){}try{c.pc&&c.pc.close()}catch(e){}}call=null;['callRemote','callLocal','callAudio'].forEach(i=>{try{$(i).srcObject=null}catch(e){}});$('callUnmute').hidden=true;$('callOv').hidden=true;$('callOv').classList.remove('live','isvid','ringing','camoff')}
 $('callVid').onclick=()=>callStart(true);$('callAud').onclick=()=>callStart(false);
 $('callUnmute').onclick=callPlayAudio;$('callOv').addEventListener('click',()=>{if(!$('callUnmute').hidden)callPlayAudio()});
 $('callAcc').onclick=callAccept;$('callDec').onclick=callDecline;$('callEnd').onclick=callHang;
@@ -8028,6 +8036,9 @@ img.e3d{width:1.3em;height:1.3em;vertical-align:-.28em;display:inline-block;obje
 #chatOv.cfloat .chatTop .cicall svg{width:18px;height:18px}
 #chatOv.cfloat[data-cg=fume] .chatTop .cicall,#chatOv.cfloat[data-cg=neon] .chatTop .cicall{color:#fff}
 #chatOv.cfloat .chatTop{gap:5px!important}
+</style>
+<style id="callDiagCss">
+#callOv.nomedia::after{content:"⚠️ O som e a imagem da outra pessoa não estão chegando. A rede pode estar bloqueando a ligação.";position:fixed;left:50%;top:18px;transform:translateX(-50%);width:min(92vw,420px);background:rgba(239,68,68,.92);color:#fff;font-size:13px;font-weight:700;line-height:1.35;padding:10px 14px;border-radius:14px;z-index:5;text-align:center}
 </style>
 </body>
 </html>
