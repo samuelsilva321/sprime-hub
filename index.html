@@ -2469,6 +2469,13 @@ body.signing>*:not(#signPg){display:none!important}
 <style id="ctSendCss">
 .ctdocs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .ctdslot.req small::after{content:" *";color:#dc2626}
+.ctdslot{cursor:default!important}
+.ctdbtns{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px}
+.ctdb{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;border-radius:12px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:12.5px;font-weight:700;color:#0f172a;cursor:pointer;position:relative;overflow:hidden}
+.ctdb:active{background:#e2e8f0}
+.ctdb input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.ctdslot.ok .ctdb{background:#fff}
+
 .ctready{padding:12px 14px;border-radius:14px;background:#f0fdf4;color:#14532d;margin-bottom:12px;font-size:14.5px}
 .ctwa.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;padding:16px;border-radius:18px;font-size:17px;font-weight:800;text-decoration:none;box-sizing:border-box}
 .ctwa.big small{font-size:12.5px;font-weight:600;opacity:.9}
@@ -6013,10 +6020,19 @@ function ctReportHtml(c){if(!c.signedAt)return '';const m=c.signerMeta||{},docs=
     '<div><b>Forma:</b> '+(c.signMode==='link'?'pelo link enviado ao cliente':'presencialmente, no aparelho da empresa')+'</div></div>'+
     '<div class="ctrcards">'+card('Assinatura manuscrita',c.sigCli)+card('Selfie com documento',selfie?ctDocSrc(selfie):'')+'</div></div>'}
 const CT_DOCL=['Documento com foto (frente)','Documento (verso)','Selfie segurando o documento','Comprovante de endereço (opcional)'];const CT_DOCREQ=[0,2];
-function ctImgCompress(f,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,(max||1100)/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q||.62))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
-function ctDocPicker(box){const st=[null,null,null,null];box.innerHTML='<div class="ctdocs">'+CT_DOCL.map((l,i)=>'<label class="ctdslot'+(CT_DOCREQ.includes(i)?' req':'')+'" data-i="'+i+'"><input type="file" accept="image/*"'+(i===2?' capture="user"':'')+' hidden><span class="ctdimg">'+(i===2?'🤳':i===3?'🧾':'🪪')+'</span><small>'+esc(l)+'</small><em>'+(i===2?'Toque para tirar a selfie':'Toque para enviar foto')+'</em></label>').join('')+'</div>';
-  box.querySelectorAll('.ctdslot').forEach(lb=>{const i=+lb.dataset.i,inp=lb.querySelector('input');inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;lb.classList.add('busy');lb.querySelector('em').textContent='Preparando…';try{const d=await ctImgCompress(f);st[i]={label:CT_DOCL[i].replace(' (opcional)',''),data:d};lb.querySelector('.ctdimg').innerHTML='<img alt="" src="'+d+'">';lb.classList.add('ok');lb.querySelector('em').textContent='✓ Foto enviada · toque para trocar'}catch(e){lb.querySelector('em').textContent='Não deu para ler essa foto. Tente outra.'}lb.classList.remove('busy')}});
-  return {get:()=>st.filter(Boolean),hasFront:()=>!!st[0],missing:()=>!st[0]?'Envie a foto do seu documento (frente).':!st[2]?'Tire uma selfie segurando o documento.':''}}
+async function ctImgDecode(f){if(window.createImageBitmap){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){try{return await createImageBitmap(f)}catch(e2){}}}
+  return await new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{res(im);setTimeout(()=>URL.revokeObjectURL(u),2000)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'))};im.src=u})}
+async function ctImgCompress(f,max,q){const im=await ctImgDecode(f),iw=im.width||im.naturalWidth,ih=im.height||im.naturalHeight;if(!iw||!ih)throw new Error('size');const k=Math.min(1,(max||1000)/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(iw*k));c.height=Math.max(1,Math.round(ih*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);try{im.close&&im.close()}catch(e){}return c.toDataURL('image/jpeg',q||.6)}
+function ctDocPicker(box){const st=[null,null,null,null];
+  box.innerHTML='<div class="ctdocs">'+CT_DOCL.map((l,i)=>'<div class="ctdslot'+(CT_DOCREQ.includes(i)?' req':'')+'" data-i="'+i+'"><span class="ctdimg">'+(i===2?'🤳':i===3?'🧾':'🪪')+'</span><small>'+esc(l)+'</small><em>'+(i===2?'Tire agora ou escolha uma foto':'Tire agora ou escolha da galeria')+'</em>'+
+    '<div class="ctdbtns"><label class="ctdb"><input type="file" accept="image/*" capture="'+(i===2?'user':'environment')+'" data-src="cam">📷 Tirar foto</label><label class="ctdb"><input type="file" accept="image/*" data-src="gal">🖼️ Galeria</label></div></div>').join('')+'</div>';
+  box.querySelectorAll('.ctdslot').forEach(lb=>{const i=+lb.dataset.i,em=lb.querySelector('em');lb.querySelectorAll('input[type=file]').forEach(inp=>{inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f){em.textContent=inp.dataset.src==='cam'?'A foto não voltou da câmera. Tente pelo botão Galeria.':'Nenhuma foto escolhida.';inp.value='';return}
+    lb.classList.add('busy');em.textContent='Preparando a foto…';try{const d=await ctImgCompress(f,1000,.6);st[i]={label:CT_DOCL[i].replace(' (opcional)',''),data:d,file:f};lb.querySelector('.ctdimg').innerHTML='<img alt="" src="'+d+'">';lb.classList.add('ok');em.textContent='✓ Foto pronta · toque num botão para trocar'}
+    catch(e){em.textContent=/heic|heif/i.test((f.type||'')+(f.name||''))?'Esse formato de foto não abriu aqui. Use o botão Tirar foto ou mande a foto em JPG.':'Não deu para ler essa foto. Tente tirar de novo ou escolha outra.'}
+    lb.classList.remove('busy');inp.value=''}})});
+  const size=()=>st.reduce((a,x)=>a+(x?x.data.length:0),0);
+  return {get:()=>st.filter(Boolean).map(x=>({label:x.label,data:x.data})),hasFront:()=>!!st[0],missing:()=>!st[0]?'Envie a foto do seu documento (frente).':!st[2]?'Envie a selfie segurando o documento.':'',
+    async fit(budget){let max=1000,q=.6;for(let n=0;n<5&&size()>budget;n++){max=Math.round(max*.78);q=Math.max(.42,q-.05);for(const x of st){if(x&&x.file){try{x.data=await ctImgCompress(x.file,max,q)}catch(e){}}}}return st.filter(Boolean).map(x=>({label:x.label,data:x.data}))}}}
 const ctDocSrc=d=>{if(!d||!d.fid)return '';let b='';for(let i=0;i<(d.n||0);i++){const x=items.get('pf-'+d.fid+'-'+i);if(!x)return '';b+=x.d||''}return 'data:image/jpeg;base64,'+b};
 async function ctDocsSave(list){const out=[];for(const d of list){const b64=String(d.data||'').split(',')[1]||'';if(b64){const r=await savePdf(b64);out.push({label:d.label,...r})}}return out}
 function ctDocsHtml(c){const l=(c.docs||[]);if(!l.length)return '';return '<div class="ctdview"><b>📎 Documentos do cliente</b><div class="ctdthumbs">'+l.map((d,i)=>{const src=ctDocSrc(d);return '<button type="button" class="ctdthumb" data-ctdoc="'+esc(c.id)+'|'+i+'">'+(src?'<img alt="" src="'+src+'">':'<span>⏳</span>')+'<small>'+esc(d.label||'Documento')+'</small></button>'}).join('')+'</div></div>'}
@@ -6153,11 +6169,11 @@ function signPage(tk){const pg=$('signPg');pg.hidden=false;document.body.classLi
     pad=sigPad($('sgPad'));const dp=ctDocPicker($('sgDocs'));setTimeout(()=>pad.fit(),40);window.addEventListener('resize',()=>{try{pad.fit()}catch(e){}});$('sgClear').onclick=()=>pad.clear();
     $('sgGo').onclick=async()=>{const nm=$('sgName').value.trim();if(!nm){$('sgMsg').innerHTML='<div class="scresmsg err">Escreva seu nome completo.</div>';return}if(pad.empty()){$('sgMsg').innerHTML='<div class="scresmsg err">Faça sua assinatura no quadro.</div>';return}if(dp.missing()){$('sgMsg').innerHTML='<div class="scresmsg err">'+dp.missing()+'</div>';return}if(!$('sgOk').checked){$('sgMsg').innerHTML='<div class="scresmsg err">Marque "Li e concordo" para assinar.</div>';return}
       $('sgGo').disabled=true;$('sgMsg').innerHTML='<div class="scresmsg">📍 Confirmando seus dados de assinatura… Se o celular pedir, permita a localização.</div>';const meta=await ctSignerMeta();$('sgMsg').innerHTML='<div class="scresmsg">⏳ Enviando assinatura…</div>';
-      const sg=pad.data(),sd=$('sgDoc').value.trim(),at=Date.now();sending=true;
-      try{await fb.F.setDoc(fb.F.doc(fb.fdb,'assin',tk),{status:'assinado',sig:sg,signerName:nm,signerDoc:sd,signedAt:at,ua:meta,docs:dp.get()},{merge:true});fin=true;try{unsub&&unsub()}catch(e){}
+      $('sgMsg').innerHTML='<div class="scresmsg">⏳ Enviando assinatura e fotos… pode levar alguns segundos.</div>';const sg=pad.data(),sd=$('sgDoc').value.trim(),at=Date.now();sending=true;
+      try{await fb.F.setDoc(fb.F.doc(fb.fdb,'assin',tk),{status:'assinado',sig:sg,signerName:nm,signerDoc:sd,signedAt:at,ua:meta,docs:await dp.fit(560000)},{merge:true});fin=true;try{unsub&&unsub()}catch(e){}
         const html=String((last&&last.html)||'').replace('src="__SIGCLI__"','src="'+esc(sg)+'"');
         pg.innerHTML='<div class="sgwrap"><div class="sghead"><b>'+esc((last&&last.coName)||'Sprime Hub')+'</b><small>Assinatura eletrônica de contrato</small></div><div class="sgcard sgdone"><div style="font-size:46px">✅</div><h2>Contrato assinado!</h2><p class="mute">Assinado por '+esc(nm)+' em '+esc(new Date(at).toLocaleString('pt-BR'))+'. Este link foi encerrado e não abre mais. Se quiser uma cópia, salve em PDF agora.</p><button type="button" class="pri" id="sgPdf">🖨️ Salvar em PDF</button></div><div class="ctprev">'+html+'</div></div>';const bp=$('sgPdf');if(bp)bp.onclick=()=>window.print();window.scrollTo(0,0)}
-      catch(e){sending=false;$('sgGo').disabled=false;$('sgMsg').innerHTML='<div class="scresmsg err">Não deu para enviar agora. Confira a internet e tente de novo.</div>'}}},
+      catch(e){sending=false;$('sgGo').disabled=false;$('sgMsg').innerHTML='<div class="scresmsg err">Não deu para enviar agora. Confira a internet e tente de novo.'+(e&&e.code?' <small>('+esc(String(e.code))+')</small>':'')+'</div>'}}},
     e=>{if(fin||sending)return;pg.innerHTML=(e&&e.code==='permission-denied')?gone:'<div class="sgwrap"><div class="sgcard"><h2>Não deu para abrir</h2><p class="mute">Não conseguimos abrir este contrato agora. Peça para quem te enviou conferir o link.</p></div></div>'})}catch(e){}}
 
 /* ===================== TOUR DE BOAS-VINDAS ===================== */
