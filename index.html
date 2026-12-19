@@ -2437,7 +2437,7 @@ html[data-cvsty=fofo] body .nbcov.act-nervous:not(.add){animation:act_nervous 1.
 .ctpdfacts>.pri{background:#7c3aed!important;color:#fff!important;border:0}.ctpdfacts>.ghost{background:#f1f5f9!important;color:#0f172a!important;border:1px solid #e2e8f0}
 .ctpdfspin{width:36px;height:36px;border-radius:50%;border:4px solid #e2e8f0;border-top-color:#7c3aed;animation:ctspin 1s linear infinite}
 @keyframes ctspin{to{transform:rotate(360deg)}}
-.ctpdfsrc{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#111;padding:0}
+.ctpdfsrc{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#111;padding:0}.ctpdfin{display:flow-root}
 .ctpdfsrc .ctdoc{box-shadow:none!important;max-width:none!important;margin:0!important;background:#fff!important}
 
 @media print{body.ctprint>*:not(#ctPrintBox){display:none!important}body.ctprint #ctPrintBox{display:block!important}body.ctprint .ctdoc{box-shadow:none;padding:0;max-width:none}body.ctprint{background:#fff!important}
@@ -5618,7 +5618,7 @@ $('chatBtn').onclick=()=>{thrRender();if(chatWideOn())chatWideOpen();else $('thr
 const CALL_ICE={iceCandidatePoolSize:4,iceServers:[{urls:['stun:stun.relay.metered.ca:80','stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp','turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],username:'5bfdd71084c4256dbc790425',credential:'wJA7nzut5t/Nephl'}]};
 let call=null;const callSeen=new Set();
 const callRef=(peer,id,side)=>fb.F.doc(fb.fdb,'chats',cidOf(fbUser.uid,peer),'msgs','zc_'+id+'_'+side);
-function callWatch(c,side,fn){const pre='zc_'+c.id+'_'+side;return fb.F.onSnapshot(fb.F.collection(fb.fdb,'chats',cidOf(fbUser.uid,c.peer),'msgs'),snap=>{let base=null,ch=[],end=null,ok=null;snap.docs.forEach(d=>{const id=d.id;if(id===pre)base=d.data();else if(id.startsWith(pre+'_c'))ch.push([+id.slice(pre.length+2)||0,d.data()]);else if(id===pre+'_x')end=d.data();else if(id===pre+'_ok')ok=d.data()});if(!base&&!end)return;const x={...(base||{})};const seen=new Set(),l=[];(x.cands||[]).concat(...ch.sort((a,b)=>a[0]-b[0]).map(z=>z[1].cands||[])).forEach(k=>{if(!seen.has(k)){seen.add(k);l.push(k)}});x.cands=l;if(ch.some(z=>z[1].v))x.v=x.v||3;if(ok)x.accepted=true;if(end)x.state=end.state||'end';fn(x)},()=>{})}
+function callWatch(c,side,fn){const pre='zc_'+c.id+'_'+side,col=fb.F.collection(fb.fdb,'chats',cidOf(fbUser.uid,c.peer),'msgs');let src=col;try{if(fb.F.query&&fb.F.where&&fb.F.documentId)src=fb.F.query(col,fb.F.where(fb.F.documentId(),'>=',pre),fb.F.where(fb.F.documentId(),'<',pre+'\uf8ff'))}catch(e){src=col}return fb.F.onSnapshot(src,snap=>{let base=null,ch=[],end=null,ok=null;snap.docs.forEach(d=>{const id=d.id;if(id===pre)base=d.data();else if(id.startsWith(pre+'_c'))ch.push([+id.slice(pre.length+2)||0,d.data()]);else if(id===pre+'_x')end=d.data();else if(id===pre+'_ok')ok=d.data()});if(!base&&!end)return;const x={...(base||{})};const seen=new Set(),l=[];(x.cands||[]).concat(...ch.sort((a,b)=>a[0]-b[0]).map(z=>z[1].cands||[])).forEach(k=>{if(!seen.has(k)){seen.add(k);l.push(k)}});x.cands=l;if(ch.some(z=>z[1].v))x.v=x.v||3;if(ok)x.accepted=true;if(end)x.state=end.state||'end';fn(x)},()=>{})}
 function callSendCands(c){const side=c.role==='caller'?'a':'b',n=c.sentN||0,all=c.myCands.slice(),fresh=all.slice(c.sentCount||0);if(!fresh.length)return;c.sentN=n+1;c.sentCount=all.length;fb.F.setDoc(fb.F.doc(fb.fdb,'chats',cidOf(fbUser.uid,c.peer),'msgs','zc_'+c.id+'_'+side+'_c'+n),{from:fbUser.uid,t:Date.now(),text:'',kind:'call',cands:fresh,v:3}).catch(()=>{})}
 function callFmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+pad(s%60)}
 function callStat(t){$('callStat').textContent=t}
@@ -6076,20 +6076,23 @@ async function ctPdfFile(html,title){const name=(title||'Contrato').replace(/[\\
   const ov=document.createElement('div');ov.className='ctpdfov';ov.innerHTML='<div class="ctpdfbox"><div class="ctpdfspin"></div><b>Gerando o PDF…</b><small>Isso leva alguns segundos.</small></div>';document.body.appendChild(ov);
   let wrap=null;try{
     await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-    wrap=document.createElement('div');wrap.className='ctpdfsrc';wrap.innerHTML=html;document.body.appendChild(wrap);
-    await Promise.all([...wrap.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,6000)})));
+    wrap=document.createElement('div');wrap.className='ctpdfsrc';wrap.innerHTML='<div class="ctpdfin">'+html+'</div>';document.body.appendChild(wrap);
+    await Promise.all([...wrap.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,4000)})));
     try{await document.fonts.ready}catch(e){}
-    const cvs=await html2canvas(wrap,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:820});
     const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',compress:true}),PW=210,PH=297,M=12,cw=PW-2*M,ch=PH-2*M;
-    const pxPerMm=cvs.width/cw,pagePx=Math.floor(ch*pxPerMm),ctx=cvs.getContext('2d');let y=0,first=true;
-    while(y<cvs.height-4){let end=Math.min(cvs.height,y+pagePx);if(end<cvs.height){const look=Math.min(220,Math.floor(pagePx*0.25));let best=end;try{const d=ctx.getImageData(0,end-look,cvs.width,look).data;for(let r=look-1;r>=0;r--){let white=true;for(let x=0;x<cvs.width;x+=3){const i=(r*cvs.width+x)*4;if(d[i]<235||d[i+1]<235||d[i+2]<235){white=false;break}}if(white){best=end-look+r;break}}}catch(e){}end=best>y+50?best:end}
-      const h=end-y,pc=document.createElement('canvas');pc.width=cvs.width;pc.height=h;const px=pc.getContext('2d');px.fillStyle='#fff';px.fillRect(0,0,pc.width,h);px.drawImage(cvs,0,y,cvs.width,h,0,0,cvs.width,h);
-      if(!first)pdf.addPage();first=false;pdf.addImage(pc.toDataURL('image/jpeg',0.9),'JPEG',M,M,cw,h/pxPerMm);y=end}
+    const inner=wrap.firstChild,WW=wrap.offsetWidth,TOT=inner.scrollHeight,pageCss=Math.floor(WW*ch/cw),wr=wrap.getBoundingClientRect();
+    const brk=new Set([TOT]);wrap.querySelectorAll('p,li,h1,h2,h3,h4,tr,img,div,section,figure,table').forEach(el=>{const r=el.getBoundingClientRect();if(r.height>0&&r.height<pageCss*0.9){brk.add(Math.round(r.bottom-wr.top));brk.add(Math.round(r.top-wr.top))}});
+    const bl=[...brk].filter(v=>v>0).sort((x,y)=>x-y);const cuts=[];let y=0;
+    while(y<TOT-4){const lim=y+pageCss;let e=TOT;if(lim<TOT){e=lim;for(let i=bl.length-1;i>=0;i--){if(bl[i]<=lim&&bl[i]>y+pageCss*0.45){e=bl[i];break}}}cuts.push([y,e]);y=e}
+    const scale=Math.min(2,Math.max(1.2,1400/WW)),t0=Date.now(),msg=ov.querySelector('small');
+    for(let i=0;i<cuts.length;i++){if(Date.now()-t0>90000)throw new Error('timeout');if(msg)msg.textContent='Página '+(i+1)+' de '+cuts.length+'…';
+      const [y0,y1]=cuts[i],h=y1-y0;wrap.style.height=h+'px';wrap.style.overflow='hidden';inner.style.marginTop=(-y0)+'px';const cvs=await Promise.race([html2canvas(wrap,{scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:WW,height:h,windowWidth:WW,imageTimeout:8000}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),30000))]);
+      if(i)pdf.addPage();pdf.addImage(cvs.toDataURL('image/jpeg',0.88),'JPEG',M,M,cw,h*cw/WW);cvs.width=cvs.height=0;await new Promise(r=>setTimeout(r,30))}
     const blob=pdf.output('blob'),url=URL.createObjectURL(blob),file=new File([blob],name,{type:'application/pdf'});
     const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
     ov.innerHTML='<div class="ctpdfbox"><b>✅ PDF pronto</b><small>'+esc(name)+' · '+(blob.size/1024).toFixed(0)+' KB</small><div class="ctpdfacts">'+(canShare?'<button type="button" class="pri" data-pa="share">📤 Compartilhar / Salvar</button>':'')+'<a class="'+(canShare?'ghost':'pri')+'" href="'+url+'" download="'+esc(name)+'" data-pa="dl">⬇️ Baixar PDF</a><a class="ghost" href="'+url+'" target="_blank" rel="noopener" data-pa="open">👁️ Abrir</a><button type="button" class="ghost" data-pa="x">Fechar</button></div></div>';
     ov.onclick=async e=>{const b=e.target.closest('[data-pa]');if(!b){if(e.target===ov){ov.remove();URL.revokeObjectURL(url)}return}const a=b.dataset.pa;if(a==='x'){ov.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}else if(a==='share'){try{await navigator.share({files:[file],title:name})}catch(err){}}}
-  }catch(e){ov.remove();toast('Não deu para gerar o PDF. Confira a internet e tente de novo.');try{ctPrintHtml(html,title)}catch(e2){}}
+  }catch(e){ov.remove();toast(e&&e.message==='timeout'?'O PDF demorou demais. Tente de novo com a internet boa.':'Não deu para gerar o PDF. Confira a internet e tente de novo.');try{ctPrintHtml(html,title)}catch(e2){}}
   finally{if(wrap)wrap.remove()}}
 function ctPdf(c){ctPdfFile(ctDocHtml(c,false),'Contrato - '+(c.cliName||c.signerName||'cliente'))}
 function ctSetView(v){ctView=v;['geral','novo','modelos','empresa'].forEach(k=>{$('ct'+k[0].toUpperCase()+k.slice(1)).hidden=k!==v});$('ctNav').querySelectorAll('[data-ctv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ctv===v)));if(v==='novo'&&!ctCur)ctNew();if(v==='empresa')ctEmpPaint();renderContratos();window.scrollTo(0,0)}
