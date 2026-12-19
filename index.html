@@ -2429,6 +2429,17 @@ html[data-cvsty=fofo] body .nbcov.act-nervous:not(.add){animation:act_nervous 1.
 .ctlinkbox{display:flex;gap:8px}.ctlinkbox input{flex:1;min-width:0}.ctwa{display:inline-flex;align-items:center;text-decoration:none;padding:10px 16px;border-radius:999px;background:#22c55e!important;color:#fff!important}
 .ctrules{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px;margin:8px 0}
 #ctPrintBox{display:none}
+.ctpdfov{position:fixed;inset:0;z-index:99990;background:rgba(10,10,20,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.ctpdfbox{background:#fff;color:#0f172a;border-radius:20px;padding:22px 20px;max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ctpdfbox b{font-size:17px}.ctpdfbox small{color:#64748b;font-size:13px;word-break:break-word}
+.ctpdfacts{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px}
+.ctpdfacts>*{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15px}
+.ctpdfacts>.pri{background:#7c3aed!important;color:#fff!important;border:0}.ctpdfacts>.ghost{background:#f1f5f9!important;color:#0f172a!important;border:1px solid #e2e8f0}
+.ctpdfspin{width:36px;height:36px;border-radius:50%;border:4px solid #e2e8f0;border-top-color:#7c3aed;animation:ctspin 1s linear infinite}
+@keyframes ctspin{to{transform:rotate(360deg)}}
+.ctpdfsrc{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#111;padding:0}
+.ctpdfsrc .ctdoc{box-shadow:none!important;max-width:none!important;margin:0!important;background:#fff!important}
+
 @media print{body.ctprint>*:not(#ctPrintBox){display:none!important}body.ctprint #ctPrintBox{display:block!important}body.ctprint .ctdoc{box-shadow:none;padding:0;max-width:none}body.ctprint{background:#fff!important}
  body.signing .sghead,body.signing .sgcard{display:none!important}body.signing .ctprev{background:none!important;padding:0!important;max-height:none!important}body.signing .ctdoc{box-shadow:none!important}#signPg{position:static!important;overflow:visible!important}}
 body.signing>*:not(#signPg){display:none!important}
@@ -6060,7 +6071,27 @@ function ctDocHtml(c,live){const co=c.co||ctCo(),st=c.status||'rascunho';
     '<div class="ctsigs">'+repBlk+sigBlk(c.sigCli,cliNm,c.signerDoc||c.cliDoc,'CONTRATANTE',c.signedAt)+'</div>'+
     ((!live&&(c.docs||[]).some(d=>!/selfie/i.test(d.label||'')))?'<div class="ctannex"><h3>ANEXO — DOCUMENTOS DO CONTRATANTE</h3>'+c.docs.filter(d=>!/selfie/i.test(d.label||'')).map(d=>{const src=ctDocSrc(d);return src?'<figure><img alt="" src="'+src+'"><figcaption>'+esc(d.label||'')+'</figcaption></figure>':''}).join('')+'</div>':'')+(!live&&c.signedAt?ctReportHtml(c):'')+(c.signedAt&&live?'<div class="ctaudit">Registro da assinatura: contratante '+esc(c.signerName||'')+(c.signerDoc?' ('+esc(c.signerDoc)+')':'')+' assinou em '+esc(new Date(c.signedAt).toLocaleString('pt-BR'))+(c.signMode==='link'?' pelo link enviado':' presencialmente')+((c.docs||[]).some(d=>/selfie/i.test(d.label||''))?', com selfie segurando o documento':'')+'. Código do contrato: '+esc(c.id)+'.</div>':'')+'</td></tr></tbody></table></div>'}
 function ctPrintHtml(html,title){const box=$('ctPrintBox');box.innerHTML=html;document.body.classList.add('ctprint');const t0=document.title;if(title)document.title=title;const done=()=>{document.body.classList.remove('ctprint');document.title=t0;box.innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(document.body.classList.contains('ctprint')&&!matchMedia('print').matches)done()},1500)},60)}
-function ctPdf(c){ctPrintHtml(ctDocHtml(c,false),'Contrato - '+(c.cliName||c.signerName||'cliente'))}
+function loadJs(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-src="'+src+'"]')){const t=setInterval(()=>{if(window.__ldd&&window.__ldd[src]){clearInterval(t);res()}},50);setTimeout(()=>{clearInterval(t);res()},15000);return}const s=document.createElement('script');s.src=src;s.dataset.src=src;s.async=true;s.onload=()=>{(window.__ldd=window.__ldd||{})[src]=1;res()};s.onerror=()=>rej(new Error('load'));document.head.appendChild(s)})}
+async function ctPdfFile(html,title){const name=(title||'Contrato').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim()+'.pdf';
+  const ov=document.createElement('div');ov.className='ctpdfov';ov.innerHTML='<div class="ctpdfbox"><div class="ctpdfspin"></div><b>Gerando o PDF…</b><small>Isso leva alguns segundos.</small></div>';document.body.appendChild(ov);
+  let wrap=null;try{
+    await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    wrap=document.createElement('div');wrap.className='ctpdfsrc';wrap.innerHTML=html;document.body.appendChild(wrap);
+    await Promise.all([...wrap.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,6000)})));
+    try{await document.fonts.ready}catch(e){}
+    const cvs=await html2canvas(wrap,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:820});
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',compress:true}),PW=210,PH=297,M=12,cw=PW-2*M,ch=PH-2*M;
+    const pxPerMm=cvs.width/cw,pagePx=Math.floor(ch*pxPerMm),ctx=cvs.getContext('2d');let y=0,first=true;
+    while(y<cvs.height-4){let end=Math.min(cvs.height,y+pagePx);if(end<cvs.height){const look=Math.min(220,Math.floor(pagePx*0.25));let best=end;try{const d=ctx.getImageData(0,end-look,cvs.width,look).data;for(let r=look-1;r>=0;r--){let white=true;for(let x=0;x<cvs.width;x+=3){const i=(r*cvs.width+x)*4;if(d[i]<235||d[i+1]<235||d[i+2]<235){white=false;break}}if(white){best=end-look+r;break}}}catch(e){}end=best>y+50?best:end}
+      const h=end-y,pc=document.createElement('canvas');pc.width=cvs.width;pc.height=h;const px=pc.getContext('2d');px.fillStyle='#fff';px.fillRect(0,0,pc.width,h);px.drawImage(cvs,0,y,cvs.width,h,0,0,cvs.width,h);
+      if(!first)pdf.addPage();first=false;pdf.addImage(pc.toDataURL('image/jpeg',0.9),'JPEG',M,M,cw,h/pxPerMm);y=end}
+    const blob=pdf.output('blob'),url=URL.createObjectURL(blob),file=new File([blob],name,{type:'application/pdf'});
+    const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+    ov.innerHTML='<div class="ctpdfbox"><b>✅ PDF pronto</b><small>'+esc(name)+' · '+(blob.size/1024).toFixed(0)+' KB</small><div class="ctpdfacts">'+(canShare?'<button type="button" class="pri" data-pa="share">📤 Compartilhar / Salvar</button>':'')+'<a class="'+(canShare?'ghost':'pri')+'" href="'+url+'" download="'+esc(name)+'" data-pa="dl">⬇️ Baixar PDF</a><a class="ghost" href="'+url+'" target="_blank" rel="noopener" data-pa="open">👁️ Abrir</a><button type="button" class="ghost" data-pa="x">Fechar</button></div></div>';
+    ov.onclick=async e=>{const b=e.target.closest('[data-pa]');if(!b){if(e.target===ov){ov.remove();URL.revokeObjectURL(url)}return}const a=b.dataset.pa;if(a==='x'){ov.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}else if(a==='share'){try{await navigator.share({files:[file],title:name})}catch(err){}}}
+  }catch(e){ov.remove();toast('Não deu para gerar o PDF. Confira a internet e tente de novo.');try{ctPrintHtml(html,title)}catch(e2){}}
+  finally{if(wrap)wrap.remove()}}
+function ctPdf(c){ctPdfFile(ctDocHtml(c,false),'Contrato - '+(c.cliName||c.signerName||'cliente'))}
 function ctSetView(v){ctView=v;['geral','novo','modelos','empresa'].forEach(k=>{$('ct'+k[0].toUpperCase()+k.slice(1)).hidden=k!==v});$('ctNav').querySelectorAll('[data-ctv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ctv===v)));if(v==='novo'&&!ctCur)ctNew();if(v==='empresa')ctEmpPaint();renderContratos();window.scrollTo(0,0)}
 function ctNew(tplId,clientId){const t=ctTplGet(tplId||(cfg().ctLastTpl)||CT_TPL_SOLIS.id);ctCur={id:null,tpl:t.id,vals:{},clientId:clientId||'',status:'rascunho'};if(clientId)ctFill(true);ctEdPaint()}
 function ctEdPaint(){if(!ctCur)return;const t=ctTplGet(ctCur.tpl);$('ctTpl').innerHTML=ctTpls().map(x=>'<option value="'+esc(x.id)+'"'+(x.id===t.id?' selected':'')+'>'+esc(x.name)+'</option>').join('');
@@ -6140,7 +6171,7 @@ $('ctNA').onclick=()=>{if(!ctCur)return;const m=ctMissing();if(!m.length){toast(
 $('ctAuto').onclick=()=>{if(!ctCur)return;ctCur.clientId=$('ctCli').value;ctFill(false);ctEdPaint()};
 $('ctFields').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.ctk;if(!k||!ctCur)return;ctCur.vals[k]=e.target.type==='checkbox'?(e.target.checked?'X':''):e.target.value;const w=e.target.closest('.ctf');if(w&&e.target.type!=='checkbox')w.classList.toggle('ctempty',!e.target.value.trim());clearTimeout(window.__ctPv);window.__ctPv=setTimeout(ctPrevPaint,120)});
 $('ctDraft').onclick=()=>ctSave(false);$('ctGen').onclick=()=>ctSave(true);$('ctCancelEd').onclick=()=>{ctCur=null;ctSetView('geral')};
-$('ctPrevPdf').onclick=()=>{if(!ctCur)return;const t=ctTplGet(ctCur.tpl);ctPrintHtml(ctDocHtml({...ctCur,body:t.body,co:ctCo()},false),'Contrato')};
+$('ctPrevPdf').onclick=()=>{if(!ctCur)return;const t=ctTplGet(ctCur.tpl);ctPdfFile(ctDocHtml({...ctCur,body:t.body,co:ctCo()},false),'Contrato')};
 $('ctTplGo').onclick=()=>ctSetView('modelos');
 $('coSave').onclick=()=>{saveCfg({ctCo:{name:$('coName').value.trim(),cnpj:$('coCnpj').value.trim(),addr:$('coAddr').value.trim(),email:$('coEmail').value.trim(),phone:$('coPhone').value.trim(),rep:$('coRep').value.trim(),repAddr:$('coRepAddr').value.trim(),pix:$('coPix').value.trim(),city:$('coCity').value.trim(),sig:(coPad&&!coPad.empty()&&coPad.data())||ctCo().sig||''}});if(coPad)coPad.clear();ctEmpPaint();toast('✅ Dados da empresa salvos.')};
 $('ctsClear').onclick=()=>ctsSig&&ctsSig.clear();
