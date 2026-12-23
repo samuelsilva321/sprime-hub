@@ -4318,10 +4318,11 @@ function qxLate(){const t=todayIso(),td=toD(t),R={men:[],par:[],ent:[],com:[],so
   Object.values(R).forEach(L=>L.sort((x,y)=>y.days-x.days));return R}
 function qxBtnPay(c,m){return '<button type="button" class="qxb" data-paid="'+esc(c.id)+'" data-m="'+esc(m)+'">Recebido</button>'}
 function renderQuadro(){if(!$('qxBoard'))return;const t=todayIso(),tm=addDays(t,1),mon=monday(t),we=addDays(mon,6),nws=addDays(mon,7),nwe=addDays(mon,13);
-  const evs=events(),cols={hoje:[],am:[],sem:[],prox:[],feito:[]},bucket=d=>d===t?'hoje':d===tm?'am':(d>tm&&d<=we)?'sem':(d>=nws&&d<=nwe)?'prox':null;
+  const evs=events(),cols={hoje:[],am:[],sem:[],prox:[],longe:[],feito:[]},bucket=d=>d===t?'hoje':d===tm?'am':(d>tm&&d<=we)?'sem':(d>=nws&&d<=nwe)?'prox':null,far=[],farD=d=>qxWD(d)+' '+qxDM(d)+(d.slice(0,4)!==t.slice(0,4)?'/'+d.slice(0,4):'');
   let nHoje=0,aRec=0,rec=0;
   evs.forEach(e=>{if(!e.date)return;const cl=cname(e.clientId);
     if(e.done){if(e.date>=mon&&e.date<=we)cols.feito.push(qxCard({k:e.type==='ent'?'ent':'com',t:e.title,s:cl,meta:'✓ feito '+qxDM(e.date),ok:1,open:'ev|'+e.id}));return}
+    if(e.date>nwe){far.push({d:e.date+(e.time||'99'),h:qxCard({k:e.type==='ent'?'ent':'com',t:e.title,s:cl,meta:farD(e.date)+(e.time?' · '+e.time:''),open:'ev|'+e.id,btn:'<button type="button" class="qxb" data-qxdone="'+esc(e.id)+'">Concluir</button>'})});return}
     const b=bucket(e.date);if(!b)return;if(b==='hoje')nHoje++;
     const when=b==='hoje'||b==='am'?(e.time?'🕘 '+e.time:'📌 dia todo'):qxWD(e.date)+' '+qxDM(e.date)+(e.time?' · '+e.time:'');
     cols[b].push(qxCard({k:e.type==='ent'?'ent':'com',t:e.title,s:cl,meta:when,open:'ev|'+e.id,btn:'<button type="button" class="qxb" data-qxdone="'+esc(e.id)+'">Concluir</button>'}))});
@@ -4331,9 +4332,10 @@ function renderQuadro(){if(!$('qxBoard'))return;const t=todayIso(),tm=addDays(t,
   qxParcs().forEach(({a,i,p})=>{if(!p.date)return;const n=(a.parcels||[]).length;if(p.paid){if(p.date>=mon&&p.date<=we){rec+=+p.value||0;cols.feito.push(qxCard({k:'par',t:a.name||a.title,s:'Parcela '+(i+1)+' de '+n+' · '+brl(p.value),meta:'✓ recebido',ok:1}))}return}
     const b=bucket(p.date);if(!b)return;if(b==='hoje'){nHoje++;aRec+=+p.value||0}
     cols[b].push(qxCard({k:'par',t:a.name||a.title,s:'Parcela '+(i+1)+' de '+n+' · '+brl(p.value),meta:b==='hoje'?'⏳ vence hoje':qxWD(p.date)+' '+qxDM(p.date),btn:'<button type="button" class="qxb" data-pp="'+esc(a.id)+'|'+i+'">Recebido</button>'}))});
+  cols.longe=far.sort((x,y)=>x.d.localeCompare(y.d)).map(x=>x.h);
   const L=qxLate(),nLate=L.men.length+L.par.length+L.ent.length+L.com.length;
   $('qxKpi').innerHTML='<div><b>'+nHoje+'</b><span>Pra hoje</span></div><div class="kr"><b>'+nLate+'</b><span>Atrasados</span></div><div><b>'+brl(aRec)+'</b><span>A receber hoje</span></div><div class="kg"><b>'+brl(rec)+'</b><span>Recebido na semana</span></div>';
-  $('qxBoard').innerHTML=qxCol('Hoje · '+qxWD(t)+' '+toD(t).getDate(),'#f59e0b','O que tem pra fazer hoje',cols.hoje)+qxCol('Amanhã · '+qxWD(tm)+' '+toD(tm).getDate(),'#0ea5e9','Prepare-se para amanhã',cols.am)+qxCol('Esta semana','#8b5cf6','Do resto da semana',cols.sem)+qxCol('Próxima semana','#64748b','Para ir se organizando',cols.prox)+qxCol('Feito','#22c55e','Concluído e recebido nesta semana',cols.feito);
+  $('qxBoard').innerHTML=qxCol('Hoje · '+qxWD(t)+' '+toD(t).getDate(),'#f59e0b','O que tem pra fazer hoje',cols.hoje)+qxCol('Amanhã · '+qxWD(tm)+' '+toD(tm).getDate(),'#0ea5e9','Prepare-se para amanhã',cols.am)+qxCol('Esta semana','#8b5cf6','Do resto da semana',cols.sem)+qxCol('Próxima semana','#64748b','Para ir se organizando',cols.prox)+qxCol('Mais pra frente','#0d9488','Tudo que está marcado depois disso',cols.longe)+qxCol('Feito','#22c55e','Concluído e recebido nesta semana',cols.feito);
   renderQxSide()}
 let qxWk=null,qxMo=null;const qxCalMode=()=>['mes','pil','calor'].includes(cfg().qxCal)?cfg().qxCal:'semana';
 function renderQxSide(){try{if(typeof qxClockHome==='function')qxClockHome()}catch(e){}try{renderQxSide0()}finally{try{if(typeof qxClockPlace==='function')qxClockPlace()}catch(e){}}}
@@ -4347,29 +4349,32 @@ function renderQxSide0(){const S=$('qxSide');if(!S)return;const t=todayIso();if(
    +'<div class="qxcw"><div class="qxclk"><b id="qxTime">'+pad(new Date().getHours())+':'+pad(new Date().getMinutes())+'</b><span>'+qxWD(t)+', '+toD(t).getDate()+' de '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][toD(t).getMonth()]+'</span></div><button type="button" class="qxwx" id="qxWx" aria-label="Clima">'+wxh+'</button></div>'
    +'<div class="qxwk qxcal-'+qxCalMode()+'"><div class="qxseg" role="group" aria-label="Ver calendário por"><button type="button" data-qxcal="semana" aria-pressed="'+(qxCalMode()==='semana')+'">Semana</button><button type="button" data-qxcal="mes" aria-pressed="'+(qxCalMode()==='mes')+'">Mês</button><button type="button" data-qxcal="pil" aria-pressed="'+(qxCalMode()==='pil')+'">Pílulas</button><button type="button" data-qxcal="calor" aria-pressed="'+(qxCalMode()==='calor')+'">Calor</button></div>'+((window.__qxEP={evs:evs,pays:pays}),'')+(qxCalMode()==='mes'?qxMonthHtml(t,evs,dots):qxCalMode()==='pil'?qxPilHtml(t,evs,pays,days,lab):qxCalMode()==='calor'?qxHeatHtml(t,evs,pays):qxWeekHtml(t,days,lab,evs,pays))+'<div class="qxleg"><span><i style="background:var(--ink)"></i>Compromisso</span><span><i style="background:var(--or)"></i>Entrega</span><span><i style="background:var(--li)"></i>Pagamento</span></div></div>'
    +'<div class="qxplusw"><button type="button" class="qxplus" id="qxPlus" aria-label="Novo: anotar ou cadastrar" aria-haspopup="menu" aria-expanded="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>'}
-let qxPilSel=null;
-function qxDayItems(d,evs,pays){const L=[];evs.filter(x=>x.date===d).sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99'))).forEach(x=>L.push({c:x.type==='ent'?'var(--or)':'var(--ink)',t:x.title||(x.type==='ent'?'Entrega':'Compromisso'),h:x.time||'dia todo',done:!!x.done}));
- pays.filter(x=>x.d===d).forEach(x=>L.push({c:'var(--li)',t:'Pagamento · '+(x.c.name||''),h:brl(Number(x.c.value)||0),done:x.paid}));
- try{qxParcs().filter(x=>x.p&&x.p.date===d).forEach(x=>L.push({c:'var(--li)',t:'Parcela · '+(x.a.name||''),h:brl(Number(x.p.value)||0),done:!!x.p.paid}))}catch(e){}
+let qxPilSel=null,qxDSel=null;
+function qxSeeList(){requestAnimationFrame(()=>{const S=$('qxSide'),l=S&&(S.querySelector('.qxdin')||S.querySelector('.qxplist'));if(l)l.scrollIntoView({block:'nearest'})})}
+function qxItRows(it){return it.length?it.map(x=>'<button type="button" class="qxpit qxpib'+(x.done?' ok':'')+'" data-qxopen-b="'+esc(x.o)+'"><i style="background:'+x.c+'"></i><span>'+esc(x.t)+'</span><em>'+esc(x.h)+'</em></button>').join(''):'<div class="qxpit vazio">Nada marcado nesse dia 🙂</div>'}
+function qxDayInline(d,evs,pays){return '<div class="qxdin"><b>'+qxWD(d)+', '+toD(d).getDate()+' de '+QX_MES[toD(d).getMonth()].toLowerCase()+'</b><div class="qxplist">'+qxItRows(qxDayItems(d,evs,pays))+'</div></div>'}
+function qxDayItems(d,evs,pays){const L=[];evs.filter(x=>x.date===d).sort((a,b)=>String(a.time||'99').localeCompare(String(b.time||'99'))).forEach(x=>L.push({c:x.type==='ent'?'var(--or)':'var(--ink)',t:x.title||(x.type==='ent'?'Entrega':'Compromisso'),h:x.time||'dia todo',done:!!x.done,o:'ev|'+x.id}));
+ pays.filter(x=>x.d===d).forEach(x=>L.push({c:'var(--li)',t:'Pagamento · '+(x.c.name||''),h:brl(Number(x.c.value)||0),done:x.paid,o:'cm|'+x.c.id}));
+ try{qxParcs().filter(x=>x.p&&x.p.date===d).forEach(x=>L.push({c:'var(--li)',t:'Parcela · '+(x.a.name||''),h:brl(Number(x.p.value)||0),done:!!x.p.paid,o:(x.a.kind==='e'?'ev|':'ca|')+x.a.id}))}catch(e){}
  return L}
 function qxPilHtml(t,evs,pays,days,lab){if(!qxPilSel||qxPilSel<days[0]||qxPilSel>days[6])qxPilSel=days.includes(t)?t:days[0];
  const cnt=d=>qxDayItems(d,evs,pays).filter(x=>!x.done).length;
  const it=qxDayItems(qxPilSel,evs,pays);
  return '<div class="qxwkb"><button type="button" class="qxr" data-qxw="-7" aria-label="Semana anterior">‹</button><b>'+lab+'</b><button type="button" class="qxr" data-qxw="7" aria-label="Próxima semana">›</button></div>'
   +'<div class="qxpil">'+days.map(d=>{const n=cnt(d);return '<button type="button" class="qxpd'+(d===qxPilSel?' on':'')+(d===t?' hj':'')+'" data-qxpil="'+d+'" aria-pressed="'+(d===qxPilSel)+'"><small>'+qxWD(d)+'</small><b>'+toD(d).getDate()+'</b><span class="qxpdots">'+'<i></i>'.repeat(Math.min(n,3))+'</span></button>'}).join('')+'</div>'
-  +'<div class="qxplist">'+(it.length?it.slice(0,4).map(x=>'<div class="qxpit'+(x.done?' ok':'')+'"><i style="background:'+x.c+'"></i><span>'+esc(x.t)+'</span><em>'+esc(x.h)+'</em></div>').join('')+(it.length>4?'<div class="qxpmore">+'+(it.length-4)+' mais</div>':''):'<div class="qxpit vazio">Nada marcado nesse dia 🙂</div>')+'</div>'}
+  +'<div class="qxplist">'+qxItRows(it)+'</div>'}
 function qxHeatHtml(t,evs,pays){const d0=toD(qxMo),y=d0.getFullYear(),mo=d0.getMonth(),n=dim(y,mo),ws=cfg().weekStart||0,first=(d0.getDay()-ws+7)%7;
  const wn=['D','S','T','Q','Q','S','S'],hdr=[...Array(7)].map((_,i)=>wn[(i+ws)%7]);let cells='';for(let i=0;i<first;i++)cells+='<span class="qxhd x"></span>';
- for(let dd=1;dd<=n;dd++){const d=y+'-'+pad(mo+1)+'-'+pad(dd),k=qxDayItems(d,evs,pays).filter(x=>!x.done).length,lv=k>=4?4:k;cells+='<button type="button" class="qxhd l'+lv+(d===t?' hj':'')+'" data-qxday="'+d+'" title="'+k+(k===1?' item':' itens')+'" style="animation-delay:'+(dd*.012).toFixed(3)+'s">'+dd+'</button>'}
- return '<div class="qxwkb"><button type="button" class="qxr" data-qxm="-1" aria-label="Mês anterior">‹</button><b>'+QX_MES[mo]+' '+y+'</b><button type="button" class="qxr" data-qxm="1" aria-label="Próximo mês">›</button></div><div class="qxhh">'+hdr.map(h=>'<span>'+h+'</span>').join('')+'</div><div class="qxhg">'+cells+'</div><div class="qxhs">menos <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> mais</div>'}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-qxpil]');if(!b)return;qxPilSel=b.dataset.qxpil;renderQxSide();try{qxClockPlace()}catch(x){}});
+ for(let dd=1;dd<=n;dd++){const d=y+'-'+pad(mo+1)+'-'+pad(dd),k=qxDayItems(d,evs,pays).filter(x=>!x.done).length,lv=k>=4?4:k;cells+='<button type="button" class="qxhd l'+lv+(d===t?' hj':'')+(d===qxDSel?' qxds1':'')+'" data-qxday="'+d+'" title="'+k+(k===1?' item':' itens')+'" style="animation-delay:'+(dd*.012).toFixed(3)+'s">'+dd+'</button>'}
+ return '<div class="qxwkb"><button type="button" class="qxr" data-qxm="-1" aria-label="Mês anterior">‹</button><b>'+QX_MES[mo]+' '+y+'</b><button type="button" class="qxr" data-qxm="1" aria-label="Próximo mês">›</button></div><div class="qxhh">'+hdr.map(h=>'<span>'+h+'</span>').join('')+'</div><div class="qxhg">'+cells+'</div><div class="qxhs">menos <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> mais</div>'+(qxDSel&&qxDSel.slice(0,7)===qxMo.slice(0,7)?qxDayInline(qxDSel,evs,pays):'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qxpil]');if(!b)return;qxPilSel=b.dataset.qxpil;renderQxSide();try{qxClockPlace()}catch(x){}qxSeeList()});
 const QX_MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 function qxCnt(d,evs,pays){const e=evs.filter(x=>x.date===d&&!x.done);const c=e.filter(x=>x.type!=='ent').length;return {c,e:e.length-c,p:pays.filter(x=>x.d===d&&!x.paid).length}}
 function qxWeekHtml(t,days,lab,evs,pays){const col={c:'var(--ink)',e:'var(--or)',p:'var(--li)'};
  const prog=t<days[0]?0:t>days[6]?100:Math.round(((toD(t)-toD(days[0]))/864e5+.5)/7*100);
  return '<div class="qxwkb"><button type="button" class="qxr" data-qxw="-7" aria-label="Semana anterior">‹</button><b>'+lab+'</b><button type="button" class="qxr" data-qxw="7" aria-label="Próxima semana">›</button></div>'
- +'<div class="qxdays qxwa">'+days.map(d=>{const k=qxCnt(d,evs,pays),wd=toD(d).getDay(),we=wd===0||wd===6;return '<button type="button" class="qxday qxwad'+(d===t?' on':d<t?' past':'')+(we?' we':'')+'" data-qxday="'+d+'"><small>'+qxWD(d)+'</small><b>'+toD(d).getDate()+'</b><span class="qxbars">'+['c','e','p'].map(x=>k[x]?'<i style="height:'+Math.min(14,4+k[x]*4)+'px;background:'+col[x]+'"></i>':'').join('')+'</span></button>'}).join('')+'</div>'
- +'<div class="qxwprog" aria-hidden="true"><i style="width:'+prog+'%"></i></div><div class="qxwptx"><span>Progresso da semana</span><span>'+prog+'%</span></div>'}
+ +'<div class="qxdays qxwa">'+days.map(d=>{const k=qxCnt(d,evs,pays),wd=toD(d).getDay(),we=wd===0||wd===6;return '<button type="button" class="qxday qxwad'+(d===t?' on':d<t?' past':'')+(we?' we':'')+(d===qxDSel?' qxds1':'')+'" data-qxday="'+d+'"><small>'+qxWD(d)+'</small><b>'+toD(d).getDate()+'</b><span class="qxbars">'+['c','e','p'].map(x=>k[x]?'<i style="height:'+Math.min(14,4+k[x]*4)+'px;background:'+col[x]+'"></i>':'').join('')+'</span></button>'}).join('')+'</div>'
+ +'<div class="qxwprog" aria-hidden="true"><i style="width:'+prog+'%"></i></div><div class="qxwptx"><span>Progresso da semana</span><span>'+prog+'%</span></div>'+(days.includes(qxDSel)?qxDayInline(qxDSel,evs,pays):'')}
 let qxMSel=null;
 function qxMonthSum(d,evs,pays){const it=qxDayItems(d,evs,pays).filter(x=>!x.done);const k={c:0,e:0,p:0};it.forEach(x=>{if(x.c==='var(--li)')k.p++;else if(x.c==='var(--or)')k.e++;else k.c++});
  const parts=[['c','compromisso','var(--ink)'],['e','entrega','var(--or)'],['p','pagamento','var(--li)']].filter(x=>k[x[0]]).map(x=>'<i style="background:'+x[2]+'"></i>'+k[x[0]]+' '+x[1]+(k[x[0]]>1?'s':''));
@@ -4380,8 +4385,8 @@ function qxMonthHtml(t,evs,dots){const d0=toD(qxMo),y=d0.getFullYear(),mo=d0.get
   if(!qxMSel||qxMSel.slice(0,7)!==qxMo.slice(0,7))qxMSel=t.slice(0,7)===qxMo.slice(0,7)?t:qxMo;
   for(let dd=1;dd<=n;dd++){const d=y+'-'+pad(mo+1)+'-'+pad(dd),wd=toD(d).getDay();cells+='<button type="button" class="qxmd'+(d===t?' on':d<t?' past':'')+(wd===0||wd===6?' we':'')+(d===qxMSel&&d!==t?' sel':'')+'" data-qxmsel="'+d+'" aria-pressed="'+(d===qxMSel)+'"><b>'+dd+'</b><span class="qxdots">'+dots(d)+'</span></button>'}
   let pays=[];try{pays=qxPays(qxMo,addDays(qxMo,n-1))}catch(e){}
-  return '<div class="qxwkb"><button type="button" class="qxr" data-qxm="-1" aria-label="Mês anterior">‹</button><b>'+QX_MES[mo]+' '+y+'</b><button type="button" class="qxr" data-qxm="1" aria-label="Próximo mês">›</button></div><div class="qxmh">'+hdr.map((h,i)=>'<span class="'+(((i+ws)%7===0||(i+ws)%7===6)?'we':'')+'">'+h+'</span>').join('')+'</div><div class="qxmg qxslide">'+cells+'</div>'+qxMonthSum(qxMSel,evs,pays)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-qxmsel]');if(!b)return;const d=b.dataset.qxmsel;if(d===qxMSel){return}qxMSel=d;renderQxSide()});
+  return '<div class="qxwkb"><button type="button" class="qxr" data-qxm="-1" aria-label="Mês anterior">‹</button><b>'+QX_MES[mo]+' '+y+'</b><button type="button" class="qxr" data-qxm="1" aria-label="Próximo mês">›</button></div><div class="qxmh">'+hdr.map((h,i)=>'<span class="'+(((i+ws)%7===0||(i+ws)%7===6)?'we':'')+'">'+h+'</span>').join('')+'</div><div class="qxmg qxslide">'+cells+'</div>'+qxMonthSum(qxMSel,evs,pays)+(()=>{const it=qxDayItems(qxMSel,evs,pays);return it.length?'<div class="qxplist">'+qxItRows(it)+'</div>':''})()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qxmsel]');if(!b)return;const d=b.dataset.qxmsel;if(d===qxMSel){return}qxMSel=d;renderQxSide();qxSeeList()});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-qxcal],[data-qxm]');if(!c)return;
   if(c.dataset.qxcal){saveCfg({qxCal:c.dataset.qxcal});renderQxSide();setTimeout(()=>{try{qxFit()}catch(x){}},0);return}
   if(c.dataset.qxm){const d=toD(qxMo||todayIso().slice(0,7)+'-01');d.setDate(1);d.setMonth(d.getMonth()+(+c.dataset.qxm));qxMo=iso(d);renderQxSide()}});
@@ -4401,7 +4406,7 @@ document.addEventListener('click',e=>{const kv=e.target.closest('.qxkpi [data-vi
   if(x.id==='qxPlus'){e.stopPropagation();pmToggle(x);return}
   if(x.id==='qxWx'){const w=$('wxCard');if(w){const b=w.querySelector('button:not([hidden]),a:not([hidden])');(b||w).click()}return}
   if(x.dataset.qxdone){const o=items.get(x.dataset.qxdone);if(o){const old=o;put({...o,done:true});toast('Marcado como concluído.',()=>put(old))}return}
-  if(x.dataset.qxday){return}
+  if(x.dataset.qxday){qxDSel=qxDSel===x.dataset.qxday?null:x.dataset.qxday;renderQxSide();qxSeeList();return}
   if(x.dataset.qxw){qxWk=addDays(qxWk||monday(todayIso()),+x.dataset.qxw);renderQxSide();return}
   if(x.dataset.qxopenB){const [k,id]=x.dataset.qxopenB.split('|');openForm(k,id)}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const c=e.target.closest&&e.target.closest('.qxc[data-qxopen]');if(c&&e.target===c){const [k,id]=c.dataset.qxopen.split('|');openForm(k,id)}});
@@ -8115,5 +8120,13 @@ img.e3d{width:1.3em;height:1.3em;vertical-align:-.28em;display:inline-block;obje
 </style>
 
 
+<style id="qxFarCss">
+.qxpib{width:100%;min-height:40px;border:0;text-align:left;font:inherit;font-size:13px;color:inherit;cursor:pointer}
+.qxpib:active{background:color-mix(in srgb,var(--or) 14%,var(--bg))}
+.qxdin{margin-top:10px}.qxdin>b{font-size:13px}.qxdin .qxplist{margin-top:6px}
+.qxplist{max-height:232px;overflow-y:auto;scroll-margin-bottom:14px}.qxdin{scroll-margin-bottom:14px}
+.qxwad.qxds1:not(.on){border-color:var(--or)!important;box-shadow:0 0 0 1.5px var(--or)!important;opacity:1}
+.qxhd.qxds1{outline:2.5px solid var(--ink);outline-offset:1px}
+</style>
 </body>
 </html>
